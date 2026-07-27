@@ -1,4 +1,13 @@
-# Security Group
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - Security Group
+  - Security Groups
+---
+
+# AWS Security Groups
 
 A virtual Firewall attached to
 
@@ -7,7 +16,7 @@ A virtual Firewall attached to
  
 ## EC2
 
-![Your Computer IP XX.XX.XX.XX Security Group 1 Port...](Exported%20image%2020260724102603-0.png)
+![[Attachments/Cloud/Security Groups (AWS)/Exported image 20260724102603-0.png|Your Computer IP XX.XX.XX.XX Security Group 1 Port...]]
 
 Fundamental network security in AWS / Firewall on EC2 instance
 
@@ -15,13 +24,13 @@ Fundamental network security in AWS / Firewall on EC2 instance
 - Only contains allow rules
 - Inbound Traffic implicit deny, Outbound Traffic impicit allow
 - Access to Ports, Authorised IP Ranges
- ![Security Port 123 Group 2 EC2 Instance attached IP...](Exported%20image%2020260724102605-1.png)
+ ![[Attachments/Cloud/Security Groups (AWS)/Exported image 20260724102605-1.png|Security Port 123 Group 2 EC2 Instance attached IP...]]
 
 Security group reference for access
  
 ## ELB
 
-![LOAD BALANCER HTTPS HTTP HTTP Restricted From anyw...](Exported%20image%2020260724102607-2.png) ![Load Balancer Security Group Type 1 Protocol Port ...](Exported%20image%2020260724102611-3.png)  
+![[Attachments/Cloud/Security Groups (AWS)/Exported image 20260724102607-2.png|LOAD BALANCER HTTPS HTTP HTTP Restricted From anyw...]] ![[Attachments/Cloud/Security Groups (AWS)/Exported image 20260724102611-3.png|Load Balancer Security Group Type 1 Protocol Port ...]]  
 
 ## Database
 

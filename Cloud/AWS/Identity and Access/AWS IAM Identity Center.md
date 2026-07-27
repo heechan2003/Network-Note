@@ -1,4 +1,13 @@
-# Identity Center
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - Identity Center
+  - IAM Identity Center
+---
+
+# AWS IAM Identity Center
 
 One login (single sign-on) for all
 
@@ -7,7 +16,7 @@ One login (single sign-on) for all
 - SAML2.0-enabled applications
 - EC2 Window Instances
 
-![aws AWS Cloud AWS IAM Identity Center AWS login SS...](Exported%20image%2020260724102444-0.png)  
+![[Attachments/Cloud/AWS IAM Identity Center/Exported image 20260724102444-0.png|aws AWS Cloud AWS IAM Identity Center AWS login SS...]]  
 
 ## Identity Providers
 
@@ -16,7 +25,7 @@ Built in IAM identity Center
  
 ## Permissions
 
-![AWS Organization Dev Prod Account Account RDS Auro...](Exported%20image%2020260724102445-1.png)
+![[Attachments/Cloud/AWS IAM Identity Center/Exported image 20260724102445-1.png|AWS Organization Dev Prod Account Account RDS Auro...]]
 
 ### Multi-Account Permissions
 

@@ -25,3 +25,11 @@ status: draft
 ## Disaster Recovery
 
 - [[Cloud/AWS/Disaster Recovery/AWS Disaster Recovery MOC|AWS Disaster Recovery]]
+
+## Identity and Access
+
+- [[Cloud/AWS/Identity and Access/AWS Identity and Access MOC|AWS Identity and Access]]
+
+## Security and Governance
+
+- [[Cloud/AWS/Security and Governance/AWS Security and Governance MOC|AWS Security and Governance]]

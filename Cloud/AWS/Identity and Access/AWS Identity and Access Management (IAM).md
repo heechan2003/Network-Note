@@ -1,10 +1,19 @@
-# Identity and Access Management
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - IAM
+  - Identity and Access Management
+---
+
+# AWS Identity and Access Management (IAM)
 
 Global Service used for Identity and access management
 
 - Root Account created by default (not for use or sharing)
  
-### Tags
+## Tags
 
 key-value pairs that can be added to AWS resources
  

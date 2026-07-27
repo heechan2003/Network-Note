@@ -1,4 +1,12 @@
-# Organizations
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - Organizations
+---
+
+# AWS Organizations
 
 AWS orgnizations allow to group accounts into tree-like structure
 
@@ -8,7 +16,7 @@ AWS orgnizations allow to group accounts into tree-like structure
  
 ## Hierarchy
 
-![Root Organizational Unit OU Management Account 40 ...](Exported%20image%2020260724102424-0.png)
+![[Attachments/Cloud/AWS Organizations/Exported image 20260724102424-0.png|Root Organizational Unit OU Management Account 40 ...]]
 
 ### Root
 
@@ -30,7 +38,7 @@ The individual AWS accounts belonging to the organization
  
 ## Service Control Policies (SCP)
 
-![FullAWSAccess OU Root Management Account Can do an...](Exported%20image%2020260724102426-1.png)
+![[Attachments/Cloud/AWS Organizations/Exported image 20260724102426-1.png|FullAWSAccess OU Root Management Account Can do an...]]
 
 IAM policies applied to OU or Accounts to restrict Users and Roles
 

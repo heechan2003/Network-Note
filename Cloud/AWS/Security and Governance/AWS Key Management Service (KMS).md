@@ -1,4 +1,13 @@
-# Key Management System
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - KMS
+  - Key Management Service
+---
+
+# AWS Key Management Service (KMS)
 
 Managed Service to create, store and control encryption keys
 
@@ -53,7 +62,7 @@ Use Temporal Data key to encrypt large data because KMS encrypt/decrypt APIs hav
  
 ## Multi-Region Key
 
-![AWS KMS uswest2 multiRegion Replica key arnawskmsu...](Exported%20image%2020260724102614-0.png)
+![[Attachments/Cloud/AWS Key Management Service (KMS)/Exported image 20260724102614-0.png|AWS KMS uswest2 multiRegion Replica key arnawskmsu...]]
 
 Identical KMS keys in different AWS regions that can be used interchangeably
 
@@ -77,7 +86,7 @@ To Launch EC2 instance with encrypted volume, instance's IAM role needs kms:Decr
 
 - Snapshots and AMIs shared between accounts require the key to be shared
 
-![aws Account A KMS AMI Key share share aws Account ...](Exported%20image%2020260724102616-1.png)  
+![[Attachments/Cloud/AWS Key Management Service (KMS)/Exported image 20260724102616-1.png|aws Account A KMS AMI Key share share aws Account ...]]  
 
 ### RDS
 
@@ -93,4 +102,4 @@ Encryption at rest is always on by default (Using AWS-owned key)
 - Optionally switch to customer managed key for more control
 - Global client-side encryption, encryption on Global DynamoDB
 
-![M useast1 KMS 1. Encrypt attribute with primary MR...](Exported%20image%2020260724102617-2.png)
+![[Attachments/Cloud/AWS Key Management Service (KMS)/Exported image 20260724102617-2.png|M useast1 KMS 1. Encrypt attribute with primary MR...]]

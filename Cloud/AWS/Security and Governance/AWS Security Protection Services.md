@@ -1,10 +1,20 @@
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - Protections
+---
+
+# AWS Security Protection Services
+
 ## WAF (Web Application Firewall)
 
 Protects web applications from malicious HTTP/HTTPS request
 
 - Filter Layer 7 Web traffic before it reaches app
 
-![3 useast1 Application Load Balancer Users Global A...](Exported%20image%2020260724102639-0.png)
+![[Attachments/Cloud/AWS Security Protection Services/Exported image 20260724102639-0.png|3 useast1 Application Load Balancer Users Global A...]]
 
 ### WAF Filter
 
@@ -62,13 +72,13 @@ Threat Detection Service that continuously monitors AWS accounts for suspicious 
 
 - Monitors CloudTrail events, VPC Flow Logs, DNS Logs, EKS audit Logs, S3 Logs
 
-![VPC Flow Logs CloudTrail Logs DNS Logs AWS DNS Gua...](Exported%20image%2020260724102641-1.png)  
+![[Attachments/Cloud/AWS Security Protection Services/Exported image 20260724102641-1.png|VPC Flow Logs CloudTrail Logs DNS Logs AWS DNS Gua...]]  
 
 ## Inspector
 
 Automated Vulnerability assessment service - Finds security vulnerabilities in workloads
 
-![Lambda SSM Agent Function Amazon O Inspector Amazo...](Exported%20image%2020260724102646-2.png)
+![[Attachments/Cloud/AWS Security Protection Services/Exported image 20260724102646-2.png|Lambda SSM Agent Function Amazon O Inspector Amazo...]]
 
 ### Scans
 
@@ -106,7 +116,7 @@ Data security and privacy service that discovers sensitive data - Finds and Prot
 
 - Works primarily for S3
 
-![analyze notify integrations S3 Buckets Macie Amazo...](Exported%20image%2020260724102647-3.png)  
+![[Attachments/Cloud/AWS Security Protection Services/Exported image 20260724102647-3.png|analyze notify integrations S3 Buckets Macie Amazo...]]  
 
 ## AWS Artifact
 

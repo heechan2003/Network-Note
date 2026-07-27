@@ -1,17 +1,26 @@
-## Policies
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - IAM Policy
+  - IAM Policies
+---
+
+# AWS IAM Policies
 
 JSON document defining permissions assgined to users and groups
 
 - least privilege principle: don't give more permissions than a user needs
 - Identity-based (User, Group, Role) and resource-based (S3 bucket, KMS key, etc...)
  
-### IAM Policies Inheritance
+## IAM Policies Inheritance
 
-![Audit Team Developers Operations X inline X X X Al...](Exported%20image%2020260724102430-0.png)  
+![[Attachments/Cloud/AWS IAM Policies/Exported image 20260724102430-0.png|Audit Team Developers Operations X inline X X X Al...]]  
 
-### IAM Policies Structure
+## IAM Policies Structure
 
-![Consists of Version policy language version, alway...](Exported%20image%2020260724102435-1.png)
+![[Attachments/Cloud/AWS IAM Policies/Exported image 20260724102435-1.png|Consists of Version policy language version, alway...]]
 
 Version: All modern policies = 2012-10-17
  

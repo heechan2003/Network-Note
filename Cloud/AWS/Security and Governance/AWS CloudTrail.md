@@ -1,4 +1,12 @@
-# CloudTrail
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - CloudTrail
+---
+
+# AWS CloudTrail
 
 Provides governance, compliance and audit for AWS Account
 
@@ -6,7 +14,7 @@ Provides governance, compliance and audit for AWS Account
 - CloudTrail is enabled by default
 - Intercepts and logs all API calls under the hood
 
-![User DeleteTable API Call Log API call event alert...](Exported%20image%2020260724102514-0.png)  
+![[Attachments/Cloud/AWS CloudTrail/Exported image 20260724102514-0.png|User DeleteTable API Call Log API call event alert...]]  
 
 ## Events
 

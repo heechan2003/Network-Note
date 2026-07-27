@@ -1,3 +1,11 @@
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - Secrets Manager
+---
+
 # AWS Secrets Manager
 
 Securely store and manage secrets needed by apps
@@ -20,4 +28,4 @@ Set up multi-region applications or disaster recovery (DR) strategies by automat
 
 - Specify target regions
 
-![M M useast1 Primary uswest2 Secondary Secrets repl...](Exported%20image%2020260724102620-0.png)
+![[Attachments/Cloud/AWS Secrets Manager/Exported image 20260724102620-0.png|M M useast1 Primary uswest2 Secondary Secrets repl...]]

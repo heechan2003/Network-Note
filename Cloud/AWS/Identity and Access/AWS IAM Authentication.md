@@ -1,3 +1,13 @@
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - IAM Authentication
+---
+
+# AWS IAM Authentication
+
 ## Password Policy
 
 Enforces Authentication rules for human user logging to AWS console
