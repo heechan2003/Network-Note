@@ -1,0 +1,15 @@
+{
+  "approved_removals": [
+    {
+      "approved_on": "2026-07-28",
+      "deleted_in_commit": "2e92978b09476b0e7609bfce227c7309db067be1",
+      "kind": "canvas",
+      "path": "Untitled.canvas",
+      "reason": "The vault owner explicitly accepted deletion of this empty, invalid canvas after Batch 013.",
+      "restore_from_commit": "40897b1ef0c9d4cf09452f65b6ad0e4792c04ee7",
+      "rollback": "Restore the exact zero-byte Untitled.canvas from restore_from_commit and remove this approved-removal record in a separate governance commit.",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "schema_version": 1
+}

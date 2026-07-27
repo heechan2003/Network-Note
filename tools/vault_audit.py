@@ -18,6 +18,7 @@ from urllib.parse import unquote, urlparse
 
 
 SCHEMA_VERSION = 1
+BASELINE_EXCEPTION_SCHEMA_VERSION = 1
 
 CONTENT_ROOTS = {
     "OneNote",
@@ -1279,7 +1280,9 @@ def print_summary(report: dict[str, Any]) -> None:
 
 
 def baseline_failures(
-    current: dict[str, Any], baseline: dict[str, Any]
+    current: dict[str, Any],
+    baseline: dict[str, Any],
+    exceptions: dict[str, Any] | None = None,
 ) -> list[str]:
     failures: list[str] = []
     if baseline.get("schema_version") != SCHEMA_VERSION:
@@ -1288,13 +1291,106 @@ def baseline_failures(
         )
         return failures
 
+    approved_decreases: Counter[str] = Counter()
+    if exceptions is not None:
+        if (
+            exceptions.get("schema_version")
+            != BASELINE_EXCEPTION_SCHEMA_VERSION
+        ):
+            failures.append(
+                "baseline exception schema version does not match this audit tool"
+            )
+        removals = exceptions.get("approved_removals")
+        if not isinstance(removals, list):
+            failures.append(
+                "baseline exceptions must contain an approved_removals list"
+            )
+            removals = []
+
+        baseline_files = {
+            record.get("path"): record
+            for record in baseline.get("files", [])
+            if isinstance(record, dict) and isinstance(record.get("path"), str)
+        }
+        current_paths = {
+            record.get("path")
+            for record in current.get("files", [])
+            if isinstance(record, dict) and isinstance(record.get("path"), str)
+        }
+        inventory_field_by_kind = {
+            "asset": "asset_count",
+            "canvas": "canvas_count",
+            "note": "note_count",
+        }
+        seen_paths: set[str] = set()
+        required_text_fields = ("approved_on", "reason", "rollback")
+
+        for index, removal in enumerate(removals):
+            label = f"approved_removals[{index}]"
+            if not isinstance(removal, dict):
+                failures.append(f"{label} must be an object")
+                continue
+
+            path = removal.get("path")
+            kind = removal.get("kind")
+            digest = removal.get("sha256")
+            if not isinstance(path, str) or not path:
+                failures.append(f"{label}.path must be a non-empty string")
+                continue
+            if path in seen_paths:
+                failures.append(f"duplicate approved removal path: {path}")
+                continue
+            seen_paths.add(path)
+
+            if kind not in inventory_field_by_kind:
+                failures.append(
+                    f"{label}.kind must be one of asset, canvas, or note"
+                )
+                continue
+            if not isinstance(digest, str) or not re.fullmatch(
+                r"[0-9a-f]{64}", digest
+            ):
+                failures.append(
+                    f"{label}.sha256 must be a lowercase SHA-256 digest"
+                )
+                continue
+            for field in required_text_fields:
+                value = removal.get(field)
+                if not isinstance(value, str) or not value.strip():
+                    failures.append(
+                        f"{label}.{field} must be a non-empty string"
+                    )
+
+            baseline_record = baseline_files.get(path)
+            if baseline_record is None:
+                failures.append(
+                    f"approved removal is absent from baseline inventory: {path}"
+                )
+                continue
+            if baseline_record.get("kind") != kind:
+                failures.append(
+                    f"approved removal kind does not match baseline for {path}"
+                )
+                continue
+            if baseline_record.get("sha256") != digest:
+                failures.append(
+                    f"approved removal digest does not match baseline for {path}"
+                )
+                continue
+
+            if path not in current_paths:
+                approved_decreases[inventory_field_by_kind[kind]] += 1
+                approved_decreases["content_file_count"] += 1
+
     for field in ("note_count", "asset_count", "canvas_count", "content_file_count"):
         current_value = current["inventory"].get(field, 0)
         baseline_value = baseline["inventory"].get(field, 0)
-        if current_value < baseline_value:
+        minimum_value = baseline_value - approved_decreases[field]
+        if current_value < minimum_value:
             failures.append(
                 f"inventory regression: {field} decreased from "
-                f"{baseline_value} to {current_value}"
+                f"{baseline_value} to {current_value}, beyond "
+                f"{approved_decreases[field]} approved removal(s)"
             )
 
     current_counts = Counter(current["issue_counts"])
@@ -1434,18 +1530,50 @@ def main(argv: list[str] | None = None) -> int:
             if args.baseline.is_absolute()
             else root / args.baseline
         )
+        exceptions_path = baseline_path.with_name(
+            f"{baseline_path.stem}-exceptions.json"
+        )
         try:
             baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as error:
             print(f"FAIL: cannot read baseline: {error}", file=sys.stderr)
             return 2
-        failures = baseline_failures(report, baseline)
+        exceptions = None
+        if exceptions_path.exists():
+            try:
+                exceptions = json.loads(
+                    exceptions_path.read_text(encoding="utf-8")
+                )
+            except (OSError, json.JSONDecodeError) as error:
+                print(
+                    f"FAIL: cannot read baseline exceptions: {error}",
+                    file=sys.stderr,
+                )
+                return 2
+        failures = baseline_failures(report, baseline, exceptions)
         if failures:
             print("FAIL: baseline regression check")
             for failure in failures:
                 print(f"  - {failure}")
             return 1
-        print("PASS: no inventory or issue regressions from baseline")
+        approved_paths = []
+        if exceptions is not None:
+            current_paths = {
+                record["path"] for record in report.get("files", [])
+            }
+            approved_paths = [
+                removal["path"]
+                for removal in exceptions.get("approved_removals", [])
+                if removal.get("path") not in current_paths
+            ]
+        if approved_paths:
+            print(
+                "PASS: no unapproved inventory or issue regressions from "
+                "baseline; approved removals: "
+                + ", ".join(sorted(approved_paths))
+            )
+        else:
+            print("PASS: no inventory or issue regressions from baseline")
         return 0
 
     failures = strict_failures(report)

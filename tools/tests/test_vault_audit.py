@@ -259,6 +259,72 @@ resource](https://graph.microsoft.com/v1.0/users\\('user@example.com'\\)/onenote
             any("external_onenote_embed" in failure for failure in failures)
         )
 
+    def test_baseline_allows_documented_inventory_removal(self) -> None:
+        self.fixture.text("Untitled.canvas", "")
+        baseline = vault_audit.scan_vault(self.root)
+        canvas_record = next(
+            record
+            for record in baseline["files"]
+            if record["path"] == "Untitled.canvas"
+        )
+        (self.root / "Untitled.canvas").unlink()
+        current = vault_audit.scan_vault(self.root)
+
+        unapproved = vault_audit.baseline_failures(current, baseline)
+        exceptions = {
+            "schema_version": 1,
+            "approved_removals": [
+                {
+                    "path": "Untitled.canvas",
+                    "kind": "canvas",
+                    "sha256": canvas_record["sha256"],
+                    "approved_on": "2026-07-28",
+                    "reason": "The empty canvas was intentionally removed.",
+                    "rollback": "Restore it from the recorded source commit.",
+                }
+            ],
+        }
+        approved = vault_audit.baseline_failures(
+            current, baseline, exceptions
+        )
+
+        self.assertTrue(
+            any("canvas_count" in failure for failure in unapproved)
+        )
+        self.assertFalse(
+            any("canvas_count" in failure for failure in approved)
+        )
+
+    def test_baseline_rejects_inventory_exception_digest_mismatch(self) -> None:
+        self.fixture.text("Untitled.canvas", "")
+        baseline = vault_audit.scan_vault(self.root)
+        (self.root / "Untitled.canvas").unlink()
+        current = vault_audit.scan_vault(self.root)
+        exceptions = {
+            "schema_version": 1,
+            "approved_removals": [
+                {
+                    "path": "Untitled.canvas",
+                    "kind": "canvas",
+                    "sha256": "0" * 64,
+                    "approved_on": "2026-07-28",
+                    "reason": "The empty canvas was intentionally removed.",
+                    "rollback": "Restore it from the recorded source commit.",
+                }
+            ],
+        }
+
+        failures = vault_audit.baseline_failures(
+            current, baseline, exceptions
+        )
+
+        self.assertTrue(
+            any("digest does not match baseline" in failure for failure in failures)
+        )
+        self.assertTrue(
+            any("canvas_count" in failure for failure in failures)
+        )
+
     def test_report_is_deterministic(self) -> None:
         first = self.make_clean_vault()
         second = vault_audit.scan_vault(self.root)
