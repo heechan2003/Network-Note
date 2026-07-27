@@ -1,4 +1,12 @@
-```
+---
+type: command
+domain: networking
+status: imported
+---
+
+# HSRP (Cisco IOS)
+
+```text
 sh standby brief
 ```
  
