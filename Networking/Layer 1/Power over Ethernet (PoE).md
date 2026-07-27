@@ -1,4 +1,12 @@
-# Power over Ethernet
+---
+type: concept
+domain: networking
+status: imported
+aliases:
+  - PoE
+---
+
+# Power over Ethernet (PoE)
 
 Allow Power Sourcing Equipment (PSE) to provide power to Powered Devices (PD) over an Ethernet Cable
 
@@ -7,7 +15,7 @@ Allow Power Sourcing Equipment (PSE) to provide power to Powered Devices (PD) ov
 - UPoE Type 3: IEEE 802.3bt / 60 Watts
 - UPoE Type 4: IEEE 802.3bt
 
-![PD Power cable AC PD PSE PD Free CCNA QoS Part 2 D...](Exported%20image%2020260724103340-0.png)
+![[Attachments/Networking/Power over Ethernet (PoE)/Exported image 20260724103340-0.png|PD Power cable AC PD PSE PD Free CCNA QoS Part 2 D...]]
 
 PDs use DC / PSE converts AC to DC
 
@@ -15,14 +23,14 @@ PDs use DC / PSE converts AC to DC
 - PSE (switch) sends low power signals
 - determine how much power PD needs
  
-### PoE Power Classification Override
+## PoE Power Classification Override
 
 Power Policing configured to prevent a PD from taking too much power
 
 - Ignore device's class and use manually configure limit
 - shutdown/err-disable port when exceeeds limit, syslog
  
-### PoE Mode
+## PoE Mode
 
 |   |   |
 |---|---|

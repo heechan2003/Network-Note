@@ -1,19 +1,27 @@
-# Network Protocol
+---
+type: concept
+domain: networking
+status: imported
+aliases:
+  - Network Protocol
+---
+
+# Network Protocols
 
 Set of rules defining how data should be communicated between over a network
  
-### Standard
+## Standard
 
 An agreed-upon specification that describes how a protocol or technology should work
  
-### IEEE (Institute of Electrical and Electronics Engineers)
+## IEEE (Institute of Electrical and Electronics Engineers)
 
 Develops many of the technologies used on local area networks
 
 - Ethernet (802.3)
 - Wi-Fi (802.11)
  
-### IETF (Internet Engineering Task Force)
+## IETF (Internet Engineering Task Force)
 
 Open Community that defines protocols used on the internet
 
@@ -28,7 +36,7 @@ Casual term used to describe either Bandwidth or Throughput
 
 Measured in bits per second Kbps, Mbps, Gbps, etc
 
-![1 kilobit Kb 1,000 bits 1 megabit Mb 1,000,000 bit...](Exported%20image%2020260724140717-0.png)
+![[Attachments/Networking/Network Protocols/Exported image 20260724140717-0.png|1 kilobit Kb 1,000 bits 1 megabit Mb 1,000,000 bit...]]
 
 - Speed mismatch will cause the link to stay down
  
@@ -39,7 +47,7 @@ Rate of successful data delivery (bits/sec)
 - Instantaneous: rate at given point of time
 - Average: rate over longer period of time
 
-![Screenshot 20250803 at 9.01.05 PM.png](Exported%20image%2020260724140719-1.png)  
+![[Attachments/Networking/Network Protocols/Exported image 20260724140719-1.png|Screenshot 20250803 at 9.01.05 PM.png]]
 
 ### Duplex
 
@@ -52,7 +60,7 @@ Rate of successful data delivery (bits/sec)
  
 ### Speed / Duplex Autonegotiation
 
-![SpeedDuplex Autonegotiation Jeremys Autonegotiatio...](Exported%20image%2020260724140720-2.png)
+![[Attachments/Networking/Network Protocols/Exported image 20260724140720-2.png|SpeedDuplex Autonegotiation Jeremys Autonegotiatio...]]
 
 Auto negotiation on Cisco-device interfaces by default
  

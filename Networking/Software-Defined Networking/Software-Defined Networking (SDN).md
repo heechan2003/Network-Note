@@ -1,6 +1,17 @@
-## Logical Plane
+---
+type: concept
+domain: networking
+status: imported
+aliases:
+  - Software Defined Network
+  - SDN
+---
 
-![R1 R2 Management Management Plane Plane Configurat...](Exported%20image%2020260724140818-0.png)
+# Software-Defined Networking (SDN)
+
+## Network Planes
+
+![[Attachments/Networking/Software-Defined Networking (SDN)/Exported image 20260724140818-0.png|R1 R2 Management Management Plane Plane Configurat...]]
 
 ### Data Plane / Forwarding Plane
 
@@ -27,11 +38,11 @@ Performs Overhead work / Consists of protocols that are used to manage devices
 - SSH/Telnet, Syslog, SNMP, NTP
 - Usually managed by CPU
  
-# Software Defined Network
+## Software-Defined Networking
 
 Also called Software Defined Architecture or Controller-based Networking
 
-![Application Layer App Contains scriptsapplications...](Exported%20image%2020260724140823-1.png)  
+![[Attachments/Networking/Software-Defined Networking (SDN)/Exported image 20260724140823-1.png|Application Layer App Contains scriptsapplications...]]
 
 Networking that centralizes the control plane into an application called a controller
 
@@ -56,7 +67,7 @@ Allows users to interact with the controller, access the data it gathers
 
 Cisco SDN solution for automating campus LANs
 
-![Script App Direct via DNAC GUI REST API DNA Center...](Exported%20image%2020260724140825-2.png)
+![[Attachments/Networking/Software-Defined Networking (SDN)/Exported image 20260724140825-2.png|Script App Direct via DNAC GUI REST API DNA Center...]]
 
 - ACI (Application Centric Infrastructure): SDN solution for automating data center networks
 - SD-WAN: SDN solution for automating WANs
@@ -81,7 +92,7 @@ Underlying physical network of devices and connections which provide IP connecti
     - Links between switches are routed ports / no STP needed
     - Edge nodes acts as default gateway of end hosts (routed access layer)
 
-![SDAccess Underlay ISIS ISIS ISIS ISIS ISIS All lay...](Exported%20image%2020260724140826-3.png)  
+![[Attachments/Networking/Software-Defined Networking (SDN)/Exported image 20260724140826-3.png|SDAccess Underlay ISIS ISIS ISIS ISIS ISIS All lay...]]
 
 ### Overlay
 
@@ -94,15 +105,15 @@ LISP provides the control plane of SD-Access
 - Cisco TrustSec (CTS) provides policy control (QoS, security policy, etc)
 - SD-Access uses VXLAN (Vritual Extensible LAN) to build tunnels providing data plane
 
-![PC2 is reachable via SW2. PC1 SW1 SW2 PC2 SW3 Cont...](Exported%20image%2020260724140828-4.png)
+![[Attachments/Networking/Software-Defined Networking (SDN)/Exported image 20260724140828-4.png|PC2 is reachable via SW2. PC1 SW1 SW2 PC2 SW3 Cont...]]
 
 SW2 tells SW3 (Control Node) that PC 2 is reachable
 
-![Dst PC2 PC2 is reachable via SW2. PC1 SW1 SW2 PC2 ...](Exported%20image%2020260724140829-5.png)
+![[Attachments/Networking/Software-Defined Networking (SDN)/Exported image 20260724140829-5.png|Dst PC2 PC2 is reachable via SW2. PC1 SW1 SW2 PC2 ...]]
 
 SW3 tells PC1 that PC2 is reachable via SW2
 
-![Dst PC2 VXLAN Tunnel PC1 SW1 SW2 PC2 SW3 Control n...](Exported%20image%2020260724140830-6.png)
+![[Attachments/Networking/Software-Defined Networking (SDN)/Exported image 20260724140830-6.png|Dst PC2 VXLAN Tunnel PC1 SW1 SW2 PC2 SW3 Control n...]]
 
 VXLAN tunnel built between SW1 and SW2
  
@@ -110,7 +121,7 @@ VXLAN tunnel built between SW1 and SW2
 
 ### Combination of the overlay and the underlay, physical and virtual network as a whole
 
-![Fabric VXLAN Tunnel](Exported%20image%2020260724140832-7.png)  
+![[Attachments/Networking/Software-Defined Networking (SDN)/Exported image 20260724140832-7.png|Fabric VXLAN Tunnel]]
 
 ### Cisco DNA Center
 

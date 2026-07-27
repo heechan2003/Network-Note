@@ -44,3 +44,7 @@ status: draft
 - [[Networking/Cisco IOS/Commands/Logging (Cisco IOS)|Logging commands]]
 - [[Networking/Cisco IOS/Commands/NTP (Cisco IOS)|NTP commands]]
 - [[Networking/Cisco IOS/Commands/SNMP (Cisco IOS)|SNMP commands]]
+
+## Voice
+
+- [[Networking/Application/IP Phones and Voice VLANs|IP Phones and Voice VLANs]]

@@ -1,3 +1,13 @@
+---
+type: concept
+domain: networking
+status: imported
+aliases:
+  - Internet
+---
+
+# Internet Architecture
+
 ## Internet
 
 Interconnected ISPs
@@ -46,7 +56,7 @@ Telecommunications network that connect end-users (edges) to their core
 |Enterprise networks|Mix of wired (Ethernet) and wireless|
 
 ## Internet Layered Architecture
- ![Screenshot 20250803 at 9.11.17 PM.png](Exported%20image%2020260724140640-0.png)  
+ ![[Attachments/Networking/Internet Architecture/Exported image 20260724140640-0.png|Screenshot 20250803 at 9.11.17 PM.png]]
 
 |   |   |
 |---|---|
@@ -58,7 +68,7 @@ Telecommunications network that connect end-users (edges) to their core
  
 ### OSI Model
 
-![7 layer Protocol Stack Client Server Communication...](Exported%20image%2020260724140642-1.png)  
+![[Attachments/Networking/Internet Architecture/Exported image 20260724140642-1.png|7 layer Protocol Stack Client Server Communication...]]
 
 **7 Layers**
 
@@ -77,11 +87,11 @@ Telecommunications network that connect end-users (edges) to their core
  
 ## TCP/IP
 
-![Web server File server Application Transport Port ...](Exported%20image%2020260724140644-2.png)  
+![[Attachments/Networking/Internet Architecture/Exported image 20260724140644-2.png|Web server File server Application Transport Port ...]]
 
 ### Encapsulation / Decapsulation
 
-![PC1 SRV1 5 Data Application 5 4 Decapsulate L4 hea...](Exported%20image%2020260724140650-3.png)  
+![[Attachments/Networking/Internet Architecture/Exported image 20260724140650-3.png|PC1 SRV1 5 Data Application 5 4 Decapsulate L4 hea...]]
 
 ### PDU (Protocol Data Unit)
 

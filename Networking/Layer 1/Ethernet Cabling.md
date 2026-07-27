@@ -1,15 +1,25 @@
+---
+type: concept
+domain: networking
+status: imported
+aliases:
+  - Wired Cabling
+---
+
+# Ethernet Cabling
+
 ## Cable Categories
 
 IEEE 802.3 Ethernet standards
  
 ### Twisted Pair Cabling
 
-![Speed Common IEEE Informal Maximum Name Standard N...](Exported%20image%2020260724103312-0.png)  
-![Ethernet Standard Cable Maximum Supported Category...](Exported%20image%2020260724103314-1.png)  
+![[Attachments/Networking/Ethernet Cabling/Exported image 20260724103312-0.png|Speed Common IEEE Informal Maximum Name Standard N...]]
+![[Attachments/Networking/Ethernet Cabling/Exported image 20260724103314-1.png|Ethernet Standard Cable Maximum Supported Category...]]
 
 ### Fiber Cabling
 
-![Informal IEEE Speed Cable Type Maximum Name Standa...](Exported%20image%2020260724103316-2.png)
+![[Attachments/Networking/Ethernet Cabling/Exported image 20260724103316-2.png|Informal IEEE Speed Cable Type Maximum Name Standa...]]
 
 |   |   |   |   |
 |---|---|---|---|
@@ -24,7 +34,7 @@ Transmit +, Transmit - / Receive +, Receive -
  
 ### 4 Pin - 10BASE-T, 100-BASE-T
 
-![Device Type Transmit Tx Pins Receive Rx Pins Route...](Exported%20image%2020260724103317-3.png)  
+![[Attachments/Networking/Ethernet Cabling/Exported image 20260724103317-3.png|Device Type Transmit Tx Pins Receive Rx Pins Route...]]
 
 ### 8 pin - 1000BASE-T, 10GBASE-T
 
@@ -75,4 +85,4 @@ Upgrade copper to fiber, just unplug SFP from copper and plug to fiber
 - Modern full-duplex
 - Single-mode fiber
 
-![SFP vs RJ45 Differences lightoptics 11937 SC SFP M...](Exported%20image%2020260724103319-4.png)
+![[Attachments/Networking/Ethernet Cabling/Exported image 20260724103319-4.png|SFP vs RJ45 Differences lightoptics 11937 SC SFP M...]]

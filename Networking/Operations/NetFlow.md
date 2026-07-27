@@ -1,3 +1,9 @@
+---
+type: concept
+domain: networking
+status: imported
+---
+
 # NetFlow
 
 Cisco-developed protocol that records metadata about IP traffic flows traversing network devices
