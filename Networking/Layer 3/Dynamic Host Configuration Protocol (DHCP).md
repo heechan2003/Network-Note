@@ -1,4 +1,13 @@
-# Dynamic Host Configuration Protocol
+---
+type: concept
+domain: networking
+status: imported
+aliases:
+  - DHCP
+  - Dynamic Host Configuration Protocol
+---
+
+# Dynamic Host Configuration Protocol (DHCP)
 
 Client-server model for dynmaically assgining IP address, Subnet Mask, Default gateway, DNS server, etc
  
@@ -17,7 +26,7 @@ DHCP Release: (ipconfig /renew) unicast DHCP release message to DHCP server
  
 ## DHCP Relay
 
-![Src 192.168.1.1 Dst 192.168.10.10 Src 0.0.0.0 Dst ...](Exported%20image%2020260724103523-0.png)
+![[Attachments/Networking/Dynamic Host Configuration Protocol (DHCP)/Exported image 20260724103523-0.png|Src 192.168.1.1 Dst 192.168.10.10 Src 0.0.0.0 Dst ...]]
 
 DHCP Relay agents (routers) forward DHCP messages to centralized DHCP server outside of local subnet
  

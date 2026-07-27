@@ -1,4 +1,13 @@
-# Virtual Routing and Forwarding
+---
+type: concept
+domain: networking
+status: imported
+aliases:
+  - VRF
+  - Virtual Routing and Forwarding
+---
+
+# Virtual Routing and Forwarding (VRF)
 
 Used to divide a single router into multiple virtual routers
 
@@ -8,9 +17,9 @@ Used to divide a single router into multiple virtual routers
     - Each traffic is isolated
     - IP address overlap without issue
  
-### Operation
+## Operation
 
-![.10 192.168.1.024 .1 R1 1 192.168.2.024 10 GOO VRF...](Exported%20image%2020260724103534-0.png)
+![[Attachments/Networking/Virtual Routing and Forwarding (VRF)/Exported image 20260724103534-0.png|.10 192.168.1.024 .1 R1 1 192.168.2.024 10 GOO VRF...]]
 
 - Interfaces (Layer 3) & routers are configured to be in specific VRF instance
 - Separated routing tables created for each VRF

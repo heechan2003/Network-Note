@@ -1,7 +1,16 @@
+---
+type: concept
+domain: networking
+status: imported
+aliases:
+  - EIGRP
+  - Enhanced Interior Gateway Routing Protocol
+---
+
 Tuesday, December 23, 2025  
 1:34 PM
 
-# Enhanced Interior Gateway Routing Protocol
+# Enhanced Interior Gateway Routing Protocol (EIGRP)
 
 advanced / hybrid distance vector routing protocol
 
@@ -17,11 +26,11 @@ advanced / hybrid distance vector routing protocol
 |Successor|Route with the lowest metric to the destination (the best route)|
 |Feasible Successor|Alternate route to the destination that meets feasibility condition (Reported distance is lower than successor route's feasible distance|
  
-### Metric Calculation
+## Metric Calculation
 
 Bandwidth of the slowest link + delay of all links
  
-### K-Values
+## K-Values
 
 K-Values must match between routers
 

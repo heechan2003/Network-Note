@@ -1,4 +1,13 @@
-# Wide Area Network
+---
+type: concept
+domain: networking
+status: imported
+aliases:
+  - WAN
+  - Wide Area Network
+---
+
+# Wide Area Network (WAN)
 
 Network that extends over a large geographic area  
 Connect geographically separate LANs
@@ -39,7 +48,7 @@ Provides internet access via the same CATV (Cabel Television) line used for TV s
  
 ## Redundant Internet Connections
 
-![Customer Customer SERVICE SERVICE PROVIDER 1 PROVI...](Exported%20image%2020260724103528-0.png)
+![[Attachments/Networking/Wide Area Network (WAN)/Exported image 20260724103528-0.png|Customer Customer SERVICE SERVICE PROVIDER 1 PROVI...]]
 
 - Along with Dynamic Routing for advanced scalability/reliability
  
@@ -65,13 +74,13 @@ MLPS networks are shared infrastructure, many customer enterprises connect to an
  
 **Layer 3 MPLS VPN**
 
-![SERVICE PROVIDER CE PE P PE CE Office A T Office B...](Exported%20image%2020260724103530-1.png)
+![[Attachments/Networking/Wide Area Network (WAN)/Exported image 20260724103530-1.png|SERVICE PROVIDER CE PE P PE CE Office A T Office B...]]
 
 CE and PE form routing protocol peers
  
 **Layer 2 MPLS VPN**
 
-![CE CE Office A Office B OSPF OSPF](Exported%20image%2020260724103531-2.png)
+![[Attachments/Networking/Wide Area Network (WAN)/Exported image 20260724103531-2.png|CE CE Office A Office B OSPF OSPF]]
 
 ### CE routers form routing protocol peerings with each other
 

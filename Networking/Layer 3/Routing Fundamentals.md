@@ -1,16 +1,22 @@
-# Routing
+---
+type: concept
+domain: networking
+status: imported
+---
+
+# Routing Fundamentals
 
 Determines end-to-end path via routing algorithms and protocols, building the forwarding table
 
 - **Forwarding**: Local action at the router, moves packets to output link using table
  
-### Default Gateway(Router)
+## Default Gateway(Router)
 
 Default Route: Least specific route possible 0.0.0.0/0
 
 - Often used to direct traffic to the internet
  
-### Autonomous Systems (AS)
+## Autonomous Systems (AS)
 
 Region of a network under a single administrative entity.  
 Internet is network of ASes (ISPs, universities, companies)
@@ -21,13 +27,13 @@ ISPs control
 - Which traffic they allow IN
 - How they balance loads across links
  
-### Longest Prefix Match
+## Longest Prefix Match
 
 Router receives IP packet, uses destination IP address to decide which interface or next-hop the packet should go to
 
 ## Dynamic Routing
 
-![ADVERTISEMENT You can reach 192.168.4.024 via me. ...](Exported%20image%2020260724103352-0.png)
+![[Attachments/Networking/Routing Fundamentals/Exported image 20260724103352-0.png|ADVERTISEMENT You can reach 192.168.4.024 via me. ...]]
 
 - Advertise routes to other routers
 - Form Adjacencies / neighbor relationships / neighborships
@@ -54,14 +60,14 @@ Value of the routes to determine which is best
 Used to compare routes learned via the same routing protocol
  
 **ECMP (Equal Co**st Multi-path): Load-balance over two routes if two routes have the same metric
- ![IGP Metric Explanation Each router in the path cou...](Exported%20image%2020260724103354-1.png)  
+ ![[Attachments/Networking/Routing Fundamentals/Exported image 20260724103354-1.png|IGP Metric Explanation Each router in the path cou...]]  
 
 ### AD (Administrative Distance)
 
 Determine which Routing Protocol is preferred
 
 - Lower AD is preferred, indicates that the routing protocol is considered more trustworthy
- ![Route protocoltype AD Route protocoltype AD Direct...](Exported%20image%2020260724103356-2.png)  
+ ![[Attachments/Networking/Routing Fundamentals/Exported image 20260724103356-2.png|Route protocoltype AD Route protocoltype AD Direct...]]  
 
 ### Floating Static Route
 

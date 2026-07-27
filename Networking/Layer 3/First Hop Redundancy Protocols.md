@@ -1,8 +1,17 @@
-# First Hop Redundancy Protocol
+---
+type: concept
+domain: networking
+status: imported
+aliases:
+  - FHRP
+  - First Hop Redundancy Protocol
+---
+
+# First Hop Redundancy Protocols
 
 Computer networking protocol designed to protect the default gateway used on a sub-network by allowing two or more routers to provide backup for that address
 
-![PC4 Gratuitous ARP R2 SW2 SW4 .4 DG Hello! .253 .2...](Exported%20image%2020260724103422-0.png)  
+![[Attachments/Networking/First Hop Redundancy Protocols/Exported image 20260724103422-0.png|PC4 Gratuitous ARP R2 SW2 SW4 .4 DG Hello! .253 .2...]]  
 
 1. Virtual MAC is generated for the virtual IP configured on two routers
 2. Active and Standby routers are elected
@@ -11,7 +20,7 @@ Computer networking protocol designed to protect the default gateway used on a s
 5. Active router fails, standby becomes active. New active router sends gratuitous ARP (ARP response without request) messages so that switches update their MAC address table
 6. Old active router comes back, remains as standby router
     1. Preemption configured \> takes back role
- ![FHRP Terminology Multicast IP Virtual MAC Cisco pr...](Exported%20image%2020260724103423-1.png)  
+ ![[Attachments/Networking/First Hop Redundancy Protocols/Exported image 20260724103423-1.png|FHRP Terminology Multicast IP Virtual MAC Cisco pr...]]  
 
 ## HSRP (Hot Standby Router Protocol)
 
@@ -26,7 +35,7 @@ Computer networking protocol designed to protect the default gateway used on a s
     - v1 = 0000.0c07.acXX
     - v2 = 0000.0c9f.fXXX
 
-![PC4 R2 .253 SW2 SW4 DG .253 .2 .252 DG STANDBY ACT...](Exported%20image%2020260724103424-2.png)  
+![[Attachments/Networking/First Hop Redundancy Protocols/Exported image 20260724103424-2.png|PC4 R2 .253 SW2 SW4 DG .253 .2 .252 DG STANDBY ACT...]]  
 
 ## VRRP (Virtual Router Redundancy Protocol)
 
@@ -39,7 +48,7 @@ Computer networking protocol designed to protect the default gateway used on a s
 - Multicast IPv4 address: 224.0.0.18
 - Virtual MAC address: 0000.5300.01XX (VRRP group number)
 
-![PC4 R2 .253 SW2 SW4 DG .253 .2 .252 DG BACKUP MAST...](Exported%20image%2020260724103426-3.png)
+![[Attachments/Networking/First Hop Redundancy Protocols/Exported image 20260724103426-3.png|PC4 R2 .253 SW2 SW4 DG .253 .2 .252 DG BACKUP MAST...]]
 
 ## ￼GLBP (Gateway Load Balancing Protocol)
 

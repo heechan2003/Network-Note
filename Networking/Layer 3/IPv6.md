@@ -1,3 +1,9 @@
+---
+type: concept
+domain: networking
+status: imported
+---
+
 # IPv6
 
 128-bit address, written in hexadecimal
@@ -8,7 +14,7 @@
 
 ## Header length is fixed (320 bits)
 
-![Offsets Octet 0 1 2 3 Octet Bit 0 1 2 3 4 5 6 7 8 ...](Exported%20image%2020260724103431-0.png)
+![[Attachments/Networking/IPv6/Exported image 20260724103431-0.png|Offsets Octet 0 1 2 3 Octet Bit 0 1 2 3 4 5 6 7 8 ...]]
 
 |   |   |   |
 |---|---|---|
@@ -43,7 +49,7 @@ Public addresses used over the internet
 - /64 subnet preifx
 - Originally defined as 2000::/3, now includes all addresses that aren't reserved
 
-![20010DB88B00 0001 000000000000000164 48bit global ...](Exported%20image%2020260724103433-1.png)  
+![[Attachments/Networking/IPv6/Exported image 20260724103433-1.png|20010DB88B00 0001 000000000000000164 48bit global ...]]  
 
 ### Unique Local Address
 
@@ -52,7 +58,7 @@ Private address that are not used over the internet
 - address block FC00::/7 (FC00:: to FDFF:FFFF * 7) / updated to use from FD00
 - Used freely within internal networks
 
-![FD45 93AC 8A8F 0001000000000000000164 Indicates a ...](Exported%20image%2020260724103437-2.png)  
+![[Attachments/Networking/IPv6/Exported image 20260724103437-2.png|FD45 93AC 8A8F 0001000000000000000164 Indicates a ...]]  
 
 ### Link Local Address
 
@@ -64,18 +70,18 @@ Automatically generated on IPv6 interfaces
 - NDP (Neighbor Discovery Protocol, IPv6 ARP replacement)
 - Next hop address for static routes
 
-![PC1 PC2 Dst 2001DB802 2 2 2 E 2001DB801 64 2001DB8...](Exported%20image%2020260724103438-3.png)  
+![[Attachments/Networking/IPv6/Exported image 20260724103438-3.png|PC1 PC2 Dst 2001DB802 2 2 2 E 2001DB801 64 2001DB8...]]  
 
 ### Multicast Address
 
 One-to-many addresses, IPv6 doesn't use broadcast  
 address range FF00::/8 for multicast
 
-![Purpose IPV6 Address IPv4 Address All nodeshosts f...](Exported%20image%2020260724103440-4.png)  
+![[Attachments/Networking/IPv6/Exported image 20260724103440-4.png|Purpose IPV6 Address IPv4 Address All nodeshosts f...]]  
 
 **Scopes**
 
-![Organizationlocal scope Global scope Sitelocal sco...](Exported%20image%2020260724103442-5.png)
+![[Attachments/Networking/IPv6/Exported image 20260724103442-5.png|Organizationlocal scope Global scope Sitelocal sco...]]
 
 |   |   |
 |---|---|
@@ -88,7 +94,7 @@ address range FF00::/8 for multicast
 **Solicited-Node Multicast Address**  
 Used in NDP (Neighbor Discovery Protocol) / Replacement to IPv4 ARP
 
-![An IPV6 solicitednode multicast address is calcula...](Exported%20image%2020260724103444-6.png)  
+![[Attachments/Networking/IPv6/Exported image 20260724103444-6.png|An IPV6 solicitednode multicast address is calcula...]]  
 
 ### Anycast Address
 
@@ -97,7 +103,7 @@ One-to-one-of-many (multiple possible destination, only sent to one nearest)
 - Multiple devices/servers are configured with same IPv6 address, Nearest device/server
 - No specified range for anycast address, unicast address is specified as anycast
 
-![R1configint g00 R1 configifipv6 address 2001db811 ...](Exported%20image%2020260724103445-7.png)  
+![[Attachments/Networking/IPv6/Exported image 20260724103445-7.png|R1configint g00 R1 configifipv6 address 2001db811 ...]]  
 
 ### EUI-64 (Extended Unique Identifier) Address
 
@@ -105,7 +111,7 @@ Method of converting Mac address into 64-bit interface identifier
 
 - Interface identifier \> host portion of /64 IPv6 address
 
-![1 Divide the MAC address in half 1234 5678 90AB 12...](Exported%20image%2020260724103447-8.png)  
+![[Attachments/Networking/IPv6/Exported image 20260724103447-8.png|1 Divide the MAC address in half 1234 5678 90AB 12...]]  
 
 ### Unspecified Address
 
@@ -124,11 +130,11 @@ Method of converting Mac address into 64-bit interface identifier
 ## Abbreviating
 
 Leading 0s can be removed
- ![Leading Os can be removed 2001 0 88 000A 001B 20A1...](Exported%20image%2020260724103451-9.png)  
+ ![[Attachments/Networking/IPv6/Exported image 20260724103451-9.png|Leading Os can be removed 2001 0 88 000A 001B 20A1...]]  
 
 Consecutive quartets of all 0s can be replaced with a double colon (::)
 
-![20010DB80000000000000000008034BD 20010DB8 008034BD](Exported%20image%2020260724103453-10.png)
+![[Attachments/Networking/IPv6/Exported image 20260724103453-10.png|20010DB80000000000000000008034BD 20010DB8 008034BD]]
 
 - Can only be abbreviated once in IPv6 address
 - Abbreviated :0000: \> :0: as well
@@ -143,13 +149,13 @@ Configure MAC address from ipv6 address
 
 IPv4 ARP Request message equivalent
 
-![2001db8 123456 2001db8 789abc R1 R2 G00 G00 Hi, wh...](Exported%20image%2020260724103454-11.png)  
+![[Attachments/Networking/IPv6/Exported image 20260724103454-11.png|2001db8 123456 2001db8 789abc R1 R2 G00 G00 Hi, wh...]]  
 
 ### Neighbor Advertisement (NA): ICMPv6 Type 136
 
 IPv4 ARP Reply message equivalent
 
-![2001db8 123456 2001db8 789abc R1 R2 G00 G00 Hi, my...](Exported%20image%2020260724103456-12.png)  
+![[Attachments/Networking/IPv6/Exported image 20260724103456-12.png|2001db8 123456 2001db8 789abc R1 R2 G00 G00 Hi, my...]]  
 
 ### Router Solicitaion (RS): ICMPv6 Type 133
 
@@ -168,7 +174,7 @@ Router multicast reply network prefix
 - Response to RS
 - Send periodically
 
-![RS Any routers here? R1 2001db8 164 2001db8 264 R2...](Exported%20image%2020260724103457-13.png)  
+![[Attachments/Networking/IPv6/Exported image 20260724103457-13.png|RS Any routers here? R1 2001db8 164 2001db8 264 R2...]]  
 
 ### SLAAC (Stateless Address Auto-configuration)
 
@@ -186,6 +192,6 @@ Allows hosts to check if other devices on the local link are using the same ipv6
  
 ## IPv6 Static Routing
 
-![ipv6 route destinationprefixlength nexthop exitint...](Exported%20image%2020260724103458-14.png)
+![[Attachments/Networking/IPv6/Exported image 20260724103458-14.png|ipv6 route destinationprefixlength nexthop exitint...]]
 
 Floating static routes can be configured for defualt routes by raising ad

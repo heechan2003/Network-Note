@@ -1,4 +1,15 @@
-### IPv4 Datagram header
+---
+type: concept
+domain: networking
+status: imported
+aliases:
+  - IP
+  - Internet Protocol Version 4
+---
+
+# Internet Protocol Version 4 (IPv4)
+
+## IPv4 Datagram header
 
 Headers solve loop prevention (TTL), detects error (checksum), fragment large packets
 
@@ -18,7 +29,7 @@ Headers solve loop prevention (TTL), detects error (checksum), fragment large pa
 |Source & Dest IP|32bits||
 |Options|0 - 320bits|Rarely used|
  
-### IPv4 Classes
+## IPv4 Classes
 
 |   |   |   |   |   |
 |---|---|---|---|---|
@@ -28,20 +39,20 @@ Headers solve loop prevention (TTL), detects error (checksum), fragment large pa
 |Class D (Multicast)|224 - 239|1110XXXX|224.0.0.0 - 239.255.255.255||
 |Class E (Experimental)|240 - 255|1111XXXX|240.0.0.0 - 255.255.255.255||
  
-### Fragmentation Process
+## Fragmentation Process
 
 - Routers split packets based on MTU (Usually 1500 bytes)
 - Fields used: ID, Fragment Offset, MF (More fragments flag 0 or 1)
 - Path MTU discovery: host sets DF (Don't Fragment) flag; router send ICMP "too big" message
- ![Screenshot 20250805 at 5.09.26 PM.png](Exported%20image%2020260724103429-0.png)  
+ ![[Attachments/Networking/IPv4/Exported image 20260724103429-0.png|Screenshot 20250805 at 5.09.26 PM.png]]  
 
-### IPv4
+## IPv4
 
 - Assigned by IANA
 - distributed to various RIRs(Regional Internet Registries)
 - Assigned to different companies
  
-### Addressing Scheme
+## Addressing Scheme
 
 Requirements
 

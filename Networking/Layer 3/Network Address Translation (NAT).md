@@ -1,8 +1,17 @@
-# NAT (Network Address Translation)
+---
+type: concept
+domain: networking
+status: imported
+aliases:
+  - NAT
+  - NAT (Network Address Translation)
+---
 
-![Screenshot 20250805 at 7.27.12 PM.png](Exported%20image%2020260724103510-0.png)  
+# Network Address Translation (NAT)
 
-### Private IPv4 Address (RFC1918)
+![[Attachments/Networking/Network Address Translation (NAT)/Exported image 20260724103510-0.png|Screenshot 20250805 at 7.27.12 PM.png]]  
+
+## Private IPv4 Address (RFC1918)
 
 **Ranges**  
 10.0.0.0/8 (10.0.0.0 to 10.255.255.255)  
@@ -13,7 +22,7 @@
  
 ## Source NAT
 
-![R1 translates 192.168.0.167 to 203.0.113.1 Src Dst...](Exported%20image%2020260724103512-1.png)
+![[Attachments/Networking/Network Address Translation (NAT)/Exported image 20260724103512-1.png|R1 translates 192.168.0.167 to 203.0.113.1 Src Dst...]]
 
 Maps private Ips to one public IP
 
@@ -34,7 +43,7 @@ Statically configuring one-to-one mappings of private IP addresses to public IP 
 
 - Permanent
 
-![Src Dst Src Dst 192.168.0.167 8.8.8.8 100.0.0.1 8....](Exported%20image%2020260724103513-2.png)  
+![[Attachments/Networking/Network Address Translation (NAT)/Exported image 20260724103513-2.png|Src Dst Src Dst 192.168.0.167 8.8.8.8 100.0.0.1 8....]]  
 
 ### Dynamic NAT
 
@@ -47,7 +56,7 @@ Router dynamically maps inside local addresses to inside global addresses as nee
 - NAT pool is used to define the available inside global addresses
 - **Exhausted NAT pool**: If NAT pool is full and a new inside host sends a new packets, it is discarded
 
-![On R1 ACL 1 permit 192.168.0.024 deny any POOL1 10...](Exported%20image%2020260724103515-3.png)  
+![[Attachments/Networking/Network Address Translation (NAT)/Exported image 20260724103515-3.png|On R1 ACL 1 permit 192.168.0.024 deny any POOL1 10...]]  
 
 ### PAT (Port Address Translation / NAT Overload)
 
@@ -55,4 +64,4 @@ Translates IP address and port number
 
 - Unique port for each communication flow, single public IP address = different internal hosts
 - Ports not changed for internal local if already unique
- ![Src Dst Src Dst 192.168.0.16754321 8.8.8.853 100.0...](Exported%20image%2020260724103516-4.png)
+ ![[Attachments/Networking/Network Address Translation (NAT)/Exported image 20260724103516-4.png|Src Dst Src Dst 192.168.0.16754321 8.8.8.853 100.0...]]
