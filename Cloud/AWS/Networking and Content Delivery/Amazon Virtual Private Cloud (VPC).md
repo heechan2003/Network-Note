@@ -1,4 +1,14 @@
-# Virtual Private Cloud (VPC)
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - VPC
+  - Amazon VPC
+  - Virtual Private Cloud
+---
+
+# Amazon Virtual Private Cloud (VPC)
 
 Private Network inside AWS
 
@@ -7,26 +17,26 @@ Private Network inside AWS
 - Has own IP address range
 - Contains Subnets, Route tables, Security Controls
 
-![Amazon DynamoDB Region VPC Flow Logs Internet VPC ...](Exported%20image%2020260724102800-0.png)  
+![[Attachments/Cloud/Amazon Virtual Private Cloud (VPC)/Exported image 20260724102800-0.png|Amazon DynamoDB Region VPC Flow Logs Internet VPC ...]]  
 
-### CIDR Block
+## CIDR Block
 
 Classless Inter-Domain Routing
  
-### AWS Reserved IP
+## AWS Reserved IP
 
 .0: Network Address  
 .1: VPC Router  
 .2: DNS￼.3: Future Use  
 .255: Broadcast Reservation
  
-### IPv4
+## IPv4
 
 32-bit address  
 Limited Supply  
 Used Everywhere
  
-### IPv6
+## IPv6
 
 128-bit address  
 Massive Address Space  

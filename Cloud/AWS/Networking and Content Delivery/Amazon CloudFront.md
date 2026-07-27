@@ -1,4 +1,12 @@
-# CloudFront
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - CloudFront
+---
+
+# Amazon CloudFront
 
 Content Delivery network that moves data closer to users to reduce latency
 
@@ -10,7 +18,7 @@ Edge Location: Small data centers scattered globally, where content is cached
 Origin: Source of files (S3 Bucket, EC2 instance, ALB, or even a non-AWS server)  
 Distribution: Configuration created to tell CloudFront which Origin to use and how to behave
 
-![GET beach.jpg?size300300 HTTP1.1 UserAgent Mozilla...](Exported%20image%2020260724102329-0.png)  
+![[Attachments/Cloud/Amazon CloudFront/Exported image 20260724102329-0.png|GET beach.jpg?size300300 HTTP1.1 UserAgent Mozilla...]]  
 
 ## Caching
 
@@ -28,7 +36,7 @@ In case back-end origin updated and CloudFront doesn't have the new version
 
 - Can Force an entire or partial cache refresh by performing CloudFront Invalidation
 
-![Invalidate GET index.html index.html images CloudF...](Exported%20image%2020260724102330-1.png)  
+![[Attachments/Cloud/Amazon CloudFront/Exported image 20260724102330-1.png|Invalidate GET index.html index.html images CloudF...]]  
 
 ## Security
 

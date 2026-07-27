@@ -1,8 +1,17 @@
-# VPC Routing & Internet Access
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - VPC Routing
+  - VPC Routing & Internet Access
+---
 
-![F Region Internet VPC www Public Subnet Private Su...](Exported%20image%2020260724102835-0.png)  
+# Amazon VPC Routing and Internet Access
 
-### Traffic Flow
+![[Attachments/Cloud/Amazon VPC Routing and Internet Access/Exported image 20260724102835-0.png|F Region Internet VPC www Public Subnet Private Su...]]  
+
+## Traffic Flow
 
 Private EC2  
 ↓  
@@ -72,7 +81,7 @@ Outbound Internet access for private subnets
 - Must be in Public Subnet
 - Good Design: Each private subnet uses a NAT in the same AZ
 
-![High Availability Internet www M Region Internet I...](Exported%20image%2020260724102837-1.png)  
+![[Attachments/Cloud/Amazon VPC Routing and Internet Access/Exported image 20260724102837-1.png|High Availability Internet www M Region Internet I...]]  
 
 ### Regional NAT Gateway
 
@@ -81,7 +90,7 @@ High available NAT Gateway Associated with VPC
 - RNAT has its own Route Tables
 - Eliminates need for per-AZ depolyment
 
-![Internet Internet Gateway VPC igw1234 Destination ...](Exported%20image%2020260724102838-2.png)  
+![[Attachments/Cloud/Amazon VPC Routing and Internet Access/Exported image 20260724102838-2.png|Internet Internet Gateway VPC igw1234 Destination ...]]  
 
 ## Internet Gateway
 

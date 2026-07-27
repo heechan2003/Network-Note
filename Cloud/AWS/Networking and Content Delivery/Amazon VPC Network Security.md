@@ -1,8 +1,16 @@
-# Security
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - VPC Security
+---
 
-![Incoming Request Outgoing Request Subnet Subnet NA...](Exported%20image%2020260724102842-0.png)  
+# Amazon VPC Network Security
 
-### Security Traffic
+![[Attachments/Cloud/Amazon VPC Network Security/Exported image 20260724102842-0.png|Incoming Request Outgoing Request Subnet Subnet NA...]]  
+
+## Security Traffic
 
 Internet  
 ↓  

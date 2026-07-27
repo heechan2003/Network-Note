@@ -1,11 +1,20 @@
-# VPC Endpoint
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - VPC Endpoint
+  - VPC Endpoints
+---
+
+# Amazon VPC Endpoints
 
 VPC Endpoint allows private communications between VPC and AWS services
 
 - Traffic stays on AWS network
 - No IGW, NAT gateway, Public IP
 
-![M Region VPC Private Subnet VPC Endpoint EC2 Insta...](Exported%20image%2020260724102848-0.png) ![Users aws AWS Cloud S2S VPN Direct Connect M Regio...](Exported%20image%2020260724102850-1.png)  
+![[Attachments/Cloud/Amazon VPC Endpoints/Exported image 20260724102848-0.png|M Region VPC Private Subnet VPC Endpoint EC2 Insta...]] ![[Attachments/Cloud/Amazon VPC Endpoints/Exported image 20260724102850-1.png|Users aws AWS Cloud S2S VPN Direct Connect M Regio...]]  
 
 ## Gateway Endpoint
 

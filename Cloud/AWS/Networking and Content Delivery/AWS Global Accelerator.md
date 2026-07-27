@@ -1,4 +1,12 @@
-# Global Accelerator
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - Global Accelerator
+---
+
+# AWS Global Accelerator
 
 Fixing Internet path between user and server
 
@@ -7,7 +15,7 @@ Fixing Internet path between user and server
 - Traffic dials: Use dials to send e.g. 80% of traffic to Oregon and 20% to Virigina
 - Best for Non-HTTP apps, Gaming, Multi-region failover (TCP and UDP)
 
-![America Edge location Europe Private AWS Public AL...](Exported%20image%2020260724102335-0.png)  
+![[Attachments/Cloud/AWS Global Accelerator/Exported image 20260724102335-0.png|America Edge location Europe Private AWS Public AL...]]  
 
 ## Operation
 

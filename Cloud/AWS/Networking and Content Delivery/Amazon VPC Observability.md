@@ -1,3 +1,14 @@
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - VPC Observability
+  - Observability (AWS VPC)
+---
+
+# Amazon VPC Observability
+
 ## Flow Logs
 
 Capture information about IP traffic going into interfaces
