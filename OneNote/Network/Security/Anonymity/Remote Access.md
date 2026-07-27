@@ -1,0 +1,10 @@
+# Remote-Access VPNs
+
+Allow End devices to access the company's internal resources securely over the internet
+
+- TLS (Transport Layer Security)
+- VPN client software installed on end devices
+- End devices form secure tunnels to one of the company's routers/firewalls acting as a TLS server
+- Allows end users to securely access resources on the company's internal network without being directly connected to the company network
+
+![Employees home PC TLS VPN Tunnel Data Center Emplo...](Exported%20image%2020260724140904-0.png)

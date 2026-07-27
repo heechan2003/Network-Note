@@ -1,0 +1,1 @@
+KB - Knowledge base article including features of the update
