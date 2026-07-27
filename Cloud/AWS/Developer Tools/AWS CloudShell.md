@@ -1,4 +1,12 @@
-# CloudShell
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - CloudShell
+---
+
+# AWS CloudShell
 
 Browser-based, pre-authenticated terminal that you can launch directly from the AWS Management Console
 

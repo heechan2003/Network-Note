@@ -1,4 +1,12 @@
-# CodePipeline
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - CodePipeline
+---
+
+# AWS CodePipeline
 
 Automation of Code Workflow
 

@@ -1,11 +1,20 @@
-# Systems Manager (SSM)
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - Systems Manager
+  - SSM
+---
+
+# AWS Systems Manager
 
 Manage, automate, patch, and remotely access AWS resources
 
 - No SSH access, bastion hosts, or SSH keys needed
 - No port 22 needed
 
-![Amazon SNS notification EventBridge trigger Amazon...](Exported%20image%2020260724102457-0.png)  
+![[Attachments/Cloud/AWS Systems Manager/Exported image 20260724102457-0.png|Amazon SNS notification EventBridge trigger Amazon...]]
 
 ## Run Command
 
@@ -21,7 +30,7 @@ Automates process of patching managed instances
 - OS, app, security updates
 - Supports EC2, on-premise servers
 
-![AWS Console AWS SDK Maintenance Windows run AWSRun...](Exported%20image%2020260724102459-1.png)  
+![[Attachments/Cloud/AWS Systems Manager/Exported image 20260724102459-1.png|AWS Console AWS SDK Maintenance Windows run AWSRun...]]
 
 ## Maintenance Windows
 
@@ -35,7 +44,7 @@ Simplifies common maintenance and deployment tasks of EC2 instances and other AW
 
 - Runbooks: SSM document to define actions performed on EC2 instances or AWS resources
 
-![AWS Console AWS SDK Maintenance Amazon AWS Config ...](Exported%20image%2020260724102503-2.png)  
+![[Attachments/Cloud/AWS Systems Manager/Exported image 20260724102503-2.png|AWS Console AWS SDK Maintenance Amazon AWS Config ...]]
 
 ## Session Manager
 
@@ -51,4 +60,4 @@ Used to store config values, Secrets, Application settings
 - Store private values instead of hardcoding them in code
 - For configuration values
 
-![Applications Plaintext Encrypted configuration con...](Exported%20image%2020260724102505-3.png)
+![[Attachments/Cloud/AWS Systems Manager/Exported image 20260724102505-3.png|Applications Plaintext Encrypted configuration con...]]

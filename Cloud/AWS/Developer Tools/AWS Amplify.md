@@ -1,4 +1,12 @@
-# Amplify
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - Amplify
+---
+
+# AWS Amplify
 
 FrontEnd Hosting + Backend Integration for web and mobile apps
 

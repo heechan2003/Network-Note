@@ -1,4 +1,12 @@
-# CloudWatch
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - CloudWatch
+---
+
+# Amazon CloudWatch
 
 Central System responsible for monitoring, logging and alerting across entrie AWS infrastructure
 
@@ -30,7 +38,7 @@ Collect additional system-level metrics such as RAM, processess, etc
 
 Stream CloudWatch Metrics to destination of choice with near real-time delviery and low latency
 
-![CloudWatch Metrics Stream nearrealtime Kinesis Dat...](Exported%20image%2020260724102509-0.png)  
+![[Attachments/Cloud/Amazon CloudWatch/Exported image 20260724102509-0.png|CloudWatch Metrics Stream nearrealtime Kinesis Dat...]]
 
 ## CloudWatch Alarms
 
@@ -49,7 +57,7 @@ Monitoring states of multiple other alarms
 - CloudWatch alarm on single metric
 - AND and OR conditions
 
-![Composite Alarm monitor CPU ALARM 000 EC2 Instance...](Exported%20image%2020260724102510-1.png)  
+![[Attachments/Cloud/Amazon CloudWatch/Exported image 20260724102510-1.png|Composite Alarm monitor CPU ALARM 000 EC2 Instance...]]
 
 ## CloudWatch Logs
 
@@ -74,7 +82,7 @@ Get a real-time log events from CloudWatch Logs for prcoessing and Analysis
 - Send to Kinesis Data Streams/Firehous or Lambda
 - Subscription filter: Filter which logs are event delivered to your destination
 
-![realtime OpenSearch Service Lambda near logs realt...](Exported%20image%2020260724102512-2.png)  
+![[Attachments/Cloud/Amazon CloudWatch/Exported image 20260724102512-2.png|realtime OpenSearch Service Lambda near logs realt...]]
 
 ### Metric filters
 

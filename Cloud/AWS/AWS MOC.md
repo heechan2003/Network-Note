@@ -45,3 +45,11 @@ status: draft
 ## Application Integration and Messaging
 
 - [[Cloud/AWS/Application Integration and Messaging/AWS Application Integration and Messaging MOC|AWS Application Integration and Messaging]]
+
+## Management and Operations
+
+- [[Cloud/AWS/Management and Operations/AWS Management and Operations MOC|AWS Management and Operations]]
+
+## Developer Tools
+
+- [[Cloud/AWS/Developer Tools/AWS Developer Tools MOC|AWS Developer Tools]]

@@ -1,3 +1,14 @@
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - Cost
+  - AWS Cost Management
+---
+
+# AWS Billing and Cost Management
+
 ## Budget
 
 Tool that allows to set custom budgets to track cost or usage and receive alert when exceed threshold
