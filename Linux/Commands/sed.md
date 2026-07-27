@@ -1,14 +1,22 @@
+---
+type: command
+domain: linux
+status: imported
+---
+
+# sed
+
 sed - Stream editor for filtering and transforming text
  
-### Syntax:
+## Syntax:
 
-```
+```bash
 sed [options] 'command' [file...]
 ```
  
-### Command:
+## Command:
 
-```
+```text
 s/pattern/replacement/: substitute first occurrence of pattern per line  
 s/pattern/replacement/g: substitute all occurrences in a line  
 d: delete matching lines  
@@ -17,9 +25,9 @@ i: insert text before a line
 a: append text after a line
 ```
  
-### Options:
+## Options:
 
-```
+```text
 -i: edit file in-place (Overwrite original)  
 -e: multiple commands in one invocation  
 -f \<file\>: read commands from a file  
@@ -27,20 +35,20 @@ a: append text after a line
 -n: Suppress automatic printing
 ```
  
-### Examples:
+## Examples:
 
-```
+```bash
 sed 's/foo/bar/' file.txt
 ```
 
-```
+```bash
 sed -n '/ERROR/p' logfile.log
 ```
 
-```
+```bash
 sed -e 's/foo/bar/g' -e '/DEBUG/d' file.txt
 ```
  
-### Notes:
+## Notes:
 
 - Used with piplelines for text processing

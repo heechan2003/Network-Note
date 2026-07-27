@@ -1,23 +1,31 @@
+---
+type: command
+domain: linux
+status: imported
+---
+
+# which
+
 which - locates the executable file associated with given command
  
-### Syntax:
+## Syntax:
 
-```
+```bash
 which [options] command
 ```
  
-### Options:
+## Options:
 
-```
+```text
 -a: prints all matching executables in the PATH
 ```
  
-### Examples:
+## Examples:
 
-```
+```text
 which -a cat: display all possible locations for cat command
 ```
  
-### Notes:
+## Notes:
 
 - PATH variable: which only searches directories listed in the $PATH environment

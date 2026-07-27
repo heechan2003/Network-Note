@@ -1,14 +1,22 @@
+---
+type: command
+domain: linux
+status: imported
+---
+
+# grep
+
 grep - search for patterns in files or input streams
  
-### Syntax:
+## Syntax:
 
-```
+```bash
 grep [options] pattern [file...]
 ```
  
-### Options:
+## Options:
 
-```
+```text
 -i: case-insensitive search  
 -r: recursive search in directories  
 -v: invert match  
@@ -18,12 +26,12 @@ grep [options] pattern [file...]
 -E: use extended regex
 ```
  
-### Examples:
+## Examples:
 
-```
+```bash
 grep "ERROR" logfile.log
 ```
 
-```
+```bash
 grep -v "INFO" logfile.log
 ```
