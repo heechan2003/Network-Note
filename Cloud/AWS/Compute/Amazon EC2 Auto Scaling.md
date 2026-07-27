@@ -1,8 +1,17 @@
-# Auto Scaling Group
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - ASG
+  - Auto Scaling Group
+---
 
-![Auto Scaling Group EC2 EC2 EC2 EC2 EC2 EC2 EC2 Ins...](Exported%20image%2020260724101952-0.png)  
+# Amazon EC2 Auto Scaling
 
-### Goals
+![[Attachments/Cloud/Amazon EC2 Auto Scaling/Exported image 20260724101952-0.png|Auto Scaling Group EC2 EC2 EC2 EC2 EC2 EC2 EC2 Ins...]]  
+
+## Goals
 
 - Scale out: Add EC2 instances
 - Scale in: Remove EC2 instances
@@ -12,30 +21,30 @@
 - Automatically register new instances to load balancer
 - Re-create an EC2 instance in case a previous one is terminated
 
-![Users Elastic Load Balancer ELB can check the heal...](Exported%20image%2020260724101953-1.png)  
+![[Attachments/Cloud/Amazon EC2 Auto Scaling/Exported image 20260724101953-1.png|Users Elastic Load Balancer ELB can check the heal...]]  
 
-### Launch Template
+## Launch Template
 
-![ASG Launch Template AMI Instance EBS Volumes Type ...](Exported%20image%2020260724101958-2.png)
+![[Attachments/Cloud/Amazon EC2 Auto Scaling/Exported image 20260724101958-2.png|ASG Launch Template AMI Instance EBS Volumes Type ...]]
 
 + Min Size / Max Size / Initial Capacity / Scaling policies
    
 
-### Auto Scaling
+## Auto Scaling
 
 ASG scaling based on CloudWatch alarms
 
 - Alarm monitors a metric, scale based on alarm
 
-![O Auto Scaling Group trigger Scaling EC2 EC2 EC2 E...](Exported%20image%2020260724102001-3.png)  
+![[Attachments/Cloud/Amazon EC2 Auto Scaling/Exported image 20260724102001-3.png|O Auto Scaling Group trigger Scaling EC2 EC2 EC2 E...]]  
 
-### Scaling Cooldown
+## Scaling Cooldown
 
 After scaling activity happens, cooldown period (default 300 seconds)
 
 - ASG does not launch or terminate other instances during cooldown
 
-![Scaling Action Occurs Launch or No Default Teminat...](Exported%20image%2020260724102002-4.png)  
+![[Attachments/Cloud/Amazon EC2 Auto Scaling/Exported image 20260724102002-4.png|Scaling Action Occurs Launch or No Default Teminat...]]  
 
 ## Scaling Policies
 

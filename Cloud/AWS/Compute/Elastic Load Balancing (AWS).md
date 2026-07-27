@@ -1,4 +1,13 @@
-# Elastic Load Balancer
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - ELB
+  - Elastic Load Balancer
+---
+
+# Elastic Load Balancing (AWS)
 
 Load balancers are servers that forward traffic to multiple server downstream
 
@@ -13,9 +22,9 @@ Load balancers are servers that forward traffic to multiple server downstream
 - AWS managed load balancer
 - Integrated with many AWS offerings/services
 
-![Elastic Load Balancer EC2 Instance TTT EC2 Instanc...](Exported%20image%2020260724101922-0.png)  
+![[Attachments/Cloud/Elastic Load Balancing (AWS)/Exported image 20260724101922-0.png|Elastic Load Balancer EC2 Instance TTT EC2 Instanc...]]  
 
-### ELB Types
+## ELB Types
 
 Classic Load Balancer - v1 -2009: HTTP, HTTPS, TCP, SSL  
 Application Load Balancer - v2 - 2016: HTTP, HTTPS, WebSocket  
@@ -29,7 +38,7 @@ Enable load balancers to know if instance it forwards traffic to are available t
 - Done on port and route (/health common)
 - If response is not 200, instance marked unhealthy
 
-![Protocol HTTP Health Checks Port 4567 Endpoint hea...](Exported%20image%2020260724101924-1.png)  
+![[Attachments/Cloud/Elastic Load Balancing (AWS)/Exported image 20260724101924-1.png|Protocol HTTP Health Checks Port 4567 Endpoint hea...]]  
 
 ## Sticky Sessions (Session Affinity)
 
@@ -38,7 +47,7 @@ Same client always redirected to same instance behind the load balancer to retai
 - cookie used for stickiness
 - works for CLB, ALB, NLB(no cookie needed for NLB)
 
-![Client 1 Client 2 Client 3 EC2 Instance EC2 Instan...](Exported%20image%2020260724101928-2.png)  
+![[Attachments/Cloud/Elastic Load Balancing (AWS)/Exported image 20260724101928-2.png|Client 1 Client 2 Client 3 EC2 Instance EC2 Instan...]]  
 
 ### Cookie
 
@@ -60,11 +69,11 @@ Each load balancer instance distributes evenly across all registered instances i
 - NLB & GLB disabled by default (Pay charge if enabled)
 - CLB disabled by default (No charges for inter AZ data)
 
-![50 50 10 10 10 10 10 10 TTTTT TTTTT TTT 10 10 10 1...](Exported%20image%2020260724101930-3.png)  
+![[Attachments/Cloud/Elastic Load Balancing (AWS)/Exported image 20260724101930-3.png|50 50 10 10 10 10 10 10 TTTTT TTTTT TTT 10 10 10 1...]]  
 
 ## SSL Certificates
 
-![LOAD BALANCER HTTPS encrypted HTTP Over www Over p...](Exported%20image%2020260724101931-4.png)
+![[Attachments/Cloud/Elastic Load Balancing (AWS)/Exported image 20260724101931-4.png|LOAD BALANCER HTTPS encrypted HTTP Over www Over p...]]
 
 Load balancer uses X.509 certificate (SSL/TLS server certificate)
 
@@ -84,7 +93,7 @@ Multiple SSL certificates on one web server
 - Only works on ALB & NLB, CloudFront
 - CLB only supports one certificate
 
-![Target group for www.mycorp.com Target group for D...](Exported%20image%2020260724101932-5.png)  
+![[Attachments/Cloud/Elastic Load Balancing (AWS)/Exported image 20260724101932-5.png|Target group for www.mycorp.com Target group for D...]]  
 
 ## Connection Draining (CLB) / Deregistration Delay (ALB & NLB)
 
@@ -93,7 +102,7 @@ Stops sending new request to EC2 instance which is de-registering
 - 1 to 3600 seconds (default 300)
 - Can be disabled (set value to 0)
 
-![waiting for existing connections to complete EC2 I...](Exported%20image%2020260724101935-6.png)  
+![[Attachments/Cloud/Elastic Load Balancing (AWS)/Exported image 20260724101935-6.png|waiting for existing connections to complete EC2 I...]]  
 
 ## Application Load Balancer (v2)
 
@@ -120,16 +129,16 @@ Different target groups
 - Micro services & container-based applications
 - Port mapping feature to redirect to a dynamic port in ECS
 
-![www Route user HTTP for Users application Health C...](Exported%20image%2020260724101937-7.png)
+![[Attachments/Cloud/Elastic Load Balancing (AWS)/Exported image 20260724101937-7.png|www Route user HTTP for Users application Health C...]]
 
 path routing
- ![Target Group 1 ?PlatformMobile AWS EC2 based Reque...](Exported%20image%2020260724101938-8.png)
+ ![[Attachments/Cloud/Elastic Load Balancing (AWS)/Exported image 20260724101938-8.png|Target Group 1 ?PlatformMobile AWS EC2 based Reque...]]
 
 query string routing
  
 ### Connection termination
 
-![Client IP Load Balancer IP Private IP EC2 12.34.56...](Exported%20image%2020260724101943-9.png)
+![[Attachments/Cloud/Elastic Load Balancing (AWS)/Exported image 20260724101943-9.png|Client IP Load Balancer IP Private IP EC2 12.34.56...]]
 
 Application server does not see the IP address of the client
 
@@ -147,11 +156,11 @@ Forward TCP & UDP traffic to instances
 - One static IP per AZ, supports assigning Elastic IP
 - Health Check support TCP, HTTP, HTTPS
 
-![www TCP Rules TCP for Users Health Check applicati...](Exported%20image%2020260724101945-10.png)  
+![[Attachments/Cloud/Elastic Load Balancing (AWS)/Exported image 20260724101945-10.png|www TCP Rules TCP for Users Health Check applicati...]]  
 
 ### Target Groups
 
-![Network Network Network Load Balancer Load Balance...](Exported%20image%2020260724101946-11.png)
+![[Attachments/Cloud/Elastic Load Balancing (AWS)/Exported image 20260724101946-11.png|Network Network Network Load Balancer Load Balance...]]
 
 EC2 instances  
 IP addresses - must be private IPs  
@@ -165,11 +174,11 @@ Operates at Layer 3, Deploy, scale and manage fleet of 3rd party network virtual
 - Transparent Network Gateway and Load Balancer
 - GENEVE on port 6081
 
-![Route Table 172.16.0.0 172.16.1.0 Users 172.16.2.0...](Exported%20image%2020260724101947-12.png)  
+![[Attachments/Cloud/Elastic Load Balancing (AWS)/Exported image 20260724101947-12.png|Route Table 172.16.0.0 172.16.1.0 Users 172.16.2.0...]]  
 
 ### Target Group
 
 EC2 instances  
 IP addresses - private IPs
 
-![0 Gateway Gateway Load Balancer Load Balancer i123...](Exported%20image%2020260724101949-13.png)
+![[Attachments/Cloud/Elastic Load Balancing (AWS)/Exported image 20260724101949-13.png|0 Gateway Gateway Load Balancer Load Balancer i123...]]

@@ -1,4 +1,10 @@
-# Cloud computing
+---
+type: concept
+domain: cloud
+status: imported
+---
+
+# Cloud Computing
 
 On-demand delivery of IT resources over the internet
  
@@ -14,8 +20,8 @@ On-demand delivery of IT resources over the internet
  
 ## Service Models
 
-![SaaS PaaS laaS Hosted applicationsapps Development...](Exported%20image%2020260724103110-0.png)  
-![OnPremises Infrastructure Platform Software as a S...](Exported%20image%2020260724103112-1.png)  
+![[Attachments/Cloud/Cloud Computing/Exported image 20260724103110-0.png|SaaS PaaS laaS Hosted applicationsapps Development...]]  
+![[Attachments/Cloud/Cloud Computing/Exported image 20260724103112-1.png|OnPremises Infrastructure Platform Software as a S...]]  
 
 |   |   |   |   |
 |---|---|---|---|
@@ -47,4 +53,4 @@ On-demand delivery of IT resources over the internet
  
 ## Connection to Cloud Resources
 
-![Private WAN Service Provider Enterprise Network Cl...](Exported%20image%2020260724103117-2.png)
+![[Attachments/Cloud/Cloud Computing/Exported image 20260724103117-2.png|Private WAN Service Provider Enterprise Network Cl...]]

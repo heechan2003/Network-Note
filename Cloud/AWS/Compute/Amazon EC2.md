@@ -1,4 +1,13 @@
-# Elastic Compute Cloud
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - EC2
+  - Elastic Compute Cloud
+---
+
+# Amazon Elastic Compute Cloud (EC2)
 
 Infrastructure as a Service Renting Virtual machines
 
@@ -25,7 +34,7 @@ Bootstrap (launching commands when machine starts) instances using EC2 user data
  
 ## Instance Types
 
-![m5.2xlarge m instance class . 5 generation AWS imp...](Exported%20image%2020260724101903-0.png)
+![[Attachments/Cloud/Amazon EC2/Exported image 20260724101903-0.png|m5.2xlarge m instance class . 5 generation AWS imp...]]
 
 EC2 instance naming convention
  
@@ -82,7 +91,7 @@ In-memory (RAM) state preserved
 - Instance is Terminated by default boot takes faster with hibernate
 - RAM state written to EBS Volume
 
-![EC2 Instance Running RAM Root EBS Volume Encrypted...](Exported%20image%2020260724101904-1.png)  
+![[Attachments/Cloud/Amazon EC2/Exported image 20260724101904-1.png|EC2 Instance Running RAM Root EBS Volume Encrypted...]]  
 
 ## Placement Group
 
@@ -95,7 +104,7 @@ Clusters instances into low-latency group in a single AZ
 - Great network between instances
 - If AZ fails, all intances fails
 
-![EC2 EC2 EC2 Placement group Cluster Same AZ Low la...](Exported%20image%2020260724101906-2.png)  
+![[Attachments/Cloud/Amazon EC2/Exported image 20260724101906-2.png|EC2 EC2 EC2 Placement group Cluster Same AZ Low la...]]  
 
 ### Spread
 
@@ -104,7 +113,7 @@ Spread instances across underlying hardware
 - Max 7 instances per group per AZ
 - Span across AZs, Reduce risk in simultaenous failure
 
-![Useast1a Useast1b Useast1c EC2 EC2 EC2 Hardware 1 ...](Exported%20image%2020260724101910-3.png)  
+![[Attachments/Cloud/Amazon EC2/Exported image 20260724101910-3.png|Useast1a Useast1b Useast1c EC2 EC2 EC2 Hardware 1 ...]]  
 
 ### Partition
 
@@ -114,7 +123,7 @@ Spreads instances across different partitions within an AZ
 - Up to 7 partitions per AZ
 - Span across multiple AZs in same region
 
-![useast1a useast1b EC2 EC2 EC2 EC2 EC2 EC2 EC2 EC2 ...](Exported%20image%2020260724101912-4.png)  
+![[Attachments/Cloud/Amazon EC2/Exported image 20260724101912-4.png|useast1a useast1b EC2 EC2 EC2 EC2 EC2 EC2 EC2 EC2 ...]]  
 
 ## Nitro Systems
 

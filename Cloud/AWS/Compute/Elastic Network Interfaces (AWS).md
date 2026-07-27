@@ -1,4 +1,13 @@
-# Elastic Network Interfaces
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - ENI
+  - Elastic Network Interfaces
+---
+
+# Elastic Network Interfaces (AWS)
 
 Logical component in a VPC that represents a virtual network card attachable to EC2
 

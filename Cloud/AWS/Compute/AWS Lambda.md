@@ -1,10 +1,18 @@
-# Lambda
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - Lambda
+---
+
+# AWS Lambda
 
 Virtual Functions (No servers to manage/provision)
 
 - Never hardocde passwords or database credentials into Lambda code
 
-![Users Log in Static content REST API S3 bucket API...](Exported%20image%2020260724102027-0.png)  
+![[Attachments/Cloud/AWS Lambda/Exported image 20260724102027-0.png|Users Log in Static content REST API S3 bucket API...]]  
 
 ## Limitations
 
@@ -21,7 +29,7 @@ Lambda by default Launched outside own VPC (in AWS-owned VPC)
 
 - Can't access resources in own VPC (RDS, ElastiCache, internal ELB)
 
-![Default Lambda Deployment aws AWS Cloud Public WWW...](Exported%20image%2020260724102028-1.png)  
+![[Attachments/Cloud/AWS Lambda/Exported image 20260724102028-1.png|Default Lambda Deployment aws AWS Cloud Public WWW...]]  
 
 ### Lambda in VPC
 
@@ -29,7 +37,7 @@ Must define VPC ID, the subnets and security groups
 
 - Lambda will create an ENI in own subnets
 
-![Lambda Function Private subnet Lambda Security gro...](Exported%20image%2020260724102029-2.png)  
+![[Attachments/Cloud/AWS Lambda/Exported image 20260724102029-2.png|Lambda Function Private subnet Lambda Security gro...]]  
 
 ## Concurrency
 
@@ -71,7 +79,7 @@ Lightweight Javascript Function
 - Sub-ms startup time, millions of requests/second
 - No network file system access (Can't query external APIs or databases)
 
-![Client Viewer Viewer Request Response CloudFront O...](Exported%20image%2020260724102031-3.png)  
+![[Attachments/Cloud/AWS Lambda/Exported image 20260724102031-3.png|Client Viewer Viewer Request Response CloudFront O...]]  
 
 ### Lambda@Edge
 
@@ -80,7 +88,7 @@ Lambda functions written in NodeJS or Python
 - Scales to 1000s of requests/second
 - Full Network Access (Can call external APIs, fetch DynamoDB data, etc)
 
-![Client Viewer Viewer Request Response CloudFront O...](Exported%20image%2020260724102035-4.png)  
+![[Attachments/Cloud/AWS Lambda/Exported image 20260724102035-4.png|Client Viewer Viewer Request Response CloudFront O...]]  
 
 ## RDS Proxy
 
@@ -89,11 +97,11 @@ Improves scalability by pooling and sharing DB connections
 - If Lambda function directly access databse, they may open too many connections under high load
 - Lambda functions must be deployed in own VPC (RDS proxy never publicly accessible)
 
-![VPC Lambda functions ... Private subnet RDS Proxy ...](Exported%20image%2020260724102037-5.png)  
+![[Attachments/Cloud/AWS Lambda/Exported image 20260724102037-5.png|VPC Lambda functions ... Private subnet RDS Proxy ...]]  
 
 ## AWS Step Functions
 
-![RIDUTION Stephane Madrek www In Progress Succeeded...](Exported%20image%2020260724102038-6.png)
+![[Attachments/Cloud/AWS Lambda/Exported image 20260724102038-6.png|RIDUTION Stephane Madrek www In Progress Succeeded...]]
 
 Build Serverless visual workflow to orchestrate Lambda functions
 

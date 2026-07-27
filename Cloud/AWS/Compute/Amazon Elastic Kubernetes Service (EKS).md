@@ -1,10 +1,19 @@
-# Elastic Kubernetes Service
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - EKS
+  - Elastic Kubernetes Service
+---
+
+# Amazon Elastic Kubernetes Service (EKS)
 
 AWS managed Kubernetes service
 
 - Used when Kubernetes on-premises or on another cloud and want to migrate to AWS without changing their tooling, config files, or deployment materials
 
-![aws AWS Cloud Availability Zone 1 Availability Zon...](Exported%20image%2020260724102057-0.png)  
+![[Attachments/Cloud/Amazon Elastic Kubernetes Service (EKS)/Exported image 20260724102057-0.png|aws AWS Cloud Availability Zone 1 Availability Zon...]]  
 
 ## Architecture
 

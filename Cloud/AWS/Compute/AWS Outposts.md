@@ -1,4 +1,12 @@
-# Outposts
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - Outposts
+---
+
+# AWS Outposts
 
 AWS managed inftastructure installed on own data center
 
@@ -7,4 +15,4 @@ AWS managed inftastructure installed on own data center
 - Hybrid Cloud
 - Server rack that offers same AWS infra, services, APIs & tools to build own apps on-premises just as in cloud
 
-![aws AWS Corporate Cloud data center Onprem servers...](Exported%20image%2020260724102022-0.png)
+![[Attachments/Cloud/AWS Outposts/Exported image 20260724102022-0.png|aws AWS Corporate Cloud data center Onprem servers...]]

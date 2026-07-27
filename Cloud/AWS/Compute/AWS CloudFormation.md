@@ -1,4 +1,12 @@
-# CloudFormation
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - CloudFormation
+---
+
+# AWS CloudFormation
 
 Creates entire AWS environment from code
 
@@ -6,12 +14,12 @@ Creates entire AWS environment from code
 - Used heavily in DR automation
 - IaC
  
-### CloudFormation - Service Role
+## CloudFormation - Service Role
 
 IAM Role that allows CloudFormation to CRUD stack resources on your behalf
 
 - Give ability to users to CRUD the stack resources even if they don't have permissions to work with the resources in the stack
- ![x Permissions cloudformation User iamPassRole Temp...](Exported%20image%2020260724102019-0.png)  
+ ![[Attachments/Cloud/AWS CloudFormation/Exported image 20260724102019-0.png|x Permissions cloudformation User iamPassRole Temp...]]  
 
 ## CDK (Cloud Development Kit)
 

@@ -1,4 +1,13 @@
-# Elastic Container Service
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - ECS
+  - Elastic Container Service
+---
+
+# Amazon Elastic Container Service (ECS)
 
 AWS's native container orchestration service
 
@@ -6,7 +15,7 @@ AWS's native container orchestration service
  
 ## Architectural Hierarchy
 
-![EC2 Instance ECS Task ECS Task 80443 EC2 Instance ...](Exported%20image%2020260724102009-0.png)  
+![[Attachments/Cloud/Amazon Elastic Container Service (ECS)/Exported image 20260724102009-0.png|EC2 Instance ECS Task ECS Task 80443 EC2 Instance ...]]  
 
 ### Task Definition
 
@@ -41,7 +50,7 @@ Serverless
 - Define CPU/RAM the task needs
 - AWS provisions, patches, and manages the underlying virtual machines entirely in the background
 
-![New Docker Container AWS Fargate ECS Cluster](Exported%20image%2020260724102011-1.png)  
+![[Attachments/Cloud/Amazon Elastic Container Service (ECS)/Exported image 20260724102011-1.png|New Docker Container AWS Fargate ECS Cluster]]  
 
 ### EC2
 
@@ -50,11 +59,11 @@ Self-Managed
 - Provision fleet of traditional EC2 instances into your cluster
 - Responsiple for patching the OS, updating ECS agent, scaling the instances
 
-![Amazon ECS ECS Cluster New Docker Container EC2 In...](Exported%20image%2020260724102012-2.png)  
+![[Attachments/Cloud/Amazon Elastic Container Service (ECS)/Exported image 20260724102012-2.png|Amazon ECS ECS Cluster New Docker Container EC2 In...]]  
 
 ## IAM Roles
 
-![EC2 Instance Profile KIDOT ECS EC2 Instance docker...](Exported%20image%2020260724102013-3.png)  
+![[Attachments/Cloud/Amazon Elastic Container Service (ECS)/Exported image 20260724102013-3.png|EC2 Instance Profile KIDOT ECS EC2 Instance docker...]]  
 
 ### Task Execution Role / Instance Profile
 
