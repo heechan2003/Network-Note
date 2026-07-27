@@ -1,10 +1,19 @@
-# Simple Network Management Protocol
+---
+type: concept
+domain: networking
+status: imported
+aliases:
+  - SNMP
+  - Simple Network Management Protocol
+---
 
-![The IP address of GO1 is now 203.0.113.530. SW1 G0...](Exported%20image%2020260724140607-0.png)  
+# Simple Network Management Protocol (SNMP)
+
+![[Attachments/Networking/Simple Network Management Protocol (SNMP)/Exported image 20260724140607-0.png|The IP address of GO1 is now 203.0.113.530. SW1 G0...]]  
 
 ## SNMP Components
 
-![NMS SRV1 SNMP Application SNMP Manager SNMP Messag...](Exported%20image%2020260724140609-1.png)  
+![[Attachments/Networking/Simple Network Management Protocol (SNMP)/Exported image 20260724140609-1.png|NMS SRV1 SNMP Application SNMP Manager SNMP Messag...]]  
 
 ### Managed Device
 
@@ -22,7 +31,7 @@ Devices managed by SNMP / routers, switches
 
 SNMP objects organized in a hierarchical structure
 
-![1.3.6.1.2 .1.1. 5 iso identified dod internet mgmt...](Exported%20image%2020260724140610-2.png)  
+![[Attachments/Networking/Simple Network Management Protocol (SNMP)/Exported image 20260724140610-2.png|1.3.6.1.2 .1.1. 5 iso identified dod internet mgmt...]]  
 
 ### Network Management Station (NMS)
 
@@ -52,7 +61,7 @@ Device managing the managed devices
 
 SNMP Agent UDP 161 / SNMP Mangaer UDP 162
 
-![Message Class Description Messages Messages sent b...](Exported%20image%2020260724140612-3.png)
+![[Attachments/Networking/Simple Network Management Protocol (SNMP)/Exported image 20260724140612-3.png|Message Class Description Messages Messages sent b...]]
 
 - GetNext, GetBulk requests to discover more possible variables
 - Trap unreliable notification from agent, inform is acknowledged with a response message

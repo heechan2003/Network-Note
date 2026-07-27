@@ -1,11 +1,17 @@
+---
+type: concept
+domain: networking
+status: imported
+---
+
 # Teredo
 
 Transition technology designed to give a device IPv6 connectivity even when its stuck on IPv4 network behind a NAT
 
 - Port: UDP 3544
- ![chalk_0902img3.jpg](Exported%20image%2020260724140541-0.jpeg)  
+ ![[Attachments/Networking/Teredo/Exported image 20260724140541-0.jpeg|chalk_0902img3.jpg]]  
 
-### Tunnel
+## Tunnel
 
 Teredo encapsulates IPv6 packets inside IPv4 UDP datagrams. Allows modern IPv6 traffic to surf through old IPv4 routers
  

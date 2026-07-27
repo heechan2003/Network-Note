@@ -1,25 +1,37 @@
-# File Transfer Protocol
+---
+type: concept
+domain: networking
+status: imported
+aliases:
+  - FTP-TFTP
+  - FTP
+  - TFTP
+  - File Transfer Protocol
+  - Trivial File Transfer Protocol
+---
+
+# File Transfer Protocol (FTP) and Trivial File Transfer Protocol (TFTP)
 
 Transfer files over a network
 
 - client-server model
 - Username / password for authentication, no encryption
 
-![1. Get the IOS image from Cisco. 2. Put the IOS im...](Exported%20image%2020260724140552-0.png)  
+![[Attachments/Networking/FTP and TFTP/Exported image 20260724140552-0.png|1. Get the IOS image from Cisco. 2. Put the IOS im...]]  
 
-### Secure Alternatives
+## Secure Alternatives
 
 FSTP: FTP over SSL/TLS￼SFTP: SSH File Transfer Protocol
  
-### Connection
+## Connection
 
 **FTP control connection (TCP 21)**: send FTP commands and replies
 
-![TCP Connection FTP Control Connection FTP Commands...](Exported%20image%2020260724140554-1.png)  
+![[Attachments/Networking/FTP and TFTP/Exported image 20260724140554-1.png|TCP Connection FTP Control Connection FTP Commands...]]  
 
 **FTP data connection (TCP 20)**: files, data transferred
 
-![FTP Control Connection Commands Replies TCP Connec...](Exported%20image%2020260724140555-2.png)  
+![[Attachments/Networking/FTP and TFTP/Exported image 20260724140555-2.png|FTP Control Connection Commands Replies TCP Connec...]]  
 
 **Passive FTP Data Connection:** Client initiates the data connection / client behind firewall which blocks incoming request from server
  
@@ -36,11 +48,11 @@ Only allow client to copy a file to or from a server / UDP 69
 - lock-step communication: Every TFTP data message is acknowledged / both server and client
 - Timers used
 
-![Read Request Data X Ack Ack Data Ack TFTP uses loc...](Exported%20image%2020260724140557-3.png)  
+![[Attachments/Networking/FTP and TFTP/Exported image 20260724140557-3.png|Read Request Data X Ack Ack Data Ack TFTP uses loc...]]  
 
 ### Phases
 
-![Read Request Data Ack Ack II .](Exported%20image%2020260724140559-4.png)
+![[Attachments/Networking/FTP and TFTP/Exported image 20260724140559-4.png|Read Request Data Ack Ack II .]]
 
 |   |   |
 |---|---|
@@ -52,4 +64,4 @@ Only allow client to copy a file to or from a server / UDP 69
 
 random ports selected for source and destination of data transfer
 
-![Src 50000 Dst 69 Src 60000 Dst 50000 Src 50000 Dst...](Exported%20image%2020260724140600-5.png)
+![[Attachments/Networking/FTP and TFTP/Exported image 20260724140600-5.png|Src 50000 Dst 69 Src 60000 Dst 50000 Src 50000 Dst...]]

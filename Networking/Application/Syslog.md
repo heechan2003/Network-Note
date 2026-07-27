@@ -1,3 +1,9 @@
+---
+type: concept
+domain: networking
+status: imported
+---
+
 # Syslog
 
 insdustry standard protocol for message logging
@@ -6,7 +12,7 @@ insdustry standard protocol for message logging
  
 ## Message Format
 
-![Seq time stamp facilityseverity MNEMONIC descripti...](Exported%20image%2020260724140615-0.png) ![Feb 11 030255.304 LINK3UPDOWN Interface GigabitEth...](Exported%20image%2020260724140616-1.png)
+![[Attachments/Networking/Syslog/Exported image 20260724140615-0.png|Seq time stamp facilityseverity MNEMONIC descripti...]] ![[Attachments/Networking/Syslog/Exported image 20260724140616-1.png|Feb 11 030255.304 LINK3UPDOWN Interface GigabitEth...]]
 
 - seq, time stamp might not be displayed
 
@@ -21,7 +27,7 @@ insdustry standard protocol for message logging
  
 ### Security Levels
 
-![Level Keyword Description 0 Emergency System is un...](Exported%20image%2020260724140618-2.png)  
+![[Attachments/Networking/Syslog/Exported image 20260724140618-2.png|Level Keyword Description 0 Emergency System is un...]]  
 
 ### Line
 

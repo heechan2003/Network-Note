@@ -1,4 +1,13 @@
-# DNS (Domain Name System)
+---
+type: concept
+domain: networking
+status: imported
+aliases:
+  - DNS
+  - DNS (Domain Name System)
+---
+
+# Domain Name System (DNS)
 
 Translates hostname to IP addresses, provides aliasing (CNAME, MX) and load distribution
 
@@ -7,7 +16,7 @@ Translates hostname to IP addresses, provides aliasing (CNAME, MX) and load dist
  
 ## DNS Hierarchy
 
-![Root NS Generic 1 Countries TLDs Top Level Domains...](Exported%20image%2020260724140455-0.png)
+![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140455-0.png|Root NS Generic 1 Countries TLDs Top Level Domains...]]
 
 ### Inverted Tree
 
@@ -22,7 +31,7 @@ Groups of related nodes
 - Subtree of the namespace
 - Identified by a domain name / The domain name of the node at the apex of subtree
 
-![com edu gov mil](Exported%20image%2020260724140458-1.png)  
+![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140458-1.png|com edu gov mil]]  
 
 **Subdomain**  
 Domains contained within another domain
@@ -44,7 +53,7 @@ The series of labels from the node to the root, Read with dots separating the la
 
 - e.g. robot.cs.washington.edu
 
-![httpapi.www.example.com. . Root Protocol TLD SLD S...](Exported%20image%2020260724140459-2.png)  
+![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140459-2.png|httpapi.www.example.com. . Root Protocol TLD SLD S...]]  
 
 **Fully Qualified Domain Name (FQDN)**  
 Absolute domain name that ends in a dot (indicates that the name is complete and is relative to the root of the name space)
@@ -63,7 +72,7 @@ Allows organization to assign control of a subdomain to another organization
 - Parent contains pointers to the source of data in the subdomain
 - Parent and child are now separate administrative containers, separate zones
 
-![DELEGATION CREATES ZONES com edu gov mil](Exported%20image%2020260724140501-3.png)  
+![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140501-3.png|DELEGATION CREATES ZONES com edu gov mil]]  
 
 ## DNS Server
 
@@ -73,7 +82,7 @@ Name Servers
 - No name server loads the entire namespace
 - A name server that loads an entire zone is the authoritative for that zone
 
-![query query resolver name name server query server...](Exported%20image%2020260724140502-4.png)  
+![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140502-4.png|query query resolver name name server query server...]]  
 
 **Authoritative Name Server**  
 Primary function is to answer iterative queries for data in its authoritative zone
@@ -84,7 +93,7 @@ Primary function is to answer iterative queries for data in its authoritative zo
  
 ### Zone Transfer
 
-![primary zone transfer carAndory name server ne DNS...](Exported%20image%2020260724140504-5.png)
+![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140504-5.png|primary zone transfer carAndory name server ne DNS...]]
 
 Primary Name Server: Zone data received from disk  
 Secondary Name Server: Zone data received from primary name server through zone transfer
@@ -135,7 +144,7 @@ Ordered list of domain suffixes the resolver will try one by one
 Process by which resolvers and name servers cooperate to locate data stored in DNS
 
 - Top-Down by default
- ![com edu gov mil infoblox](Exported%20image%2020260724140506-6.png)
+ ![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140506-6.png|com edu gov mil infoblox]]
 
 1. From root name servers, if no better match is found
 2. The roots can refer any querier to the name servers authoritative for top-level zone
@@ -145,13 +154,13 @@ Process by which resolvers and name servers cooperate to locate data stored in D
 
 local DNS queries each level step by step
 
-![Screenshot 20250803 at 10.52.23 PM.png](Exported%20image%2020260724140507-7.png)  
+![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140507-7.png|Screenshot 20250803 at 10.52.23 PM.png]]  
 
 ### Recursive Query
 
 Burden the search on contacted DNS server to resolve and return IP address
 
-![Screenshot 20250803 at 10.53.35 PM.png](Exported%20image%2020260724140512-8.png)
+![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140512-8.png|Screenshot 20250803 at 10.53.35 PM.png]]
 
 **Server Selection:** Recursive name server chooses which name server to query
 
@@ -174,7 +183,7 @@ DNS Queries and Responses
  
 ### Format
 
-![header question answer authority additional](Exported%20image%2020260724140515-9.png)
+![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140515-9.png|header question answer authority additional]]
 
 Header
 
@@ -221,7 +230,7 @@ Hostname (name) to IPv4 addresses (value)
 
 - To map single domain name to multipe IPv4, use multiple A records
 
-![Presentation format ownername TTL IN A 32bit IPv4 ...](Exported%20image%2020260724140516-10.png)  
+![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140516-10.png|Presentation format ownername TTL IN A 32bit IPv4 ...]]  
 
 ### AAAA Record
 
@@ -229,7 +238,7 @@ Hostname (name) to IPv6 addresses (value)
 
 - If domain name has both A and AAAA record, client decides
 
-![Presentation format ownername TTL IN AAAA 128bit I...](Exported%20image%2020260724140517-11.png)  
+![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140517-11.png|Presentation format ownername TTL IN AAAA 128bit I...]]  
 
 ### PTR Record
 
@@ -239,7 +248,7 @@ Pointer Record, Functional opposite of A/AAAA record. Maps IP address back to do
     - in-addr.arpa: Labels of domain name are octets of an IPv4 address in reverse
     - ip6.arpa: Labels are hexadecimal digits of an IPv6 address in reverse
 
-![Presentation format ownername TTL IN PTR domainnam...](Exported%20image%2020260724140519-12.png)  
+![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140519-12.png|Presentation format ownername TTL IN PTR domainnam...]]  
 
 ### CNAME Record
 
@@ -248,7 +257,7 @@ Type of DNS record that maps an alias domain name to canonical (true) domain nam
 - Singletons, if domain name has CNAME attached may not have other record types
 - Queries for record type other than CNAME wouldn't match CNAME
 
-![Presentation format ownername TTL IN CNAME domainn...](Exported%20image%2020260724140520-13.png)  
+![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140520-13.png|Presentation format ownername TTL IN CNAME domainn...]]  
 
 ### MX Record
 
@@ -256,7 +265,7 @@ Mail eXchange, specify which mail server is responsible for receiving email mess
 
 - MX Records list the mail exchangers for an email destination
 
-![Presentation format ownername TTL IN MX 16bit pref...](Exported%20image%2020260724140522-14.png)  
+![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140522-14.png|Presentation format ownername TTL IN MX 16bit pref...]]  
 
 ### SRV Record
 
@@ -264,7 +273,7 @@ SRV-smart client looks up SRV records for destination before falling back to A o
 
 - If more than one target shares a priority, the client chooses which one to connect to in proportion to their weights
 
-![Presentation format ownername TTL IN SRV 16bit pri...](Exported%20image%2020260724140527-15.png)  
+![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140527-15.png|Presentation format ownername TTL IN SRV 16bit pri...]]  
 
 ### TXT Record
 
@@ -273,7 +282,7 @@ Associate free-format text with a domain name
 - Single, double-quoted string can be up to 255 bytes
 - Possible to use multiple double-quoted strings, treated as they were concatenated
 
-![Presentation format ownername TTL IN TXT string st...](Exported%20image%2020260724140528-16.png)  
+![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140528-16.png|Presentation format ownername TTL IN TXT string st...]]  
 
 ### SOA Record
 
@@ -291,7 +300,7 @@ Serial Numebrs: 32 bit value that acts as version indicator / Compared using clo
 - Manually edited zones: YYYYMMDDVV format
 - Automatically edited zones: Incremeted each time a change is made
 
-![Presentation format ownername TTL IN SOA mname rna...](Exported%20image%2020260724140530-17.png)  
+![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140530-17.png|Presentation format ownername TTL IN SOA mname rna...]]  
 
 **Refresh Process**  
 Serial Number drives zone replication mechanism
@@ -315,7 +324,7 @@ Delegation Purpose: Stitches enitre DNS namespace by telling resolvers that serv
 - Parent zone sends a recursive name server a referral (NS record)
 - Glue Address Records: A and AAAA records for the name servers to complete delegation
 
-![Presentation format ownername TTL IN NS name serve...](Exported%20image%2020260724140532-18.png)  
+![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140532-18.png|Presentation format ownername TTL IN NS name serve...]]  
 
 ### Wildcard Names
 
@@ -323,7 +332,7 @@ Type of label in a domain name replaced with "*"
 
 - Match one or more labels
 
-![For example, take this zone data in infoblox.com I...](Exported%20image%2020260724140533-19.png)  
+![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140533-19.png|For example, take this zone data in infoblox.com I...]]  
 
 ## DNSSEC (DNS Security Extension)
 

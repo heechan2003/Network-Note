@@ -1,4 +1,15 @@
-# Simple Mail Transport Protocol
+---
+type: concept
+domain: networking
+status: imported
+aliases:
+  - SMTP
+  - PGP
+  - Simple Mail Transport Protocol
+  - Pretty Good Privacy
+---
+
+# SMTP and Pretty Good Privacy (PGP)
 
 ## Pretty Good Privacy (PGP)
 
@@ -6,7 +17,7 @@ End to End encryption for mail service
 
 - PGP key cerified by Web of Trust
 
-![KA KAHm Ks m H. KA . Ks. m Internet Ks K B. KBKs K...](Exported%20image%2020260724140631-0.png)  
+![[Attachments/Networking/SMTP and PGP/Exported image 20260724140631-0.png|KA KAHm Ks m H. KA . Ks. m Internet Ks K B. KBKs K...]]  
 
 ### PGP Software
 

@@ -1,6 +1,14 @@
-# Ports
+---
+type: reference
+domain: networking
+status: imported
+aliases:
+  - Ports
+---
 
-### Ranges
+# Transport-Layer Port Numbers
+
+## Ranges
 
 Designated by IANA (Internet Assigned Numbers Authority)
 
@@ -10,13 +18,13 @@ Designated by IANA (Internet Assigned Numbers Authority)
 |Registered|1024 - 49151|
 |Ephemeral / private / dynamic|49152 - 65535|
  
-### Session Multiplexing
+## Session Multiplexing
 
 Process where a single physical or logical connection is used to carry multiple independent data streams simultaeneously
 
-![TCPSrc 50000 Dst 80 TCPSrc 55000 Dst 80 SRV1 PC1 T...](Exported%20image%2020260724103811-0.png)  
+![[Attachments/Networking/Transport-Layer Port Numbers/Exported image 20260724103811-0.png|TCPSrc 50000 Dst 80 TCPSrc 55000 Dst 80 SRV1 PC1 T...]]  
 
-### Common Ports
+## Common Ports
 
 |   |   |
 |---|---|

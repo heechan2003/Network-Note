@@ -12,6 +12,10 @@ status: draft
 - [[Networking/Layer 2/MAC|MAC and media access]]
 - [[Networking/Layer 2/Network Switch|Network Switch]]
 
+## Address resolution
+
+- [[Networking/Layer 2/Address Resolution Protocol (ARP)|Address Resolution Protocol]]
+
 ## LAN design
 
 - [[Networking/Layer 2/Local Area Network (LAN)|Local Area Network]]

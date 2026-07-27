@@ -1,4 +1,13 @@
-## CDN (Content Distribution Network)
+---
+type: concept
+domain: networking
+status: imported
+aliases:
+  - CDN
+  - CDN (Content Distribution Network)
+---
+
+# Content Distribution Network (CDN)
 
 Distributed servers closed to users, many small servers (e.g. Cloudflare, Akamai, Amazon)
  

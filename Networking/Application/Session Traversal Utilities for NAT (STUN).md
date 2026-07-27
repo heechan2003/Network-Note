@@ -1,4 +1,13 @@
-# Session Traversal Utilities for NAT
+---
+type: concept
+domain: networking
+status: imported
+aliases:
+  - STUN
+  - Session Traversal Utilities for NAT
+---
+
+# Session Traversal Utilities for NAT (STUN)
 
 Network mirror that allows device to ask the server on the internet of their public IP and Port
 
@@ -7,7 +16,7 @@ Network mirror that allows device to ask the server on the internet of their pub
  
 Port: UDP 3478 (Default)  
 Packet Types: Binding Request, Binding Success
- ![Definition of STUN PCMag](Exported%20image%2020260724140538-0.jpeg)
+ ![[Attachments/Networking/Session Traversal Utilities for NAT (STUN)/Exported image 20260724140538-0.jpeg|Definition of STUN PCMag]]
 
 STUN doesn't always work  
 Behind Symmetric NAT (Restrictive firewall). the router will change port for every destination making STUN useless

@@ -1,4 +1,14 @@
-# HTTP
+---
+type: concept
+domain: networking
+status: imported
+aliases:
+  - HTTP
+  - REST API
+  - REST API (Representational State Transfer)
+---
+
+# Hypertext Transfer Protocol (HTTP) and REST APIs
 
 Hypertext transfer protocol, foundation of data communication for the world wide web
 
@@ -11,7 +21,7 @@ Hypertext transfer protocol, foundation of data communication for the world wide
 - PLT (page load time): depends on content, protocols, bandwidth, RTT(Round trip time)
 - HTTPS uses SSL/TLS (Secure Socket Layer/Transport Layer Security)
  
-### Head-of-Line (HOL blocking)
+## Head-of-Line (HOL blocking)
 
 Single delayed packet/request prevents rest of the queued packets/request from processing
  
@@ -27,9 +37,9 @@ Allow client to send multiple http request back to back without waiting for resp
  
 **HTTP/2 (Pipelining)**
 
-![Screenshot 20250818 at 3.35.18 PM.png](Exported%20image%2020260724103851-0.png)  
+![[Attachments/Networking/HTTP and REST APIs/Exported image 20260724103851-0.png|Screenshot 20250818 at 3.35.18 PM.png]]  
 
-# REST API (Representational State Transfer)
+## REST API (Representational State Transfer)
 
 Describes set of rules about how the API should work
 
@@ -49,7 +59,7 @@ Client uses API calls to access the resources on the server
 - Interfae between client and server must not break when client or server application changes
 - change and evolve independently
 
-![Verb GET REST Server URI A URI A Variables REST Cl...](Exported%20image%2020260724103852-1.png)  
+![[Attachments/Networking/HTTP and REST APIs/Exported image 20260724103852-1.png|Verb GET REST Server URI A URI A Variables REST Cl...]]  
 
 ### REST:Stateless
 
@@ -65,15 +75,15 @@ Must support caching of data
  
 ## CRUD (Create Read Update Delete)
 
-![Purpose CRUD Operation HTTP Verb Create new variab...](Exported%20image%2020260724103854-2.png)  
+![[Attachments/Networking/HTTP and REST APIs/Exported image 20260724103854-2.png|Purpose CRUD Operation HTTP Verb Create new variab...]]  
 
 ### HTTP Request
 
-![Verb GET HTTP Server URI A HTTP Client URI A Varia...](Exported%20image%2020260724103856-3.png) ![POST apiv1aclrules HTTP2 Start Line Three pieces o...](Exported%20image%2020260724103858-4.png)
+![[Attachments/Networking/HTTP and REST APIs/Exported image 20260724103856-3.png|Verb GET HTTP Server URI A HTTP Client URI A Varia...]] ![[Attachments/Networking/HTTP and REST APIs/Exported image 20260724103858-4.png|POST apiv1aclrules HTTP2 Start Line Three pieces o...]]
 
 **HTTP Header**
 
-![IP TCP Header Header Verb URI Additional Headers D...](Exported%20image%2020260724104000-5.png)
+![[Attachments/Networking/HTTP and REST APIs/Exported image 20260724104000-5.png|IP TCP Header Header Verb URI Additional Headers D...]]
 
 HTTP Verb: POST, GET, PUT, PATCH, DELETE  
 URI (Uniform Resource Identifier): indicates resource its trying to access

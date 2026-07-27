@@ -1,4 +1,13 @@
-# Network Time Protocol
+---
+type: concept
+domain: networking
+status: imported
+aliases:
+  - NTP
+  - Network Time Protocol
+---
+
+# Network Time Protocol (NTP)
 
 Automatic syncing time over a network
 
@@ -9,7 +18,7 @@ Automatic syncing time over a network
 - NTP server over WAN/Internet: ~50 milliseconds accuracy
 - UDP port 123
  
-### Stratum
+## Stratum
 
 Distance of an NTP server from the original reference clock
 
@@ -17,4 +26,4 @@ Distance of an NTP server from the original reference clock
 - NTP servers directly connected to reference clock: stratum 1, primary servers
 - Maximum Stratum 15
 
-![Reference clocks stratum 0 Stratum 1 NTP servers o...](Exported%20image%2020260724140547-0.png)
+![[Attachments/Networking/Network Time Protocol (NTP)/Exported image 20260724140547-0.png|Reference clocks stratum 0 Stratum 1 NTP servers o...]]
