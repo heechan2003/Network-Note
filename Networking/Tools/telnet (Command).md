@@ -1,23 +1,33 @@
+---
+type: command
+domain: networking
+status: imported
+aliases:
+  - telnet
+---
+
+# telnet (Command)
+
 telnet - Connects to remote host over TCP, typically for testing services or legacy protocols
  
-### Syntax:
+## Syntax:
 
-```
+```text
 telnet [options] host [port]
 ```
  
-### Options:
+## Options:
 
-```
+```text
 -8: Force 8-bit transfer
 ```
  
-### Examples:
+## Examples:
 
-```
+```text
 telnet example.com 80
 ```
  
-### Notes:
+## Notes:
 
 - Unecrypted

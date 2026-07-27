@@ -1,20 +1,30 @@
+---
+type: command
+domain: networking
+status: imported
+aliases:
+  - nmap
+---
+
+# Nmap
+
 nmap - Discover hosts, open ports, services, OS info, vulnerabilities (with scripts)
  
-### Syntax:
+## Syntax:
 
-```
+```text
 nmap [options] target
 ```
  
-### Options:
+## Options:
 
-```
+```text
 -p PORTS  
 -F: Fast scan (top 100 ports)  
 -p-: all 65k ports
 ```
  
-```
+```text
 # scan types  
 -sS: SYN scan (stealth)  
 -sT: TCP connect scan  
@@ -24,21 +34,21 @@ nmap [options] target
 -A: Aggressive scan (OS + version + scripts + traceroute)
 ```
  
-### Examples:
+## Examples:
 
-```
+```text
 nmap example.com
 ```
 
-```
+```text
 nmap -p 22,80,443 192.168.1.5
 ```
 
-```
+```text
 nmap -sV example.com
 ```
  
-### Notes:
+## Notes:
 
 - Aggressive scans can be noisy, avoid on networks not owned
 - sudo for more accurate OS and port detection
