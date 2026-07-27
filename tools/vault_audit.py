@@ -1307,17 +1307,38 @@ def baseline_failures(
             )
 
     for category in sorted(CRITICAL_CATEGORIES):
-        baseline_fingerprints = {
-            issue["fingerprint"]
+        baseline_issues = [
+            issue
             for issue in baseline.get("issues", [])
             if issue["category"] == category
-        }
-        new_issues = [
+        ]
+        current_issues = [
             issue
             for issue in current.get("issues", [])
             if issue["category"] == category
-            and issue["fingerprint"] not in baseline_fingerprints
         ]
+        if category == "external_onenote_embed":
+            def relocation_key(issue: dict[str, Any]) -> str:
+                detail = re.sub(r"^line \d+:\s*", "", issue["detail"])
+                return re.sub(r"embed #\d+", "embed", detail)
+
+            remaining = Counter(relocation_key(issue) for issue in baseline_issues)
+            new_issues = []
+            for issue in current_issues:
+                key = relocation_key(issue)
+                if remaining[key] > 0:
+                    remaining[key] -= 1
+                else:
+                    new_issues.append(issue)
+        else:
+            baseline_fingerprints = {
+                issue["fingerprint"] for issue in baseline_issues
+            }
+            new_issues = [
+                issue
+                for issue in current_issues
+                if issue["fingerprint"] not in baseline_fingerprints
+            ]
         for issue in new_issues[:5]:
             failures.append(
                 f"new critical issue: {category} at {issue['path']}: "

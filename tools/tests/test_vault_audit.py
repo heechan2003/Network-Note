@@ -232,6 +232,33 @@ status: reviewed
 
         self.assertTrue(any("orphan_asset" in failure for failure in failures))
 
+    def test_baseline_allows_known_external_onenote_embed_relocation(self) -> None:
+        note = """\
+---
+type: concept
+domain: networking
+status: imported
+---
+# HTTP
+
+![Diagram
+resource](https://graph.microsoft.com/v1.0/users\\('user@example.com'\\)/onenote/resources/abc/$value)
+"""
+        source = self.fixture.text("OneNote/Network/HTTP.md", note)
+        baseline = vault_audit.scan_vault(self.root)
+
+        destination = self.root / "OneNote/Network/Application/HTTP.md"
+        destination.parent.mkdir(parents=True)
+        source.rename(destination)
+        destination.write_text(note.replace("# HTTP\n", "# HTTP\n\n"), encoding="utf-8")
+        current = vault_audit.scan_vault(self.root)
+
+        failures = vault_audit.baseline_failures(current, baseline)
+
+        self.assertFalse(
+            any("external_onenote_embed" in failure for failure in failures)
+        )
+
     def test_report_is_deterministic(self) -> None:
         first = self.make_clean_vault()
         second = vault_audit.scan_vault(self.root)
