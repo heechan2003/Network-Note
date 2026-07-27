@@ -10,6 +10,10 @@ status: draft
 
 - [[Networking/Cisco IOS/Cisco IOS Commands MOC|Cisco IOS Commands]]
 
+## Layer 2
+
+- [[Networking/Layer 2/Layer 2 MOC|Layer 2 Networking]]
+
 ## Tools
 
 - [[Networking/Tools/Network Tools MOC|Network Tools]]

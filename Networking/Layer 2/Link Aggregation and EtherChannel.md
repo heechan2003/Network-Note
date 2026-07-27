@@ -1,4 +1,13 @@
-# Link Aggregation Group / EtherChannel
+---
+type: concept
+domain: networking
+status: imported
+aliases:
+  - LAG
+  - Link Aggregation Group / EtherChannel
+---
+
+# Link Aggregation and EtherChannel
 
 Groups multiple interfaces together to act as a single interface
 
@@ -50,6 +59,6 @@ Dynamically negotiates the creation/maintanence of the EtherChannel
 ### Static Etherchannel
 
 Protocol used to determine if an EtherChannel should be formed, statically configured
- ![ASW1 Po1 DSW1 GO0 GOO GO1 GO1 GO2 GO2 G03 GO3 .1 ....](Exported%20image%2020260724103736-0.png)
+ ![[Attachments/Networking/Link Aggregation and EtherChannel/Exported image 20260724103736-0.png|ASW1 Po1 DSW1 GO0 GOO GO1 GO1 GO2 GO2 G03 GO3 .1 ....]]
 
 - IP address is configured on port channel interface

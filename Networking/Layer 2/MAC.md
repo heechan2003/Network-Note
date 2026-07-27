@@ -1,3 +1,9 @@
+---
+type: concept
+domain: networking
+status: imported
+---
+
 # Medium Access Protocol (MAC)
 
 Ensures multiple devices can share a link

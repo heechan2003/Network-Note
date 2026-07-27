@@ -1,3 +1,11 @@
+---
+type: concept
+domain: networking
+status: imported
+aliases:
+  - LAN
+---
+
 # Local Area Network (LAN)
 
 Devices in the same broadcast Domain
@@ -18,7 +26,7 @@ Devices in the same broadcast Domain
 - Typically Border between Layer 2 and Layer 3
 - Connects to services such as WAN, internet / In two tier design
 
-![In a collapsed core design, the Distribution Layer...](Exported%20image%2020260724103543-0.png)  
+![[Attachments/Networking/Local Area Network (LAN)/Exported image 20260724103543-0.png|In a collapsed core design, the Distribution Layer...]]  
 
 ### Large LAN netwokrs with multiple Distribution Layer switches / Number of required connections between distribution layers grows rapidly making it hard to scale
  
@@ -31,8 +39,8 @@ Access Layer, Distribution Layer
 - Layer 3 Connections
 - Designed to maintain continuous connectivity
 
-![Distribution Distribution Layer Distribution Layer...](Exported%20image%2020260724103546-1.png)  
-![C1 C2 Access Layer Distribution Layer D1 D2 A1 A2 ...](Exported%20image%2020260724103550-2.png)
+![[Attachments/Networking/Local Area Network (LAN)/Exported image 20260724103546-1.png|Distribution Distribution Layer Distribution Layer...]]  
+![[Attachments/Networking/Local Area Network (LAN)/Exported image 20260724103550-2.png|C1 C2 Access Layer Distribution Layer D1 D2 A1 A2 ...]]
 
 **North-South Traffic**
  
@@ -40,7 +48,7 @@ Access Layer, Distribution Layer
 
 Applications in Data centers are deployed in distributed manner (across multiple physical servers)
 
-![Spine Spine Spine Leaf Leaf Leaf Leaf WEST EAST II...](Exported%20image%2020260724103552-3.png)
+![[Attachments/Networking/Local Area Network (LAN)/Exported image 20260724103552-3.png|Spine Spine Spine Leaf Leaf Leaf Leaf WEST EAST II...]]
 
 - Predictable Latency of the traffic between end devices
 - Every Leaf switch is connected to every spine switch

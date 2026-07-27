@@ -1,4 +1,13 @@
-# Wireless Link
+---
+type: concept
+domain: networking
+status: imported
+aliases:
+  - Wireless
+  - Wireless Link
+---
+
+# Wireless Networking
 
 **Hosts:** Laptops, Phones, IoT  
 **Base Station / AP:** Connects hosts to the wired network
@@ -37,7 +46,7 @@ Measured in Megahertz or Gigahertz (1 billion cycles per second)
 
 ### Amount of time of one cycle
 
-![1 SECOND 1 2 3 4 0.25 sec 0.25 sec 0.25 sec 0.25 s...](Exported%20image%2020260724103617-0.png)  
+![[Attachments/Networking/Wireless Networking/Exported image 20260724103617-0.png|1 SECOND 1 2 3 4 0.25 sec 0.25 sec 0.25 sec 0.25 s...]]  
 
 ### Bandwidth
 
@@ -45,8 +54,8 @@ Measured in Megahertz or Gigahertz (1 billion cycles per second)
 
 - 2.4GHz, 5GHz, 6GHz
 
-![Amp Bandwidth fu Freq Circuit Globe](Exported%20image%2020260724103619-1.jpeg)  
-![2.4 GHz Spectrum for 802.11 North America 20 MHZ 2...](Exported%20image%2020260724103620-2.png)
+![[Attachments/Networking/Wireless Networking/Exported image 20260724103619-1.jpeg|Amp Bandwidth fu Freq Circuit Globe]]  
+![[Attachments/Networking/Wireless Networking/Exported image 20260724103620-2.png|2.4 GHz Spectrum for 802.11 North America 20 MHZ 2...]]
 
 ### **Channels:** Devices configure to transmit and receive traffic on one (or more) of the channels
 
@@ -70,17 +79,17 @@ Device wait for other devices to stop transmitting before it transmits data itse
 
 - Facilitate Half-duplex connections
 
-![Wait for random period of time Assemble frame NO T...](Exported%20image%2020260724103621-3.png)  
+![[Attachments/Networking/Wireless Networking/Exported image 20260724103621-3.png|Wait for random period of time Assemble frame NO T...]]  
 
 RTS/CTS used RTS \> CTS \> DATA \> ACK
 
-![Screenshot 20250805 at 5.26.57 PM.png](Exported%20image%2020260724103623-4.png)  
+![[Attachments/Networking/Wireless Networking/Exported image 20260724103623-4.png|Screenshot 20250805 at 5.26.57 PM.png]]  
 
 ## Wi-Fi Networks (802.11)
 
 ### Standards
 
-![Standard Frequencies Max Data Rate theoretical Alt...](Exported%20image%2020260724103625-5.png)
+![[Attachments/Networking/Wireless Networking/Exported image 20260724103625-5.png|Standard Frequencies Max Data Rate theoretical Alt...]]
 
 Wi-Fi Alliance: Tests and certifies equipment for 802.11 standard compliance interoperability with other devcies
  
@@ -99,7 +108,7 @@ Groups of wireless network devices, fundamental building block of WiFi network
 - **BSSID (Basic SSID)**: uniquely identify AP
 - BSA (Basic Service Area): Physical area around an AP where its signal is useable
 
-![BSS X SSID Jeremys WiFi BSSID aaaa.aa12.3456](Exported%20image%2020260724103626-6.png)  
+![[Attachments/Networking/Wireless Networking/Exported image 20260724103626-6.png|BSS X SSID Jeremys WiFi BSSID aaaa.aa12.3456]]  
 
 **ESS (Extended Service Set**): Infrastructure Mode service set, Multiple Wireless Cells from different APs linked together to provide larger coverage area. Creates larger wireless LANs beyond range of single AP
 
@@ -108,7 +117,7 @@ Groups of wireless network devices, fundamental building block of WiFi network
 - Roaming: Clients connect between APs without reconnection
 - BSA must overlap 10 ~ 15 %
 
-![ESS SSID Jeremys WiFi BSSID aaaa.aa56.7890 BSS2 . ...](Exported%20image%2020260724103632-7.png)  
+![[Attachments/Networking/Wireless Networking/Exported image 20260724103632-7.png|ESS SSID Jeremys WiFi BSSID aaaa.aa56.7890 BSS2 . ...]]  
 
 **MBSS (Mesh Basic Service Set):** Uses two radios; one to provide BSS to clients, one to form backhaul network: bridge traffic from AP to AP
 
@@ -126,7 +135,7 @@ Upstream wired network linkage that connects different BSS and wireless cells to
 - Multiple WLAN mapped to seperate VLAN connected via a trunk
 - WLAN uses unique BSSID
 
-![DS SSID Jeremys WiFi BSSID aaaa.aa12.3456 VLAN 10 ...](Exported%20image%2020260724103634-8.png)  
+![[Attachments/Networking/Wireless Networking/Exported image 20260724103634-8.png|DS SSID Jeremys WiFi BSSID aaaa.aa12.3456 VLAN 10 ...]]  
 
 ### Association process
 
@@ -137,7 +146,7 @@ When a wireless device joins a WiFi network, it must associate with an AP
 - Not Authenticated, Not associated
 - Authenticated, Not associated
 - Athenticated and Associated: Only state able to send traffic to AP
- ![Screenshot 20250805 at 6.32.00 PM.png](Exported%20image%2020260724103638-9.png) ![probe request probe response authentication reques...](Exported%20image%2020260724103640-10.png)  
+ ![[Attachments/Networking/Wireless Networking/Exported image 20260724103638-9.png|Screenshot 20250805 at 6.32.00 PM.png]] ![[Attachments/Networking/Wireless Networking/Exported image 20260724103640-10.png|probe request probe response authentication reques...]]  
 
 ### **Message Types**
 
@@ -151,7 +160,7 @@ When a wireless device joins a WiFi network, it must associate with an AP
 
 WiFi frames go from host \> AP \> router, 802.11 frames need to be included
 
-![2 bytes 2 bytes 6 bytes 6 bytes 6 bytes 2 bytes 6 ...](Exported%20image%2020260724103642-11.png)
+![[Attachments/Networking/Wireless Networking/Exported image 20260724103642-11.png|2 bytes 2 bytes 6 bytes 6 bytes 6 bytes 2 bytes 6 ...]]
 
 |   |   |
 |---|---|
@@ -173,7 +182,7 @@ Extend range of a BSS / retransmit any singal received from the AP
 
 Used to connect wired devices to the wireless network / Support wireless for devices that doesn't support wireless
 
-![PC1 WGB AP SW1](Exported%20image%2020260724103645-12.png)  
+![[Attachments/Networking/Wireless Networking/Exported image 20260724103645-12.png|PC1 WGB AP SW1]]  
 
 ### Autonomous AP
 
@@ -186,7 +195,7 @@ Self contained systems that doesn't rely on a WLC (Wireless LAN controller)
 - VLAN stretch across the entire network
 - Used in small networks
 
-![Trunk VLAN10 wlan10 VLAN20 wlan 20 VLAN99 manageme...](Exported%20image%2020260724103646-13.png)  
+![[Attachments/Networking/Wireless Networking/Exported image 20260724103646-13.png|Trunk VLAN10 wlan10 VLAN20 wlan 20 VLAN99 manageme...]]  
 
 **Outdoor Bridge AP**: Connect networks over a long distance without a physical cable connecting them / uses specialized antennas that focus signal power to one direction
  
@@ -203,7 +212,7 @@ Functions of an AP split between AP and WLC
         - DTLS (Datagram Transport Layer Security) to encrypt
 - APs connect to switch access ports, not trunk
 
-![CAPWAP tunnels CAPWAP tunnels CAPWAP tunnels CAPWA...](Exported%20image%2020260724103651-14.png)  
+![[Attachments/Networking/Wireless Networking/Exported image 20260724103651-14.png|CAPWAP tunnels CAPWAP tunnels CAPWAP tunnels CAPWA...]]  
 
 **Modes**
 
@@ -254,5 +263,5 @@ Between autonomous AP and split-MAC architecture / Autonomous APs centrally mana
 - Cisco Meraki (cloud-based wifi solution): Dashboard Configure AP, monitor network, generate reports etc
     - Data traffic not sent to the cloud / Sent directly to wired network like autonomous AP
 
-![CISCO Meraki INTERNET Trunk 3 VLAN10 wlan10 VLAN20...](Exported%20image%2020260724103652-15.png)  
-![UserManagement Data Meraki Cloud Segregation M Mer...](Exported%20image%2020260724103654-16.png)
+![[Attachments/Networking/Wireless Networking/Exported image 20260724103652-15.png|CISCO Meraki INTERNET Trunk 3 VLAN10 wlan10 VLAN20...]]  
+![[Attachments/Networking/Wireless Networking/Exported image 20260724103654-16.png|UserManagement Data Meraki Cloud Segregation M Mer...]]

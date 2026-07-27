@@ -1,15 +1,24 @@
-## Rapid Spanning Tree
+---
+type: concept
+domain: networking
+status: imported
+aliases:
+  - RSTP
+  - Rapid Spanning Tree
+---
+
+# Rapid Spanning Tree Protocol (RSTP)
 
 Same purpose as STP, elects root bridge, root ports, blocks specific ports with same rules as STP.
- ![Speed STP Cost RSTP Cost 10 Mbps 100 2,000,000 100...](Exported%20image%2020260724103714-0.png)  
+ ![[Attachments/Networking/Rapid Spanning Tree Protocol (RSTP)/Exported image 20260724103714-0.png|Speed STP Cost RSTP Cost 10 Mbps 100 2,000,000 100...]]  
 
-### Port State
+## Port State
 
-![Frame STP Port State SendReceive forwarding MAC ad...](Exported%20image%2020260724103715-1.png)
+![[Attachments/Networking/Rapid Spanning Tree Protocol (RSTP)/Exported image 20260724103715-1.png|Frame STP Port State SendReceive forwarding MAC ad...]]
 
 - Discarding State: Port administratively disabled, port is enabled but blocking traffic to prevent layer 2 loops
  
-### Port Roles
+## Port Roles
 
 Root port, Designated port roles doesn't change  
 Non-designated port role divided into two
@@ -18,11 +27,11 @@ Non-designated port role divided into two
     - Backup to the root port, switch immediately move its best alternate port to root
 - Backup Port: Discarding port that receives a superior BPDU from another interface on the same switch / Hubs are not used in modern networks
 
-![SW1 Pri 32769 Mac a.a.a R Pri 32769 R D Pri 32769 ...](Exported%20image%2020260724103717-2.png)  
+![[Attachments/Networking/Rapid Spanning Tree Protocol (RSTP)/Exported image 20260724103717-2.png|SW1 Pri 32769 Mac a.a.a R Pri 32769 R D Pri 32769 ...]]  
 
 - Interface with the lowest port ID will be selected as the designated port, other will be backup port
  
-### BPDU
+## BPDU
 
 - BPDU flags different
 - Classic STP: only root bridge originate BPDU, others just forwarded BPDUs they received
@@ -30,7 +39,7 @@ Non-designated port role divided into two
 - Rapid STP: ALL switches originate and send their own BPDUs from their designated port
 - RSTP BPDU protocol version identifier: 2
  
-### Link Types
+## Link Types
 
 |   |   |
 |---|---|
@@ -38,7 +47,7 @@ Non-designated port role divided into two
 |Point-to-point|Direct connection between switches|
 |Shared|Connection to a hub, half-duplex mode|
 
-![sw1 SW2 G11 GUL e p GOO e GO1 Pri 32769 Pri 32769 ...](Exported%20image%2020260724103719-3.png)  
+![[Attachments/Networking/Rapid Spanning Tree Protocol (RSTP)/Exported image 20260724103719-3.png|sw1 SW2 G11 GUL e p GOO e GO1 Pri 32769 Pri 32769 ...]]  
 
 ## Process
 

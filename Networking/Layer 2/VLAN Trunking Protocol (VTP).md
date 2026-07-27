@@ -1,4 +1,13 @@
-# VTP (VLAN Trunking Protocol)
+---
+type: concept
+domain: networking
+status: imported
+aliases:
+  - VTP
+  - VTP (VLAN Trunking Protocol)
+---
+
+# VLAN Trunking Protocol (VTP)
 
 Configure VLANs on a central VTP server switch, other switches will synchronize VLAN database to the server
 

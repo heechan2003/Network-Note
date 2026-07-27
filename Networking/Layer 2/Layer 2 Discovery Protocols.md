@@ -1,4 +1,13 @@
-# Layer 2 Discovery Protocol
+---
+type: concept
+domain: networking
+status: imported
+aliases:
+  - CDP - LLDP
+  - Layer 2 Discovery Protocol
+---
+
+# Layer 2 Discovery Protocols
 
 Share information with and discover information about neighboring devices
 

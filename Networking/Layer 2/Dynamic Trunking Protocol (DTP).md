@@ -1,4 +1,13 @@
-## DTP (Dynamic Trunking Protocol)
+---
+type: concept
+domain: networking
+status: imported
+aliases:
+  - DTP
+  - DTP (Dynamic Trunking Protocol)
+---
+
+# Dynamic Trunking Protocol (DTP)
 
 Cisco proprietary protocol that allows Cisco switches to dynamically determine interface status without manual configuration
 
@@ -10,33 +19,33 @@ Cisco proprietary protocol that allows Cisco switches to dynamically determine i
 
 - access leads to mismatch in interfaces
 
-```
+```text
 switchport mode trunk / doesn't disable dtp
 ```
 
-```
+```text
 swtichport mode access / disables dtp
 ```
 
-- ```
+- ```text
     switchport mode dynamic desirable
     ```
     
-    ```
+    ```text
     Actively form trunk with other switches
     ```
     
-- ```
+- ```text
     switchport mode dynamic auto / default administrative mode
     ```
     
-    ```
+    ```text
     Does not try to actively form trunk with other switches
     ```
     
  
 **static access**: access port that belongs to a single VLAN that doesn't change
  
-```
+```text
 switchport nonegotiate: disable DTP negotiation
 ```

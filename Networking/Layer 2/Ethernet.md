@@ -1,10 +1,16 @@
+---
+type: concept
+domain: networking
+status: imported
+---
+
 # Ethernet
 
 A system connecting number of computer systems to form a local network, with protocols to control the passing of information and to avoid simultaneous transmission
  
 ## Ethernet Frame
 
-![Screenshot 20250806 at 9.26.02 PM.png](Exported%20image%2020260724103611-0.png)
+![[Attachments/Networking/Ethernet/Exported image 20260724103611-0.png|Screenshot 20250806 at 9.26.02 PM.png]]
 
 |   |   |   |
 |---|---|---|

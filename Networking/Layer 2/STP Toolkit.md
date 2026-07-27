@@ -1,3 +1,9 @@
+---
+type: reference
+domain: networking
+status: imported
+---
+
 # STP Toolkit (STP Optional Features)
 
 ## PortFast
@@ -17,7 +23,7 @@ Err-Disable interface on portfast-enabled port if not an end host
  
 ### Problem
 
-![SW1 BPDU SW2 GO1 GO2 D D SW1config interface g01 B...](Exported%20image%2020260724103722-0.png)
+![[Attachments/Networking/STP Toolkit/Exported image 20260724103722-0.png|SW1 BPDU SW2 GO1 GO2 D D SW1config interface g01 B...]]
 
 - If a PortFast-enabled port receives a STP BPDU, it will revert to acting like a STP port without portfast
 - If SW2 has lower bridge priority, SW2 becomes root bridge / affects STP Topology
@@ -26,7 +32,7 @@ Err-Disable interface on portfast-enabled port if not an end host
 
 Cisco switch feature that disables a port under certain conditions (BPDU guard violation)
 
-![SW1 SW2 D R D Wall jack D R IN BPDU Bobs switch Bo...](Exported%20image%2020260724103726-1.png)
+![[Attachments/Networking/STP Toolkit/Exported image 20260724103726-1.png|SW1 SW2 D R D Wall jack D R IN BPDU Bobs switch Bo...]]
 
 - ErrDisable Recovery: Re-enables err-disabled ports after certain period of time (300 seconds default). Recovery disabled by default.
  
@@ -36,7 +42,7 @@ Prevents a portfast port from sending BPDUs or process received BPDUs
  
 ### Problem
 
-![SW1 SW2 D R D Wall jack D R IN BPDU D Bob from Acc...](Exported%20image%2020260724103728-2.png)
+![[Attachments/Networking/STP Toolkit/Exported image 20260724103728-2.png|SW1 SW2 D R D Wall jack D R IN BPDU D Bob from Acc...]]
 
 - Switch port connected to an end host continues sending BPDU every 2 seconds
     - Sending BPDU uses some bandwidth and processing power on the switch
@@ -63,11 +69,11 @@ Prevent Designated ports from becoming root ports
 
 SW3 as the root bridge
 
-![SW1 SW2 D N R R D D possible congestion SW3](Exported%20image%2020260724103729-3.png)  
+![[Attachments/Networking/STP Toolkit/Exported image 20260724103729-3.png|SW1 SW2 D N R R D D possible congestion SW3]]  
 
 Customer's LAN connected to Service Provider's LAN (SW6 as the Root Bridge)
 
-![Service Provider Customer SW1 SW2 SW4 SW6 R D R D ...](Exported%20image%2020260724103730-4.png)
+![[Attachments/Networking/STP Toolkit/Exported image 20260724103730-4.png|Service Provider Customer SW1 SW2 SW4 SW6 R D R D ...]]
 
 ### Root Guard Solution
 
@@ -82,14 +88,14 @@ Prevent Non-designated or root ports from becoming designated ports / Interface 
 
 Link where data transmission only occurs in one direction
 
-![SW1 SW2](Exported%20image%2020260724103732-5.png)
+![[Attachments/Networking/STP Toolkit/Exported image 20260724103732-5.png|SW1 SW2]]
 
 - Damanged cables
 - Faulty connectors or transceivers (e.g. SFP modules)
 - Common with Fiber-optic cables
     - Fiber-optic cables typically use two separate fibers
     - Device fails to physical problem -\> unidirectional link
- ![SW1 SW2 D R 1 G01 D D D Unidirectional link! R GO1...](Exported%20image%2020260724103733-6.png)
+ ![[Attachments/Networking/STP Toolkit/Exported image 20260724103733-6.png|SW1 SW2 D R 1 G01 D D D Unidirectional link! R GO1...]]
 
 BPDUs originate from the root bridge and are forwarded out of Designated ports
  

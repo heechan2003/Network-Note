@@ -1,9 +1,18 @@
-# VLAN (Virtual LAN)
+---
+type: concept
+domain: networking
+status: imported
+aliases:
+  - VLAN
+  - VLAN (Virtual LAN)
+---
+
+# Virtual LAN (VLAN)
 
 Group of devices in the same broadcast domain, separated logically instead of physically
 
 - Cisco Proprietary Trunking Protocol = ISL (Inter-Switch Link)
- ![Local Area Networks A group of devices in the same...](Exported%20image%2020260724103557-0.png)
+ ![[Attachments/Networking/Virtual LAN (VLAN)/Exported image 20260724103557-0.png|Local Area Networks A group of devices in the same...]]
 
 - Router has to be configured for communications between vlans
 - Configured on switches on a per-interface basis
@@ -19,7 +28,7 @@ Industry Standard Trunking Protocol
  
 ### 802.1Q tag is inserted between Source and Type/Length fields of the Ethernet Frame
 
-![802.1Q FRAME Preamble Dest Mac Source Mac Tag Type...](Exported%20image%2020260724103559-1.png) ![16 bits 3 1 bits bit 12 bits TCI TPID PCP DEI VID](Exported%20image%2020260724103602-2.png)  
+![[Attachments/Networking/Virtual LAN (VLAN)/Exported image 20260724103559-1.png|802.1Q FRAME Preamble Dest Mac Source Mac Tag Type...]] ![[Attachments/Networking/Virtual LAN (VLAN)/Exported image 20260724103602-2.png|16 bits 3 1 bits bit 12 bits TCI TPID PCP DEI VID]]  
 
 |   |   |
 |---|---|
@@ -43,19 +52,19 @@ Industry Standard Trunking Protocol
  
 **Remote-Span VLAN**
  
-# Inter-VLAN Routing
+## Inter-VLAN Routing
 
-## One connection per VLAN routing
+### One connection per VLAN routing
 
-![VLAN Configuration eremys R1 Sales Engineering 7 1...](Exported%20image%2020260724103603-3.png)  
+![[Attachments/Networking/Virtual LAN (VLAN)/Exported image 20260724103603-3.png|VLAN Configuration eremys R1 Sales Engineering 7 1...]]  
 
-## Router on a Stick (ROAS)
+### Router on a Stick (ROAS)
 
 - Route between multiple VLANs using a single interface on a router and switch
 - Switch interface is configured as a regular trunk
 - Router interface is configured using subinterfaces / VLAN tag and IP address of each subinterfaces
  
-## Multilayer Switch
+### Multilayer Switch
 
 Capable of both switching AND routing
 

@@ -1,4 +1,12 @@
-## Switch
+---
+type: concept
+domain: networking
+status: imported
+aliases:
+  - Switch
+---
+
+# Network Switch
 
 Link layer device, stores, filters and forwards frames
 
@@ -17,7 +25,7 @@ Link layer device, stores, filters and forwards frames
 |Unicast frame|Frame destined for a single target|
 |Unknown Unicast frame|Frame that doesn't exist on MAC table, FLOOD|
  
-### Network Interface
+## Network Interface
 
 Defined boundary, a doorway between a device's internal OS and the external world of cables and radio waves
  
@@ -26,7 +34,7 @@ Defined boundary, a doorway between a device's internal OS and the external worl
 |Hardware|NIC (Network Interface Card)|
 |Logical Component|MAC (Media Access Control) address burnt into its hardware. OS uses it to assign IP address.|
  
-### Switch Functions
+## Switch Functions
 
 |   |   |
 |---|---|

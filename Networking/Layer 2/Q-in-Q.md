@@ -1,3 +1,9 @@
+---
+type: concept
+domain: networking
+status: imported
+---
+
 # Q-in-Q
 
 802.1Q tunneling, a layer 2 VPN-style feature  
@@ -5,7 +11,7 @@ Lets provider carry customer's VLAN-tagged traffic across a provider switched ne
 
 - Mainly used by service providers / Metro Ethernet providers (Only need one provider VLAN to carry traffic from customer site)
 
-![Cisco Q In Q Lab Vlan Tags](Exported%20image%2020260724140949-0.png) ![Ethernet Frame Q In Q](Exported%20image%2020260724140953-1.png)  
+![[Attachments/Networking/Q-in-Q/Exported image 20260724140949-0.png|Cisco Q In Q Lab Vlan Tags]] ![[Attachments/Networking/Q-in-Q/Exported image 20260724140953-1.png|Ethernet Frame Q In Q]]  
 
 C-tag: Customer VLAN tag  
 S-tag / Metro tag: Service-provider VLAN tag
@@ -31,25 +37,25 @@ Assymetric Link: One side is trunk, other side is tunnel-port
  
 ## Configuration
 
-```
+```text
 show dot1q-tunel  
 sw mode dot1q-tunnel: Defines outer provider VLAN  
 l2protocol-tunnel [options]: l2protocol tunneling allow customer control-plane protocols to pass across provider network
 ```
 
-```
+```text
 CDP
 ```
 
-```
+```text
 STP
 ```
 
-```
+```text
 VTP
 ```
 
-```
+```text
 point-to-point: PAgP / LACP / UDLD, Recommended only on Point-to-point topologies
 ```
  
@@ -66,6 +72,6 @@ Normal ethernet frame with 802.1Q add 4 bytes / Q-in-Q adds 4 bytes
 Cisco recommends tagging native VLAN traffic in Q-in-Q design  
 prevent native VLAN traffic from being sent to wrong destination when customer VLAN ID matches native VLAN
 
-```
+```text
 vlan dot1q tag native
 ```
