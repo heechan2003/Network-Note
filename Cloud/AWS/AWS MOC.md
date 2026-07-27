@@ -37,3 +37,11 @@ status: draft
 ## Networking and Content Delivery
 
 - [[Cloud/AWS/Networking and Content Delivery/AWS Networking and Content Delivery MOC|AWS Networking and Content Delivery]]
+
+## Analytics and Machine Learning
+
+- [[Cloud/AWS/Analytics and Machine Learning/AWS Analytics and Machine Learning MOC|AWS Analytics and Machine Learning]]
+
+## Application Integration and Messaging
+
+- [[Cloud/AWS/Application Integration and Messaging/AWS Application Integration and Messaging MOC|AWS Application Integration and Messaging]]

@@ -1,14 +1,23 @@
-# Simple Notification Service
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - SNS
+  - Simple Notification Service
+---
+
+# Amazon Simple Notification Service (SNS)
 
 Push Mechanism using Publish/Subscribe model
 
 - App publishes message oncce to an SNS topic, SNS instantly broadcasts that message out to all registered subscribers
  
-### SNS Standard
+## SNS Standard
 
 High throughput, best effort ordering, at least once delivery
  
-### SNS FIFO
+## SNS FIFO
 
 Strict ordering, exactly once delivery, limited throughput
 
@@ -21,11 +30,11 @@ AWS Lambda functions
 Amazon SQS queues  
 Mobile Push / SMS / Email
 
-![topics limit Subscribers publish SQS Lambda Kinesi...](Exported%20image%2020260724102124-0.png)  
+![[Attachments/Cloud/Amazon Simple Notification Service (SNS)/Exported image 20260724102124-0.png|topics limit Subscribers publish SQS Lambda Kinesi...]]  
 
 ## Fan Out Pattern
 
-![SQS Queue Fraud Service Buying Service Shipping SN...](Exported%20image%2020260724102125-1.png)
+![[Attachments/Cloud/Amazon Simple Notification Service (SNS)/Exported image 20260724102125-1.png|SQS Queue Fraud Service Buying Service Shipping SN...]]
 
 Push Once in SNS, receive in all SQS queues that are subscribers
 
@@ -37,7 +46,7 @@ Push Once in SNS, receive in all SQS queues that are subscribers
  
 ## SNS Message Filtering
 
-![Filter Policy State Placed SQS Queue Placed orders...](Exported%20image%2020260724102127-2.png)
+![[Attachments/Cloud/Amazon Simple Notification Service (SNS)/Exported image 20260724102127-2.png|Filter Policy State Placed SQS Queue Placed orders...]]
 
 JSON policy used to filter messages sent to SNS topic's subscriptions
 

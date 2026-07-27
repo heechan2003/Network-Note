@@ -1,4 +1,12 @@
-# Machine Learning
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - Machine Learning
+---
+
+# AWS Machine Learning Services
 
 Bedrock: Fully managed service that makes Foundation Models (FMs) from leading AI companies available via API  
 Rekognition: Face detection, Labeling, celebrity recognition  

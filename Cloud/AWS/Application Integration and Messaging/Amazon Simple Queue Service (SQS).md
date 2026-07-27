@@ -1,4 +1,14 @@
-# Amazon SQS
+---
+type: concept
+domain: cloud
+status: imported
+aliases:
+  - SQS
+  - Amazon SQS
+  - Simple Queue Service
+---
+
+# Amazon Simple Queue Service (SQS)
 
 Instead of App A talking directly to App B, App drops message to SQS, App B picks up from SQS when ready
 
@@ -6,7 +16,7 @@ Instead of App A talking directly to App B, App drops message to SQS, App B pick
 - Retention: Message can live in a queue from 1 minute up to 14 days (Default 4 days)
 - Scales automatically
 
-![Consumer Producer Consumer Send messages Producer ...](Exported%20image%2020260724102107-0.png)  
+![[Attachments/Cloud/Amazon Simple Queue Service (SQS)/Exported image 20260724102107-0.png|Consumer Producer Consumer Send messages Producer ...]]  
 
 ## Standard Queue
 
@@ -21,7 +31,7 @@ Best Effort Queue (messages can arrive out of order)
 
 Produced to SQS using SDK (Send Message API)
 
-![000 Sent to SQS Message Up to 1024 KB](Exported%20image%2020260724102109-1.png)  
+![[Attachments/Cloud/Amazon Simple Queue Service (SQS)/Exported image 20260724102109-1.png|000 Sent to SQS Message Up to 1024 KB]]  
 
 ### Message Consuming
 
@@ -29,7 +39,7 @@ Produced to SQS using SDK (Send Message API)
 - Process the messages (e.g. insert message into RDS database)
 - Delete Message using DeleteMessageAPI
 
-![Poll Receive 100 000 000 messages insert Amazon Co...](Exported%20image%2020260724102111-2.png)  
+![[Attachments/Cloud/Amazon Simple Queue Service (SQS)/Exported image 20260724102111-2.png|Poll Receive 100 000 000 messages insert Amazon Co...]]  
 
 ## FIFO Queue
 
@@ -38,7 +48,7 @@ First in First out queue
 - Exactly Once delivery (No duplications)
 - Limited 3000 TPS batching
 - Banking transactions, inventory updats, booking seats
- ![Send messages Poll messages Producer D Consumer 4 ...](Exported%20image%2020260724102113-3.png)
+ ![[Attachments/Cloud/Amazon Simple Queue Service (SQS)/Exported image 20260724102113-3.png|Send messages Poll messages Producer D Consumer 4 ...]]
 
 Message processed in order by the consumer
 
@@ -51,7 +61,7 @@ When a consumer (EC2 instance or Lambda) pulls message, message becomes invisibl
 - Default message visibility timer: 30seconds (Message has 30 seconds to be processed)
 - If message is not processed within the visibility timeout, it will be processed twice
 
-![ReceiveMessage ReceiveMessage ReceiveMessage Recei...](Exported%20image%2020260724102114-4.png)  
+![[Attachments/Cloud/Amazon Simple Queue Service (SQS)/Exported image 20260724102114-4.png|ReceiveMessage ReceiveMessage ReceiveMessage Recei...]]  
 
 ### Mitigation
 
@@ -64,7 +74,7 @@ Instead of constantly checking SQS for message, Long polling tells customer to w
 
 - Reduce cost and eliminate empty responses
 
-![message D SQS Queue 1 poll Consumer](Exported%20image%2020260724102115-5.png)  
+![[Attachments/Cloud/Amazon Simple Queue Service (SQS)/Exported image 20260724102115-5.png|message D SQS Queue 1 poll Consumer]]  
 
 ## DLQ (Dead-Letter Queues)
 

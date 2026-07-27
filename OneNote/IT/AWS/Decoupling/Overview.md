@@ -1,1 +1,0 @@
-![SQS SNS Kinesis Consumer pull data Push data to ma...](Exported%20image%2020260724102142-0.png)
