@@ -1,3 +1,13 @@
+---
+type: reference
+domain: linux
+status: imported
+---
+
+# Linux Filesystem Hierarchy
+
+## Directories
+
 |   |   |
 |---|---|
 |bin|binary executables, All Users, compiled program directly executable by computer's processor|

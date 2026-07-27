@@ -1,35 +1,43 @@
+---
+type: command
+domain: linux
+status: imported
+---
+
+# scp
+
 SCP - Secure copy, transfer files between local and remote systems over ssh
  
-### Syntax:
+## Syntax:
 
-```
+```bash
 scp [options] source target
 ```
  
-### Options:
+## Options:
 
-```
+```text
 -p PORT  
 -i FILE  
 -r: Recursively copy directories  
 -v: verbose mode
 ```
  
-### Examples:
+## Examples:
 
-```
+```bash
 scp -P 2220 ~/Documents/file.txt kangheechan@remote.example.com:~/backup/
 ```
 
-```
+```bash
 scp -i ~/.ssh/id_rsa ~/Documents/file.txt kangheechan@remote.example.com:~/backup/
 ```
 
-```
+```bash
 scp -r ~/Projects kangheechan@remote.example.com:~/backup/
 ```
  
-### Notes:
+## Notes:
 
 - Default port is 22
 - Store aliases in ~/.ssh/config for convenience

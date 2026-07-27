@@ -1,10 +1,16 @@
-### APT package management
+---
+type: command
+domain: linux
+status: imported
+---
+
+# APT Package Management
 
 Package management in debian based distros of linux
  
-### Commands
+## Commands
 
-```
+```text
 apt update: check upgradable software versions  
 apt upgrade: upgrade softwares and dependencies  
 -y: skip prompt  
