@@ -6,12 +6,12 @@ status: imported
 
 # AI Agents
 
-System that can
+An AI agent is a system that can:
 
 1. Observe an environment (network, computer, database, web app...)
 2. Interpret the observation in relation to the goal
 3. Choose an action
-4. Perform that action through allowed tool
+4. Perform that action through an allowed tool
 5. Inspect the result
 6. Continue until it reaches a stopping condition
  ![[Attachments/Automation/AI Agents/Exported image 20260724101809-0.png|Goal and instructions V Environment Observe Decide...]]
@@ -24,43 +24,43 @@ Part of the world the agent observes and affects
  
 ### Goal
 
-### Says what successful behavior looks like. A useful goal is specific
+Describes what successful behavior looks like. A useful goal is specific and has a clear completion condition.
  
 ### Observation
 
-### Information made available to the agent.
+Information made available to the agent.
 
 - Alert, user request, command output, sensor reading, database result...
 - Not automatically trustworthy, may be incomplete, stale, malformed, malicious
  
 ### Decision Policy
 
-Determines the next action from current goal and observaiton.
+Determines the next action from the current goal and observations.
 
-- LLM Agent: plays part of this role, guided by instructions and tool definitions
-- how many tools, steps, which arguments are valid, when approval is required
+- In an LLM-based agent, the model performs part of this role under instructions and tool definitions.
+- The surrounding controller can limit tools and steps, validate arguments, and require approval.
  
 ### Actions and Tools
 
-An action is something the agent ask surrounding software to do, a tool is controlled interface that performs it
+An action is something the agent asks surrounding software to do; a tool is a controlled interface that performs it.
 
-- Query databse, retrieve document, inspect router, capture packets, send message...
+- Query a database, retrieve a document, inspect a router, capture packets, or send a message
  
 ### State and Memory
 
 State is information retained as the task progresses
 
-- Original alert, tool already called, tool results, a retry count...
-- State preserved for later tasks, not all agents need long-term memory
+- Original alert, tools already called, tool results, and a retry count
+- State may be preserved for later tasks, but not all agents need long-term memory.
  
 ### Feedback and Stopping Conditions
 
-Feedback is result of an action, lets system adjust the next decision  
+Feedback is the result of an action and lets the system adjust its next decision.
 Stopping conditions
 
 - Report created, goal satisfied, maximum step count reached, time limit expires...
  
-## Main Component
+## Main Components
 
 ![[Attachments/Automation/AI Agents/Exported image 20260724101812-1.png|Trigger V Controller Model proposes a tool call or...]]
 
@@ -68,17 +68,17 @@ Stopping conditions
 
 The event that starts the agent
 
-- User request, alarm, schedule, webhook, file change,...
+- User request, alarm, schedule, webhook, or file change
  
 ### Controller or Orchestrator
 
 Ordinary software that owns the loop / Agent's operational backbone
 
-- Sends context to the model, validates response, invoke tools, records state, handles failuers, decides when process is over
+- Sends context to the model, validates responses, invokes tools, records state, handles failures, and decides when the process is over
  
 ### Model
 
-The model interprets languages/evidence and proposes the next useful response.
+The model interprets natural language and evidence and proposes the next useful response or action.
 
 - Different models vary in reasoning quality, speed, cost, context capacity, tool-use ability, and hardware requirements
  
@@ -86,13 +86,13 @@ The model interprets languages/evidence and proposes the next useful response.
 
 Instructions define role, goal, boundaries, output format and expected behavior
 
-- System prompts, policy prompt, agent prompt
+- System prompts, policy prompts, and task-specific prompts
  
 ### Tool Registry
 
 Lists the actions the model may request
 
-- Each tool should have clear name, purpose, input schema, output shape, and permission level
+- Each tool should have a clear name, purpose, input schema, output shape, and permission level.
  
 ### Context Builder
 
@@ -102,19 +102,19 @@ Selects the information the model receives: instructions, current task, observat
 
 Tracks current run
 
-- In-memory object, JSON file, databse row, durable event log
+- In-memory object, JSON file, database row, or durable event log
  
 ### Guardrails and Policy Checks
 
-Enforcable rules outside the model
+Enforceable rules outside the model
 
-- Restrict tool access, arguments, resource usage..
+- Restrict tool access, arguments, and resource usage
  
 ### Observability
 
-Logs, traces, metrics and saved inputs/outputs make agent understandble and testable
+Logs, traces, metrics, and appropriately protected inputs and outputs make an agent more understandable and testable.
 
-- Failures become guesswork without
+- Without adequate telemetry, diagnosing failures becomes guesswork.
  
 ## Autonomy
 
@@ -123,10 +123,11 @@ Agent does not need unlimited freedom
 |   |   |
 |---|---|
 |Fixed Automation|Every step is programmed|
-|Model assisted workflow|The model interprets or summarizes inside fixed steps|
+|Model-assisted workflow|The model interprets or summarizes inside fixed steps|
 |Tool-Selecting agent|The model chooses among approved tools|
 |Planning agent|The model creates and adjusts a multi-step plan|
 |High-autonomy agent|The model can pursue broad goals and perform impactful actions|
  
-More autonomy is not automatically better. It increases the number of possible behaviors, which makes testing, security, cost control, and failure recovery harder.  
-Best desgin: Lowest autonomy level that accomplishes the task
+More autonomy is not automatically better. It increases the number of possible behaviors, which makes testing, security, cost control, and failure recovery harder.
+
+Prefer the lowest autonomy level that reliably accomplishes the task.

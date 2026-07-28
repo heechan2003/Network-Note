@@ -10,28 +10,28 @@ aliases:
 
 ## Working State
 
-Information neede during one run
+Information needed during one run.
 
 - Current objective, completed tool calls, collected evidence, remaining step budget, current workflow state
  
 ## Memory
 
-Introduce stale information, privacy risks, accidental cross-task contamination
+Long-term memory can introduce stale information, privacy risks, and accidental cross-task contamination.
 
-- Optional for agents, short lived event driven agent may work best with fresh state for every alert
+- Memory is optional. A short-lived, event-driven agent may work best with fresh state for every alert.
  
 ### Conversation history
 
-Earlier messages helping with continuity, blindly supporting these memories can introduce irrelevant context
+Earlier messages can help continuity, but blindly including them can introduce irrelevant or conflicting context.
  
 ### Episodic Memory
 
-Records of earlier tasks, incidents. A prior investigation and outcomes
+Records of earlier tasks or incidents, such as a prior investigation and its outcome.
  
 ### Semantic Memory
 
-Stored facts, knowldge often retrieved by menaing. Asset inventory, network policy
+Stored facts or knowledge, often retrieved by semantic similarity, such as an asset inventory or network policy.
  
 ### Procedural Knowledge
 
-Instructions describing how a task should be performed. These often belong in code, policies, prompts, or version controlled playbooks rather than free-form memory
+Instructions describing how a task should be performed. These often belong in code, policies, prompts, or version-controlled playbooks rather than free-form memory.

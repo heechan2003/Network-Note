@@ -12,22 +12,22 @@ aliases:
  
 ### Good Tool
 
-- Narrow: Performs one understandble operation
-- Well described: The model know when it is appropriate
+- Narrow: Performs one understandable operation
+- Well-described: The model knows when it is appropriate
 - Structured: Inputs and outputs follow defined schemas
 - Validated: Illegal arguments are rejected by code
-- Least-privilged: It has only the access it needs
+- Least-privileged: It has only the access it needs
 - Observable: Calls and results are recorded
-- Bounded: time, output size, resources have lmits
+- Bounded: Time, output size, and resource use have limits
  
 ### Actions
 
 **Read-Only Tools:** Inspect state  
-**Reversible Write tools:** Make changes that can be undone  
-**Irreversible High impact tools:** May delete, isolat, publish, purchase, or disrupt
+**Reversible write tools:** Make changes that can be undone
+**Irreversible or high-impact tools:** May delete, isolate, publish, purchase, or disrupt
  
 ### Idempotency
 
-Idempotent action can besafely repeated without creating additional effect
+An idempotent action can be repeated without changing the result beyond the effect of the first successful application.
 
-- Reading a status is idempotent, sending email/deleting is not
+- Reading status or setting a resource to a specified desired state can be idempotent. Sending another email or incrementing a counter is not.

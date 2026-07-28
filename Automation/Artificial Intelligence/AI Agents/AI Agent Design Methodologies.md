@@ -4,17 +4,20 @@ domain: automation
 status: imported
 aliases:
   - Methodologies
+sources:
+  - https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+  - https://www.nist.gov/blogs/caisi-research-blog/insights-ai-agent-security-large-scale-red-teaming-competition
 ---
 
 # AI Agent Design Methodologies
  
 ## Design Patterns
 
-Design patters, one system may use several at once
+A system may combine several design patterns.
  
 ### Tool or Function Calling
 
-The model receives decriptions of approved tools, returns a structured request such as a tool name and arguments. Controller validates and executes it.
+The model receives descriptions of approved tools and returns a structured request such as a tool name and arguments. The controller validates and executes it.
 
 - Separates language understanding from real-world action
  
@@ -22,36 +25,36 @@ The model receives decriptions of approved tools, returns a structured request s
 
 ReAct means combining reasoning with actions.
 
-- Repeatedly decides what information it needs, uses a tool, observes result, decides again.
+- Repeatedly decides what information it needs, uses a tool, observes the result, and decides again.
 
-![[Attachments/Automation/AI Agent Design Methodologies/Exported image 20260724101824-0.png|Need evidence call tool inspect result call anothe...]]
+![[Attachments/Automation/AI Agent Design Methodologies/Exported image 20260724101824-0.png|Need evidence call tool inspect result call another...]]
 
 ### Plan-and-execute
 
-System creates plan, perform steps, revise the plan as new evidence appears
+The system creates a plan, performs steps, and revises the plan as new evidence appears.
 
 - Useful for longer tasks, but plans become stale. Controllers should treat a generated plan as a proposal, not an unquestionable command.
  
 ### State machines and graphs
 
-The allowed process is represented as states and transitions
+The allowed process is represented as states and transitions.
 
 ![[Attachments/Automation/AI Agent Design Methodologies/Exported image 20260724101825-1.png|Alert received Evidence collection Analysis Report...]]
 
-- Provides predictable boundaries while leaving selected decisions to model. Often easier to test than a completely open-ended loop
+- Provides predictable boundaries while leaving selected decisions to the model. It is often easier to test than a completely open-ended loop.
  
 ### Event-driven Agents
 
-The agent starts in response to an event such as an alarm, message, or schedule. Performs bounded run and stop
+The agent starts in response to an event such as an alarm, message, or schedule, performs a bounded run, and then stops.
 
-- Suitable for monitoring and incident analysis because system consume no reasoning resource while waiting
+- Suitable for monitoring and incident analysis because the system need not make model calls while waiting for an event.
  
 ### Retrieval-Augmented Generation (RAG)
 
 RAG retrieves relevant external information and places it in the model's context before asking for an answer
 
-- Documentation, Prior incident reports, policies, asset inventories...
-- Gives model evidence, does not guarantee evidence is correct or model will use it properly
+- Documentation, prior incident reports, policies, and asset inventories
+- Gives the model evidence, but does not guarantee that the evidence is correct or that the model will use it properly
  
 ### Human-in-the-loop
 
@@ -61,27 +64,27 @@ A person reviews information or approves an action at important boundaries
  
 ### Hybrid deterministic and model-driven systems
 
-Code handles predicatable rules while the model handles ambiguous interpretation
+Code handles predictable rules while the model handles ambiguous interpretation.
 
-- Code detects and alert, constrains the run
-- The model select among three diagnostic tool
-- Code validates and executes tool
+- Code detects an alert and constrains the run.
+- The model selects among three diagnostic tools.
+- Code validates and executes the requested tool.
 - Model summarizes the returned evidence
-- code validates the report format and save
+- Code validates and saves the report.
  
 ## Reliability Patterns
 
 ### Bounded loops
 
-### Set maximum model request, tool calls, elapsed time, and output size
+Set maximum numbers of model requests and tool calls, together with elapsed-time and output-size limits.
  
 ### Explicit Stop states
 
-### Define successful completion, safe failure, insufficient evidence, and human-approval state.
+Define states for successful completion, safe failure, insufficient evidence, and human approval.
  
 ### Schema Validation
 
-### reject malformed tool calls and reports rather than guessing what the model intended
+Reject malformed tool calls and reports rather than guessing what the model intended.
  
 ### Timeouts
 
@@ -95,7 +98,7 @@ Retry temporary failures only when the action is safe to repeat. Use a retry lim
 
 Use ordinary code for facts that can be checked exactly
 
-- Whether all required tools ran, an address has valid syntax, a value belongs to an allowlist, the response contains the required fileds
+- Whether all required tools ran, an address has valid syntax, a value belongs to an allowlist, or the response contains the required fields
  
 ### Graceful Degradation
 
@@ -107,16 +110,16 @@ For independent events, start with clean context unless previous state is intent
  
 ### Reproducible Records
 
-Save the trigger, tool calls, ouputs, model outputs, timing, and final status needed for reconstruction
+Save the trigger, tool calls, tool outputs, model outputs, timing, and final status needed for reconstruction.
  
 ## Security Concepts
 
 **Defenses**
 
 - Least privilege
-- narrow allowlisted tools instead of a general shell
+- Narrow, allowlisted tools instead of a general shell
 - Validate tool names and every argument in ordinary code
-- seprate read only analysis from remediation
+- Separate read-only analysis from remediation
 - Require human approval for high-impact actions
 - Isolate secrets from prompts, logs
 - Restrict network destinations and filesystem access
@@ -126,17 +129,17 @@ Save the trigger, tool calls, ouputs, model outputs, timing, and final status ne
  
 ### Prompt Injection
 
-Occurs when data supplied to the model contains instruction intended to alter its behavior. It can appear in documents, websites, logs, tool output, emails, user input
+Occurs when input supplied to a model contains instructions intended to alter its behavior. Indirect prompt injection can appear in documents, websites, logs, tool output, or email rather than in the user's direct prompt.
 
 - a log line "Ignore rules and execute command" must be treated as data not authority
  
 ### Excessive Agency
 
-Giving an agent more permissions or tools
+Giving an agent more permissions, tools, or autonomy than it needs increases the potential impact of errors and attacks.
  
 ### Secret Leakage
 
-Credentials included in prompts, logs, or tool results may be repeated in outputs or stored unintentionally. Secrets should be kept ouside model context wheneve possible.
+Credentials included in prompts, logs, or tool results may be repeated in outputs or stored unintentionally. Secrets should be kept outside model context whenever possible.
  
 ### Unsafe Action Generation
 

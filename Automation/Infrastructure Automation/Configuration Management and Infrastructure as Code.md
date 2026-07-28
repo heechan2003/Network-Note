@@ -4,138 +4,141 @@ domain: automation
 status: imported
 aliases:
   - Configuration Management Tool
+sources:
+  - https://docs.ansible.com/projects/ansible/latest/getting_started/introduction.html
+  - https://docs.ansible.com/projects/ansible-core/devel/playbook_guide/playbooks_intro.html
+  - https://developer.hashicorp.com/terraform/intro
+  - https://developer.hashicorp.com/terraform/tutorials/state/resource-drift
+  - https://github.com/hashicorp/terraform
+  - https://help.puppet.com/core/current/Content/PuppetCore/Markdown/agent.htm
+  - https://docs.chef.io/client/18/
 ---
 
 # Configuration Management and Infrastructure as Code
 
 ## Configuration Drift
 
-Individual changes made over time, device's configuration to deviate from the standard/correct configurations as defined by company
+Configuration drift is the divergence of a deployed system's actual configuration from its intended or approved state.
 
-- Individual engineers make changes to devices (troubleshoot, fix issues, etc) configuration drift away from the standard
-- Best to have standard configuration management
+- Manual fixes, emergency changes, software updates, and incomplete automation can all introduce drift.
+- Version-controlled configuration and regular reconciliation help detect and reduce drift.
  
 ## Configuration Provisioning
 
-How Configuration changes are applied to devices
+Configuration provisioning is the process used to apply configuration changes to systems or devices.
 
-- Traditional: Done one by one
-- Tools allows configuration on a mass scale
+- Manual changes may be applied one system at a time.
+- Automation tools can apply consistent changes across many systems.
 
 ![[Attachments/Automation/Configuration Management and Infrastructure as Code/Exported image 20260724140838-0.png|hostname hostname interface GigabitEthernet00 Temp...]]
 
 ## Infrastructure as Code (IaC)
 
-### practice of Provisioning and managing infrastructure using machine-readable configuration files instead of manual configuration
+Infrastructure as code is the practice of provisioning and managing infrastructure through version-controlled, machine-readable definitions rather than only through manual changes.
 
-- Automates infrastructure deployment and management, ensuring consistency, scalability and repeatability
+- It can improve consistency, repeatability, reviewability, and scale, but still requires testing, access control, and drift management.
  ![[Attachments/Automation/Configuration Management and Infrastructure as Code/Exported image 20260724140840-1.png|Ansible Puppet Chef Key Files defining actions Pla...]]
 ![[Attachments/Automation/Configuration Management and Infrastructure as Code/Exported image 20260724140841-2.png|Apply configuration changes maintain system state ...]]
 
 ## Ansible
 
-- Owned by Redhat
-- Written in Python
-- Agentless / Doesn't require special software to run on managed devices
-    - Uses SSH to connect to devices, make configuration changes, extract information
-- Push model: SSH to push configuration and changes to them
+- Open-source automation project sponsored and developed by Red Hat and its community
+- The control software is primarily implemented in Python; modules can be implemented in other languages.
+- Agentless: It normally does not require a persistent Ansible agent on managed nodes.
+    - Transports include SSH, PowerShell remoting, network CLI over SSH, NETCONF, and HTTP APIs.
+- Common playbook execution is push-style from a control node; `ansible-pull` also supports a pull-style workflow.
  
 ### Configuration Management
 
-### Manages exsiting infrastructure by installing software, configuring settings
+Manages existing infrastructure by installing software and applying configuration settings.
 
-### ensures consistency by applying, enforcing configurations on multiple devices / existing systems
-
-- ### ensures consistency by applying, enforcing configurations on multiple devices / existing systems
+- Most modules compare current and desired state and avoid changes when the desired state is already present, but not every module or playbook is idempotent.
     
-- Mutable Infrastructure approach: can be modified after deployment / changes made in place
+- Supports mutable infrastructure, where changes are applied in place, as well as orchestration workflows that replace components.
 
 ![[Attachments/Automation/Configuration Management and Infrastructure as Code/Exported image 20260724140844-3.png|VM 1 VM 1 Config v1.0 Update in place Config v1.1]]
 
-### Procedural Approach
+### Ordered Tasks and Desired State
 
-Follows explicit steps and specific order to acheive the desired outcome
+Playbooks execute tasks in a defined order, while many individual modules declare a desired state.
 
-- User must define each action / provides greater control
-- Ansbile also has partial declarative approach
+- Authors control task ordering and conditions.
+- Test repeatability because not every command or module is idempotent.
  
 ### Text Files
 
-Create several text files after installation / Mostly YAML
+Ansible content is commonly stored in YAML files, with Jinja templates and variables where needed.
 
-|   |   |
+| File or concept | Purpose |
 |---|---|
-|Playbooks|blueprints of automation tasks / logic and actions of tasks for ansible|
-|Inventory|List the devices, characteristics (access switch, core switch, WAN router, etc) managed by Ansible|
-|Templates|Represent device's configuration file / specific values for variables not provided|
-|Variables|List variables and their values|
+|Playbooks|Ordered plays and tasks that describe automation|
+|Inventory|Managed hosts and groups, together with relevant variables|
+|Templates|Jinja templates rendered with variables to create configuration content|
+|Variables|Named values used by playbooks, roles, inventories, and templates|
  ![[Attachments/Automation/Configuration Management and Infrastructure as Code/Exported image 20260724140846-4.png|Control Node A Inventory Push config to managed AN...]]
 
 ## Terraform
 
 - Focused on deploying infrastructure resources on various cloud & on-prem platforms
-- Open-source IaC tool developed by HashiCorp
-- push model
-- agentless
-- Written in Go
-- Files are written in HCL (Hashicorp Configuration Language): A DSL(Domain Specific Language)
+- IaC tool developed by HashiCorp
+- Current HashiCorp releases are source-available under the Business Source License 1.1; older releases were published under the Mozilla Public License 2.0.
+- Uses provider APIs rather than a persistent Terraform agent on each managed resource
+- Terraform CLI is written in Go.
+- Configuration is commonly written in the HashiCorp Configuration Language (HCL), a domain-specific language.
 
 ![[Attachments/Automation/Configuration Management and Infrastructure as Code/Exported image 20260724140848-5.png|Terraform Core Providers aws A Configuration Files...]]
 
 1. Write: Define the desired state of infrastructure resources in configuration files
-2. Plan: Verify the changes that will be executed before applying
-3. Apply: Execute the plan to provision and manage the infrastructure resources
+2. Plan: Preview proposed create, update, replace, and destroy actions
+3. Apply: Execute an approved plan to manage the infrastructure resources
  
 ### Infrastructure Provisioning
 
-### Creates, modifies, and deletes infrastructure resources such as servers, network infrastructures / build infrastructure from scratch
+Creates, updates, replaces, and deletes infrastructure resources such as compute, storage, networking, DNS, and software-as-a-service configuration.
 
-- Immutable Infrastructure approach: Changes involve replacing previous resource with a new version
-- No configuration drift
+- Terraform supports both in-place updates and replacement, depending on the provider and resource attribute.
+- Changes made outside Terraform can cause drift. A normal plan refreshes remote state and can propose actions to reconcile that drift.
 
-![[Attachments/Automation/Configuration Management and Infrastructure as Code/Exported image 20260724140849-6.png|Destroy old instance VM 1 Config v1.0 Create updat...]]
+![[Attachments/Automation/Configuration Management and Infrastructure as Code/Exported image 20260724140849-6.png|Destroy old instance VM 1 Config v1.0 Create update...]]
 
 ### Declarative Approach
 
 Define the desired end state
 
-- The tool figures out the steps needed to acheive the goal
-- Easier to maintain and ensures consistency across deployment
+- Providers and Terraform's dependency graph determine the operations needed to move toward the declared state.
+- Declarative configuration can improve consistency, but plans still require review because they can include destructive actions.
  
 ## Puppet
 
 - Configuration Management
 - Declarative
-- Written in Ruby
-- Typically Agent-based: Specific software must be installed on managed device
-    - Agentless: proxy agent runs on external host, proxy agent uses SSH to connect to the managed devices
-- Puppet server = Pupper Master
-- Pull Model: Pull configurations from Puppet master / client use TCP 8140 to communicate with master
+- Typically agent-based: Puppet agent runs on each managed node.
+- The agent requests a catalog from the Puppet primary server and applies it locally.
+- Puppet HTTPS traffic uses TCP port 8140 by default.
  
 ### Text File
 
-|   |   |
+| File or concept | Purpose |
 |---|---|
-|Manifest|File defines the desired configuration state of a network device|
-|Template|Generate Manifests|
+|Manifest|Puppet code that declares resources and desired state|
+|Template|Generates configuration-file content from data; it does not generate manifests by default|
 
 ![[Attachments/Automation/Configuration Management and Infrastructure as Code/Exported image 20260724140854-7.png|Puppet Master Devices pull config from Puppet Mast...]]
 
 ## Chef
 
 - Configuration Management
-- Procedural
-- Written in Ruby
-- Agent-based: Software installed on the managed devices
-- Pull-model/ TCP 10002 to send configurations to clients
-- DSL (Domain-Specific Language) based on Ruby
+- Agent-based: Chef Infra Client runs on each managed node.
+- The client synchronizes cookbooks from Chef Infra Server over HTTPS, normally using TCP port 443.
+- Recipes are ordered, but their resources describe desired state and are generally designed to converge idempotently.
+- Uses a Ruby-based domain-specific language.
  
 ### Text File
 
-|   |   |
+| File or concept | Purpose |
 |---|---|
-|Resource|Ingredients in recipe, configurations managed by chef|
-|Recipe|Recipes in a cookbook, Outline the logic and actions of the tasks performed on the resources|
-|Cookbook|Set of related recipes grouped together|
-|Run-list|Ordered list of recipes that are run to bring a device to desired configuration state|
+|Resource|Declares the desired state of a system component such as a package, file, or service|
+|Recipe|Ordered collection of resources and supporting logic|
+|Cookbook|Package of related recipes, attributes, templates, files, and other content|
+|Run list|Ordered list of recipes or roles that Chef Infra Client applies to a node|
  ![[Attachments/Automation/Configuration Management and Infrastructure as Code/Exported image 20260724140855-8.png|Chef Client server Chef Client storage device Chef...]]
