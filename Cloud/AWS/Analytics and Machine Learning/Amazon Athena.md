@@ -4,21 +4,32 @@ domain: cloud
 status: imported
 aliases:
   - Athena
+sources:
+  - https://docs.aws.amazon.com/athena/latest/ug/what-is.html
+  - https://docs.aws.amazon.com/athena/latest/ug/federated-queries.html
 ---
 
 # Amazon Athena
 
-Serverless, Interactive query Service that allows data analysis directly in Amazon S3 using standard SQL
+Amazon Athena is a serverless interactive analytics service. Athena SQL queries
+data in S3 using Trino-compatible SQL, and federated connectors can query
+supported external sources. Athena also supports serverless Apache Spark.
 
-- Point Athena at an S3 bucket containing raw files, Write standard query and Athena scans files on the fly, returns answer
-- Pay per Terabyte of data scanned
+- Define or discover table metadata, commonly in the AWS Glue Data Catalog, and
+  query the underlying data without loading it into an Athena database.
+- SQL can be billed by data scanned or through provisioned-capacity options.
+  Spark has its own capacity-based pricing.
 
-![[Attachments/Cloud/Amazon Athena/Exported image 20260724101837-0.png|load data S3 Bucket Query Analyze Amazon Athena Re...]]  
+![[Attachments/Cloud/Amazon Athena/Exported image 20260724101837-0.png|load data S3 Bucket Query Analyze Amazon Athena Re...]]
 
 ## Columnar Format (Parquet / ORC)
 
-Use Columnar data for cost-savings (less scan)
- 
+Columnar formats such as Parquet and ORC reduce scanned data and often improve
+performance when queries select only needed columns.
+
 ## Partition Datasets
 
-Organize S3 files into a date-based folder structure
+Partition data using meaningful keys such as date or Region so queries can
+prune irrelevant locations. Excessive or poorly maintained partitions can
+increase planning overhead; partition projection can avoid cataloging every
+partition for suitable layouts.

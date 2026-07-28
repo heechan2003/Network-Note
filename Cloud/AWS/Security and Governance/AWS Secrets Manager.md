@@ -4,28 +4,43 @@ domain: cloud
 status: imported
 aliases:
   - Secrets Manager
+sources:
+  - https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+  - https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html
+  - https://docs.aws.amazon.com/secretsmanager/latest/userguide/replicate-secrets.html
 ---
 
 # AWS Secrets Manager
 
-Securely store and manage secrets needed by apps
+AWS Secrets Manager stores, retrieves, versions, encrypts, and optionally
+rotates application secrets.
 
-- Database passwords, API keys, OAuth tokens...
-- Force rotation of secrets every X days
-- Automate generation of secrets on rotation
- 
+- Examples include database credentials, API keys, and OAuth tokens.
+- Secrets are encrypted with KMS. IAM and resource policies control access.
+- Rotation is optional and must update both the secret and the target system.
+
 ## Automatic Rotation
 
-Automatically roates secrets on schedule without disrupting application
+Rotation can run on a schedule as often as every four hours. Whether rotation
+is disruption-free depends on the target, rotation strategy, connection
+handling, and application behavior.
 
-- Built-in rotation: Natively supports rotation on databases (RDS, DocumentDB, Redshift
+- Some service-managed secrets support managed rotation.
+- Secrets Manager provides Lambda rotation templates for supported RDS and
+  Aurora engines, DocumentDB, Redshift, and other services.
 
-Custom Rotation: For other services use Lambda to define custom rotation logic
- 
+For other targets, implement and secure a custom Lambda rotation function.
+Monitor rotation failures and never log secret values.
+
 ## Cross Region Replication
 
-Set up multi-region applications or disaster recovery (DR) strategies by automatically replicating secrets across multiple AWS regions
+Replicate a primary secret to selected Regions for multi-Region applications or
+disaster recovery.
 
-- Specify target regions
+- Rotation occurs on the primary and new values propagate to replicas.
+- Replicas contain the same secret value; they do not automatically rewrite
+  endpoints for Regional databases or services.
+- A replica can be promoted to a standalone secret, after which it no longer
+  receives updates from the former primary.
 
 ![[Attachments/Cloud/AWS Secrets Manager/Exported image 20260724102620-0.png|M M useast1 Primary uswest2 Secondary Secrets repl...]]

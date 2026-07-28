@@ -5,39 +5,53 @@ status: imported
 aliases:
   - RDS
   - Relational Database Services
+sources:
+  - https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.DBInstance.html
+  - https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html
+  - https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html
+  - https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html
+  - https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Monitoring.OS.html
+  - https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.Migrating.html
 ---
 
 # Amazon Relational Database Service (RDS)
 
-Managed DB service for DB that uses SQL
+Managed relational database service.
 
-- Relational Database Has rigid schema
-- Create databases in cloud managed by AWS
-- Managed service, can't SSH into RDS
-- Support MySQL, PostgreSQL, MariaDB, Oracle, MS SQL Server, and Amazon Aurora
-- RDS Custom: Manage Orcale and Microsoft SQL Server Database with OS and database customization / Access to underlying databse and OS to configure settings, install patches...
- 
+- Relational databases use defined schemas and constraints, although their
+  flexibility depends on the engine and data types
+- AWS manages common infrastructure, provisioning, backup, and maintenance
+  tasks
+- Standard RDS DB instances do not provide shell or SSH access
+- Supported engines are Db2, MySQL, PostgreSQL, MariaDB, Oracle, Microsoft SQL
+  Server, and Amazon Aurora
+- RDS Custom provides OS and database customization for supported Oracle and
+  SQL Server configurations; the customer assumes additional management
+  responsibilities
+
 ## RDS Database Ports
 
-PostgreSQL: 5432  
-MySQL: 3306  
-Oracle RDS: 1521  
-MSSQL Server: 1433  
-MariaDB: 3306 (same as MySQL)  
-Aurora: 5432 (if PostgreSQL compatible) or 3306 (if MySQL compatible)
- 
+These are common defaults and can be configured where the engine permits:
+
+- Db2: `50000`
+- PostgreSQL and Aurora PostgreSQL: `5432`
+- MySQL, MariaDB, and Aurora MySQL: `3306`
+- Oracle: `1521`
+- Microsoft SQL Server: `1433`
+
 ## Capabilities
 
 - Automated provisioning, OS patching
 - Continuous backups and restore to specific timestamp
 - Monitoring dashboards
 - Read replicas for improved read performance
-- Multi AZ setup for Disaster recovery
+- Multi-AZ deployments for high availability and failover
 - Maintenance windows for upgrades
 - Scaling
-- Storage backup by EBS
+- Managed storage and backups; implementation and supported storage types vary
+  by engine and deployment
 - RDS Event subscription: Infrastructure events ONLY
- 
+
 ## Storage Auto Scaling
 
 Increase storage on RDS DB instance dynamically
@@ -45,52 +59,66 @@ Increase storage on RDS DB instance dynamically
 - RDS detects free database storage is running out
 - Set Maximum storage threshold
 
-![[Attachments/Cloud/Amazon Relational Database Service (RDS)/Exported image 20260724102155-0.png|Application ReadWrite Amazon RDS Storage]]  
+![[Attachments/Cloud/Amazon Relational Database Service (RDS)/Exported image 20260724102155-0.png|Application ReadWrite Amazon RDS Storage]]
 
 ## Enhanced Monitoring
 
-Operating System metrics for CloudWatch  
-Gives insider server view inlcuding
+Enhanced Monitoring collects operating-system metrics through an agent and
+delivers its JSON output to CloudWatch Logs. It includes:
 
 - CPU by process
 - Memory usage
 - Disk usage
 - Threads
 - OS-level statistics
- 
+
 ## RDS Read Replica
 
-Read-only copy of primary database used for scalibility
+Asynchronously replicated copy of a source DB instance, generally used for read
+scaling or disaster-recovery workflows.
 
-- Up to 15 read replicas
-- Replication is async / eventually consistent
-- Can be promoted to their own DB
-- Only used for SELECT (=read) only kind of statements
+- Replica count, topology, and feature support vary by database engine
+- Replication is asynchronous, so a replica can lag the source
+- A replica can be promoted to an independent, writable DB instance
+- Applications direct eligible read-only workloads to replicas
 
-![[Attachments/Cloud/Amazon Relational Database Service (RDS)/Exported image 20260724102156-1.png|Application reads writes reads reads R M R ASYNC A...]] ![[Attachments/Cloud/Amazon Relational Database Service (RDS)/Exported image 20260724102158-2.png|Production Reporting Application Application reads...]]  
+![[Attachments/Cloud/Amazon Relational Database Service (RDS)/Exported image 20260724102156-1.png|Application reads writes reads reads R M R ASYNC A...]] ![[Attachments/Cloud/Amazon Relational Database Service (RDS)/Exported image 20260724102158-2.png|Production Reporting Application Application reads...]]
 
 ### Cost
 
-No cost Read Replicas within same region
+Same-Region source-to-replica replication does not incur RDS data-transfer
+charges, but the replica is still billed for its DB instance, storage, I/O,
+backup, and other applicable resources.
 
-![[Attachments/Cloud/Amazon Relational Database Service (RDS)/Exported image 20260724102159-3.png|Same Region Different AZ RegionAZ RegionAZ useast1...]]  
+![[Attachments/Cloud/Amazon Relational Database Service (RDS)/Exported image 20260724102159-3.png|Same Region Different AZ RegionAZ RegionAZ useast1...]]
 
-## Multi AZ (Disaster Recovery)
+## Multi-AZ
 
-SYNC replication
+### Multi-AZ DB Instance Deployment
 
-- One DNS name: automatic app failover to standby increasing avilability / CNAME change
-- No manual intervention in apps
-- Not used for scaling
+- Uses synchronous replication to one standby in another Availability Zone
+- RDS retains one endpoint and changes its underlying network mapping during
+  automatic failover; applications still need sensible DNS caching, connection
+  timeouts, and retry behavior
+- The standby cannot serve read traffic, so this deployment is for high
+  availability rather than read scaling
 
-![[Attachments/Cloud/Amazon Relational Database Service (RDS)/Exported image 20260724102203-4.png|Application writes reads One DNS name automatic fa...]]  
+![[Attachments/Cloud/Amazon Relational Database Service (RDS)/Exported image 20260724102203-4.png|Application writes reads One DNS name automatic fa...]]
 
-### Single AZ to Multi AZ
+### Multi-AZ DB Cluster Deployment
 
-Zero down time
+- For supported MySQL and PostgreSQL versions, a Multi-AZ DB cluster has one
+  writer and two readable instances in three Availability Zones
+- It uses semisynchronous engine-native replication and provides both failover
+  targets and additional read capacity
+- It is a distinct deployment type from an Aurora cluster
 
-- Snapshot taken
-- New DB restored from snapshot in new AZ
-- synchronization established between two databases
+### Single-AZ to Multi-AZ DB Instance Conversion
+
+- RDS takes a snapshot of the primary volumes
+- It creates standby volumes from the snapshot
+- It then establishes synchronous replication
+- The conversion is designed to avoid downtime, but can affect I/O latency and
+  workload performance, especially while storage initializes
 
 ![[Attachments/Cloud/Amazon Relational Database Service (RDS)/Exported image 20260724102205-5.png|RDS DB Standby DB instance M S SYNC Replication sn...]]

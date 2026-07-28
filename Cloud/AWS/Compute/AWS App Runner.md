@@ -8,12 +8,15 @@ aliases:
 
 # AWS App Runner
 
-A fully managed service for running web applications and APIs
- 
-GitHub Repo  
-or  
-Container Image  
-↓  
-App Runner  
-↓  
+A managed service that builds and deploys HTTP web applications and APIs from a
+supported source repository or container image and manages service scaling,
+load balancing, and TLS endpoints. It is not a general-purpose container
+orchestrator.
+
+Supported source repository
+or
+Amazon ECR image
+↓
+App Runner
+↓
 Running Website/API

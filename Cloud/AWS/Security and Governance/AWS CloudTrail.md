@@ -4,38 +4,54 @@ domain: cloud
 status: imported
 aliases:
   - CloudTrail
+sources:
+  - https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html
+  - https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-management-events-with-cloudtrail.html
+  - https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html
+  - https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html
 ---
 
 # AWS CloudTrail
 
-Provides governance, compliance and audit for AWS Account
+AWS CloudTrail records supported account and resource activity as events for
+auditing, governance, operations, and security investigations.
 
-- Logs Actions
-- CloudTrail is enabled by default
-- Intercepts and logs all API calls under the hood
+- CloudTrail event history is available by default and contains the previous 90
+  days of management events in each Region.
+- Event coverage depends on the AWS service, event type, and logging
+  configuration; CloudTrail does not promise to record every internal action or
+  every API call.
+- Create a trail for ongoing delivery to S3 and optional CloudWatch Logs.
 
-![[Attachments/Cloud/AWS CloudTrail/Exported image 20260724102514-0.png|User DeleteTable API Call Log API call event alert...]]  
+![[Attachments/Cloud/AWS CloudTrail/Exported image 20260724102514-0.png|User DeleteTable API Call Log API call event alert...]]
 
 ## Events
 
-Events stored for 90 days in CloudTrail, To keep beyond the period log them to S3 and use Athena
- 
+Event history retains management events for 90 days. Use a trail for longer
+retention in S3. CloudTrail Lake is closed to new customers as of May 31, 2026;
+existing customers can continue using it, while AWS directs new similar
+analytics designs toward CloudWatch.
+
 ### Management Events
 
-Operations performed on actual infrastructure resources
+Control-plane operations that configure or manage AWS resources.
 
-- Logged by deafult
-- e.g creating IAM user, configuring EC2 instance...
- 
+- Included in event history by default.
+- Examples include creating an IAM user or changing an EC2 security group.
+
 ### Data Events
 
-Resource operations performed within or on top of the resource itself
+High-volume resource-level operations.
 
 - Disabled by default
-- e.g. Downloading a file into S3 bucket, or AWS Lambda executing its internal code payload
- 
+- Examples include S3 object operations and Lambda `Invoke` calls.
+- Configure selectors on a trail to capture the required resources while
+  controlling volume and cost.
+
 ### Insights Events
 
-Detect unusual activity in account
+CloudTrail Insights identifies unusual rates of supported write-management API
+calls or API error responses relative to a baseline.
 
-- e.g. inaccurate provisioning, server limit, bursts of IAM actions
+- Insights must be enabled on a trail or eligible event data store and incurs
+  charges. A finding is an anomaly indicator, not proof of compromise.

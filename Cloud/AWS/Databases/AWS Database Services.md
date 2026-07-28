@@ -4,104 +4,123 @@ domain: cloud
 status: imported
 aliases:
   - Shared AWS Database Features
+sources:
+  - https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ManagingAutomatedBackups.html
+  - https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_StopInstance.html
+  - https://docs.aws.amazon.com/opensearch-service/latest/developerguide/sql-support.html
+  - https://docs.aws.amazon.com/timestream/latest/developerguide/AmazonTimestreamForLiveAnalytics-availability-change.html
+  - https://docs.aws.amazon.com/qldb/latest/developerguide/getting-started-step-7.html
 ---
 
 # AWS Database Services
 
-## Backup
+## RDS Backup
 
-Automated Backup: Daily full backup of the database
+RDS automated backups combine a daily storage snapshot with transaction logs
+uploaded throughout the day.
 
-- Transaction logs are backed-up by RDS every 5 minutes
-- Restore to any point in time
-- 1 to 35 days retention
+- RDS typically uploads transaction logs every five minutes
+- Point-in-time recovery is available within the configured retention window,
+  up to the latest restorable time
+- DB instance retention can be 0–35 days; Multi-AZ DB clusters use 1–35 days
 
-Manual Backup: Manually triggered by user
+Manual snapshots are initiated by the user.
 
-- Retention of backup as long as you want
- 
-Not used databases should be snapshot & restored (cost effective) instead of stopped storage
- 
-## Restore
+- They remain until explicitly deleted, and billable snapshot storage can apply
+- Restoring an RDS or Aurora backup or snapshot creates a new database resource
 
-Restoring a RDS / Aurora backup or a snapshot creates a new database
- 
-### MySQL RDS database / MySQL Aurora Cluster from S3
+Stopping an eligible RDS DB instance can reduce compute charges temporarily,
+but storage and backup charges continue and RDS automatically starts an
+instance after seven consecutive stopped days. For a longer idle period, a
+verified snapshot-and-delete workflow can be cheaper, but it changes recovery
+time and must account for snapshot storage and configuration preservation.
 
-- Create backup of on-premise database (Percona XtraBackup for Aurora)
-- store on Amazon S3 (object storage)
-- restore the backup file onto a new (RDS instance/Aurora Cluster) running MySQL
- 
+### MySQL RDS Database or Aurora MySQL Cluster from S3
+
+- Create a backup of an on-premises database (Percona XtraBackup for Aurora)
+- Store it in Amazon S3
+- Restore the supported backup format into a new RDS for MySQL DB instance or
+  Aurora MySQL cluster; exact tools, formats, and version compatibility differ
+
 ## Security
 
-At-rest Encryption: AWS KMS for Database Master & Replicas  
-In-Flight Encryption: TLS-ready by default, AWS TLS root certificate client side  
-IAM DB authentication: IAM roles to connect to database  
-Application  
-↓  
-IAM Credentials  
-↓  
-Temporary Auth Token  
-↓  
-RDS
- 
-Security groups: Control network access to RDS/Aurora DB  
-Audit logs enabled to send to CloudWatch
- 
-## Proxy
+Encryption at rest: Supported database services can use AWS KMS keys, but
+encryption must be enabled and its scope varies by service and engine.
 
-Fully managed database proxy for RDS
+Encryption in transit: Use TLS and validate the current AWS certificate
+authority. TLS availability and enforcement settings vary by engine.
 
-- Allows apps to pool and share DB connections established with database
-- Improve database efficiency, minimize open connections
-- serverless, highly available
-- Enforce IAM authentication for DB, securely store credentials in AWS secrets manager
-- Never publicly accessible
- ![[Attachments/Cloud/AWS Database Services/Exported image 20260724102151-0.png|RDS Proxy VPC Lambda functions . ... Private subne...]]  
+IAM database authentication: Supported RDS and Aurora engines can exchange IAM
+credentials for a short-lived authentication token. It is not a universal
+authentication mode for every AWS database.
+
+- Security groups control network access to RDS and Aurora resources
+- Supported database and audit logs can be exported to CloudWatch Logs when
+  explicitly configured
+
+## Amazon RDS Proxy
+
+Amazon RDS Proxy is a fully managed proxy for supported RDS and Aurora engines.
+
+- Allows applications to pool and reuse database connections
+- Can improve connection efficiency and reduce connection surges
+- Is managed and highly available
+- Can use IAM authentication and credentials stored in AWS Secrets Manager
+- Runs inside a VPC and is not publicly accessible
+ ![[Attachments/Cloud/AWS Database Services/Exported image 20260724102151-0.png|RDS Proxy VPC Lambda functions . ... Private subne...]]
 
 ## Specialty Databases
 
-### OpenSearch
+### Amazon OpenSearch Service
 
-Successor to Amazon ElasticSearch
+Managed deployments of OpenSearch, the successor to the
+Elasticsearch-derived service formerly named Amazon Elasticsearch Service.
 
 - Search any field, even partially match
-- Common to complement another database
-- Managed Cluster, Serveless Cluster modes
-- Does not natively support SQL
+- Commonly complements a system of record rather than replacing one
+- Offers provisioned domains and OpenSearch Serverless collections
+- Supports the OpenSearch query DSL as well as SQL and PPL interfaces
 - Deployments
-    - Multi-AZ: high avilability + automatic failover
-    - Kibana: Full dashboard capabilities vs OpenSearch Dashboards
-    - Storage: Instance store vs EBS for different performance needs
- 
+    - Multi-AZ designs improve availability; exact topology depends on the
+      deployment mode
+    - OpenSearch Dashboards is the current visualization interface
+    - Provisioned-domain storage choices and Serverless storage behavior differ
+
 ### Amazon Neptune
 
-Fully managed Graph database
+Fully managed graph database.
 
-- Popular graph dataset: Social network
-- 3 AZ, 15 Replicas / Highly available
- 
+- A common use case is traversing relationships such as a social network
+- A production cluster can distribute storage across three Availability Zones
+  and use replicas for read scaling and failover
+
 ### Amazon DocumentDB
 
-AWS implementation of MongoDB (NoSQL database)
+Managed JSON document database with MongoDB API compatibility.
 
-- Used to store, query, and index JSON data
-- similar deployment concepts as Aurora
-- Fully managed, highly available replication across 3 AZ
- 
-### Amazon Timestream
+- Used to store, query, and index document data
+- Uses cluster concepts similar to Aurora
+- MongoDB compatibility is version- and feature-specific; it is not the
+  MongoDB server and behavior can differ
+- Supports highly available storage replicated across three Availability Zones
 
-Fully managed scalable serverless time series database
+### Amazon Timestream for LiveAnalytics
 
-- Automatic scale
-- Store analyze trillions of events per day
- 
+Managed, serverless time-series database.
+
+- Automatically scales within service quotas
+- Existing customers can continue using it, but it closed to new customers on
+  June 20, 2025. AWS recommends Amazon Timestream for InfluxDB as an
+  alternative for new customers
+
 ### Amazon Keyspaces
 
-A managed Apache Cassandra(open-source NoSQL distributed database)-compatible database service
+A managed Apache Cassandra-compatible database service.
 
-- Serverless, Scalable, Highly available, fully managed by AWS
- 
-### QLDB
+- Serverless, scalable, highly available, and fully managed by AWS
 
-Ledger database with immutable and cryptographically verifiable transaction log
+### Amazon QLDB
+
+Amazon Quantum Ledger Database was a ledger database with an immutable,
+cryptographically verifiable transaction log. AWS ended support on July 31,
+2025; do not select it for a new design.

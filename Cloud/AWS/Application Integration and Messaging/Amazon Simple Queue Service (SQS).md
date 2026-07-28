@@ -6,86 +6,108 @@ aliases:
   - SQS
   - Amazon SQS
   - Simple Queue Service
+sources:
+  - https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html
+  - https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html
+  - https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html
 ---
 
 # Amazon Simple Queue Service (SQS)
 
-Instead of App A talking directly to App B, App drops message to SQS, App B picks up from SQS when ready
+Instead of one component calling another directly, a producer can send a
+message to SQS and a consumer can retrieve it when ready.
 
-- Message Size: Max payload is 256kb, Use SQS extended Client Library, which stores the file in Amazon S3 and passes a small link pointer to SQS
+- Message size: 1 byte to 1 MiB. The SQS Extended Client Libraries for Java and
+  Python can store a payload of up to 2 GB in S3 and send an S3 reference in
+  the SQS message
 - Retention: Message can live in a queue from 1 minute up to 14 days (Default 4 days)
 - Scales automatically
 
-![[Attachments/Cloud/Amazon Simple Queue Service (SQS)/Exported image 20260724102107-0.png|Consumer Producer Consumer Send messages Producer ...]]  
+![[Attachments/Cloud/Amazon Simple Queue Service (SQS)/Exported image 20260724102107-0.png|Consumer Producer Consumer Send messages Producer ...]]
 
 ## Standard Queue
 
-Best Effort Queue (messages can arrive out of order)
+Best-effort-order queue; messages can arrive out of order.
 
 - Oldest offering, fully managed service
 - At least once delivery
-- Unlimited throughput, unlimited number of messages in queue
+- Very high, nearly unlimited API throughput, subject to service quotas and
+  in-flight-message limits; queue backlog size is not capped
 - Decoupling standard web services
- 
+
 ### Message Producing
 
 Produced to SQS using SDK (Send Message API)
 
-![[Attachments/Cloud/Amazon Simple Queue Service (SQS)/Exported image 20260724102109-1.png|000 Sent to SQS Message Up to 1024 KB]]  
+![[Attachments/Cloud/Amazon Simple Queue Service (SQS)/Exported image 20260724102109-1.png|000 Sent to SQS Message Up to 1024 KB]]
 
 ### Message Consuming
 
-- Poll SQS for messages (up to 10 messages at a time
+- Poll SQS for messages, up to 10 at a time
 - Process the messages (e.g. insert message into RDS database)
-- Delete Message using DeleteMessageAPI
+- Delete a successfully processed message using `DeleteMessage`
 
-![[Attachments/Cloud/Amazon Simple Queue Service (SQS)/Exported image 20260724102111-2.png|Poll Receive 100 000 000 messages insert Amazon Co...]]  
+![[Attachments/Cloud/Amazon Simple Queue Service (SQS)/Exported image 20260724102111-2.png|Poll Receive 100 000 000 messages insert Amazon Co...]]
 
 ## FIFO Queue
 
-First in First out queue
+First-in, first-out queue with ordering scoped to a message group.
 
-- Exactly Once delivery (No duplications)
-- Limited 3000 TPS batching
-- Banking transactions, inventory updats, booking seats
+- Deduplication prevents SQS from introducing duplicate sends with the same
+  deduplication ID during the five-minute deduplication interval
+- Consumers must still be idempotent because processing can repeat if a
+  message is received but not deleted
+- Default throughput is 300 API requests per second per action and up to 3,000
+  messages per second with batches of 10. High-throughput mode has much higher,
+  Region-specific quotas
+- Common use cases include financial workflows, inventory updates, and seat
+  reservations
  ![[Attachments/Cloud/Amazon Simple Queue Service (SQS)/Exported image 20260724102113-3.png|Send messages Poll messages Producer D Consumer 4 ...]]
 
-Message processed in order by the consumer
+Messages in the same group become available to consumers in order.
 
 - Ordering by Message Group ID
- 
+
 ## Visibility Timeout
 
-When a consumer (EC2 instance or Lambda) pulls message, message becomes invisible to other consumers so they don't process it twice
+When a consumer receives a message, it remains in the queue but is temporarily
+hidden from other consumers.
 
-- Default message visibility timer: 30seconds (Message has 30 seconds to be processed)
-- If message is not processed within the visibility timeout, it will be processed twice
+- The default visibility timeout is 30 seconds and is configurable
+- If the consumer does not delete the message before the timeout expires, the
+  message becomes visible again and can be processed another time
 
-![[Attachments/Cloud/Amazon Simple Queue Service (SQS)/Exported image 20260724102114-4.png|ReceiveMessage ReceiveMessage ReceiveMessage Recei...]]  
+![[Attachments/Cloud/Amazon Simple Queue Service (SQS)/Exported image 20260724102114-4.png|ReceiveMessage ReceiveMessage ReceiveMessage Recei...]]
 
 ### Mitigation
 
-- Increase visibility timeout
-- Use ChangeMessageVisibility API to ask more time dynamically
- 
+- Configure a timeout appropriate to normal processing duration
+- Use `ChangeMessageVisibility` to extend or shorten it dynamically
+- Make handlers idempotent and use a dead-letter queue for repeated failures
+
 ## Long Polling
 
-Instead of constantly checking SQS for message, Long polling tells customer to wait up to 20seconds for a message to arrive before giving up
+Long polling lets a receive request wait up to 20 seconds for a message.
 
-- Reduce cost and eliminate empty responses
+- It reduces API calls and the number of empty responses, but does not
+  guarantee that every response contains a message
 
-![[Attachments/Cloud/Amazon Simple Queue Service (SQS)/Exported image 20260724102115-5.png|message D SQS Queue 1 poll Consumer]]  
+![[Attachments/Cloud/Amazon Simple Queue Service (SQS)/Exported image 20260724102115-5.png|message D SQS Queue 1 poll Consumer]]
 
 ## DLQ (Dead-Letter Queues)
 
-If a message fails to process multiple times, SQS moves it to a seperate DLQ
+After a configured maximum receive count, SQS can move a repeatedly received
+message to a separate dead-letter queue.
 
-- Seperates from main traffic for speed
- 
+- This isolates failures for inspection and redrive; set retention and
+  monitoring deliberately
+
 ## Security
 
-Encryption: In flight HTTPS, At rest using KMS, Client encryption available  
-Access Controls: IAM policies to regulate access to the SQS API  
-SQS Access policies: Similar to S3 bucke policies
+Encryption in transit: HTTPS endpoints
+Encryption at rest: Server-side encryption with an SQS-owned key or an AWS KMS
+key
+Access control: IAM identity policies and SQS resource policies
 
-- Cross account access to SQS queues, Allowing other services to write to an SQS queue
+- Resource policies can grant cross-account access or allow a specific AWS
+  service and source resource to send to the queue

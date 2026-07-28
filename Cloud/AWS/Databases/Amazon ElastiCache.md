@@ -4,64 +4,79 @@ domain: cloud
 status: imported
 aliases:
   - ElastiCache
+sources:
+  - https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SelectEngine.html
+  - https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups.html
+  - https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/auth-iam.html
+  - https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/in-transit-encryption.html
 ---
 
 # Amazon ElastiCache
 
-Get managed Redis or Memcached
+Managed in-memory caches using Valkey, Redis OSS, or Memcached.
 
-- cache: in-memory databses with high performance, low latency
-- reduce load off of databases for read intensive workloads
-- makes app stateless
- 
+- In-memory caching provides high throughput and low latency
+- Can reduce load on databases for read-intensive workloads
+- An external session cache can help application instances remain stateless,
+  but using ElastiCache does not by itself make an application stateless
+
 ## DB Cache
 
-App queries ElastiCache, if not aviailable, get from RDS, store in ElastiCache
+With a cache-aside pattern, an application checks ElastiCache first. On a cache
+miss it reads the database and stores an appropriate value in the cache.
 
-- Cache must have invalidation strategy to make sure only most current data is used
+- Use expiry and invalidation strategies appropriate to the application's
+  consistency requirements
 
-![[Attachments/Cloud/Amazon ElastiCache/Exported image 20260724102226-0.png|Amazon ElastiCache Cache hit Cache miss applicatio...]]  
+![[Attachments/Cloud/Amazon ElastiCache/Exported image 20260724102226-0.png|Amazon ElastiCache Cache hit Cache miss applicatio...]]
 
 ### Lazy Loading
 
 All the read data is cached, data can become stale in cache
- 
+
 ## User Session Store
 
-- User logs into any of app
-- app writes session data into ElastiCache
-- User hits another instance of our app
-- Instance retrieves the data and the user is already logged in
+- A user logs in through one application instance
+- The application writes session data to ElastiCache
+- A later request reaches another application instance
+- That instance retrieves the shared session state
 
-![[Attachments/Cloud/Amazon ElastiCache/Exported image 20260724102227-1.png|Write session application Amazon ElastiCache Retri...]]  
+![[Attachments/Cloud/Amazon ElastiCache/Exported image 20260724102227-1.png|Write session application Amazon ElastiCache Retri...]]
 
-## Redis
+## Valkey and Redis OSS
 
 ![[Attachments/Cloud/Amazon ElastiCache/Exported image 20260724102229-2.png|Replication R R]]
 
-- Multi AZ with Auto Failover
-- Read Replicas to scale reads and have high availability
-- Data durability using AOF persistence
-- Backup and restore features
-- Redis Supports Sets
-- Redis Sorted Sets: Guarantees both unique and element ordering
-    - Each time new element is added its ranked in real time, then added in correct order
+- Replication groups can use multiple Availability Zones and automatic failover
+- Read replicas can scale reads and act as failover targets
+- Snapshots support backup and restore, but a cache should not be treated as
+  the only durable system of record
+- Both engines support sets
+- Sorted sets keep unique members ordered by score, with a deterministic
+  tie-break order for equal scores
 ![[Attachments/Cloud/Amazon ElastiCache/Exported image 20260724102230-3.png|ElastiCache for Redis 8 1 8 ER 2 ElastiCache 8 for...]]
- 
-## Memcahced
+
+## Memcached
 
 ![[Attachments/Cloud/Amazon ElastiCache/Exported image 20260724102234-4.png|EM sharding M]]
 
 - Multi-node partitioning of data
-- No high availability (replication)
-- Non persistent
-- Backup and restore (Serverless)
+- Node-based Memcached has no replication-based automatic failover
+- It is non-persistent and a node loss can lose cached data
+- Snapshot and restore are supported for Serverless Memcached, not node-based
+  Memcached
 - Multi-threaded architecture
- 
+
 ## Cache Security
 
-- IAM authentication for Redis, AWS API-level security
-- Redis AUTH: Set password/token when Redis cluster created, Support SSL in flight encryption
-- Memcached: Supports SASL-based authentication
+- IAM controls ElastiCache management APIs for all engines
+- Data-plane IAM authentication is available for Valkey 7.2+ and Redis OSS
+  7.0+ and requires TLS
+- Valkey and Redis OSS can also use AUTH tokens or role-based access control
+  (RBAC)
+- Security groups restrict network paths; enable supported at-rest encryption
+  and TLS as required
+- Memcached 1.6.12+ supports TLS in eligible VPC deployments, but does not use
+  Valkey/Redis AUTH or RBAC
 
 ![[Attachments/Cloud/Amazon ElastiCache/Exported image 20260724102235-5.png|EC2 Security group EC2 Client SSL encryption Redis...]]

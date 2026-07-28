@@ -5,76 +5,102 @@ status: imported
 aliases:
   - Data Recovery
   - Disaster Recovery
+sources:
+  - https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html
+  - https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html
+  - https://docs.aws.amazon.com/drs/latest/userguide/best_practices_drs.html
 ---
 
 # Disaster Recovery on AWS
 
-![[Attachments/Cloud/Disaster Recovery on AWS/Exported image 20260724102345-0.png|Data loss Downtime RPO Disaster RTO]]  
+Disaster recovery (DR) restores a workload after an event exceeds its normal
+high-availability design. RPO and RTO are business objectives, not guarantees;
+architecture, automation, dependencies, data replication, and tested runbooks
+determine whether a workload can meet them.
+
+![[Attachments/Cloud/Disaster Recovery on AWS/Exported image 20260724102345-0.png|Data loss Downtime RPO Disaster RTO]]
 
 ## RPO (Recovery Point Objective)
 
-Answers how much data can we afford to lose
+RPO is the maximum acceptable amount of data loss, measured as time before the
+disruption.
 
-- High RPO: RPO = 24hrs, one day of data loss is acceptable
-- Low RPO: RPO = Seconds, Almost no data loss acceptable
- 
+- A 24-hour RPO permits recovery from data as much as 24 hours old.
+- A seconds-level RPO requires much more frequent or continuous protection.
+
 ## RTO (Recovery Time Objective)
 
-How long can the application be unavailable
+RTO is the maximum acceptable time to restore the workload's required business
+function after a disruption.
 
-- High RTO: Hours or Days, Non-critical system
-- Low RTO: Seconds or Minutes, Mission-critical apps
- 
+- A longer RTO may permit a slower restore-and-redeploy process.
+- A short RTO requires pre-provisioning, automation, rehearsed failover, and
+  attention to every dependency.
+
 ## DR Strategy
 
 ### Backup & Restore
 
-Everything runs only in primary environment
+Back up data, code, configuration, and machine images, then redeploy
+infrastructure and restore data in the recovery location after an event.
 
-- Backup stored elsewhere
-- Restore everything when disaster occurs
-- AWS Backup, EBS Snapshots, RDS snapshots, S3, Glacier
-- Cheapest: Only pay for backups
-- Highest RPO and RTO
+- This generally has the lowest steady-state recovery cost and the longest
+  recovery time of the four strategies.
+- Backup frequency limits the achievable RPO; restore and redeployment time
+  influence RTO.
+- Cross-Region backups or copies are needed when the recovery scope includes a
+  Region failure.
 
-![[Attachments/Cloud/Disaster Recovery on AWS/Exported image 20260724102350-1.png|Corporate data aws AWS Cloud aws AWS Cloud center ...]]  
+![[Attachments/Cloud/Disaster Recovery on AWS/Exported image 20260724102350-1.png|Corporate data aws AWS Cloud aws AWS Cloud center ...]]
 
 ### Pilot Light
 
-Keep only critical components running in AWS
+Keep the core data and critical components ready in the recovery Region while
+most application capacity remains off.
 
-- Rest of the services can boot quickly
-- Faster recovery due to core systems
-- Lower RTO and RPO
+- During recovery, provision the remaining infrastructure, scale capacity, and
+  redirect traffic.
+- It can achieve shorter RTO and RPO than backup and restore when correctly
+  automated and tested.
 
-![[Attachments/Cloud/Disaster Recovery on AWS/Exported image 20260724102351-2.png|53 Corporate data aws AWS Cloud center Route 53 EC...]]  
+![[Attachments/Cloud/Disaster Recovery on AWS/Exported image 20260724102351-2.png|53 Corporate data aws AWS Cloud center Route 53 EC...]]
 
 ### Warm Standby
 
-Entire Application already running in reduced capacity
+Run a complete but reduced-capacity copy of the workload in the recovery
+Region.
 
-- Autoscale on disaster
-- Medium Cost, Fast recovery
-- Low RTO and RPO
+- Recovery scales the standby and redirects traffic.
+- It costs more than pilot light but can reduce recovery time because the whole
+  application stack is already operating.
 
-![[Attachments/Cloud/Disaster Recovery on AWS/Exported image 20260724102353-3.png|Corporate data aws center 53 AWS Cloud Reverse Rou...]]  
+![[Attachments/Cloud/Disaster Recovery on AWS/Exported image 20260724102353-3.png|Corporate data aws center 53 AWS Cloud Reverse Rou...]]
 
-### Active/Active (Hot Site)
+### Multi-Site Active/Active
 
-Two fully operational enviornments - Both actively sending traffic
+Run the workload in two or more active locations and serve production traffic
+from each.
 
-- Route 53, Aurora Global database, S3 CRR, Global Accelerator
-- Region A fails \> Use region B almost instantly
-- Most expensive as everything duplicated
-- Lowest RTO and RPO
+- This is generally the highest-cost and most complex strategy and can target
+  the shortest RTO.
+- It does not guarantee zero downtime or zero data loss. DNS caching, health
+  detection, traffic-routing behavior, asynchronous replication, data
+  conflicts, capacity, and external dependencies still matter.
 
-![[Attachments/Cloud/Disaster Recovery on AWS/Exported image 20260724102354-4.png|Corporate data aws center active 53 active AWS Clo...]]  
+![[Attachments/Cloud/Disaster Recovery on AWS/Exported image 20260724102354-4.png|Corporate data aws center active 53 active AWS Clo...]]
 
 ## AWS Elastic Disaster Recovery (DRS)
 
-Quickly and easily recover physical, virtual and cloud-based servers into AWS
+AWS DRS continuously replicates supported physical, virtual, and cloud servers
+at block level into a low-cost staging area in a selected AWS Region.
 
-- Protect most critical databases, enterprise apps
-- Continuous block-level replication for servers
-- Launch recovery environment on disaster
- ![[Attachments/Cloud/Disaster Recovery on AWS/Exported image 20260724102356-5.png|Corporate Data Center Any cloud aws AWS Cloud Elas...]]
+- Install the AWS Replication Agent on each supported source server.
+- Launch recovery instances from the latest or a previous point-in-time state
+  for drills or recovery.
+- DRS launches and converts servers, but failover traffic redirection,
+  application dependencies, validation, and runbooks remain the customer's
+  responsibility.
+- Regular non-disruptive drills are necessary; successful replication alone
+  does not prove the application can recover.
+
+![[Attachments/Cloud/Disaster Recovery on AWS/Exported image 20260724102356-5.png|Corporate Data Center Any cloud aws AWS Cloud Elas...]]

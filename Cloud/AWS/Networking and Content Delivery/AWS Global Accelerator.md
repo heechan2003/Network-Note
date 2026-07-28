@@ -4,30 +4,49 @@ domain: cloud
 status: imported
 aliases:
   - Global Accelerator
+sources:
+  - https://docs.aws.amazon.com/global-accelerator/latest/dg/introduction-how-it-works.html
+  - https://docs.aws.amazon.com/global-accelerator/latest/dg/about-endpoints.html
 ---
 
 # AWS Global Accelerator
 
-Fixing Internet path between user and server
+Improves the network path and availability for supported TCP and UDP
+applications by giving clients static anycast entry points into the AWS global
+network.
 
-- TCP Termination at Edge: GA completes 3 way handshake with user at edge location, user doesn't have to wait for round-trip all the way to origin region
-- Health Check & Instant Failover: Constantly monitors endpoints (ALB, NLB, EC2). If whole AWS region goes down, GA detects and reroutes all users to healthy region
-- Traffic dials: Use dials to send e.g. 80% of traffic to Oregon and 20% to Virigina
-- Best for Non-HTTP apps, Gaming, Multi-region failover (TCP and UDP)
+- TCP termination at the edge: For TCP listeners, Global Accelerator terminates
+  the client connection at an edge location and establishes a connection to
+  the endpoint
+- Health checks and failover: A standard accelerator monitors supported
+  endpoints and directs new connections away after it determines that an
+  endpoint is unhealthy. Existing connections and health-detection intervals
+  mean this is not literally instant
+- Endpoint types: Standard accelerators support Application Load Balancers,
+  Network Load Balancers, EC2 instances, and Elastic IP addresses
+- Traffic dials limit the portion of traffic already directed to an endpoint
+  group; endpoint weights distribute traffic within a group. They are not
+  direct global percentage splits
+- Common uses include gaming, non-HTTP protocols, static IP allow-listing, and
+  multi-Region TCP or UDP applications
 
-![[Attachments/Cloud/AWS Global Accelerator/Exported image 20260724102335-0.png|America Edge location Europe Private AWS Public AL...]]  
+![[Attachments/Cloud/AWS Global Accelerator/Exported image 20260724102335-0.png|America Edge location Europe Private AWS Public AL...]]
 
 ## Operation
 
 ### Anycast IP addresses
 
-Two Static IPv4 addresses upon global accelerator creation
+An IPv4 accelerator receives two static IPv4 addresses. A dual-stack
+accelerator receives two static IPv4 and two static IPv6 addresses.
 
-- Same IPs announced from all AWS edge locations globally at same time
-- User connects to GA's static anycast IP (happens at the edge location)
- 
+- The addresses are advertised from the AWS edge network
+- A user connects to a nearby available edge location through those addresses
+
 ### Fast Lane
 
-User traffic hits closest Edge location and travels through AWS private Network backbone
+The client-to-edge segment still uses the client's network and the internet.
+After ingress, traffic spends more of its path on the AWS global network to
+reach a healthy endpoint.
 
-- Abovids public internet
+- This reduces public-internet hops; it does not remove the public internet
+  from the complete client path

@@ -4,41 +4,49 @@ domain: cloud
 status: imported
 aliases:
   - Storage Gateway
+sources:
+  - https://docs.aws.amazon.com/storagegateway/latest/tgw/WhatIsStorageGateway.html
+  - https://docs.aws.amazon.com/storagegateway/latest/tgw/StorageGatewayConcepts.html
 ---
 
 # AWS Storage Gateway
 
-Bridge Service that connects on-premises data center to virtually unlimited cloud storage while keeping local cache for speed
+AWS Storage Gateway connects on-premises applications to AWS storage through a
+virtual machine, hardware appliance, or EC2-hosted gateway. Depending on the
+gateway type, it presents file, volume, or virtual tape interfaces and keeps
+local cache or primary data on premises.
 
-![[Attachments/Cloud/AWS Storage Gateway/Exported image 20260724102537-0.png|OnPremises aws AWS Cloud NFSSMB 4 Usergroup file s...]]  
+![[Attachments/Cloud/AWS Storage Gateway/Exported image 20260724102537-0.png|OnPremises aws AWS Cloud NFSSMB 4 Usergroup file s...]]
 
 ## S3 File Gateway
 
 Configured S3 buckets are accessible using the NFS and SMB protocol
 
-- Most recently used data cached in the file gateway
+- Recently used data is cached locally by the gateway.
 
-![[Attachments/Cloud/AWS Storage Gateway/Exported image 20260724102539-1.png|Corporate AWS Cloud aws Data Center HTTPS S3 Stand...]]  
+![[Attachments/Cloud/AWS Storage Gateway/Exported image 20260724102539-1.png|Corporate AWS Cloud aws Data Center HTTPS S3 Stand...]]
 
 ## Volume Gateway
 
-Block storage using iSCSI protocol backed by S3
+Volume Gateway presents iSCSI block volumes and stores cloud-backed data in
+AWS.
 
-- Backed by EBS snapshots which help restore on-premises volumes
-- Cached Volume: Low latency access to most recent data
-    - Primary Copy: Amazon S3
-    - Local Copy: Recently accessed data kept on-premises
-- Stored Volume: Entire dataset is on premise, scheduled backup to S3
-    - Primary Copy: On-premises
-    - Cloud Copy: Asynchronous Backups (EBS snapshots) in S3
+- Point-in-time backups are stored as Amazon EBS snapshots and can be restored
+  as gateway or EBS volumes.
+- Cached volumes keep the primary data in AWS and cache recently accessed data
+  locally.
+- Stored volumes keep the primary data on premises and asynchronously back it
+  up to AWS as EBS snapshots.
 
-![[Attachments/Cloud/AWS Storage Gateway/Exported image 20260724102540-2.png|Corporate aws AWS Cloud Data Center Region iSCSI H...]]  
+![[Attachments/Cloud/AWS Storage Gateway/Exported image 20260724102540-2.png|Corporate aws AWS Cloud Data Center Region iSCSI H...]]
 
 ## Tape Gateway
 
-Backup process using physical tapes
+Tape Gateway provides a cloud-backed virtual tape library (VTL) to existing
+tape backup applications.
 
-- Virtual Tape Library backed by Amazon S3 Glacier
-- Backup data using exsiting tape-based processes (and iSCSI interface)
+- The media changer and virtual tape drives are exposed as iSCSI devices.
+- Virtual tapes can be archived to S3 Glacier Flexible Retrieval or S3 Glacier
+  Deep Archive, removing the need to operate physical tape infrastructure.
 
 ![[Attachments/Cloud/AWS Storage Gateway/Exported image 20260724102546-3.png|Corporate aws AWS Cloud Data Center Region Media i...]]

@@ -4,39 +4,53 @@ domain: cloud
 status: imported
 aliases:
   - Config
+sources:
+  - https://docs.aws.amazon.com/config/latest/developerguide/select-resources.html
+  - https://docs.aws.amazon.com/config/latest/developerguide/evaluate-config_components.html
+  - https://docs.aws.amazon.com/config/latest/developerguide/remediation.html
 ---
 
 # AWS Config
 
-Primary tool for compliance,audit and resource tracking
+AWS Config records configuration state for supported resources and evaluates
+that state against rules.
 
-- Evaluates Compliance and State
-- Compliance and Relationships tool
-- per-region service
- 
+- Configuration recording is Regional, with special handling for global
+  resource types.
+- Scope, resource support, recording frequency, and rule triggers determine
+  what is captured and when.
+
 ## Operation
 
-Continuously takes snapshots of infrastructure, builds timeline showing exactly how a resource's settings changed over time
+Continuous recording writes a configuration item when a supported recorded
+resource changes; daily recording writes the most recent changed state for the
+day. History is not a packet-level or application-level audit trail.
 
 - Resource Dependency Mapping: Maps out relationship
-    - e.g. Security group change, then maps every EC2 instances related to the security group
- 
+    - For example, a security-group configuration item can include relationships
+      to associated supported resources.
+
 ## Config Rules
 
-Set rules (either pre-built managed rules by AWS or custom ones via Lambda) on AWS resources to evaluate live architecture
+Managed or custom rules evaluate recorded resource configuration.
 
-- Evaluated/triggered for each config change and/or at regular time intervals
- 
+- Rules can be change-triggered, periodic, or hybrid. Some rules also support
+  proactive evaluation before deployment, but proactive Config evaluation does
+  not itself block deployment.
+
 ### Compliance States
 
-If someone launches an unencrypted EBS volume, Config instantly flags that resource as Noncompliant
+For a suitable enabled rule and recorder scope, an unencrypted EBS volume can
+be marked `NON_COMPLIANT` after the resource is recorded and evaluated. Config
+processing is asynchronous, so “instant” detection is not guaranteed.
 
-![[Attachments/Cloud/AWS Config/Exported image 20260724102525-0.png|Use EventBridge to trigger notifications when AWS ...]]  
+![[Attachments/Cloud/AWS Config/Exported image 20260724102525-0.png|Use EventBridge to trigger notifications when AWS ...]]
 
 ### Automated Remediation
 
-Config can tie directly into AWS systems Manger (SSM) Automation Documents
+Config can use Systems Manager Automation runbooks for remediation.
 
-- e.g. if engineer creates a public S3 bucket, AWS config can catch it, make it noncompliant, automatically trigger SSM script to change bucket policy back to private
+- Automatic remediation can change resources and should be tested with retry,
+  exception, blast-radius, and rollback behavior in mind.
 
 ![[Attachments/Cloud/AWS Config/Exported image 20260724102526-1.png|expired monitor trigger AutoRemediation Action SSM...]]

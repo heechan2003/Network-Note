@@ -4,51 +4,62 @@ domain: cloud
 status: imported
 aliases:
   - FSx
+sources:
+  - https://docs.aws.amazon.com/fsx/
+  - https://docs.aws.amazon.com/fsx/latest/WindowsGuide/supported-fsx-clients.html
+  - https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/supported-fsx-clients.html
 ---
 
 # Amazon FSx
 
-3rd party high-performance file systems on AWS
+Amazon FSx is a family of managed file-system services based on Windows File
+Server, Lustre, NetApp ONTAP, and OpenZFS.
 
-- Fully managed service
-- All types support Encryption at rest (KMS) and encryption in transit
- 
-## FSx for Windows (File Server)
+- All four services encrypt data at rest. In-transit encryption support and
+  configuration depend on the file system, protocol, client, and deployment.
 
-Built on Window Server
+## FSx for Windows File Server
 
-- Supports NTFS and SMB
-- Integrates directly with Microsoft Active Directory (self-managed or AWS managed)
-- Deployment: Supports Multi-AZ and DFS (Distributed File System)
- 
+Built on Windows Server.
+
+- Provides SMB file shares and Windows features such as NTFS ACLs.
+- Integrates with AWS Managed Microsoft AD or a self-managed Microsoft Active
+  Directory.
+- Supports Single-AZ and Multi-AZ deployment options. SMB encryption requires a
+  compatible SMB 3.x client and can be enforced.
+
 ## FSx for Lustre
 
-Designed to pull data from S3, process and write result back to S3
+High-performance POSIX file systems for HPC, machine learning, media, and
+large-scale analytics. FSx for Lustre can link to S3 data repositories.
 
-- Supports POSIX
-- High Performance file system for HPC, ML, and large-scale analytics
- 
+- Scratch file systems optimize temporary processing; they do not replicate
+  data and are not designed for persistent storage.
+- Persistent file systems replicate data within the file system's Availability
+  Zone and are intended for longer-lived workloads.
+
 ### Storage Types
 
-Scratch: Temporary Storage, no replication
+Choose deployment and storage options according to the workload's durability,
+availability, throughput, and latency requirements.
 
-- Server fails, data lost
+![[Attachments/Cloud/Amazon FSx/Exported image 20260724102741-0.png|ISTRIBUTION Stephane Maarek www.datacumulus. F Reg...]]
 
-Persistent: Long term storage, replicated within same AZ
+## FSx for NetApp ONTAP
 
-![[Attachments/Cloud/Amazon FSx/Exported image 20260724102741-0.png|ISTRIBUTION Stephane Maarek www.datacumulus. F Reg...]]  
+Managed NetApp ONTAP storage with NFS and SMB file access and iSCSI or supported
+NVMe/TCP block access. Protocol availability has deployment and configuration
+constraints.
 
-## FSx for NetAPP ONTAP
+- Supports hybrid workflows and NetApp replication technologies such as
+  SnapMirror.
+- Supports storage-efficiency features including compression, deduplication,
+  and compaction.
 
-Only system that supports NFS (Linux Shared Folder), SMB (Windows shared folder) and iSCSI (block storage) simultaenously
-
-- Hybrid Cloud: Best for companies already using NetApp on-premises, use SnapMirror to replicate data to AWS for disaster recovery
-- Cost saving: Supports data compression and deduplication out of the box
- 
 ## FSx for OpenZFS
 
-Managed OpenZFS file system on AWS, Migrating ZFS-based Linux Servers
+Managed OpenZFS file systems for Linux and other NFS-compatible clients.
 
-- Low latency
-- NFS protocol
-- Uses snapshots
+- Supports NFS access, snapshots, clones, and ZFS data-management features.
+- Useful for low-latency workloads and migrations from ZFS-based or other
+  NFS-based file servers.

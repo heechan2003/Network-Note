@@ -9,24 +9,28 @@ aliases:
 
 # AWS Elastic Beanstalk
 
-Developer centric view of deploying an application on AWS
+Managed application deployment service that orchestrates underlying AWS
+resources while leaving the customer control over application code and many
+environment settings.
 
-- Managed Services: Automatically handles capacity provisioning, load balancing, scaling, application health monitoring, instance configuration,..
-- Full control over configuration
- 
+- Can handle capacity provisioning, load balancing, scaling, deployment, and
+  health monitoring for supported platforms
+- The customer remains responsible for application security, supported
+  platform versions, data, configuration, and underlying-resource choices
+
 ## Components
 
-Application: Collection of Elastic Beanstalk components (environments, versions, configs)  
-Application Version: an iteration of your application code  
+Application: Collection of Elastic Beanstalk components (environments, versions, configs)
+Application Version: an iteration of your application code
 Environment: Collection of AWS resources running an application version
 
 - Create multiple environments (dev, test, prod, ...)
 
-![[Attachments/Cloud/AWS Elastic Beanstalk/Exported image 20260724101917-0.png|update version Create Upload Launch Manage Applica...]]  
+![[Attachments/Cloud/AWS Elastic Beanstalk/Exported image 20260724101917-0.png|update version Create Upload Launch Manage Applica...]]
 
 ### Tier
 
-![[Attachments/Cloud/AWS Elastic Beanstalk/Exported image 20260724101918-1.png|Web Environment myapp.useast1.elasticbeanstalk.com...]]  
+![[Attachments/Cloud/AWS Elastic Beanstalk/Exported image 20260724101918-1.png|Web Environment myapp.useast1.elasticbeanstalk.com...]]
 
 ## Deployment Modes
 

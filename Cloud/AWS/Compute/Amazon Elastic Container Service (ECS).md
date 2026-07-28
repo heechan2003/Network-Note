@@ -11,11 +11,12 @@ aliases:
 
 AWS's native container orchestration service
 
-- Run and scale docker containers in the cloud
- 
+- Runs OCI-compatible container workloads using ECS services, standalone tasks,
+  scheduled tasks, and related capacity options
+
 ## Architectural Hierarchy
 
-![[Attachments/Cloud/Amazon Elastic Container Service (ECS)/Exported image 20260724102009-0.png|EC2 Instance ECS Task ECS Task 80443 EC2 Instance ...]]  
+![[Attachments/Cloud/Amazon Elastic Container Service (ECS)/Exported image 20260724102009-0.png|EC2 Instance ECS Task ECS Task 80443 EC2 Instance ...]]
 
 ### Task Definition
 
@@ -24,23 +25,25 @@ JSON text file that tells ECS exactly how to run container
 - Specifies Docker Image name
 - How much CPU/memory it needs
 - port numbers and environment variables
- 
+
 ### Task (Container)
 
-Actual Running instance of container created from the Task Definition Blueprint
- 
+A running instantiation of a task definition. A task can contain one or more
+cooperating containers; a task is not synonymous with one container.
+
 ### Service (Manager)
 
 Handles scaling and longevity
 
-- Ensures that exact number of tasks you want are running across multiple AZ
+- Maintains desired task count and can distribute tasks across configured
+  capacity and Availability Zones
 - Service automatically terminates crashed task and launches a new one
-- Links tasks directly to an ALB
- 
+- Can register tasks with supported Elastic Load Balancing target groups
+
 ### Cluster (Boundary)
 
 A logical grouping of tasks and services
- 
+
 ## Launch Type
 
 ### AWS Fargate
@@ -50,30 +53,38 @@ Serverless
 - Define CPU/RAM the task needs
 - AWS provisions, patches, and manages the underlying virtual machines entirely in the background
 
-![[Attachments/Cloud/Amazon Elastic Container Service (ECS)/Exported image 20260724102011-1.png|New Docker Container AWS Fargate ECS Cluster]]  
+![[Attachments/Cloud/Amazon Elastic Container Service (ECS)/Exported image 20260724102011-1.png|New Docker Container AWS Fargate ECS Cluster]]
 
 ### EC2
 
 Self-Managed
 
 - Provision fleet of traditional EC2 instances into your cluster
-- Responsiple for patching the OS, updating ECS agent, scaling the instances
+- Responsible for patching the OS, updating the ECS agent, and scaling the instances
 
-![[Attachments/Cloud/Amazon Elastic Container Service (ECS)/Exported image 20260724102012-2.png|Amazon ECS ECS Cluster New Docker Container EC2 In...]]  
+![[Attachments/Cloud/Amazon Elastic Container Service (ECS)/Exported image 20260724102012-2.png|Amazon ECS ECS Cluster New Docker Container EC2 In...]]
 
 ## IAM Roles
 
-![[Attachments/Cloud/Amazon Elastic Container Service (ECS)/Exported image 20260724102013-3.png|EC2 Instance Profile KIDOT ECS EC2 Instance docker...]]  
+![[Attachments/Cloud/Amazon Elastic Container Service (ECS)/Exported image 20260724102013-3.png|EC2 Instance Profile KIDOT ECS EC2 Instance docker...]]
 
-### Task Execution Role / Instance Profile
+### Task Execution Role
 
-(EC2 Launch Type only) Role used by ECS infrastructure agent itself before container boots up
+Role used by the ECS/Fargate infrastructure on the task's behalf for supported
+operations such as pulling private ECR images, retrieving referenced secrets,
+and sending logs. It is used by both Fargate and EC2 launch types when those
+features require it; application containers do not automatically receive its
+credentials.
 
-- Used by ECS agent
-- give ECS permission to pull docker image from Amazon ECR and push systemlogs to CloudWatch
- 
+### EC2 Container Instance Role
+
+For the EC2 launch type, the EC2 instance profile lets the ECS container agent
+register and interact with ECS and other configured infrastructure services.
+
 ### Task Role
 
-Role belongs to application code running inside the container
+Role whose temporary credentials are delivered to containers in the task for
+application AWS API calls. It should be separate from the execution role and
+least-privileged.
 
 - App code inside container needs to read a file from a S3 bucket or write to a DynamoDB table

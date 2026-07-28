@@ -5,30 +5,40 @@ status: imported
 aliases:
   - Systems Manager
   - SSM
+sources:
+  - https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html
+  - https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html
+  - https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-a-parameter.html
+  - https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-policies.html
 ---
 
 # AWS Systems Manager
 
-Manage, automate, patch, and remotely access AWS resources
+AWS Systems Manager provides operations, automation, inventory, patching, and
+remote-access capabilities for supported AWS, hybrid, and multicloud nodes.
 
-- No SSH access, bastion hosts, or SSH keys needed
-- No port 22 needed
+- Managed nodes generally require SSM Agent or a supported agentless feature,
+  IAM authorization, and outbound connectivity to the required endpoints.
 
 ![[Attachments/Cloud/AWS Systems Manager/Exported image 20260724102457-0.png|Amazon SNS notification EventBridge trigger Amazon...]]
 
 ## Run Command
 
-Execute document(script) - or just run a command
+Runs an SSM Command document on one or more managed nodes without interactive
+login.
 
-- Across multiple instances
-- Execute command to many servers
- 
-## Patch Manger
+- Control targets, concurrency, error thresholds, output, and notifications.
+- Commands run with powerful node-local privileges by default, so restrict both
+  who can invoke documents and which documents and targets they can use.
 
-Automates process of patching managed instances
+## Patch Manager
 
-- OS, app, security updates
-- Supports EC2, on-premise servers
+Automates scanning and installation of supported operating-system updates on
+managed nodes.
+
+- Patch support and classifications depend on the operating system.
+- Maintenance windows and Quick Setup patch policies can coordinate schedules,
+  but application patching is not universal.
 
 ![[Attachments/Cloud/AWS Systems Manager/Exported image 20260724102459-1.png|AWS Console AWS SDK Maintenance Windows run AWSRun...]]
 
@@ -37,7 +47,7 @@ Automates process of patching managed instances
 Defines a schedule for when to perform actions on instances
 
 - OS patching, updating drivers, installing software
- 
+
 ## Automation
 
 Simplifies common maintenance and deployment tasks of EC2 instances and other AWS resources
@@ -48,16 +58,24 @@ Simplifies common maintenance and deployment tasks of EC2 instances and other AW
 
 ## Session Manager
 
-Allows Admin to access EC2 instances directly through session manager
+Provides IAM-controlled interactive shell and port-forwarding sessions to EC2
+and supported hybrid or multicloud managed nodes.
 
-- Original Workflow: Admin -\> SSH -\> EC2
-    - Requires open inbound ports, bastion hosts, key pairs, public IPs
- 
+- It does not require inbound SSH/RDP ports, a public IP, bastion hosts, or SSH
+  keys.
+- Configure session logging deliberately. SSH and port-forwarding session
+  content cannot be logged by Session Manager in the same way as standard
+  shell sessions.
+
 ## Parameter Store
 
-Used to store config values, Secrets, Application settings
+Hierarchical key-value storage for configuration and lightweight secrets.
 
-- Store private values instead of hardcoding them in code
-- For configuration values
+- `String`, `StringList`, and KMS-encrypted `SecureString` parameter types are
+  supported; only the value of a `SecureString` is encrypted.
+- Use IAM and KMS policies to control access. Do not put sensitive data in
+  parameter names or descriptions.
+- For credentials requiring managed rotation, cross-account access, or
+  fine-grained secret auditing, AWS recommends Secrets Manager.
 
 ![[Attachments/Cloud/AWS Systems Manager/Exported image 20260724102505-3.png|Applications Plaintext Encrypted configuration con...]]

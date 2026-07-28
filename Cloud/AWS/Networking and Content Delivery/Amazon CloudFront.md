@@ -4,63 +4,87 @@ domain: cloud
 status: imported
 aliases:
   - CloudFront
+sources:
+  - https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesCacheBehavior.html
+  - https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html
+  - https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-choosing-signed-urls-cookies.html
 ---
 
 # Amazon CloudFront
 
-Content Delivery network that moves data closer to users to reduce latency
+Content delivery network (CDN) that serves cached or proxied content through
+edge locations to reduce latency and origin load.
 
-- Used for Static images, videos, web APIs Mostly HTTP/HTTPS
- 
+- Commonly used for static assets, video, websites, and HTTP-based APIs
+
 ## Operation
 
-Edge Location: Small data centers scattered globally, where content is cached  
-Origin: Source of files (S3 Bucket, EC2 instance, ALB, or even a non-AWS server)  
-Distribution: Configuration created to tell CloudFront which Origin to use and how to behave
+Edge location: Point of presence where CloudFront can cache and serve content
+Origin: Source such as an S3 bucket, load balancer, API endpoint, or custom
+HTTP server
+Distribution: Configuration that maps cache behaviors to origins and defines
+viewer, cache, origin-request, and security behavior
 
-![[Attachments/Cloud/Amazon CloudFront/Exported image 20260724102329-0.png|GET beach.jpg?size300300 HTTP1.1 UserAgent Mozilla...]]  
+![[Attachments/Cloud/Amazon CloudFront/Exported image 20260724102329-0.png|GET beach.jpg?size300300 HTTP1.1 UserAgent Mozilla...]]
 
 ## Caching
 
-Based on Cache keys such as path, query strings, headers, and cookies depending on configuration
- 
+The cache key always includes the path and can include selected query strings,
+headers, and cookies according to the cache policy.
+
 ### TTL
 
-Controls how long file stays at the edge location before CloudFront asks the origin for a new version
+Controls how long an object remains fresh before CloudFront revalidates or
+fetches it from the origin.
 
-- Default 24 hrs
- 
+- A legacy cache behavior's default TTL is 86,400 seconds when the origin does
+  not provide applicable cache headers, but cache policies and origin
+  `Cache-Control` or `Expires` headers can change the effective TTL
+
 ### Cache Invalidation
 
-In case back-end origin updated and CloudFront doesn't have the new version
+Removes selected cached object paths before their normal expiry.
 
-- Can Force an entire or partial cache refresh by performing CloudFront Invalidation
+- Prefer versioned object names for routine releases; invalidations are useful
+  when a path must be refreshed in place and are subject to quotas and pricing
 
-![[Attachments/Cloud/Amazon CloudFront/Exported image 20260724102330-1.png|Invalidate GET index.html index.html images CloudF...]]  
+![[Attachments/Cloud/Amazon CloudFront/Exported image 20260724102330-1.png|Invalidate GET index.html index.html images CloudF...]]
 
 ## Security
 
 ### OAC (Origin Access Control)
 
-Modern and recommended supports all S3 buckets, regions and encrypted (SSE-KMS) objects
+Recommended way to authorize CloudFront requests to a regular S3 bucket origin.
 
-- Based on Identity / IAM policy
-- Users access content only through CloudFront and not original buckets
- 
-### CloudFront Geo Restriction
+- Supports all S3 Regions, SSE-KMS objects, and dynamic S3 requests when
+  permissions are configured
+- Uses signed origin requests and an S3 bucket policy scoped to the distribution
+- Does not work with an S3 website endpoint, which must be configured as a
+  custom origin and remains subject to website-endpoint access behavior
 
-### Restrict who can access your distribution / End user restriction
- 
+### CloudFront Geographic Restrictions
+
+An allow list or block list can restrict countries from which CloudFront serves
+the distribution. It is not user authentication and IP geolocation is not
+perfect.
+
 ### Signed URL/Cookies
 
-Signed controled access to private CloudFront Content
+Signed URLs and cookies authorize time-limited access to private CloudFront
+content under a canned or custom policy.
 
-- Signed URL: One user, One file and only temporary access
-- Signed Cookies: One user, many files and temporary access
- 
+- Signed URL: Commonly used for an individual restricted resource or for
+  clients that do not support cookies; custom policies can use wildcards
+- Signed cookies: Commonly used for access to multiple restricted resources
+  without changing their URLs
+- A URL or cookie can be copied until it expires unless the custom policy also
+  limits source IP addresses; it is not intrinsically bound to one user
+
 ### Field Level Encryption
 
-Encrypt specific sensitive fields before forwarding request
+Encrypts selected form fields at the edge with a configured public key before
+CloudFront forwards the request.
 
-- Protects sensitive data even from intermediate systems
-- Additional protection over HTTPS
+- Only a holder of the matching private key can decrypt those fields
+- It supplements TLS and careful log/application handling; it does not encrypt
+  arbitrary request data automatically

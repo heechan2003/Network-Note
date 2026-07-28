@@ -4,106 +4,140 @@ domain: cloud
 status: imported
 aliases:
   - DynamoDB
+sources:
+  - https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html
+  - https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html
+  - https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html
+  - https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html
+  - https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html
 ---
 
 # Amazon DynamoDB
 
-AWS's flagship NoSQL database service
+Managed key-value and document database service.
 
 - Fully managed, highly available with replication across multiple AZs
 - Scales to massive workloads, distributed database
- 
+
 ## Architecture
 
-Key-Value/Document Store: Stores simple data pairs or JSON objects  
-Serverless: There are no instances, OS patches, or clusters to manage. Scales sotrage and compute entirely automatically
+Key-value/document store: Stores items containing attributes, including nested
+document types.
+
+Serverless: There are no instances, operating-system patches, or database
+clusters for the customer to manage. DynamoDB partitions and scales service
+resources within its documented quotas and capacity behavior.
 
 ![[Attachments/Cloud/Amazon DynamoDB/Exported image 20260724102238-0.png|Primary Key Attributes Partition Key Sort Key User...]]
 
-- TTL: Automatically deletes items after an expiry timestamp
+- TTL: Marks items for asynchronous deletion after an expiry timestamp
     - Reduce stored data by keeping only current items, adhere to regulatory obligations, web session handling
-- Max 400K for each item in table
- 
+    - Expired items can remain visible and billable until the background
+      process deletes them, typically within a few days
+- Maximum item size is 400 KB, including attribute names and values
+
 ### Partition Key
 
-Key value used to decide where the data lives / distribute data across partitions
+Key value that DynamoDB hashes to distribute items across physical partitions.
 
-- Data distribution key
-- Managed by AWS
-- High Cardinality: Lots of unique values
-- Low Cardinality: Few unique values
- 
+- A well-distributed, high-cardinality key can help avoid concentrated traffic
+- Physical partition management is handled by DynamoDB
+
 ### Sort Key
 
-Optional Key attribute that allows multiple items with same partition key
+Optional key attribute that permits multiple items with the same partition key.
 
-- Ordered by Sort Key
- 
+- Items sharing a partition key are ordered by sort-key value
+
 ### Primary Key
 
-Combines both partition key and sort key increasing partition numbers to the table
- 
+Uniquely identifies each item. It is either a simple partition key or a
+composite partition key plus sort key.
+
 ### Local Secondary Index (LSI)
 
-Same Partition Key, Different Sort Key
+Uses the same partition key as the base table and a different sort key.
 
-- Allows additional query patterns within the same partition
- 
+- Must be created with the table and cannot later be removed independently
+- Allows additional query patterns within an item collection
+- Each item collection for a table with an LSI has a 10-GB limit
+- Supports eventual or strong consistency
+
 ### Global Secondary Index (GSI)
 
-Different Partition key, Optional Sort Key
- 
+Can use a different partition key and an optional sort key.
+
+- Can be added or removed after table creation
+- Has separate capacity behavior and is updated asynchronously
+- Supports eventually consistent reads, not strongly consistent reads
+
 ## Capacity Modes
 
 ### Provisioned Mode
 
-Default / Specify number of reads/writes per second
+Specify read and write throughput rather than relying on request-driven
+capacity.
 
-- Specify exact Read Capacity units (RCUs) and Write Capacity Units (WCUs) you expect
-- Use for predictable, steady traffic to save money
-- Auto Scaling: Can be enabled to Increase and decrease capacity automatically
- 
+- Configure read capacity units (RCUs) and write capacity units (WCUs)
+- Can be cost-effective for predictable, steady traffic
+- Auto Scaling can adjust provisioned capacity within configured bounds
+
 ### On-demand Capacity Mode
 
-Pay strictly per request, use for unpredictable workloads where application traffic spikes out of nowhere
- 
+Automatically accommodates request traffic and charges for read and write
+request units, plus applicable storage, backup, replication, and other feature
+usage. It is useful for unpredictable workloads, but still has scaling and quota
+behavior that applications must handle.
+
 ## Read Modes
 
 ### Eventually Consistent Read
 
-Cheaper, Faster read mode
+Lower-capacity-cost read mode.
 
 - Replication might not be fully completed and return stale data
- 
+
 ### Strongly Consistent Read
 
-DynamoDB ensures latest data
+Returns the latest successful write from the Region where the read occurs.
 
-- More read capacity consumed
- 
+- Consumes more read capacity than an eventually consistent read
+- Supported for base tables and LSIs, but not GSIs or DynamoDB Streams
+
 ## DynamoDB Accelerator (DAX)
 
-An in-memory cache built specifically for DynamoDB
+Managed, DynamoDB-compatible in-memory cache.
 
-- Sits directly infront of table
-- Drops milliseconds latency to micro seconds
+- Applications use the DAX client endpoint in front of the table
+- Can reduce read latency from milliseconds to microseconds for cache hits
+- Cached reads are eventually consistent; strongly consistent reads pass
+  through to DynamoDB
 
-![[Attachments/Cloud/Amazon DynamoDB/Exported image 20260724102239-1.png|Application DAX Cluster CACHE CACHE CACHE ... Node...]]  
+![[Attachments/Cloud/Amazon DynamoDB/Exported image 20260724102239-1.png|Application DAX Cluster CACHE CACHE CACHE ... Node...]]
 
 ## DynamoDB Streams
 
-Captures a real-time Log of every time data is added, changed, deleted in table
+Captures a near-real-time, ordered record of item-level creates, updates, and
+deletes when enabled.
 
-- links directly to AWS Lambda
+- Records remain available for up to 24 hours
+- Can invoke AWS Lambda through an event source mapping; Lambda processing is
+  at least once, so consumers should be idempotent
 
-![[Attachments/Cloud/Amazon DynamoDB/Exported image 20260724102241-2.png|Processing Layer messaging, notifications Amazon S...]]  
+![[Attachments/Cloud/Amazon DynamoDB/Exported image 20260724102241-2.png|Processing Layer messaging, notifications Amazon S...]]
 
 ## DynamoDB Global Tables
 
-Make DynamoDB table accessible with low latency in multiple regions
+Replicates a DynamoDB table across multiple Regions.
 
-- Active-Active replication
-- Apps can READ and WRITE to the table in any region
-- DynamoDB streams prequisite
+- Replicas are multi-active: applications can read and write in participating
+  Regions
+- Multi-Region eventual consistency (MREC) is the default and replicates
+  asynchronously
+- Multi-Region strong consistency (MRSC) synchronously replicates writes and
+  supports strongly consistent reads across its required three-Region
+  topology, subject to feature and Region restrictions
+- DynamoDB manages replication. MREC uses Streams internally and enables them
+  automatically; MRSC does not require Streams for replication
 
 ![[Attachments/Cloud/Amazon DynamoDB/Exported image 20260724102242-3.png|GLOBAL TABLE Table Table USEAST1 APSOUTHEAST2 twow...]]

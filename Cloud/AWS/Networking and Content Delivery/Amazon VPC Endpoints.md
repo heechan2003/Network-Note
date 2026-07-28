@@ -5,39 +5,64 @@ status: imported
 aliases:
   - VPC Endpoint
   - VPC Endpoints
+sources:
+  - https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html
+  - https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html
+  - https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html
+  - https://docs.aws.amazon.com/vpc/latest/privatelink/vpce-gateway-load-balancer.html
 ---
 
 # Amazon VPC Endpoints
 
-VPC Endpoint allows private communications between VPC and AWS services
+A VPC endpoint provides private connectivity from a VPC to a supported service,
+resource, appliance service, or VPC Lattice service network.
 
-- Traffic stays on AWS network
-- No IGW, NAT gateway, Public IP
+- Endpoint traffic stays on the AWS network
+- The client does not need an internet gateway, NAT gateway, or public IP for
+  that path
 
-![[Attachments/Cloud/Amazon VPC Endpoints/Exported image 20260724102848-0.png|M Region VPC Private Subnet VPC Endpoint EC2 Insta...]] ![[Attachments/Cloud/Amazon VPC Endpoints/Exported image 20260724102850-1.png|Users aws AWS Cloud S2S VPN Direct Connect M Regio...]]  
+![[Attachments/Cloud/Amazon VPC Endpoints/Exported image 20260724102848-0.png|M Region VPC Private Subnet VPC Endpoint EC2 Insta...]] ![[Attachments/Cloud/Amazon VPC Endpoints/Exported image 20260724102850-1.png|Users aws AWS Cloud S2S VPN Direct Connect M Regio...]]
 
 ## Gateway Endpoint
 
-- Works through Route Tables - AWS automatically added routes
+- Works through selected route tables; AWS adds service-prefix-list routes
     - Dest: S3 Prefix List, Target: Gateway Endpoint
-- S3, Dynamo DB
- 
+- Supports Amazon S3 and DynamoDB in the endpoint's Region
+- Does not use AWS PrivateLink and has no additional endpoint charge
+
 ## Interface Endpoint
 
-An inteface endpoint creates an Elastic Network Interface (ENI) inside subnet
+An interface endpoint creates an endpoint network interface in each selected
+subnet.
 
-- ENI becomes private entry point to an AWS service
-- Almost everything else
- 
+- The endpoint's private IP addresses and DNS names become entry points to a
+  supported AWS, partner, Marketplace, or customer endpoint service
+- Security groups control traffic to the endpoint network interfaces
+- Availability, protocols, private DNS, endpoint-policy support, hourly
+  pricing, and data-processing charges vary by service and configuration
+
 ### VPC PrivateLink
 
-PrivateLink is the underlying AWS technology behind interface endpoints
+AWS PrivateLink powers interface, resource, service-network, and Gateway Load
+Balancer endpoints. Gateway endpoints for S3 and DynamoDB are the exception.
 
-- Interface Endpoint implemented using PrivateLink
-- Allows private connectivity to services over private IP addresses without exposing traffic to the internet
- 
+- It supports private connectivity to provider services or resources without
+  internet exposure or full routed connectivity between VPCs
+
+## Other Endpoint Types
+
+- A Gateway Load Balancer endpoint is a route-table target for inserting a
+  fleet of virtual appliances
+- A resource endpoint connects privately to a shared resource configuration,
+  such as a database, IP address, or domain-name target
+- A service-network endpoint connects a VPC to an Amazon VPC Lattice service
+  network
+
 ## Endpoint Policy
 
-Extra permission layer for a VPC endpoint
+IAM resource policy attached to a supported VPC endpoint.
 
-- What can be accessed through this Endpoint
+- It limits which principals can use the endpoint to access specified service
+  resources and actions
+- It does not replace the identity policy or resource policy used by the target
+  service, and the default endpoint policy commonly allows all access
