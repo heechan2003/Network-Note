@@ -9,23 +9,30 @@ aliases:
 
 # Wired Equivalent Privacy (WEP)
 
-Provide both authentication and encryption (RC4 Algorithm).
+WEP is an obsolete IEEE 802.11 confidentiality mechanism based on RC4. It has
+practical key-recovery, forgery, and replay weaknesses and must not be used for
+security.
 
 ![[Attachments/Cybersecurity/Wired Equivalent Privacy (WEP)/Exported image 20260724141422-0.png|Challenge phrase 1. AP sends challenge phrase 2. C...]]
 
 ## Encryption and Shared-Key Protocol
 
-- Sender, receiver has same key, symmetric key crypto
-- Not possible for authentication alone
-- Set a password on AP, enter on all devices
-- WEP keys are 40 or 104 bits in length / not secure
+- Sender and receiver share one of up to four configured secret keys
+- The secret portion is commonly 40 or 104 bits; a 24-bit IV creates nominal
+  64- or 128-bit RC4 keying input
+- A passphrase UI is vendor-specific and does not imply a standard
+  password-based derivation
+- Open-system authentication authenticates no client identity; WEP shared-key
+  authentication is also insecure
 
 ![[Attachments/Cybersecurity/Wired Equivalent Privacy (WEP)/Exported image 20260724141423-1.png|WEP Encryption 1 IV KeyID WEP Shared Key 40 or 104...]]
 ![[Attachments/Cybersecurity/Wired Equivalent Privacy (WEP)/Exported image 20260724141425-2.png|Encrypted IV KeyID Data ICV Payload]]
 
 - Sender calculates Integrity Check Value over data / uses CRC-32
-- Each side has 104 bit shared key, Sender creates 24 bit IV, appends to key making 128bit key
-- Sender also appends KeyID (8bit)
+- The sender combines a 24-bit IV with the selected 40- or 104-bit shared key
+  as RC4 keying material
+- The transmitted IV/KeyID field is four octets: a 24-bit IV plus control bits,
+  including a 2-bit Key ID
 - Data in frame + ICV encrypted with RC4, keystream are XORed with bytes of data & ICV
 - IV & KeyID appended to encrypted data
 
@@ -33,8 +40,8 @@ Provide both authentication and encryption (RC4 Algorithm).
 ![[Attachments/Cybersecurity/Wired Equivalent Privacy (WEP)/Exported image 20260724141431-4.png|Encrypted IV KeyID Data ICV Payload]]
 
 - Receiver extracts IV in plaintext
-- Inputs IV, shared secret key into pesudo-random generator and get key stream
-- XORs keystream with encryted data to decrypt data + ICV
+- Inputs the IV and shared secret key into RC4 to reproduce the keystream
+- XORs the keystream with encrypted data to recover data and ICV
 - Verifies integrity with ICV
 
 ## Vulnerabilities
@@ -49,20 +56,22 @@ Provide both authentication and encryption (RC4 Algorithm).
 
 ## WEP Authentication
 
-**Nonce:** Number used only once in a life time / Done before association.
-
-- Not all APs do it
+WEP supports open-system and optional shared-key authentication before
+association. Shared-key authentication sends a plaintext challenge and its
+RC4-encrypted form, exposing keystream material and making security worse.
 
 ![[Attachments/Cybersecurity/Wired Equivalent Privacy (WEP)/Exported image 20260724141435-6.png|Authenticated Request Nonce R 128 bytes Nonce encr...]]
 
 ## CKIP (Cisco Key Integrity Protocol)
 
-Access Points and WLC manage session keys using CKIP / rotating and adding MIC to ensure integrity.
+CKIP was a proprietary Cisco mitigation for legacy WEP deployments that added
+key permutation/rotation and integrity features. It is obsolete and is not a
+substitute for WPA2 or WPA3.
 
 - Layer 2 Security Mechanism
 
 **Confidentiality (Encryption):** Rotating WEP key
-**Integirty:** MIC
+**Integrity:** MIC
 
 ## Related Notes
 

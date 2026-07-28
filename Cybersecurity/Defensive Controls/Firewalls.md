@@ -8,33 +8,40 @@ aliases:
 
 # Firewalls
 
-Perimeter Defense and a control point for monitoring and implementing access policies.
+Firewalls enforce traffic policy at network, host, workload, or application
+boundaries. They are one control in a layered design, not a complete perimeter.
 
 - Interconnect networks with different trust
-- Prevents DoS, Illegal modification/access of internal data, allow only authorized users/hosts, Manage access for authorized users
+- Can reduce exposed services, limit paths, log decisions, and mitigate some
+  denial-of-service traffic
+- Cannot by itself prevent every DoS attack, endpoint compromise, authorized
+  misuse, application flaw, or traffic hidden inside allowed encrypted flows
 
 ![[Attachments/Cybersecurity/Firewalls/Exported image 20260724141330-0.png|firewall isolates organizations internal net from ...]]
 
-## DMZ (De Militarized Zone)
+## DMZ (Demilitarized Zone)
 
-Hosts organisation's externa facing services.
-
-- Outside router only advertises servers in the DMZ
+Hosts externally reachable services in a separately controlled network segment.
+Routing advertisements are not what defines a DMZ; firewall and routing policy
+limit paths among the Internet, DMZ, and internal networks.
 
 ![[Attachments/Cybersecurity/Firewalls/Exported image 20260724141332-1.png|Internet Private DMZ network Outside Inside router...]]
 
 ## Stateless Packet Filter
 
-Firewall filters packet-by-packet, decisions to forward/drop packet based on packet header values.
+A stateless filter decides independently for each packet using configured
+header fields and interface/direction context.
 
-- Source IP, dest IP address
-- TCP/UDP source, dest port num
+- Source and destination IP addresses
+- TCP/UDP source and destination ports
 - ICMP message type
 - TCP flag bits (SYN, ACK, FIN)
 
 ## Stateful Packet Filter
 
-Tracks status of every connection.
+Tracks flow or connection state and permits packets consistent with that state.
+Stateful handling for UDP and ICMP uses protocol-aware or timeout-based state,
+not only TCP handshakes.
 
 - Track TCP SYN and TCP FIN
 - Timeout inactive connections at firewalls
@@ -45,21 +52,23 @@ Tracks status of every connection.
 
 ## Application Gateways
 
-Application layer involved User-based access (Application specific filter).
-
-- Requires user authentication, Prompts for username/password
+An application proxy terminates one application connection and creates another,
+allowing protocol-aware policy and content inspection. Authentication is
+optional and application-specific; a gateway need not prompt for credentials.
 
 ![[Attachments/Cybersecurity/Firewalls/Exported image 20260724141335-3.png|hosttogateway telnet session application gateway r...]]
 
-1. Require all telenet users to telnet through gateway.
-2. For authorized users, gateway sets up telnet connection to dest host, gateway relays data between 2 connections.
+1. Require all Telnet users to connect through the gateway.
+2. For an authorized user, the gateway opens a separate Telnet connection to
+   the destination and relays application data.
 3. Router filter blocks all telnet connections not originating from gateway.
 
 ## Host Based
 
-Software module to secure an individual host (Servers, endpoint devices...).
+Software or operating-system control that filters traffic at an individual
+server or endpoint.
 
-- Tailor filtering rules to match host environmnet
+- Tailor filtering rules to the host environment
 - Independent of network topology
 - Additional layer of protection
 

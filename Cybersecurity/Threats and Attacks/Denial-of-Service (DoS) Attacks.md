@@ -14,12 +14,18 @@ Threaten the availability of a system.
 ## TCP SYN Flood
 
 1. TCP three-way handshake: SYN | SYNACK | ~~ACK~~
-2. The attacker sends countless TCP SYN msg to the target.
-3. The target sends a SYN-ACK msg in response to each SYN received.
+2. The attacker sends a high rate of TCP SYN segments to the target.
+3. The target allocates or encodes half-open-connection state and normally
+   returns SYN-ACK segments.
 4. Attacker never replies with the final ACK of the TCP three-way handshake.
 5. Incomplete connections fill up target's TCP connection table.
-6. Attacker continues sending SYN msg.
-7. Target no longer able to make legitimate TCP connection.
+6. The attacker continues sending SYN segments.
+7. If state, CPU, bandwidth, or another limit is exhausted, legitimate
+   connections are delayed or rejected.
+
+SYN cookies, backlog tuning, rate controls, upstream filtering, and load
+distribution can reduce impact; modern stacks do not all retain identical
+state for every SYN.
 
 ![[Attachments/Cybersecurity/Denial-of-Service (DoS) Attacks/Exported image 20260724141139-0.png|SYN SYNACK SYN SYNACK SYN Attacker SYNACK Target I...]]
 
@@ -31,13 +37,18 @@ Attacker uses multiple compromised devices / Botnet to send a high volume of DNS
 
 ## Broadcast Storms
 
-Prevented by STP.
+Layer 2 loops, faults, or excessive broadcast generation can create a broadcast
+storm. STP reduces storms caused by redundant switching loops when correctly
+operating, but it does not prevent every storm. Loop protection, storm control,
+segmentation, and root-cause remediation provide additional safeguards.
 
 ![[Attachments/Cybersecurity/Denial-of-Service (DoS) Attacks/Exported image 20260724141142-2.png|ARP Request 10.0.0.024 Dst FFFF.FFFF.FFFF SW1 SW2 ...]]
 
 ### MAC Address Flapping
 
-Frame arriving on switchport the switch uses the source MAC address field to learn the MAC addres and update the table. Switch continuously updates the interface in its MAC address table.
+When frames with the same source MAC arrive on different ports, a switch
+repeatedly moves that MAC-table entry. This can indicate a loop, duplicate MAC,
+virtual-machine movement, link aggregation fault, or deliberate spoofing.
 
 ## Related Notes
 

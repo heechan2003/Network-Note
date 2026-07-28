@@ -4,17 +4,25 @@ domain: cybersecurity
 status: imported
 aliases:
   - IDS
+sources:
+  - https://docs.snort.org/start/rules
 ---
 
 # Intrusion Detection Systems (IDS)
 
-Security tool designed to monitor network traffic or system activity for malicious activity or policy violations.
+An intrusion detection system monitors network or host activity and generates
+evidence or alerts for suspected malicious activity or policy violations. An
+IDS does not guarantee prevention; an inline intrusion prevention system (IPS)
+can take blocking actions.
 
 ## Deep Packet Inspection
 
-Looks at packet content beyond packet header, examines data payload.
+Examines protocol fields or payload beyond basic packet headers. Encryption,
+fragmentation, traffic volume, asymmetric routing, and incomplete capture can
+limit visibility.
 
-- Monitoring: Observing traiffic patterns and system calls
+- Monitoring: Observing traffic patterns, protocol behavior, logs, files, or
+  system calls
 - Alerting: Notifying Admins when a potential threat is detected
 - Logging: Record evidence of attacks for later forensic analysis
 
@@ -27,7 +35,8 @@ Looks at packet content beyond packet header, examines data payload.
 
 Compares traffic against a database of known attack fingerprints (signatures).
 
-- Effective against known threats but can't detect new zero-day attacks
+- Effective against behavior represented by its signatures; it can sometimes
+  detect a new exploit that reuses known techniques, but not an unseen pattern
 - Programmed to interpret a certain series of packets
 - False negatives on outdated database of signatures
 
@@ -37,7 +46,8 @@ Compares traffic against a database of known attack fingerprints (signatures).
 
 Establishes a baseline of normal network behavior, triggers alert on anomaly that deviates significantly from this baseline.
 
-- Relatively high false positive, false negative if normal pattern matches attack pattern
+- Can produce false positives when benign behavior deviates from the baseline
+  and false negatives when malicious behavior resembles normal activity
 - Privacy of users (Collecting user patterns, habits)
 
 ![[Attachments/Cybersecurity/Intrusion Detection Systems (IDS)/Exported image 20260724141345-3.png|90. Process size probable 67.5 normal profile intr...]]
@@ -51,8 +61,10 @@ Establishes a baseline of normal network behavior, triggers alert on anomaly tha
 Placed at strategic points within a network (Often right behind a firewall) to monitor traffic going to all devices on that segment.
 
 - Analyzes network protocols and packet headers
-- **Inline NIDS:** All traffic passing through the NIDS
-- **Passive NIDS:** Receives a copy of the traffic (More efficient that Inline)
+- **Inline sensor/IPS:** Traffic traverses the sensor, enabling blocking but
+  adding availability, capacity, and latency considerations
+- **Passive NIDS:** Receives a copy from a TAP, packet broker, or mirror port;
+  capture loss and asymmetric visibility are possible
 
 ### Host-Based IDS (HIDS)
 
@@ -63,35 +75,43 @@ Installed on specific devices.
 
 ## Snort IDS
 
-Open-source light weight IDS.
+Open-source network IDS and IPS.
 
-- Signature based
-- Inline or Passive
-- HIDS or NIDS
+- Primarily rule/signature driven, with protocol inspection and other detection
+  features
+- Can run inline or passively
+- It is a network inspection engine, not a general host-based IDS
 
 ### Components
 
 ![[Attachments/Cybersecurity/Intrusion Detection Systems (IDS)/Exported image 20260724141348-5.png|Log Packet Decoder Detection Engine Alert]]
 
-Decoder, Detector, Logger, Alerter.
+Packet acquisition and decoding, protocol inspection, detection, logging, and
+alerting are configured components; Snort 3's internal architecture should not
+be inferred solely from the imported diagram.
 
 ### Rules
 
-Each rule consists of fixed header and zero or more options.
+Traditional Snort 3 rules have a header and a body containing rule options.
+Service and file rules also have specialized header forms.
 
 ![[Attachments/Cybersecurity/Intrusion Detection Systems (IDS)/Exported image 20260724141350-6.png|action protocol SIP Sport dir DIP Dport options Ac...]]
 
-- Last three actions only in inline
-- Protocols (TCP, UDP, IP & ICMP) supported
+- Basic actions include `alert`, `block`, `drop`, `log`, and `pass`; blocking
+  actions require an appropriate inline/active configuration
+- Traditional protocol headers include TCP, UDP, IP, and ICMP, and Snort 3 can
+  also use detected application services
 - Direction `->` and `<>`
 
 ## Wireless IDS
 
 Perimeter monitor for wireless traffic.
 
-- **Channel Scanning:** Sensors usually monitor one frequency at a time (2.4, 5GHz)
-- **Burst Attacks:** Attackets launch hosrt bursts of activity on un-scanned channesl to evade detection
-- **Incomplete Data:** Sensors only see a fraction of the activity on each channel, forensic data can be fragmented
+- **Channel scanning:** A single radio normally listens on one channel at a
+  time; multi-radio and dedicated-sensor designs improve coverage
+- **Burst attacks:** Short activity on an unmonitored channel can be missed
+- **Incomplete data:** Channel hopping, interference, range, and packet loss
+  can fragment forensic evidence
 
 ## Related Notes
 

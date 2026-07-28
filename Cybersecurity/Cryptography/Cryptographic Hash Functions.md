@@ -4,11 +4,16 @@ domain: cybersecurity
 status: imported
 aliases:
   - Hash
+sources:
+  - https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc2104
 ---
 
 # Cryptographic Hash Functions
 
-Function H() takes as input an aribtary length message and outputs a fixed-length string; message signature
+A cryptographic hash function maps an arbitrary-length input to a fixed-length
+digest. A digest is not a digital signature and provides no authenticity by
+itself.
 
 - Also called Hash Values, Hash Codes, Digests, Hashes
 
@@ -22,7 +27,8 @@ Computationally difficult to produce m and m' such that H(m) = H(m')
 Find two files with same hash
 
 - Measured by the amount of work that would be needed to find a collision for hash function with high probability
-- i.e. L-bit hash function, expected security strength for collision resistance is L/2 bits
+- For an ideal \(L\)-bit hash, generic collision search takes about
+  \(2^{L/2}\) work because of the birthday bound
  
 ### Preimage Resistance (Irreversibility)
 
@@ -30,66 +36,87 @@ Given random hash_value, computationally infeasible to find an x so that H(x) = 
 Given the hash, find the file
 
 - Measured by amount of work needed to have high probability of finding a preimage
-- expected strength of hash function is length of hash value produced by function
+- For an ideal \(L\)-bit hash, generic preimage search takes about \(2^L\)
+  work; weaknesses in a specific function can reduce this
  
 ### Second Preimage Resistance
 
 Computationally infeasible to find a second input that has the same hash value as any other specified input  
 Given a file, find another file with the same hash
 
-- Given input x, not possible to find x' such that H(x) = H(x')
-- Measured by the amound of work that would be needed to have high probability finding a second preimage for a hash function
+- Given input \(x\), it should be computationally infeasible to find a
+  different \(x'\) such that \(H(x)=H(x')\)
+- Security depends on the function, digest length, and message structure; the
+  generic bound is not a guarantee for every construction
  
-### MD Randomness
+### Pseudorandom-Looking Output and Avalanche
 
-Message digest of hashing should have a random pattern
-
-- Any bit in digest is "1" half the time
-- Change input one bit, hash change half of the digest bits
-- Diffusion: Poor randomization then cryptanalyst can make predictions about the input with only the output
+A well-designed cryptographic hash has output that appears uniformly
+distributed for ordinary analysis, and a small input change typically changes
+about half the output bits. These are useful design/testing properties but do
+not replace formal collision, preimage, or second-preimage analysis.
  
 ### SHA-1
 
-Digest Generation: Algorithm takes input of any length and compresses it into a fixed-size 160-bit fingerprint
+SHA-1 produces a 160-bit digest, but practical collisions have been
+demonstrated. Do not use SHA-1 where collision resistance is required, such as
+new digital signatures or certificate issuance. Use a currently approved
+SHA-2 or SHA-3 family algorithm as required by the protocol and policy.
  
 ## MAC (Message Authentication Code)
 
-Authentication code using a secret (shared / symmetric) key when calculating digest
+A MAC uses a shared secret key to authenticate a message and detect
+modification.
 
-- Message came from someone that knows the key
-- Provides Integrity and Authentication, Can't provide non-repudiation ()
+- Successful verification shows that an entity with the shared key generated
+  the tag; it does not distinguish which key holder
+- A MAC does not provide public verifiability or non-repudiation
  ![[Attachments/Cybersecurity/Cryptographic Hash Functions/Exported image 20260724141037-2.png|63vb2a ... KEY KEY de71f2 ... de71f2 ...]]
 
 ### HMAC (Keyed-Hash based Message Authentication Code)
 
-Critical tool for achieving both message integrity and authentication
+Standard hash-based MAC construction for message integrity and symmetric
+origin authentication.
 
-- HMAC = Hash(Key + Message) , MAC(Mx, sequence || data)
 - Type of MAC that is based on hash functions along with a secret key
-- Can't provide non-repudiation, No public verifiability
-- Ideal for client-server architecture
+- Does not provide non-repudiation or public verifiability
 
 ![[Attachments/Cybersecurity/Cryptographic Hash Functions/Exported image 20260724141039-3.png|shared secret S HMAC Hm,s message H . m Hm,s m m a...]]
 
-HMAC takes both the message and secret key as inputs, process invloves running the data an the authentication key through a hash function twice
+HMAC uses nested keyed hashes:
+
+\[
+\operatorname{HMAC}(K,m)=H((K'\oplus opad)\parallel
+H((K'\oplus ipad)\parallel m))
+\]
+
+It is not the insecure ad-hoc construction `Hash(Key || Message)`. Use a
+standard library, a suitable key, and a protocol-defined tag length.
  
-Alice sends message m along with H(m, s)  
-Alice and Bob only know the secret key s  
-Bob independently calculates the hash using shared secret and compares it to the received value
+Alice sends message \(m\) with \(\operatorname{HMAC}(s,m)\). Bob, who also
+knows secret key \(s\), recomputes the tag and compares it in constant time.
  ![[Attachments/Cybersecurity/Cryptographic Hash Functions/Exported image 20260724141040-4.png|Secret key padded 1st Magic mask flips half of key...]]
 
 ## Hash Chain
 
 Repeated hashing of a seed
 
-1. Client generate K (k = 1000) hashes for the password
-2. Server generates k+1 hashes (Only stores H^1001(password)
-3. Client sedns H^1000(password)
-4. Server computes and matches H^1001(password) = H(H^1000(password))
-    1. Match found, stores H^1000(password)
+1. Client generates a one-way chain from a random secret; a password needs an
+   appropriate password-based derivation step and salt
+2. Server stores an authenticated chain endpoint such as
+   \(H^{1001}(secret)\)
+3. Client sends \(H^{1000}(secret)\)
+4. Server verifies
+   \(H^{1001}(secret)=H(H^{1000}(secret))\), then stores the accepted
+   \(H^{1000}(secret)\) as the next endpoint
 
-Eavedroppers can't use H^1000(password) even captured as server expects H^999(password)  
-Links page sequentially, verifies page 1 to trust page 2 and so on
+After accepting a value, the server expects the preceding chain value next.
+An attacker who races or compromises the verifier can still cause harm; use a
+standard one-time-password or modern challenge-response protocol rather than
+inventing a hash-chain login.
+For content dissemination, a related construction can place the hash of the
+next page in the current page so authenticated content is verified
+sequentially.
  
 ### Code Dissemination
 
@@ -101,9 +128,12 @@ Links page sequentially, verifies page 1 to trust page 2 and so on
 
 ## Merkle Hash Tree
 
-Allow pre-authentication of a set of value with a single digital signature (root of the tree) and for relevation of those values
+Allows a set of values to be committed by one root hash. A membership proof
+reveals the sibling hashes along the path from a leaf to the root. A signature
+on the root can authenticate the commitment when its signing key is trusted.
 
-- Revealing value vi, reveal all value assigned to te sibling vertices on the path from vi' to the root
+- To reveal value \(v_i\), provide \(v_i\) and the sibling hashes needed to
+  recompute the root
 
 ![[Attachments/Cybersecurity/Cryptographic Hash Functions/Exported image 20260724141044-6.png|MT Verify data integrity h18 118 Thash Red circles...]]
 

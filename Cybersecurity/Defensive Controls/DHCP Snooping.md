@@ -6,11 +6,15 @@ status: imported
 
 # DHCP Snooping
 
-Filter DHCP messages received on untrusted ports.
+DHCP snooping validates and filters DHCP messages at a Layer 2 switch and can
+build a binding table for other controls. Behavior and defaults are
+platform-specific.
 
-- All ports untrusted by default / usually uplink configured as trusted, downlink as untrusted
-- Downlinks: Untrusted
-- Uplinks: Trusted
+- On common switches, interfaces are untrusted by default
+- Keep ordinary client-facing ports untrusted
+- Trust only controlled paths on which legitimate server replies must arrive,
+  such as an uplink toward the authorized DHCP server or relay; “uplink” alone
+  is not sufficient reason to trust a port
 
 ![[Attachments/Cybersecurity/DHCP Snooping/Exported image 20260724141310-0.png|Check OK, Check OK, DHCP message forward as normal...]]
 
@@ -18,14 +22,17 @@ Filter DHCP messages received on untrusted ports.
 
 ### DHCP Starvation
 
-Attacker used spoofed MAC addresses to flood DHCP discover messages.
-Server's DHCP becomes full, resulting in DoS.
+An attacker uses changing client identifiers or spoofed MAC addresses to flood
+DHCP discovery/request messages.
+The available address pool or server processing capacity can be exhausted,
+denying leases to legitimate clients.
 
 ### DHCP Poisoning (Man-in-the-Middle)
 
 Similar to ARP poisoning.
-Suprious DHCP server replies to clients' DHCP discover msg, assigns them IP addresses.
-Clients use Suprious DHCP server as their default gateway.
+A rogue DHCP server replies to clients and can supply malicious addresses,
+default-gateway or DNS settings. The rogue server does not have to be the
+gateway itself.
 
 ## DHCP Messages
 
@@ -33,7 +40,8 @@ Clients use Suprious DHCP server as their default gateway.
 
 - OFFER
 - ACK
-- NAK: Opposite of ACK, used to decline a client's request
+- NAK: Server indicates that a requested address or network parameters are not
+  valid for the client
 
 ### DHCP Client Messages
 
@@ -49,17 +57,23 @@ Untrusted port:
 
 - DHCP server message: discard
 - DHCP client message: perform checks
-  - DISCOVER/REQUEST msg: frame's source MAC addr must match DHCP msg's CHADDR (Client Hardware Adress: Indicates MAC address of the client / indicated in DHCP msg) fields
-  - RELEASE/DECLINE msg: packet's source IP addr and receiving interface match the entry in the DHCP Snooping Binding Table
+  - Platforms can verify consistency among the frame source, DHCP client
+    hardware address, source IP address, VLAN, interface, and existing binding
+  - Exact checks vary for relayed DHCP, non-Ethernet client identifiers,
+    virtualization, and platform configuration
 
 ### DHCP Option 82
 
 DHCP Relay agent information option.
 
-- Provides additional info about which DHCP relay agent received the client's msg, on which interface, in which VLAN, etc
-- DHCP relay agents can add option 82 to messages they forward to remote DHCP server
-- Added by default for DHCP snooping enabled switches
-- Dropped by default when received on an untrusted port
+- Provides circuit/remote identifiers about where a relay or snooping switch
+  received a client message
+- DHCP relay agents or snooping switches can add Option 82 before forwarding a
+  message to a server
+- A snooping switch can insert Option 82 and can reject untrusted client
+  messages that already contain it
+- Insertion and drop defaults vary by platform and release; verify them before
+  enabling snooping in a production relay path
 
 ![[Attachments/Cybersecurity/DHCP Snooping/Exported image 20260724141315-1.png|DISCOVER 82 DISCOVER X G01 PC1 R1 .1 GO2 G00 G00 G...]]
 

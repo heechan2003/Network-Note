@@ -4,31 +4,37 @@ domain: cybersecurity
 status: imported
 aliases:
   - Authentication Server
+sources:
+  - https://www.rfc-editor.org/rfc/rfc4120
+  - https://www.rfc-editor.org/rfc/rfc4556
+  - https://www.rfc-editor.org/rfc/rfc2865
+  - https://www.rfc-editor.org/rfc/rfc8907
 ---
 
 # Authentication Servers
 
-- User negotiate with AS to idenfiy self
-- AS provides a non-corruptible authentication credential
-    - TGT (Ticket Granting Ticket)
- 
-Ticket Granting Server (TGS)
-
-- User subsequently request access to other servcies from TGS on basis of users TGT
+An authentication server verifies credentials or cryptographic evidence and
+returns an authentication result or credential. The exact trust and protocol
+model depends on the system.
  
 ## Kerberos
 
-Key distribution, Centralized Authentication Server to authenticate users \<-\> servers
+Kerberos V5 is a centralized network authentication and key-distribution
+protocol. A Key Distribution Center (KDC) exposes an Authentication Service
+(AS) and Ticket-Granting Service (TGS).
 
-- Rely exclusively on Symmetric encryption, No Public-key encryption
-- Kerberos 4 (phased out), 5 in use
+- The AS authenticates a client and issues a Ticket-Granting Ticket (TGT)
+- The client presents the TGT to the TGS to obtain service tickets
+- Core Kerberos V5 ticket protection uses symmetric cryptography, but PKINIT
+  adds public-key cryptography for initial authentication
+- Kerberos V4 is obsolete; current deployments use Kerberos V5
  
 ### Kerberos Realms
 
-Set of Managed nodes that share the same Kerberos Database
-
-- Resides on Kerberos master computer system (secured in physical room), All changes made here, requires master password
-- Read-Only copy of the Kerberos database reside on other Kerberos computer system
+A realm is an administrative authentication domain identified by a realm name.
+KDC databases can be replicated for availability; write topology, database
+protection, and key-management practices depend on the implementation. KDC
+compromise is high impact because the KDC holds long-term key material.
 
 ![[Attachments/Cybersecurity/Authentication Servers/Exported image 20260724141241-0.png|A Kerberos environment consists of A Kerberos serv...]]
 
@@ -40,37 +46,40 @@ Basic third-party authentication scheme
 
 ## AAA Server
 
-Enterprises use AAA servers to provide AAA services  
-Usually supports two AAA protocols
+Enterprises use AAA servers to centralize authentication, authorization, and
+accounting. RADIUS and TACACS+ are common protocols but have different designs.
  
 ### AAA Service
 
-Framework for controlling and monitoring user of a computer system
+Framework for controlling and monitoring access to systems and networks.
 
 - **Authentication:** Process of verifying a user's identity
-- **Authorization**: Process of granting the user the appropriate access and permission
+- **Authorization:** Process of granting appropriate access and permissions
 - **Accounting:** Process of recording the user's activities on the system
  
 ### RADIUS
 
-Centralized Authentication, authorization and accounting management for user/host to access a network service/resource
+RADIUS is an IETF protocol commonly used for network-access AAA. RADIUS/UDP
+normally uses UDP 1812 for authentication/authorization and UDP 1813 for
+accounting.
 
-An open standard protocol: UDP 1812 and 1813
-
-- An open standard protocol: UDP 1812 and 1813
-    
-- Combines Authentication and Authorization / hard to decouple
-- Uses UDP
-- Encrypts only the password when it sends an access request
+- Authentication and authorization attributes commonly share one exchange
+- Classic RADIUS protects selected password attributes but does not encrypt the
+  whole packet; its legacy shared-secret construction does not provide modern
+  transport security
+- Use a protected management network or a secured transport such as
+  RADIUS/TLS where supported, with current TLS configuration
  
-Authenticator sends RADIUS access request message (Grant access to supplicant via RADIUS protocol) to RADIUS server
-
-- Includes access credentials checked by AS
+The network access server acts as a RADIUS client and sends Access-Request
+messages. The server can reply with Access-Accept, Access-Reject, or
+Access-Challenge and associated policy attributes.
  
 ### TACACS+
 
-A Cisco Propriety Protocol: TCP 49
+TACACS+ originated at Cisco and is documented in RFC 8907. It normally uses TCP
+port 49.
 
-- Separates AAA, separate Authentication solutions can be used with TACACS+ for authorization and accounting
-- uses TCP
-- encrypts the entire body of the access-request packet
+- It supports separate authentication, authorization, and accounting exchanges
+- The packet body is obfuscated/encrypted while the header remains visible,
+  but RFC 8907's legacy construction does not provide modern authenticated
+  encryption; protect the transport and shared secrets appropriately

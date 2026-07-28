@@ -9,16 +9,22 @@ aliases:
 
 # Man-in-the-Middle (MitM) Attacks
 
-Attacker between the source and dest to eavesdrop on communications, or to modify the traffic before it reaches dest.
+An active intermediary positions itself on, or redirects, a communication path
+to observe, relay, suppress, replay, or modify traffic. End-to-end authenticated
+encryption can prevent useful reading or modification even when the path is
+controlled.
 
 ## ARP Spoofing and Poisoning
 
 - Compromises Confidentiality and Integrity
-- Mitigated by per port address limit, trusted binding table for verification
+- Mitigations can include DAI with valid bindings, static mappings for suitable
+  infrastructure, segmentation, endpoint detection, and authenticated
+  encryption. Port-security MAC limits alone do not validate IP-to-MAC claims.
 - Host sends ARP request, asks for MAC address of another device
 - Target sends an ARP reply, informing the requester of its MAC address
-- Attacker waits and sends another ARP reply after the legitimate replier
-- Attacker ARP reply arrives last, overwrite the legitimate ARP entry in PC1's ARP table
+- The attacker sends forged ARP claims. Whether a host updates its cache
+  depends on its neighbor-cache state and operating-system policy; the forged
+  reply does not simply have to arrive last
 - PC1's traffic to SRV1 is forwarded to Attacker
 - Attacker can also modify the traffic before forwarding to SRV1
 
@@ -26,7 +32,12 @@ Attacker between the source and dest to eavesdrop on communications, or to modif
 
 ## DNS Hijacking
 
-PiTM attack, attacker changes User's DNS setting pointing to a fake DNS resolver. Attacker can then direct users to a different website or IP address.
+An attacker changes resolver configuration, compromises a resolver or
+authoritative path, or forges an accepted response so a name resolves to an
+attacker-chosen destination. DNS hijacking can enable interception but is not
+always itself an on-path attack. TLS certificate validation and DNSSEC, where
+correctly deployed for the relevant data, constrain different parts of this
+risk.
 
 ![[Attachments/Cybersecurity/Man-in-the-Middle (MitM) Attacks/Exported image 20260724141157-1.png|Step 2 Forward the traffic to the malicious server...]]
 

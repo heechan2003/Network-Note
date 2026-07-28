@@ -4,38 +4,50 @@ domain: cybersecurity
 status: imported
 aliases:
   - Key Exchange
+sources:
+  - https://www.rfc-editor.org/rfc/rfc7748
+  - https://www.rfc-editor.org/rfc/rfc5869
 ---
 
 # Diffie-Hellman Key Exchange
 
-DH uses a private-public key pair to establish a shared secret, symmetric key
+Diffie-Hellman (DH) is a key-agreement family. Each peer combines its private
+value with the other peer's public value to calculate the same shared secret
+over an insecure channel.
 
-- Symmetric encryption, session temporal key derivation
+- The raw shared secret should be processed by an appropriate key-derivation
+  function and protocol transcript before use as symmetric keying material
+- Basic DH does not authenticate either peer and is vulnerable to an active
+  person-in-the-middle attack; authenticate the exchange with signatures,
+  certificates, pre-shared keys, or an authenticated protocol
+- Ephemeral DH (DHE/ECDHE) can provide forward secrecy when private ephemeral
+  values are generated securely and erased
  ![[Attachments/Cybersecurity/Diffie-Hellman Key Exchange/Exported image 20260724141020-0.png|DiffieHellman Key Exchange Alice Bob Alice and Bob...]]
 ![[Attachments/Cybersecurity/Diffie-Hellman Key Exchange/Exported image 20260724141023-1.png|DiffieHellman Key Exchange MiTM If Eve can Tamper ...]]
 
 ## ECC (Elliptic Curve Cryptography)
 
-Encyrption purpose, for specific Elliptic Curve,
+Elliptic-curve cryptography uses groups formed from points on a specified
+curve. Given a base point \(B\) and scalar \(a\), computing \(A=aB\) is
+efficient; recovering \(a\) from suitable public parameters and \(A\) is the
+elliptic-curve discrete-logarithm problem.
 
-- point P or P, Q \> easy to determine 2P,3P...
-- Impossible to decrypt P from Q and the starting point P
+ECC is a mathematical family used by key-agreement and signature schemes; it
+is not itself an encryption mode. Curves, point validation, encodings, random
+number generation, and protocol choices must follow a vetted specification.
 
 ![[Attachments/Cybersecurity/Diffie-Hellman Key Exchange/Exported image 20260724141024-2.png|Adding Two Points Geometrically xP xQ We skip math...]] ![[Attachments/Cybersecurity/Diffie-Hellman Key Exchange/Exported image 20260724141026-3.png|Point Doubling xPxQ and yP yQ Since P Q, the line ...]]
 
 ## ECDH (Elliptic Curve DH)
 
-1. **Public Setup**
-2. Curve (E): Pick specific elliptic curve equation
-3. Base Point (B): Picks starting point on the curve e.g. B = (2,4)
- 
-1. **Calculation**
-2. Alice picks secret number a, e.g. 5. adds point B to itself 5 times (5 * B) using doubling/addition rule, results in new point. P = (7, 2)
-3. Bob picks number b, e.g. 6 adds point 6 times to get point Q = (1, 6)
- 
-1. **Result**
-2. They end up with the same number because of the way math works, final point becoming the shared password
+1. Both peers use an agreed curve and base point \(B\).
+2. Alice selects private scalar \(a\) and sends public point \(A=aB\).
+3. Bob selects private scalar \(b\) and sends public point \(B_b=bB\).
+4. Alice computes \(aB_b=abB\); Bob computes \(bA=abB\).
+5. The encoded shared value feeds a specified KDF along with protocol context.
 
 ![[Attachments/Cybersecurity/Diffie-Hellman Key Exchange/Exported image 20260724141028-4.png|aBB Ba.B]]
 
-Eavesdrop on packet to see the curve, the base point B, final points P and Q, it is not easy to backtrack the secret number a and b
+A passive observer sees the public parameters and points but should not be able
+to recover the private scalars for a secure, correctly implemented curve.
+That property alone does not stop active substitution of public values.

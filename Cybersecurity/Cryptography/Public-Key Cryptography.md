@@ -5,52 +5,62 @@ status: imported
 aliases:
   - Asymmetric Key
   - Asymmetric-Key Cryptography
+sources:
+  - https://www.rfc-editor.org/rfc/rfc8017
+  - https://csrc.nist.gov/pubs/fips/186-5/final
 ---
 
 # Public-Key Cryptography
 
-Public Key Cryptography
+Public-key cryptography uses a mathematically related public/private key pair.
+Depending on the algorithm and scheme, a public key verifies signatures or
+protects keying material, while the private key signs or recovers it.
 
-- Sender, Receiver does not share secret key
-- Public encryption key known to all, Private Decyrption key known only to receiver
+- Not every public-key algorithm supports both encryption and signatures
+- Public keys need authentic binding to an identity or endpoint
+- Private-key confidentiality and use controls are critical
 
 ![[Attachments/Cybersecurity/Public-Key Cryptography/Exported image 20260724141112-0.png|K Bobs public B key PK Bobs private B key plaintex...]]
 
 ## RSA (Asymmetric Encryption)
 
-Public-key Encyrption Algorithm
+RSA is a public-key primitive used by standardized encryption and signature
+schemes.
 
 - Public Key: (n, e)
 - Private Key: (n, d)
  
 ### Setup
 
-1. Pick two large prime numbers p and q (e.g. 1024 bits each)
+1. Generate two large secret primes \(p\) and \(q\) using an approved
+   implementation
 2. Compute n = p * q (n part of both keys)
 3. Compute z = (p - 1)(q - 1)
 4. Pick e that has no common factors with z (public exponent)
 5. Computes d such that e * d mod z = 1, d is modular inverse of e (private exponent)
 6. Public key = (n, e), Private Key = (n, d)
  
-m = message
-
-- Encryption: c = m^e mod n
-- Decryption: m = c^d mod n
+The equations \(c=m^e \bmod n\) and \(m=c^d \bmod n\) describe the textbook
+primitive for an encoded integer. Textbook RSA is deterministic and insecure.
+Use a maintained cryptographic library and a standardized scheme: RSAES-OAEP
+for encryption where RSA encryption is still required, and RSASSA-PSS for new
+RSA signatures. Key-size requirements depend on security strength and policy;
+1024-bit RSA and smaller are obsolete.
  
 ### Small RSA signature
 
-Short-lived small RSA keys (384 bits)  
-Preiodically send out new public key signed with strong signature
-
-- 48-byte signature per packet
-- Relatively low computation overhead, no buffering, no verification delay, scalable
-- Relatively high communication overhead, Need time synchronization, Not robust to packet loss
+RSA moduli of 384 bits are trivially factorable by modern standards and must
+not be used, even for short-lived keys. A construction that signs a small
+ephemeral public key does not make that weak key safe. Use a reviewed
+packet-authentication protocol rather than designing a per-packet signature
+scheme from this historical example.
  
 ## Group Key Management
 
 ### TBK (Trivial Broadcast Encryption)
 
-Encrypt group key with each recipient's public key -\> O(t) ciphertext size, only suitable for small t \<\< n
+Encrypt the group key separately for each of \(t\) recipients, producing
+\(O(t)\) ciphertext overhead and scaling only to relatively small groups.
 
 - Linear cipher text O(t) for key distribution
 
@@ -65,8 +75,10 @@ Split secret into shares, a threshold number of shares required to reconstruct s
 Electronic document used to prove validity of public key
 
 - aka Digital Certificate or Identity Certificate
-- In X.509 formats (format standard for PKI certs)
-- CRL(Certification Revocation List): List of all revoked certs
+- X.509 is the dominant certificate format for Internet PKI
+- A certificate revocation list (CRL) identifies certificates revoked by a
+  particular issuer and scope; it is not a global list of every revoked
+  certificate
  
 **Key Ingredients**
 
@@ -78,34 +90,46 @@ Electronic document used to prove validity of public key
 
 - **Enrollment:** Request cert
 - **Issuance:** Validate identity of entity, issue cert
-- **Validation:** Confirm cert is valid and hasn't expired or been revoked
-- **Revocation:** Expiration date specified when first issued, date reached and cert invalid
-- **Renewal:** Renew cert upon expiration
+- **Validation:** Build and validate a path to a trust anchor and check names,
+  time validity, constraints, key usage, algorithms, and revocation policy
+- **Revocation:** Invalidate a certificate before its scheduled expiry when
+  policy and relying-party mechanisms support it
+- **Expiration:** Stop accepting the certificate after its `notAfter` time
+- **Renewal/reissuance:** Obtain a new certificate and, where appropriate, a
+  new key before expiry
  
 ### Certification Store
 
-Store list of certs that user trusts, managed by users themselves
+A trust store contains trust anchors and policy. It can be managed by an
+operating system, browser, application, administrator, or user.
 
-- Disables an insecure cert before reported
-- Certificate Pinning: Associating certs, public key with a host
+- Removing trust is distinct from revoking an end-entity certificate
+- Pinning associates an expected public key or certificate with a service.
+  Application-managed pinning can reduce some CA risks but creates rotation and
+  outage risks; browser HTTP Public Key Pinning (HPKP) is obsolete
  
 ## Public Key Infrastructure
 
-Set of roles, policies, hardware, software and procedures needed to create, manage, distribute, use, store and revoke digital certificates and manage key-encryption
+A PKI is the collection of roles, policies, processes, hardware, and software
+used to issue, validate, manage, and revoke certificates and their associated
+keys.
 
 ![[Attachments/Cybersecurity/Public-Key Cryptography/Exported image 20260724141115-2.png|Alice Bob KO O Registration Certification Validati...]]
 
 **Key Points of PKI Security**
 
-- Humans follow security rules
-- RA/VA/CAs are responsible
-- Encryption algorithms are secure
+- Identity proofing and authorization follow documented policy
+- CA and RA systems, signing keys, logs, and issuance workflows are protected
+- Algorithms, key sizes, certificate profiles, and validation behavior remain
+  current
 
 ![[Attachments/Cybersecurity/Public-Key Cryptography/Exported image 20260724141117-3.png|KCA K X CAs private key Invalid certificate Certif...]]
 
 ### RA (Registration Authority)
 
-Verify the identity of entity
+Validates identity and authorization evidence for certificate requests under
+the CA's policy. An RA does not itself create trust unless the CA relies on its
+approval.
 
 ![[Attachments/Cybersecurity/Public-Key Cryptography/Exported image 20260724141119-4.png|Photo Card John GITREN CENTENNIAL PLAZA Jale Citig...]]
 
@@ -114,14 +138,16 @@ Verify the identity of entity
  
 ### CA (Certification Authority)
 
-Binds public key to particular entity
+Binds a public key to a subject or other asserted identifiers by signing a
+certificate under a certificate policy.
 
-- Hierarchical Structure: Root CA (level 1) \> Subordinate CA (level 2)
+- Hierarchical structures commonly use an offline or tightly controlled root CA
+  above one or more subordinate issuing CAs
 
 ![[Attachments/Cybersecurity/Public-Key Cryptography/Exported image 20260724141121-5.png|KA Digital Alices public key signature encrypt K A...]]
 
-- Provides public key with proofed identity
-- CA creates certificate binding Alice to its public key
+- A relying party accepts that binding only after successful path validation
+  and application-specific identity checks
  
 **CA Authority Hierarchy**  
 Root CA (Level 1), Subordinate CAs (Level 2+)
@@ -130,7 +156,9 @@ Root CA (Level 1), Subordinate CAs (Level 2+)
 
 ### VA (Validation Authority)
 
-Verify the digtial certificates
+Provides certificate-status or validation services in some PKI designs. Most
+TLS clients perform certificate-path validation locally and may consult OCSP
+responders or CRLs; a separate Validation Authority is not mandatory.
 
 ![[Attachments/Cybersecurity/Public-Key Cryptography/Exported image 20260724141127-7.png|KO Certificate from Alice Verification Bob X . Val...]]
 
@@ -139,15 +167,20 @@ Verify the digtial certificates
  
 ## Digital Signature
 
-Cryptographic technique analogous to hand-written signatures
+Digital signatures provide origin authentication and integrity for signed data
+when the public key is trusted and the scheme verifies. They do not provide
+confidentiality.
 
-- Authentication: Private key encrypted, Public key decrypted
-- Integrity: Private key encrypted message, if message modified can't decrypt
-- Non-repudiation: Private key, Public key pair confirms the user
-- No confidentiality as decrypted with public key
+- Signing is not “encrypting with the private key”; modern signature schemes
+  hash and encode data according to scheme-specific mathematics
+- A valid signature proves use of the private key, not automatically the human
+  operator's intent
+- Non-repudiation conclusions also depend on identity proofing, key custody,
+  compromise handling, timestamps, policy, and legal context
  ![[Attachments/Cybersecurity/Public-Key Cryptography/Exported image 20260724141129-8.png|Bobs message, m Bobs private B key m,KBm Dear Alic...]]
 
-Bob Signs m by encrypting with his private key, creating signed message, PrivateKeyBob(m)  
-Alice receives m with signature: m, PrivateKeyBob(m)  
-Alice verifies with PublicKeyBob(PrivateKeyBob(m)) = m
+Bob signs the message with a standardized signature algorithm and his private
+key. Alice verifies the message and signature with Bob's authenticated public
+key. Any change to the signed bytes causes verification to fail except with
+negligible probability for a secure scheme.
  ![[Attachments/Cybersecurity/Public-Key Cryptography/Exported image 20260724141130-9.png|Bob sends digitally signed message Alice verifies ...]]

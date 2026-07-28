@@ -8,35 +8,44 @@ aliases:
 
 # Spoofing Attacks
 
-Spoof address: Fake Source Address (IP or MAC address).
+Spoofing falsifies an address, name, identifier, or other claimed origin.
 
 ## DHCP Exhaustion
 
-Attacker uses spoofed MAC address to flood DHCP discover messages.
+An attacker sends many DHCP discovery/request flows, commonly with changing
+client identifiers or MAC addresses.
 Target server's DHCP pool becomes full, resulting in DoS to other devices.
 
 ![[Attachments/Cybersecurity/Spoofing Attacks/Exported image 20260724141206-0.png|DHCP POOL DHCP Discover FULL Src AA.BB.CC.11.22.33...]]
 
 ## DNS Spoofing and Poisoning
 
-Attacker palnt bogus addresses, thus diverting a user request to malicious servers.
-Intercepts and changes the DNS response message to redirect users to a malicious website or IP address.
+An attacker causes a resolver or client to accept a false DNS mapping, for
+example through cache poisoning, compromised configuration, or an accepted
+forged response. Interception is one method, not a required step.
 
 ![[Attachments/Cybersecurity/Spoofing Attacks/Exported image 20260724141207-1.png|Client DNS server Real website 1. Request to real ...]]
 
 ## Switch Poisoning
 
-Attacker fills up switching table with bogus MAC addresses forcing switch to broadcast all incoming data frame to all outgoing ports.
+MAC flooding attempts to exhaust a switch's forwarding-table capacity with
+bogus source addresses. Affected switches may flood unknown-unicast traffic
+within the VLAN, rate-limit learning, drop entries, or protect table resources;
+behavior is platform-specific and does not mean every frame is broadcast.
 
 - Attacker has control of a device attached to one of the port
-- Mitigated by MAC address authentication
+- Mitigations include port security, 802.1X, learning/rate limits, segmentation,
+  and monitoring; MAC addresses alone are not strong authentication
 
 ## VLAN Hopping
 
 Attack allowing an attacking host on a VLAN to gain access to resources on other VLANs that would normally be restricted.
 
 - Switch spoofing: Attacker impersonates a trunking switch responding to tagging and trunking protocols
-- Double tagging: Sending frame to more than one VLAN by inserting two VLAN tags to frame it transmits
+- Double tagging: Under specific native-VLAN and trunk conditions, an
+  attacker-supplied outer tag is removed on one trunk and an inner tag is
+  interpreted on the next. It is generally one-way and does not grant arbitrary
+  bidirectional access to every VLAN
 
 ## Related Notes
 

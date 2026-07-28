@@ -8,37 +8,46 @@ aliases:
 
 # Authentication Protocols
 
-## ap 1.0
+The `ap` examples below are conceptual teaching protocols, not deployed
+standards. They illustrate why declarations, source addresses, reusable
+passwords, nonces, and unauthenticated public keys provide progressively
+different security properties.
+
+## AP 1.0
 
 ![[Attachments/Cybersecurity/Authentication Protocols/Exported image 20260724141216-0.png|I am Alice I am Alice]]
 
-- Compromised with simple declaration
+- A claimed identity alone provides no authentication.
  
-## ap 2.0
+## AP 2.0
 
 ![[Attachments/Cybersecurity/Authentication Protocols/Exported image 20260724141220-1.png|Alices IP address I am Alice I am Alice Alices IP ...]]
 
-- Spoof packet with Alice's IP address
+- A source IP address is not reliable identity evidence and can be spoofed or
+  obtained by an attacker.
  
-## ap 3.0
+## AP 3.0
 
 ![[Attachments/Cybersecurity/Authentication Protocols/Exported image 20260724141222-2.png|Alices Alices IP addr password Im Alice OK Playbac...]]
 
-- 3.1: Encrypted secret password, can also be recorded and playback
+- Encrypting or hashing a reusable response is insufficient if an attacker can
+  record and replay it.
  
-## ap 4.0
+## AP 4.0
 
 ![[Attachments/Cybersecurity/Authentication Protocols/Exported image 20260724141224-3.png|Alice Bob I am Alice Nonce KABNonce Alice is live,...]]
 
-- Shared symmetric secret key
+- A fresh nonce and a shared symmetric key can provide challenge-response
+  authentication when the construction is secure and replay is rejected.
  
-## ap 5.0
+## AP 5.0
 
 ![[Attachments/Cybersecurity/Authentication Protocols/Exported image 20260724141225-4.png|I am Alice R KA R Send me your public key KA Bob c...]]
 
-- nonce, public key cryptography
+- Nonces and public-key cryptography avoid a pre-shared secret, but the public
+  key must itself be authenticated.
  
-### PiTM (Person in the middle attack)
+### Person-in-the-Middle Attack
 
 ![[Attachments/Cybersecurity/Authentication Protocols/Exported image 20260724141227-5.png|Alice I am Alice Eve I am Alice 1 Bob R R KA R KTE...]]
 
@@ -46,8 +55,11 @@ aliases:
 
 ![[Attachments/Cybersecurity/Authentication Protocols/Exported image 20260724141228-6.png|m Hey, I want to send you a document. Send Request...]]
 
-- Exchange session (symmetric) key with Asymmetric encryption
-    - Alice holds symmetric key, Bob holds public encryption key, private decryption key
+- A sender can protect a randomly generated session key with the recipient's
+  authenticated public-encryption key, then use an authenticated symmetric
+  cipher for the data
+- Public-key encryption alone does not authenticate the sender, and replacing
+  an unauthenticated public key enables an active intermediary
  
 **Problem**
 

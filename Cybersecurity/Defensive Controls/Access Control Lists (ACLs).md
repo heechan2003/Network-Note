@@ -9,11 +9,14 @@ aliases:
 
 # Access Control Lists (ACLs)
 
-Packet filter based on Source/Dest IP address, Source/Dest Layer 4 ports, etc.
+An access control list (ACL) is an ordered policy used to permit, deny, or
+classify traffic. Match fields and actions depend on the platform and ACL type.
 
 - Ordered sequence of ACEs (Access Control Entries)
-- Applied to an Interface
-- Applied Inbound or Outbound (One ACL each direction)
+- Can be applied to an interface, control plane, management line, VLAN, routing
+  feature, or other policy attachment point
+- A classic Cisco routed interface supports one IPv4 ACL and one IPv6 ACL in
+  each direction; other platforms and features differ
 - Router processes ACEs in order, top to bottom
 - ACL process stopped when a packet matches ACE
 
@@ -29,7 +32,8 @@ Packet doesn't match any ACE.
 
 Match traffic based only on the source IP address of the packet.
 
-- Must be configured closest interface to the destination
+- Placing a standard ACL near the destination is a rule of thumb because it
+  cannot distinguish destinations, not a protocol requirement
 
 **Standard Numbered ACLs:** Identified with numbers (ie ACL 1, AC 2, etc / 1 - 99 and 1300 - 1999).
 
@@ -41,17 +45,17 @@ Match traffic based only on the source IP address of the packet.
 
 Match traffics based on multiple precise parameters, Layer 4 protocol / port, Source, Destination Address.
 
-- Must be configured closest to the source
+- Placing an extended ACL near the source can discard unwanted traffic early,
+  but topology, asymmetric routing, operations, and policy can justify another
+  placement
 
 **Extended Numbered ACLs:** Identified with Numbers (ie ACL 100, 101 etc / 100 - 199, 2000 - 2699).
 
 ## VACL (VLAN Access List)
 
-Filters traffic:
-
-- Switched between hosts in same VLAN
-- routed out of the VLAN
-- Bridged across the switch
+A Cisco VLAN access map (VACL) filters traffic traversing a VLAN, including
+bridged traffic that a routed ACL would not see. Exact interaction with routed
+traffic and supported match/action clauses varies by platform.
 
 ## Related Notes
 

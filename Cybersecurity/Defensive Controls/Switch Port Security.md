@@ -8,17 +8,23 @@ aliases:
 
 # Switch Port Security
 
-Allows control over which source MAC addresses are allowed to enter the switchport.
+On supported switches, port security limits which source MAC addresses are
+accepted on a Layer 2 port. It is a local anti-spoofing/containment control, not
+strong endpoint identity: MAC addresses can be copied.
 
-- Action taken if unauthorized source MAC address enters the port
-  - Default: place the interface in an `err-disabled` state
+- The configured violation mode determines what happens when an unauthorized
+  source MAC address appears. On many Catalyst platforms, shutdown is the
+  default mode once port security is enabled.
 
 ![[Attachments/Cybersecurity/Switch Port Security/Exported image 20260724141320-0.png|PC1 Port security only allow source MAC address A....]]
 
 ## Configuration
 
-Can be Configured Manually ie. Maximum number of MAC addresses.
-Default - First source MAC adress that enters the interface is allowed and configured.
+On common Catalyst defaults, the maximum is one secure MAC address and
+violation mode is shutdown, but port security itself is disabled until
+configured. A dynamically learned secure address is not written to the running
+configuration unless sticky learning is enabled. Defaults and feature support
+vary by platform.
 
 ![[Attachments/Cybersecurity/Switch Port Security/Exported image 20260724141321-1.png|Port security allowed MACs max 2 1 C.C.C manually ...]]
 
@@ -26,9 +32,9 @@ Default - First source MAC adress that enters the interface is allowed and confi
 
 | Mode | Behavior |
 |---|---|
-| Shutdown | Shutdown port by placing it in an err-disabled state.<br>Generates a Syslog and/or SNMP message when interface is disabled.<br>Violation counter is set to 1. |
-| Restrict | Switch discards traffic from unauthorized MAC addresses.<br>Interface not disabled.<br>Syslog and/or SNMP message each time an auauthorized MAC is detected.<br>Violation counter incremented by 1 for each unathorized frame. |
-| Protect | Switch discards traffic from unauthorized MAC addresses.<br>Interface not disabled.<br>Does not generate Syslog and/or SNMP msg.<br>Does not increment violation counter. |
+| Shutdown | Places the port in an error-disabled state and generates a syslog/SNMP notification according to platform configuration. Violation-counter behavior is platform-specific. |
+| Restrict | Switch discards traffic from unauthorized MAC addresses.<br>Interface not disabled.<br>Violations are counted and notifications can be generated, subject to platform behavior and rate limiting. |
+| Protect | Switch discards traffic from unauthorized MAC addresses.<br>Interface not disabled.<br>Typically does not generate a violation notification or increment the violation counter; verify platform behavior. |
 
 ## Related Notes
 
