@@ -14,16 +14,25 @@ ping - test network connectivity and measure response time
 ping \<hostname or IP address\>
 ```
  
-## Options:
+## Common Options
+
+Options are platform specific.
 
 ```text
-/t: send request until stopped  
-/n \<count\> | -c \<count\>: specifies total number of requests to send  
-/l \<size\> | -s \<size\>: specifies the size of the data packets in bytes  
-/a: specifies reverse name resolution to display the hostname for the target IP address 
+Windows:
+/t: send requests until stopped
+/n <count>: number of Echo Requests
+/l <size>: payload size in bytes
+/a: attempt reverse name resolution
+
+Typical Unix-like systems:
+-c <count>: number of Echo Requests
+-s <size>: payload size in bytes
 ```
  
 ## Notes:
 
-- ping uses the ICMP to send an echo request and wait for an echo reply
-- Request timed out: device offline or firewall blocking ICMP traffic
+- `ping` normally sends ICMP Echo Requests and reports Echo Replies
+- A timeout is ambiguous: the destination or an intermediate path might be
+  unavailable, ICMP might be filtered or rate-limited, or the response might
+  simply arrive too late

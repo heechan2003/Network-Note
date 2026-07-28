@@ -8,7 +8,8 @@ aliases:
 
 # Local Area Network (LAN)
 
-Devices in the same broadcast Domain
+A local area network connects devices within a limited site or campus. VLANs
+can divide one physical LAN into multiple Layer 2 broadcast domains.
  
 ## LAN Architecture / campus LAN
 
@@ -17,18 +18,21 @@ Devices in the same broadcast Domain
 **Access Layer:** Layer that end hosts connect to (PCs, printers, cameras, etc)
 
 - Lots of ports for end hosts to connect to
-- QoS marking is done in this layer
-- Security Services like port security, DAI, etc are performed here
+- QoS classification and marking are often applied at this network edge
+- Access-layer security can include port security, DHCP snooping, and Dynamic
+  ARP Inspection (DAI)
  
 **Distribution Layer:** Aggregate connections from the Access Layer Switches
 
-- Also called Aggeragation Layer
-- Typically Border between Layer 2 and Layer 3
-- Connects to services such as WAN, internet / In two tier design
+- Also called the aggregation layer
+- Often provides the Layer 2/Layer 3 boundary
+- In a collapsed-core design, also connects to services such as WAN and
+  Internet edges
 
 ![[Attachments/Networking/Local Area Network (LAN)/Exported image 20260724103543-0.png|In a collapsed core design, the Distribution Layer...]]  
 
-### Large LAN netwokrs with multiple Distribution Layer switches / Number of required connections between distribution layers grows rapidly making it hard to scale
+Large campus networks can add a distinct core layer so that distribution blocks
+do not require a growing full mesh of direct interconnections.
  
 ### 3 - Tier
 
@@ -56,13 +60,16 @@ Applications in Data centers are deployed in distributed manner (across multiple
 - Leaf and Spine switch is not connected to other leaf or spine switch respectively
 - End hosts only connect to leaf switch
 - Each server separated by same number of hops
-- Path taken is chosen randomly to balance the traffic load among the spine switches
+- Equal-cost paths are normally selected using a flow hash, not a random choice
+  for every packet
  
 ### SOHO (Small Office Home Office)
 
 Office of a small company, small home office with few devices
 
-- Typically all networking functions are provided by a single device, home/wireless router
-    - Serve as Router, Switch, Firewall, Wireless AP, Modem
-- Broadband cable access preferred as WAN access technology
+- A single home or small-office gateway often combines routing, switching,
+  firewalling, and wireless access-point functions; a modem or optical network
+  terminal may be integrated or separate
+- WAN access may use cable, fiber, DSL, fixed wireless, or cellular service,
+  depending on availability
 - Multiple users share single broadband connection

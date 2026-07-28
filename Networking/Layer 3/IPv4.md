@@ -5,13 +5,17 @@ status: imported
 aliases:
   - IP
   - Internet Protocol Version 4
+sources:
+  - https://www.rfc-editor.org/rfc/rfc791
+  - https://www.rfc-editor.org/rfc/rfc4632
 ---
 
 # Internet Protocol Version 4 (IPv4)
 
 ## IPv4 Datagram header
 
-Headers solve loop prevention (TTL), detects error (checksum), fragment large packets
+The header carries addressing, hop-limit, protocol, fragmentation, and other
+control information. Its checksum detects corruption of the IPv4 header only.
 
 |   |   |   |
 |---|---|---|
@@ -23,13 +27,17 @@ Headers solve loop prevention (TTL), detects error (checksum), fragment large pa
 |Identification|16 bits|ID of packet the fragment belongs to|
 |Flags|3 bits|- Bit 0: Reserved, always 0<br>- Bit 1: Don't Fragment bit (DF bit)<br>- Bit 2: More Fragment bit (MF bit). 1 if more fragments in packet|
 |Fragment Offset|13 bits|Position of the fragment within the original packet|
-|TTL|8bits|Prevent loops; decrement at each hop (Recommended default: 64)|
+|TTL|8bits|Limits forwarding loops; decremented by at least one at each router. Initial values are implementation dependent.|
 |Protocol|8bits|Indicates upper layers (TCP = 6, UDP = 17, ICMP = 1, EIGRP = 88, OSPF = 89)|
 |Checksum|16bits|Error-checking bits for header|
 |Source & Dest IP|32bits||
 |Options|0 - 320bits|Rarely used|
  
-## IPv4 Classes
+## Historical IPv4 Classes
+
+Classful addressing is obsolete for modern routing; CIDR prefixes express
+network size. The table is useful only for recognizing historical terminology,
+and it includes ranges that were or are reserved for special use.
 
 |   |   |   |   |   |
 |---|---|---|---|---|
@@ -41,9 +49,12 @@ Headers solve loop prevention (TTL), detects error (checksum), fragment large pa
  
 ## Fragmentation Process
 
-- Routers split packets based on MTU (Usually 1500 bytes)
+- An IPv4 router can fragment a packet that exceeds the outgoing interface MTU
+  only when the DF flag is clear. The MTU is link dependent; 1500 bytes is a
+  common Ethernet IP MTU, not a universal value.
 - Fields used: ID, Fragment Offset, MF (More fragments flag 0 or 1)
-- Path MTU discovery: host sets DF (Don't Fragment) flag; router send ICMP "too big" message
+- Path MTU Discovery: The sender sets DF; an IPv4 router that cannot forward the
+  packet returns ICMP Destination Unreachable, Fragmentation Needed
  ![[Attachments/Networking/IPv4/Exported image 20260724103429-0.png|Screenshot 20250805 at 5.09.26 PM.png]]  
 
 ## IPv4

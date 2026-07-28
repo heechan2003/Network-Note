@@ -12,11 +12,12 @@ Tuesday, December 23, 2025
 
 # Enhanced Interior Gateway Routing Protocol (EIGRP)
 
-advanced / hybrid distance vector routing protocol
+An advanced distance-vector interior gateway protocol.
 
 - multicast address 224.0.0.10
-- unequal-cost load-balancing / ECMP (Equal Cost Multi-path, traffic shared only on paths with same cost) load-balancing by default
-    - Performed only over feasible successor routes
+- Equal-cost multipath can install multiple successor routes by default
+- Unequal-cost load balancing can be enabled with `variance`; additional paths
+  must satisfy the feasibility condition
 - AS number must match between routers
 
 |   |   |
@@ -24,11 +25,14 @@ advanced / hybrid distance vector routing protocol
 |Feasible Distance|The router's metric value to the router's destination|
 |Reported Distance (Advertised Distance)|Neighbor's metric value to the route's destination|
 |Successor|Route with the lowest metric to the destination (the best route)|
-|Feasible Successor|Alternate route to the destination that meets feasibility condition (Reported distance is lower than successor route's feasible distance|
+|Feasible Successor|An alternate route whose reported distance is lower than the current successor's feasible distance|
  
 ## Metric Calculation
 
-Bandwidth of the slowest link + delay of all links
+With classic default K-values, the composite metric uses the minimum configured
+bandwidth along the path and the sum of configured interface delays, scaled by
+the EIGRP metric formula. It is not a direct addition of raw bandwidth and
+delay. Wide metrics extend the calculation on newer implementations.
  
 ## K-Values
 

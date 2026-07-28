@@ -6,7 +6,9 @@ status: imported
 
 # Ethernet
 
-A system connecting number of computer systems to form a local network, with protocols to control the passing of information and to avoid simultaneous transmission
+Ethernet is a family of IEEE 802.3 link-layer and physical-layer technologies.
+Modern switched Ethernet normally uses full-duplex point-to-point links, where
+collisions and CSMA/CD are not used.
  
 ## Ethernet Frame
 
@@ -14,21 +16,23 @@ A system connecting number of computer systems to form a local network, with pro
 
 |   |   |   |
 |---|---|---|
-|Preamble|7 bytes|Allows devices to synchronize their receiver clock. Detect start of a frame.  <br>Sequence of 10101010|
-|SFD (Strt Frame Delimeter)|1 byte|Marks the end of the preamble, beginning of rest of the frame  <br>10101011|
-|Type / Length|2 bytes|Value of 1536 or greater indicates protocol type, length is determined via other methods  <br>Value of 1500 or less indicates LENGTH of the encapsulated packet<br><br>- IPv4: 0x8000<br>- IPv6: 0x86DD<br>- ARP: 0x0806<br>- TPID (802.1q tag): 0x8100|
+|Preamble|7 bytes|Allows the receiver to synchronize; repeating `10101010` pattern|
+|SFD (Start Frame Delimiter)|1 byte|Marks the end of the preamble and start of the MAC frame; `10101011`|
+|Type / Length|2 bytes|Values of 1536 (`0x0600`) or greater are EtherTypes; values of 1500 or less are payload lengths. Values 1501–1535 are reserved.<br><br>- IPv4: `0x0800`<br>- IPv6: `0x86DD`<br>- ARP: `0x0806`<br>- Common 802.1Q TPID: `0x8100`|
 |FCS (Frame Check Sequence)|4 bytes|Detects corrupted data, uses CRC (Cyclic Redundancy Check)|
  
-Minimum size: 64bytes  
-Header + trailer excluding (preamble, SFD): 18bytes  
-Payload: 46bytes / Padding bytes are added if payload is less than 46bytes
+Minimum untagged MAC frame size: 64 bytes from destination address through FCS
+Untagged header plus FCS: 18 bytes
+Minimum payload: 46 bytes; padding is added when necessary
  
 ## Ethernet Collision
 
 ### CSMA/CD (Carrier Sense Multiple Access with Collision Detection)
 
-wired Ethernet (classic). Devices listen to collision domain until they detect that other devices are not sending Sends jamming signal to inform other devices in case of collision  
-Waits random period before sending frames
+Classic shared, half-duplex Ethernet uses CSMA/CD. A station listens before
+transmitting, sends a jam sequence after detecting a collision, and retries
+after a randomized backoff. Switched full-duplex Ethernet does not use
+CSMA/CD.
  
 ### Late Collision
 
@@ -36,7 +40,7 @@ Collision that occurs after the first 512 bits (64bytes / slot time) of the fram
 
 - full-duplex/half-duplex mismatch
 - Exceeded Ethernet Cable length limits / Defective hardware
-- Never occurs in properly designed Ethernet Network
+- Should not occur on a correctly operating full-duplex switched Ethernet link
  
 ### Taking turns
 
@@ -50,4 +54,4 @@ Take turns sending data on a shared channel
 |---|---|
 |Single-bit parity|Detect 1-bit error|
 |2D parity|Correct single bit errors|
-|CRC (Cyclic Redundancy Check)|Industry standard; detects error in Ethernet, WiFi etc￼Extremely high CRC counter: Physical issue in the connection|
+|CRC (Cyclic Redundancy Check)|Detects many transmission errors; Ethernet uses a 32-bit FCS. A rising CRC/FCS error counter often points to a physical-link or duplex problem.|

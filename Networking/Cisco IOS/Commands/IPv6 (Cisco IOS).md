@@ -9,12 +9,13 @@ status: imported
 // Global Configuration Mode
  
 ```text
-ipv6 unicast-routing: uses ipv6  
-sh ipv6 int brief: Ipv6 interface details
+ipv6 unicast-routing: enable IPv6 packet forwarding
+show ipv6 interface brief: summarize IPv6 interface status and addresses
 ```
 
 ```text
-Link-Local Addresses: First ipv6 address
+An IPv6-enabled interface has a link-local address, whether generated
+automatically or configured manually.
 ```
  
 ```text
@@ -22,7 +23,9 @@ ipv6 route destination/prefix-length {next-hop | exit-interface [next-hop]} [ad]
 ```
 
 ```text
-Directly attached static route: Only the exit interface specified / Doesn't work on Ethernet
+Exit-interface-only static route: Suitable for a point-to-point interface.
+Avoid it on multiaccess Ethernet unless the intended neighbor-resolution
+behavior is understood.
 ```
 
 ```text
@@ -34,7 +37,7 @@ Fully specified static route: Both exit interface and next hop specified
 ```
  
 ```text
-sh ipv6 neighbor: Show neighbor routers
+show ipv6 neighbors: show the IPv6 neighbor cache
 ```
  
 ```text
@@ -50,9 +53,10 @@ eui-64: configure eui-64 identifier
 ```
  
 ```text
-ipv6 enable: Enable ipv6 on interface
+ipv6 enable: enable IPv6 processing and generate a link-local address
 ```
  
 ```text
-ipv6 add autoconfig: Device uses NDP to learn the prefix used on the local link
+ipv6 address autoconfig: configure an address from prefixes advertised in
+Router Advertisements
 ```

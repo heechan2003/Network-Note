@@ -5,6 +5,8 @@ status: imported
 aliases:
   - FHRP
   - First Hop Redundancy Protocol
+sources:
+  - https://www.rfc-editor.org/rfc/rfc5798
 ---
 
 # First Hop Redundancy Protocols
@@ -17,9 +19,11 @@ Computer networking protocol designed to protect the default gateway used on a s
 2. Active and Standby routers are elected
 3. End hosts in the network are configured to use the virtual IP as their default gateway
 4. Active router replies to ARP requests using the virtual MAC address
-5. Active router fails, standby becomes active. New active router sends gratuitous ARP (ARP response without request) messages so that switches update their MAC address table
-6. Old active router comes back, remains as standby router
-    1. Preemption configured \> takes back role
+5. If the active router fails, the standby becomes active. It can send
+   gratuitous ARP announcements so hosts refresh ARP state and switches learn
+   the virtual MAC on the new port.
+6. If the old active router returns, whether it retakes the active role depends
+   on priority, ownership, preemption settings, and protocol behavior.
  ![[Attachments/Networking/First Hop Redundancy Protocols/Exported image 20260724103423-1.png|FHRP Terminology Multicast IP Virtual MAC Cisco pr...]]  
 
 ## HSRP (Hot Standby Router Protocol)
@@ -27,7 +31,8 @@ Computer networking protocol designed to protect the default gateway used on a s
 - Cisco proprietary
 - Active, standby routers
 - Multiple subnets/VLANS can configure different active router to load balance
-- version 1 and version 2: adds IPv6, increased number of groups
+- HSRP version 2 expands the group-number range and changes packet and virtual
+  MAC formats; IPv6 support is platform and feature dependent
 - Multicast IPv4 address
     - v1 = 224.0.0.2
     - v2 = 224.0.0.102
@@ -39,18 +44,19 @@ Computer networking protocol designed to protect the default gateway used on a s
 
 ## VRRP (Virtual Router Redundancy Protocol)
 
-## Open standard
-
-- ## Open standard
+IETF-standard first-hop redundancy protocol.
     
 - Master, backup routers
 - Multiple subnets/VLANS can configure different active router to load balance
 - Multicast IPv4 address: 224.0.0.18
-- Virtual MAC address: 0000.5300.01XX (VRRP group number)
+- Virtual MAC address:
+    - IPv4: `0000.5e00.01XX`
+    - IPv6: `0000.5e00.02XX`
+    - `XX` is the VRID in hexadecimal
 
 ![[Attachments/Networking/First Hop Redundancy Protocols/Exported image 20260724103426-3.png|PC4 R2 .253 SW2 SW4 DG .253 .2 .252 DG BACKUP MAST...]]
 
-## ￼GLBP (Gateway Load Balancing Protocol)
+## GLBP (Gateway Load Balancing Protocol)
 
 - Cisco proprietary
 - Load balances among multiple routers within a single subnet

@@ -8,8 +8,10 @@ aliases:
 
 # IPv4 Subnetting
 
-**Subnet:** Group of device that can reach each other without a router  
-**Subnetting:** Borrowing host bits for smaller subnets / e.g. turning 1 big network into 4 smaller networks which are subnets
+**Subnet:** An IP prefix used for one logical network segment; hosts normally
+send directly to an on-link destination and use a router for off-link
+destinations.
+**Subnetting:** Dividing a larger address block into smaller prefixes.
 
 ![[Attachments/Networking/IPv4 Subnetting/Exported image 20260724103501-0.png|Screenshot 20250805 at 7.01.48 PM.png]]  
 
@@ -19,7 +21,8 @@ aliases:
 
 ## Loopback Addresses
 
-## 127.0.0.0 - 127.255.255.255 / used to test 'network software stack' on the local device
+`127.0.0.0/8` is reserved for IPv4 loopback. `127.0.0.1` is the conventional
+host loopback address used to test the local network stack.
  
 ## Routing between Subnets
 
@@ -32,7 +35,7 @@ aliases:
     2. Keeps original IP addresses unchanged
 4. Only MAC addresses change per link; IP stays constant throughout transmission
 
-## CIDR(Classless Interdomain Routing)
+## CIDR (Classless Inter-Domain Routing)
 
 shorthand to write out IP and subnet mask
  
@@ -43,7 +46,8 @@ Subnet Mask: 255.255.255.0
  
 CIDR notation: 192.168.50.0/24
  
-## a.b.c.d/x format, x bit = network portion of address. Replaces fixed network and host id sizes
+The `a.b.c.d/x` format says that the first `x` bits form the network prefix. It
+replaces historical fixed classful network/host boundaries.
 
 E.g. 223.1.1.2/27 \> 8 subnets of 32 addresses each
 
@@ -51,5 +55,6 @@ E.g. 223.1.1.2/27 \> 8 subnets of 32 addresses each
 
 Process of creating subnets of different sizes
 
-- Assign largest subnets to the smallest from start of address
+- Allocate requirements from largest to smallest to reduce fragmentation and
+  make alignment errors easier to avoid
  ![[Attachments/Networking/IPv4 Subnetting/Exported image 20260724103508-2.png|Tokyo LAN A Toronto LAN A 110 hosts Pointtopoint c...]]

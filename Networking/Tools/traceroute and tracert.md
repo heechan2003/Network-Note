@@ -9,21 +9,33 @@ aliases:
 
 # traceroute and tracert
 
-traceroute - maps the path that packets take from source to host
+`traceroute` (Unix-like systems) and `tracert` (Windows) elicit responses from
+successive hop limits to estimate a path. Load balancing, filtering, return-path
+differences, and routing changes can make the displayed path incomplete or
+non-unique.
  
 ## Syntax:
 
 ```text
-traceroute [options] [destination]
+tracert [options] destination
+traceroute [options] destination
 ```
  
 ## Options:
 
 ```text
--d: no resolved addresses to hostnames  
--h [max_hops]: specifies the maximum number of hops  
--w [timeout_ms]: timeout for each reply in milliseconds
+Windows tracert:
+-d: do not resolve addresses to hostnames
+-h <max_hops>: maximum number of hops
+-w <timeout_ms>: timeout for each reply in milliseconds
+
+Typical Unix traceroute:
+-n: do not resolve addresses to hostnames
+-m <max_hops>: maximum number of hops
+-w <seconds>: wait time for a probe reply
 ```
+
+Unix options vary by implementation.
  
 ## Examples:
 
@@ -37,5 +49,8 @@ tracert -h 15 8.8.8.8
  
 ## Notes:
 
-- Failure on Hop 3 means it happend between Hop 2 and Hop 3
-- Routers often block ICMP packets (tracert), *** means router is dropping or blocking
+- A missing reply at hop 3 does not prove a failure between hops 2 and 3. A
+  router can forward transit traffic while filtering or rate-limiting the
+  control-plane response.
+- An asterisk means no matching reply arrived before the timeout. Later hops
+  may still respond.

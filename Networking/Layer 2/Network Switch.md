@@ -32,12 +32,12 @@ Defined boundary, a doorway between a device's internal OS and the external worl
 |   |   |
 |---|---|
 |Hardware|NIC (Network Interface Card)|
-|Logical Component|MAC (Media Access Control) address burnt into its hardware. OS uses it to assign IP address.|
+|Logical component|The interface has a MAC address for local-link delivery and one or more network-layer addresses such as IPv4 or IPv6. IP configuration is not inherently derived from the MAC address.|
  
 ## Switch Functions
 
 |   |   |
 |---|---|
-|Frame Flooding|Flood Unicast frames to all ports|
+|Frame flooding|Flood broadcasts and unknown unicasts to eligible ports in the VLAN, except the ingress port; multicast handling depends on snooping and configuration|
 |Frame Filtering|Switch decides not to forward the frame|
 |Frame Switching|Standard, Switch finds dest MAC address and forwards|

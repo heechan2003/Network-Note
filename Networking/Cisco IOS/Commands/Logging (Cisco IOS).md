@@ -6,37 +6,37 @@ status: imported
 
 # Logging (Cisco IOS)
 
-// Global Configuration Mode  
-logging console {level | keyword}: logging to console line  
-logging monitor {level | keyword}: logging to vty lines  
-loggiing buffered [size] {level | keyword}: buffer size in bytes
+Syntax and supported destinations vary by platform and release.
 
 ```text
-level/debugging: logging on all levels 
+! Global configuration mode
+logging console [severity-level]
+logging monitor [severity-level]
+logging buffered [buffer-size] [severity-level]
 ```
 
-```text
-logging [host] server-ip: configure logging to external server  
-logging trap  {level | keyword}: Sets logging level for the external server
-```
- 
-```text
-service timestamps log [options]: enable timestamp
-```
+These commands set the maximum severity sent to the console, terminal monitor,
+or in-memory buffer. Severity `debugging` (7) includes every severity.
 
 ```text
-downtime
+logging host server-address
+logging trap severity-level
 ```
 
-```text
-uptime
-```
+`logging host` configures a remote syslog destination. `logging trap` sets the
+maximum severity sent to configured remote servers.
 
 ```text
-service sequence-numbers: enable sequence numbers
+service timestamps log [datetime | uptime] [options]
+service sequence-numbers
 ```
- 
+
+`datetime` uses the system clock; `uptime` uses time since boot.
+
 ```text
-// Line Configuration Mode  
-logging synchronous: synchronize syslogs to commands
+! Line configuration mode
+logging synchronous
 ```
+
+`logging synchronous` redraws partially entered CLI input after an unsolicited
+console or terminal message.

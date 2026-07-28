@@ -5,49 +5,65 @@ status: imported
 aliases:
   - TLS
   - Transport Layer Security
+sources:
+  - https://www.rfc-editor.org/rfc/rfc8446
+  - https://www.rfc-editor.org/rfc/rfc8996
 ---
 
 # Transport Layer Security (TLS)
 
-Security services at the transport layer that could relieve each application from the burden of taking care of security itself
+TLS protects application data in transit by providing confidentiality,
+integrity, and peer authentication. It normally runs above a reliable transport
+such as TCP; QUIC integrates TLS 1.3 with its transport handshake.
 
-- Shim layer between Transport layers and application in form of Secure Socket Layer
-- CIA Triad Secured
- 
-## SSL (Secure Socket Layer)
+- TLS does not provide availability and does not make an application secure by
+  itself
+- Authentication is commonly server-only, although applications can also use
+  client certificates
 
-Widely deployed security protocol supported by almost all web browser, web servers, https
+## SSL and Legacy TLS
 
-- Plays the role of session layer in original OSI stack / Maintains a lot of state of security information
-- Confidentiality: Symmetric Encryption
-- Integrity: MAC (Hashing)
-- Authentication: Certification, PKI
+SSL 2.0 and SSL 3.0 are obsolete and must not be used. TLS 1.0 and TLS 1.1 are
+also deprecated. Modern deployments should use TLS 1.2 or TLS 1.3 with suitable
+algorithms and certificate validation.
+
+- Confidentiality: symmetric authenticated encryption
+- Integrity: authenticated encryption detects modification
+- Authentication: certificates and public-key cryptography commonly
+  authenticate the server
 
 ![[Attachments/Networking/Transport Layer Security (TLS)/Exported image 20260724103816-0.png|SSL SSL Change Handshake Cipher Spec SSL Alert HTT...]]  
 
-### Handshake
+### Historical TLS 1.2 RSA Handshake
 
-Server Authentication, Negotiation (Agree on Crypto Algorithm), Establish Keys, Client authentication
+The imported diagrams below illustrate a historical TLS 1.2 handshake using RSA
+key transport and separate encryption/MAC keys. This is not the TLS 1.3
+handshake and should not be used as a current deployment recommendation.
 
-- Must settle four protocols for Key Exchange, Authentication, Encryption, Hashing
+- Negotiates protocol parameters, authenticates peers as configured, and
+  establishes shared traffic keys
 - Overview
 
 ![[Attachments/Networking/Transport Layer Security (TLS)/Exported image 20260724103817-1.png|You are screen sharing Stop Share Client Hello Ver...]]  
 
-Client sends list of cipher suites, hash functions it supports along with client nonce
+The client sends a ClientHello containing a random value, supported cipher
+suites, and extensions.
 
 ![[Attachments/Networking/Transport Layer Security (TLS)/Exported image 20260724103820-2.png|You are screen sharing Stop Share Client Hello e V...]]  
 
-Server chooses best cipher suite from list, sends back: choice + digital cert + server nonce
+The server selects compatible parameters and returns a ServerHello, its random
+value, and—in this authenticated RSA example—its certificate.
 
 ![[Attachments/Networking/Transport Layer Security (TLS)/Exported image 20260724103822-3.png|You are screen sharing Stop Share Client Hello e V...]] ![[Attachments/Networking/Transport Layer Security (TLS)/Exported image 20260724103828-4.png|Ver. Rand Sess. ID Ciphers Ext. Server Hello Certi...]]  
 
-Client verifies certificate, Initiates Client key exchange, generates a starting secret (pre_master_secret) sends it to server
+The client validates the certificate and hostname, generates a premaster secret,
+encrypts it with the server's RSA public key, and sends it in ClientKeyExchange.
 
 ![[Attachments/Networking/Transport Layer Security (TLS)/Exported image 20260724103830-5.png|Client Key Exchange You are screen sharing Stop Sh...]]  
 
-Client, server independently compute the Master Secret from pre_master_secret and two nonces  
-Master Secret is used to derive multiple session keys (Encryption and Integrity), Both side send a message notifying the other that all future messages will be encrypted with new session keys
+Both peers derive the same master secret from the premaster secret and the two
+random values, then derive directional traffic-protection keys. With non-AEAD
+cipher suites, distinct MAC keys are also derived.
 
 1. Client Encryption Key: Session key for data encryption from client to server
 2. Server Encryption Key: Session key for data encryption from server to client
@@ -56,25 +72,31 @@ Master Secret is used to derive multiple session keys (Encryption and Integrity)
 
 ![[Attachments/Networking/Transport Layer Security (TLS)/Exported image 20260724103831-6.png|Client Key Exchange You are screen sharing Stop Sh...]]  
 
-Both sides sends a final message containing a hash (HMAC) of the entire handshake, if hashes match it proves handshake wasn't tampered by third party
-
-- Prove both parties that the other party has the correct session keys
+Each peer sends authenticated Finished verification data derived from the
+handshake transcript and master secret. Successful verification confirms that
+the peer derived the same secret and that the transcript was not modified.
 
 ![[Attachments/Networking/Transport Layer Security (TLS)/Exported image 20260724103833-7.png|Finished XI Encrypted Verification Handshake Finis...]] ![[Attachments/Networking/Transport Layer Security (TLS)/Exported image 20260724103835-8.png|You are screen sharing Stop Share Finished XC Encr...]]  
 
 ## TLS 1.2
 
-Introduced support for modern ciphers (AES-GCM, SHA-256)
+TLS 1.2 supports modern AEAD cipher suites such as AES-GCM, but it also permits
+legacy suites. Secure configuration must disable obsolete algorithms and key
+exchanges.
 
-- Client Server negotiation for algorithm / Allows weak ciphers too
-- Overall Handshake flow remains
- 
+- The exact handshake depends on the selected cipher suite; ephemeral
+  Diffie-Hellman suites provide forward secrecy, unlike static RSA key
+  transport
+
 ## TLS 1.3
 
-Disallows use of old cipher suites (RSA, CBC, SHA-1, MD5, DES, 3DES)
+TLS 1.3 removes static RSA key exchange, CBC suites, and many legacy algorithms.
+Its cipher suites use AEAD; signatures and key exchange are negotiated
+separately.
 
-- Version negotiation removed
-- Recommends Encrypt-then-MAC
-- 1-RTT / Key Exchange happens immediately in the first message
+- Version negotiation remains and uses the `supported_versions` extension
+- A full handshake normally completes in one round trip
+- Resumed sessions may send 0-RTT early data, but that data is replayable and
+  must be limited to operations safe under replay
 
 ![[Attachments/Networking/Transport Layer Security (TLS)/Exported image 20260724103836-9.png|Plaintext Plaintext Plaintext Key Encryption Kev1 ...]]

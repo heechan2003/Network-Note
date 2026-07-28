@@ -6,7 +6,8 @@ status: imported
 
 # nslookup
 
-nslookup - query internet name servers interactively
+`nslookup` queries DNS servers interactively or non-interactively. Option
+spelling differs among implementations.
  
 ## Syntax:
 
@@ -32,5 +33,5 @@ nslookup apple.com 8.8.8.8
  
 ## Notes:
 
-Map Domain names to IP addresses  
-Test DNS server activity
+Query DNS record types and compare answers from specific resolvers. A response
+or timeout alone does not prove the health of the entire DNS resolution path.

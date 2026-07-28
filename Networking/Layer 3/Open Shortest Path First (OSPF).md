@@ -5,6 +5,8 @@ status: imported
 aliases:
   - OSPF
   - Open Shortest Path First
+sources:
+  - https://www.rfc-editor.org/rfc/rfc2328
 ---
 
 # Open Shortest Path First (OSPF)
@@ -13,7 +15,9 @@ Shortest path algorithm / Dijkstra's algorithm
  
 ## Link State Routing
 
-Each router creates a connectivity map of the network. Advertises information about its interfaces to its neighbors until all routers have the same map of network
+Each router builds a link-state database from flooded LSAs and calculates
+shortest paths. Routers in the same area converge on the same area-scoped
+topology information; different areas do not have one identical global map.
 
 - Uses more resources (CPU)
 - Link state protocols tend to be faster in reacting to changes than distance vector routing
@@ -21,27 +25,38 @@ Each router creates a connectivity map of the network. Advertises information ab
 
 ## OSPF Metric (Cost)
 
-Automatically calculated based on bandwidth (speed) of the interface  
-Reference Bandwidth (Default 100mbps) / Interface bandwdth
+On Cisco IOS, interface cost is commonly calculated as reference bandwidth
+divided by the interface's configured bandwidth value. The common default
+reference bandwidth is 100 Mb/s.
 
-- All value less than 1 \> converted to 1 by default
-- Ideal to configurate the reference bandwidth
-- Bandwidth matches the interface speed by default
+- Integer costs below 1 become 1, so the default cannot distinguish many modern
+  high-speed links
+- Configure the same appropriate reference bandwidth throughout the OSPF
+  domain
+- The configured bandwidth value is a metric input and does not necessarily
+  track physical speed or police traffic
  
 ## OSPF Neighbors
 
 Main task in configuring and troubleshooting OSPF  
-Router sends OSPF hello messages out of the interface at regular intervals / Default hello timer (10 seconds), Multicast to 224.0.0.5 (multicast address)
+Routers send periodic Hello packets to discover and maintain neighbors.
+`224.0.0.5` is used on multicast-capable OSPFv2 networks. Common Cisco defaults
+are 10 seconds on broadcast and point-to-point networks and 30 seconds on NBMA,
+but network type and configuration determine the timer.
  
 ### Requirements
 
 - Area number must match
-- OSPF process must not be shutdown
+- The OSPF process and participating interfaces must be operational
 - OSPF Router ID must be unique
 - Hello and Dead timer must match
 - Authentication settings must match
-- IP MTU settings must match
-- OSPF network types must match
+- Network masks must match on broadcast and NBMA links; the rule differs for
+  point-to-point and virtual links
+- Area capability flags and authentication must be compatible
+- An IP MTU mismatch commonly prevents database exchange from reaching Full
+- Network-type and timer combinations must be compatible; an apparent
+  neighbor can still fail to form the intended adjacency when types differ
  ![[Attachments/Networking/Open Shortest Path First (OSPF)/Exported image 20260724103406-1.png|Connection between R1,R2 comes up or OSPF is activ...]]  
 
 ### Down State
@@ -58,7 +73,8 @@ R2 inserts R1 in Init state
 ### 2-way State
 
 R2 sends Hello packet containing RID of both routers  
-R1 insert R2 in 2-way state￼R1 sends another hello packet containing both RID  
+R1 inserts R2 in 2-Way state. R1 sends another Hello packet containing both
+router IDs.
 Both Routers are in 2-way State  
 Ready to share LSAs to build a common LSDB
  
@@ -66,7 +82,8 @@ Ready to share LSAs to build a common LSDB
 
 Router with Higher RID: Master, Initiates the exchange  
 Other Router: Slave  
-**DBD (Database Description) packet**: Exchanged in Exstart state to decide the master
+Initial Database Description (DBD) packets negotiate the master/slave roles and
+sequence number. The router with the higher router ID becomes master.
  
 ### Exchange State
 
@@ -81,7 +98,9 @@ LSAck messages to acknowledge that they received the LSAs
  
 ### Full State
 
-Routers have full OSPF adjacency and identical LSDBs
+The neighbors are fully adjacent and have synchronized the LSAs within the
+relevant flooding scope. On broadcast networks, DROthers normally remain
+2-Way with one another while becoming Full with the DR and BDR.
 
 - Continues to send and listen hello packets (10 sec by default)
 - Dead timer reset (40 sec) when hello packet is received / neighbor removed when 0
@@ -91,14 +110,14 @@ Routers have full OSPF adjacency and identical LSDBs
 
 ![[Attachments/Networking/Open Shortest Path First (OSPF)/Exported image 20260724103408-2.png|Type Name Purpose 1 Hello Neighbor discovery and m...]]  
 
-## LSA Types (Link State Advertisments)
+## LSA Types (Link-State Advertisements)
 
 ### Type 1 (Router LSA)
 
 OSPF generates this type of LSA
 
 - Identifies the router using its router ID
-- Lists networks attached to the router's OSPF-activated interfaces
+- Describes the router's links and their state within the area
  
 ### Type 2 (Network LSA)
 
@@ -116,8 +135,9 @@ Generated by ASBRs to describe routes to destination outside of the AS (OSPF dom
 
 Set of routers that share the same LSDB
 
-- Areas should be contiguous / routers in same area must be connected
-- Must have at least one ABR connected to the backbone area
+- An area's topology should be contiguous; virtual links are a limited
+  exception used to repair backbone connectivity
+- Every non-backbone area needs logical connectivity to Area 0 through an ABR
 - OSPF interfaces in the same area must be in the same area
  ![[Attachments/Networking/Open Shortest Path First (OSPF)/Exported image 20260724103411-4.png|Area 0 Backbone KK]]
 
@@ -125,15 +145,17 @@ Set of routers that share the same LSDB
 
 - SPF algorithm takes more time to calculate
 - LSDB takes up more memory
-- small change causes every router to flood LSAs and run SPF
+- Topology changes flood within the applicable scope and can trigger SPF work;
+  not every LSA update requires every router in the entire domain to run a
+  complete SPF calculation
  ![[Attachments/Networking/Open Shortest Path First (OSPF)/Exported image 20260724103412-5.png|Area 0 Backbone 9 7 Area 1 Area 2 Area 3]]  
 
 **Backbone (Area 0):** Area that all other areas must connect to  
-**Backbone Routers:** All interfaces in the backbone area  
+**Backbone routers:** Routers with at least one interface in Area 0
 **Internal Routers:** All interfaces in the same area  
-**Area Border Routers (ABRs):** Routers will interfaces in multiple areas
-
-- Maximum 2 areas, over 3+ overburden
+**Area Border Routers (ABRs):** Routers attached to the backbone and one or more
+other areas. There is no protocol maximum of two areas per ABR; capacity and
+design determine a practical limit.
 
 **Autonomous System Boundary Router (ASBRs):** OSPF router that connects the OSPF network to an external network  
 **Intra-area route:** Route to a destination inside the same OSPF area  
@@ -143,12 +165,14 @@ Set of routers that share the same LSDB
 
 Virtual Interface in the router
 
-- Always up/up
+- Normally remains up while configured and not administratively shut, making it
+  less dependent on any one physical link
 - Provides consistent IP address that can be used to reach/identify the router
  
 ## OSPF Network
 
-Must have same Network Type to form OSPF adjecency
+Neighbors need compatible network types and Hello parameters to form the
+intended adjacency.
 
 ![[Attachments/Networking/Open Shortest Path First (OSPF)/Exported image 20260724103414-6.png|Broadcast Pointtopoint Default on Ethernet, FDDI i...]]  
 
@@ -162,7 +186,7 @@ Routers dynamically discover neighbors by sending/listening for OSPF hello messa
 | ------------------------------ | --------------------------------------------------- |
 | DR (designated router)         |                                                     |
 | BDR (backup designated router) | Replaces DR when it goes down                       |
-| DROther                        | Routers that aren't DR or BDR￼Stable in 2-way state |
+| DROther                        | A router that is neither DR nor BDR; DROthers normally remain in 2-Way state with one another on a broadcast segment |
 
 DR/BDR broadcast address 224.0.0.6  
 DR/BDR Election
@@ -173,13 +197,15 @@ DR/BDR Election
  
 ### Point-to-Point
 
-Enabled on serial interfaces using the PPP, HDLC (default) encapsulations
+Used on links with exactly two OSPF routers. It can be configured on Ethernet
+as well as used on legacy serial links.
 
 |   |   |
 |---|---|
 |DCE (Data Communications Equipment)|Specify clock rate of the connection|
 |DTE (Data Terminal Equipment)||
  
-### Non-broadcast
+### Non-Broadcast Multi-Access
 
-Frame relay and X.25
+Historically used with technologies such as Frame Relay and X.25; neighbor
+discovery and DR/BDR behavior require special handling.

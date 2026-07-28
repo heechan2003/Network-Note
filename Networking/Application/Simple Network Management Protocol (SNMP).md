@@ -21,8 +21,9 @@ Devices managed by SNMP / routers, switches
 
 - Notify NMS of events
  
-**SNMP Agent:** SNMP software that ineracts with SNMP manager on NMS  
-**Management information Base (MIB):** Structure that contains the variables that are managed by SNMP
+**SNMP agent:** Software that interacts with an SNMP manager
+**Management Information Base (MIB):** A formal schema that defines managed
+objects and their object identifiers
 
 - Each variable identified with OID (Object ID)
 - Interface status , traffic throughput, CPU usage, temperature, etc
@@ -54,14 +55,16 @@ Device managing the managed devices
 |   |   |
 |---|---|
 |SNMPv1|original version|
-|SNMPv2c|Allows NMS to retrieve large amounts of info in a single request|
-|SNMPv3|Secure version, supports strong encryption and authentication|
+|SNMPv2c|Adds operations such as GetBulk but still relies on plaintext community strings|
+|SNMPv3|Supports message authentication and optional privacy (encryption); actual security depends on the configured security level and algorithms|
  
 ## SNMP Messages
 
-SNMP Agent UDP 161 / SNMP Mangaer UDP 162
+Agents commonly listen for requests on UDP 161. Managers commonly listen for
+Trap and Inform notifications on UDP 162.
 
 ![[Attachments/Networking/Simple Network Management Protocol (SNMP)/Exported image 20260724140612-3.png|Message Class Description Messages Messages sent b...]]
 
 - GetNext, GetBulk requests to discover more possible variables
-- Trap unreliable notification from agent, inform is acknowledged with a response message
+- A Trap is an unacknowledged notification; an Inform request is acknowledged
+  with a response

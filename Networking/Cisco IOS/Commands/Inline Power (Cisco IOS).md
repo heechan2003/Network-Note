@@ -6,13 +6,18 @@ status: imported
 
 # Inline Power (Cisco IOS)
 
-Cisco Inline Power / Cisco ILP  
-power inline police [action option]: Disable the interface and generate Syslog message if the PD draws too much power
+Cisco Inline Power is Cisco's legacy name for Power over Ethernet (PoE). Command
+availability and policing behavior vary by switch model and IOS/IOS XE release.
 
 ```text
-errdisable: disable and generate Syslog message
+power inline police [action {errdisable | log}]
 ```
 
 ```text
-log: Restart interface and generate Syslog message 
+errdisable: shut down the interface and generate a syslog message when the
+powered device exceeds the allowed power
+```
+
+```text
+log: generate a syslog message without shutting down the interface
 ```

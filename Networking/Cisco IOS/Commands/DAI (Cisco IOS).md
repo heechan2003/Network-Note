@@ -32,7 +32,7 @@ Must configure them together for multiple checks (ie. validate dst-mac ip src-ma
     
 
 ```text
-ip: validation of ARP body for invalid and unexpected IP address / checks all ARP requests and reponses
+ip: validates permitted sender and target IP fields in ARP requests and responses
 ```
 
 - ```text
@@ -56,7 +56,8 @@ limit crossed: interface is err-disabled
 ```
 
 ```text
-Default: Rate of 15 packets per second
+On many Catalyst platforms, the default limit on untrusted interfaces is 15
+ARP packets per second; confirm the exact platform and release.
 ```
 
 ```text

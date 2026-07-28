@@ -8,24 +8,28 @@ status: imported
 
 ## PortFast
 
-Allows a port to move immediately to the forwarding state, skipping listening and learning
+Allows an edge-facing port to move immediately to forwarding, skipping the
+classic listening and learning delay.
 
-- enabled on access ports connected to end hosts by default
-- Portfast configured on a port immediately enters forwarding state when connected to another device
-- Type Edge and Network / Edge is default
-- Trunk port portfast for VMs and ROAS (Route on a stick)
-- Still sends BPDUs on portfast enabled ports
-- BPDU received on portfast port \> reverts back to regular STP port
+- It is not enabled on every access port by default unless a global default is
+  configured
+- Configure it only on ports known to face end stations; trunk PortFast is
+  appropriate only for host-facing trunks such as some hypervisor links
+- A PortFast port still participates in STP and sends BPDUs
+- Receiving a BPDU does not by itself safely "turn off" PortFast on all Cisco
+  platforms; pair PortFast with BPDU Guard to enforce the edge-port assumption
  
 ## BPDU Guard
 
-Err-Disable interface on portfast-enabled port if not an end host
+Places a protected PortFast port in the err-disabled state when it receives a
+BPDU.
  
 ### Problem
 
 ![[Attachments/Networking/STP Toolkit/Exported image 20260724103722-0.png|SW1 BPDU SW2 GO1 GO2 D D SW1config interface g01 B...]]
 
-- If a PortFast-enabled port receives a STP BPDU, it will revert to acting like a STP port without portfast
+- Without BPDU Guard, a PortFast port receiving a BPDU can influence the
+  topology and create a transient or persistent loop risk
 - If SW2 has lower bridge priority, SW2 becomes root bridge / affects STP Topology
  
 ### ErrDisable
@@ -38,7 +42,8 @@ Cisco switch feature that disables a port under certain conditions (BPDU guard v
  
 ## BPDU Filter
 
-Prevents a portfast port from sending BPDUs or process received BPDUs
+Suppresses BPDU transmission and/or reception according to how it is applied.
+Interface-level BPDU filtering is hazardous because it can hide a Layer 2 loop.
  
 ### Problem
 
@@ -62,7 +67,9 @@ BPDU filter enabled in interface config mode and receives BPDU
  
 ## Root Guard
 
-Even if it receives a superior BPDU (lower Bridge ID), the switch will not accept the new switch as the root bridge / interface will enter broken state  
+If a designated port receives a superior BPDU, Root Guard places the affected
+STP instance on that port in a root-inconsistent state instead of allowing the
+port to become a root port.
 Prevent Designated ports from becoming root ports
  
 ### Problem
@@ -77,12 +84,16 @@ Customer's LAN connected to Service Provider's LAN (SW6 as the Root Bridge)
 
 ### Root Guard Solution
 
-- Root Guard on SW2 Port and SW3 Port will cut off all traffic from Customer LAN￼Broken state (Root Inconsistent) ports
-- Customer must increase SW6's bridge priority / Ports will be re-enabled / SW1 as root bridge
+- Root Guard blocks data for the affected VLAN or instance while superior BPDUs
+  continue
+- Recovery is automatic after superior BPDUs stop; the downstream bridge's
+  numeric priority can be raised if it must remain less preferred
  
 ## Loop Guard
 
-Prevent Non-designated or root ports from becoming designated ports / Interface will be disabled
+Prevents a root or alternate port from becoming designated solely because BPDUs
+stopped arriving. The affected STP instance enters loop-inconsistent state; the
+physical interface is not necessarily administratively disabled.
  
 ### Unidirectional Link
 
@@ -90,28 +101,33 @@ Link where data transmission only occurs in one direction
 
 ![[Attachments/Networking/STP Toolkit/Exported image 20260724103732-5.png|SW1 SW2]]
 
-- Damanged cables
+- Damaged cables
 - Faulty connectors or transceivers (e.g. SFP modules)
 - Common with Fiber-optic cables
     - Fiber-optic cables typically use two separate fibers
-    - Device fails to physical problem -\> unidirectional link
+    - A transmitter, receiver, or fiber failure can create a unidirectional
+      condition
  ![[Attachments/Networking/STP Toolkit/Exported image 20260724103733-6.png|SW1 SW2 D R 1 G01 D D D Unidirectional link! R GO1...]]
 
-BPDUs originate from the root bridge and are forwarded out of Designated ports
+In classic STP, designated bridges transmit configuration BPDUs derived from
+the root information they receive.
  
-1. SW3 G0/1 is a Non-designated blocking port becasue it receives BPDUs from SW2
+    1. SW3 G0/1 is a non-designated blocking port because it receives superior BPDUs from SW2
     1. SW2 has a superior bridge ID
 2. SW2-SW3 link becomes unidirectional
     1. SW3 G0/1 will become a designated port as well, forwards BPDUs
 3. SW2 ignores SW3's inferior BPDU, loop is created  
 ### Solution
 
-1. Loop Guard-enabled port's Max Age Timer counts to 0, Non-desginated port enters Broken state instead of Designated port
-2. If problem is resolved, Automatically re-enabled when BPDUs are received
+1. If expected BPDUs stop, a loop-guard-enabled root or alternate port enters
+   loop-inconsistent state instead of becoming designated
+2. The STP instance automatically recovers when valid BPDUs resume
    
 
 ## RSTP Toolkit
 
-### UplinkFast / BackboneFast / Portfast
+### UplinkFast, BackboneFast, and PortFast
 
-RSTP feature, built to allow ports to move directly to a forwarding state (in certain circumstances)
+UplinkFast and BackboneFast are legacy Cisco 802.1D convergence enhancements
+whose functions are incorporated into RSTP. PortFast remains the Cisco term for
+an edge-port behavior and is used with both classic and rapid spanning tree.

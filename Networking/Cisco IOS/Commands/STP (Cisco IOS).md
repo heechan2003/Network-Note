@@ -7,163 +7,93 @@ status: imported
 # STP (Cisco IOS)
 
 ```text
-sh spanning-tree
+show spanning-tree
 ```
 
-- ```text
-    Root ID: Root Bridge Informations
-    ```
-    
-    ```text
-    Priority
-    ```
-    
-    ```text
-    MAC-Address
-    ```
-    
-    ```text
-    Timer
-    ```
-    
+The output identifies the root bridge, the local bridge ID, timers, and each
+interface's role, state, cost, port ID, and link type. `ROOT_Inc` indicates a
+root-guard inconsistency; `LOOP_Inc` indicates a loop-guard inconsistency.
 
 ```text
-Bridge ID: Own Bridge Informations
-```
-
-- ```text
-    Interfaces
-    ```
-    
-    ```text
-    Role
-    ```
-    
-    - ```text
-        Status
-        ```
-        
-        ```text
-        BKN: Broken
-        ```
-        
-        ```text
-        FWD: Forwarding
-        ```
-        
-    
-    ```text
-    Cost
-    ```
-    
-    ```text
-    Priority Number
-    ```
-    
-    - ```text
-        Type
-        ```
-        
-        ```text
-        ROOT_INC: Root Inconsistent, disabled by root guard
-        ```
-        
-        ```text
-        LOOP_INC: Loop Incosistent, disabled by loop guard
-        ```
-        
- 
-```text
-sh spanning-tree summary
-```
-
-```text
-VLAN stp list
-```
- 
-// Global Configuration Mode
- 
-```text
-spanning-tree vlan [vlan-number] root primary: sets the STP priority to 24576, if another switch already has priority lower than 24576, sets the switch prirority to 4096
-```
-
-```text
-spanning-tree vlan [vlan-number] priority 0: Always the root bridge
-```
-
-```text
-spanning-tree vlan [vlan-number] root secondary
-```
- 
-// Interface Configuration Mode  
-spanning-tree \<vlan\> [vlan-number] cost [cost-number]: increase cost of interface on specific vlan
- 
-```text
-spanning-tree portfast: enables portfast on all access ports
-```
-
-```text
-default: for enabling globlally on global conf mode
-```
-
-```text
-spanning-tree portfast disable: disable portfast on interface  
-spanning-tree portfast trunk: enable portfast on trunk ports
+show spanning-tree summary
 ```
  
 ```text
-spanning-tree bpduguard enable: enable BPDU guard on all portfast-enabled interfaces
+! Global configuration mode
+spanning-tree vlan vlan-list root primary
+spanning-tree vlan vlan-list root secondary
+spanning-tree vlan vlan-list priority bridge-priority
 ```
 
-```text
-default: for enabling globlally on global conf mode
-```
+On common Catalyst platforms, `root primary` chooses 24576 when that is
+sufficient, or a value one 4096-step below the current root where possible.
+`root secondary` commonly chooses 28672. An explicit priority of 0 makes the
+switch highly preferred but does not guarantee it will win: a lower MAC address
+breaks a priority tie.
  
 ```text
-spanning-tree bpdufilter enable: Disables STP on the port (Doesn't send, ignores BPDUs)
+! Interface configuration mode
+spanning-tree vlan vlan-list cost cost
+spanning-tree portfast
+spanning-tree portfast trunk
+spanning-tree portfast disable
+```
+
+`spanning-tree portfast` enables PortFast on a nontrunking edge port.
+`spanning-tree portfast trunk` is only for a trunk connected to a single
+edge device, not to another switch.
+
+```text
+! Global configuration mode
+spanning-tree portfast default
+```
+
+This enables PortFast by default on nontrunking ports. Verify platform-specific
+syntax; newer IOS XE releases can show `edge` in equivalent commands.
+
+```text
+! Interface configuration mode
+spanning-tree bpduguard enable
+spanning-tree bpduguard disable
 ```
 
 ```text
-default: for enabling globlally on global conf mode (safer option)
+! Global configuration mode
+spanning-tree portfast bpduguard default
 ```
 
+The global form applies BPDU Guard to PortFast-enabled ports. An unexpected
+BPDU places such a port into an error-disabled state.
+
 ```text
-spanning-tree bpdufilter dsiable: Disable on specific ports
+! Interface configuration mode
+spanning-tree bpdufilter enable
+spanning-tree bpdufilter disable
 ```
+
+The interface-level enable form suppresses sent BPDUs and ignores received
+BPDUs, which can create a Layer 2 loop. The global
+`spanning-tree portfast bpdufilter default` behavior is different: it initially
+sends some BPDUs and removes PortFast/BPDU filtering if a BPDU is received.
+
+```text
+spanning-tree link-type {point-to-point | shared}
+```
+
+RSTP normally infers point-to-point on a full-duplex link and shared on a
+half-duplex link; this command overrides the inference.
  
 ```text
-spanning-tree linktype [options]: Configure link type on interfaces
+spanning-tree guard root
+spanning-tree guard loop
+spanning-tree guard none
 ```
 
 ```text
-edge
+! Global configuration mode
+spanning-tree loopguard default
 ```
 
-```text
-point-to-point / P2p by default
-```
-
-```text
-shared / Shr by default connected to Hub
-```
- 
-```text
-// Root Guard, Loop Guard are mutually exclusive  
-// More specific configuration takes effect
-```
- 
-```text
-spanning-tree guard root: enables Root guard on a port
-```
- 
-```text
-spanning-tree guard loop: enable loop guard on port
-```
-
-```text
-default: for enabling globlally on global conf mode
-```
-
-```text
-spanning-tree guard none: disable it on specific ports
-```
+Root Guard and Loop Guard are mutually exclusive on the same port. Root Guard
+prevents a port from becoming a root port after superior BPDUs arrive. Loop
+Guard protects non-designated ports when expected BPDUs stop arriving.

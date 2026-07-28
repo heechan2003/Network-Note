@@ -8,7 +8,9 @@ aliases:
 
 # Netcat (nc)
 
-nc - Netcat, read/write data across newtork connections (TCP/UDP)
+`nc` (Netcat) reads and writes data across TCP or UDP network connections.
+Options vary among OpenBSD, GNU, traditional, and vendor implementations, so
+check the local `nc` manual.
  
 ## Syntax:
 
@@ -21,7 +23,7 @@ nc [options] host port
 ```text
 -v: verbose mode  
 -l: listen mode for inbound connections  
--p PORT  
+-p PORT: select a local source port (meaning varies by implementation)
 -u: UDP instead of TCP  
 -n: Skip DNS resolution (use numeric IPs)  
 -z: Zero-I/O mode (used for scanning ports)
@@ -34,7 +36,7 @@ nc example.com 80
 ```
 
 ```text
-nc -l -p 2220
+nc -l 2220
 ```
 
 ```text
@@ -44,5 +46,6 @@ nc -n 192.168.1.10 22
 ## Notes:
 
 - Netcat can act as a client or server, making it extremely versatile
-- Useful for testing, port scanning, simple file transfers
-- -z is useful for port scanning, does not send data
+- Useful for authorized service testing and simple data transfers
+- `-z` performs zero-I/O connection probing; use it only on systems you are
+  authorized to test

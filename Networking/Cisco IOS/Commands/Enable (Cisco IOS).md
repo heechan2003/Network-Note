@@ -7,13 +7,21 @@ status: imported
 # Enable (Cisco IOS)
 
 ```text
-enable: enter privileged EXEC mode from user EXEX mode on Cisco Devices  
-service password-encryption: type 7 encryption
+enable: enter privileged EXEC mode from user EXEC mode
+service password-encryption: apply reversible Type 7 obfuscation to supported plaintext passwords
 ```
+
+Type 7 is not secure encryption and does not protect a configuration from
+someone who can read it.
  
 // Global Configuration Mode
  
 ```text
-enable password [password]: Stores password in the configuration file in plaintext  
-enable secret [password]: Stores the password using MD5 hash encryption in the configuration file
+enable password <password>: legacy fallback; avoid for new configurations
+enable secret <secret>: configure a hashed privileged-EXEC secret
 ```
+
+The stored hash type depends on the command form, IOS/IOS XE release, and
+platform. Older releases used weak Type 5 MD5 hashes; supported modern releases
+offer stronger Type 8/9 forms. If both commands exist, `enable secret` takes
+precedence.

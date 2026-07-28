@@ -7,28 +7,14 @@ status: imported
 # MAC Address Table (Cisco IOS)
 
 ```text
-sh mac address-table
+show mac address-table
 ```
 
-```text
-VLAN
-```
+Common columns include VLAN, MAC address, entry type, and port.
 
 ```text
-Mac Address
+clear mac address-table dynamic address mac-address
+clear mac address-table dynamic interface interface-id
 ```
 
-```text
-Type
-```
-
-```text
-Port
-```
- 
-// Global Cofiguration Mode
- 
-```text
-clear mac address-table dynamic address [mac-adress]  
-clear mac address-table dynamic interface [interface-id]
-```
+These commands clear matching dynamic entries. Exact syntax varies by platform.

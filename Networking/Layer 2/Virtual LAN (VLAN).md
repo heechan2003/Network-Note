@@ -14,17 +14,18 @@ Group of devices in the same broadcast domain, separated logically instead of ph
 - Cisco Proprietary Trunking Protocol = ISL (Inter-Switch Link)
  ![[Attachments/Networking/Virtual LAN (VLAN)/Exported image 20260724103557-0.png|Local Area Networks A group of devices in the same...]]
 
-- Router has to be configured for communications between vlans
+- A Layer 3 router or multilayer switch is required for communication between
+  VLANs
 - Configured on switches on a per-interface basis
  
-## IEEE.802.1Q. (dot1q)
+## IEEE 802.1Q (dot1q)
 
 Industry Standard Trunking Protocol
 
 |   |   |
 |---|---|
-|Access Ports|Untagged Ports|
-|Trunk (Tagged) Ports|tag all framaes that are sent over a trunk link. Allows the receiving switch to know which VLAN the frame belongs to.|
+|Access ports|Normally carry untagged traffic for one data VLAN|
+|Trunk ports|Carry multiple VLANs. Frames are normally tagged, except that a native VLAN is untagged by default on many Cisco platforms.|
  
 ### 802.1Q tag is inserted between Source and Type/Length fields of the Ethernet Frame
 
@@ -32,19 +33,21 @@ Industry Standard Trunking Protocol
 
 |   |   |
 |---|---|
-|TPID (Tag Protocol Identifier)|Always 0x8100, indicates frames is dot1q tagged|
+|TPID (Tag Protocol Identifier)|Commonly `0x8100` for an 802.1Q customer VLAN tag; provider bridging can use other TPIDs such as `0x88A8`|
 |TCI (Tag Control Information)||
 |PCP (Priority Code Point)|Class of Service|
-|DEI (Drop Eligible Indicator)|Drop Eligibile Indicator, can be dropped if network is congested|
+|DEI (Drop Eligible Indicator)|Marks traffic as eligible for preferential dropping during congestion|
 |VID (VLAN Id)|VLAN ID. Identifies the VLAN the frame belongs to|
  
 **native VLAN**
 
-- Different from Default VLAN (VLAN 1, 1002, 1003, 1004, 1005)
+- Different from the default access VLAN. VLAN 1 is the Cisco default VLAN;
+  VLANs 1002–1005 are legacy default/reserved VLANs on many Catalyst platforms.
 - VLAN 1 by default as native VLAN on all trunk ports
 - Switch doesn't add 802.1Q tag to frames in native VLAN
 - Native VLAN match on each port is important
-    - native VLAN mismatch leads to CDP error messages but traffic still flows
+    - A native VLAN mismatch can misclassify untagged traffic, leak traffic
+      between VLANs, or create spanning-tree inconsistency; CDP may report it
  
 **Extended VLAN**
  
@@ -79,4 +82,7 @@ Capable of both switching AND routing
 - Switch route the traffic to different VLAN
 - VLAN must exist on the switch
 - Switch must have at least one active (access/trunk) port in the VLAN
-- shutdown on Cisco Switches by default
+- Administrative state and autostate behavior vary by switch family and
+  software release. On many Catalyst switches, an SVI's line protocol also
+  depends on the VLAN existing and having at least one active Layer 2 port,
+  unless autostate behavior is overridden.

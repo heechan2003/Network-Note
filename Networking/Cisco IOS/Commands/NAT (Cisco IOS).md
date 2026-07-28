@@ -7,30 +7,41 @@ status: imported
 # NAT (Cisco IOS)
 
 ```text
-sh ip nat translations: nat table  
-clear ip nat translation *: clear nat table  
-sh ip nat statistics
-```
- 
-// Global Configuration Mode  
-ip nat inside source static iniside-local-ip inside-global-ip: Configure one-to-one IP addr mapping
- 
-```text
-ip nat pool pool-name pool-start-ip-addr pool-end-ip-addr prefix-length length: configurate dynamic nat pool
-```
- 
-```text
-ip nat inside source list acl-num pool pool-name [overload]: Map ACL to the pool
+show ip nat translations
+show ip nat statistics
+clear ip nat translation *
 ```
 
+The clear command removes removable translation entries; active or static
+entries can behave differently by platform and configuration.
+
 ```text
-overload: PAT enabled instead of dynamic NAT
+! Global configuration mode
+ip nat inside source static inside-local-address inside-global-address
+ip nat pool pool-name start-address end-address prefix-length prefix-length
 ```
- 
+
+The first command creates a static one-to-one inside-source translation. The
+second creates an address pool for dynamic NAT.
+
 ```text
-ip nat inside source list acl-num interface int-name overload: Confiugre PAT by mapping ACL to interface
+ip nat inside source list acl-number-or-name pool pool-name [overload]
 ```
- 
-// Interface Configuration Mode  
-ip nat inside: define inside interface connected to the internal network  
-ip nat outside: outside interface connected to external network
+
+Without `overload`, matching inside-local addresses use addresses from the
+pool. With `overload`, multiple translations can share global addresses by
+using transport-layer identifiers where applicable.
+
+```text
+ip nat inside source list acl-number-or-name interface interface-name overload
+```
+
+This form overloads the address assigned to the named interface.
+
+```text
+! Interface configuration mode
+ip nat inside
+ip nat outside
+```
+
+These commands identify NAT inside and outside interfaces.

@@ -6,20 +6,27 @@ aliases:
   - HTTP
   - REST API
   - REST API (Representational State Transfer)
+sources:
+  - https://www.rfc-editor.org/rfc/rfc9110
+  - https://www.rfc-editor.org/rfc/rfc9113
+  - https://www.rfc-editor.org/rfc/rfc9114
+  - https://www.rfc-editor.org/rfc/rfc6749
 ---
 
 # Hypertext Transfer Protocol (HTTP) and REST APIs
 
-Hypertext transfer protocol, foundation of data communication for the world wide web
+HTTP is a family of stateless, application-level request/response protocols used
+by the Web and many APIs.
 
-- TCP (port 80)
-- Stateless; server does not remember past requests
-- HTTP requests
-    - ASCII text-based messages
-    - Request-line, Headers, Blank line, Body structured
+- HTTP/1.1 and HTTP/2 normally run over TCP; HTTP/3 runs over QUIC/UDP
+- Default ports are 80 for `http` and 443 for `https`
+- Stateless means each request can be understood independently; applications
+  can still maintain state in resources, databases, cookies, or tokens
+- HTTP/1.1 uses a textual start line and fields, while HTTP/2 and HTTP/3 use
+  binary framing
 - Cookies: data stored on client to maintain state
 - PLT (page load time): depends on content, protocols, bandwidth, RTT(Round trip time)
-- HTTPS uses SSL/TLS (Secure Socket Layer/Transport Layer Security)
+- HTTPS uses TLS. SSL is obsolete.
  
 ## Head-of-Line (HOL blocking)
 
@@ -30,12 +37,12 @@ Allow client to send multiple http request back to back without waiting for resp
  
 |   |   |
 |---|---|
-|HTTP/1.0|Non-persistent connections; huge overhead|
-|HTTP/1.1|Persistent connections + pipelining; better efficiency but HOL blocking|
-|HTTP/2|Multiplexing; solves HOL blocking at the HTTP level|
-|HTTP/3|QUIC (UDP) removes TCP's head-of-line blocking|
+|HTTP/1.0|Connections are non-persistent by default; keep-alive extensions existed|
+|HTTP/1.1|Persistent connections by default; pipelining exists but saw limited deployment and retains application-layer HOL blocking|
+|HTTP/2|Multiplexes streams and removes HTTP/1.1 response-order HOL blocking, but TCP loss can still block all streams|
+|HTTP/3|Uses QUIC so loss affecting one stream does not normally block delivery on independent streams|
  
-**HTTP/2 (Pipelining)**
+**HTTP/2 Multiplexing**
 
 ![[Attachments/Networking/HTTP and REST APIs/Exported image 20260724103851-0.png|Screenshot 20250818 at 3.35.18 PM.png]]  
 
@@ -56,20 +63,25 @@ Six constraints in total
 
 Client uses API calls to access the resources on the server
 
-- Interfae between client and server must not break when client or server application changes
-- change and evolve independently
+- A uniform interface and client/server separation allow implementations to
+  evolve independently while preserving the agreed representation and
+  protocol contract; incompatible API changes still require coordination
 
 ![[Attachments/Networking/HTTP and REST APIs/Exported image 20260724103852-1.png|Verb GET REST Server URI A URI A Variables REST Cl...]]  
 
 ### REST:Stateless
 
-REST APIs exchanges are stateless, seperate event independent of all past exchanges between client and server, server does not store informations about previous request from the cloient to determine next response
+Each REST request contains the information needed to understand it without
+requiring server-side client-session context from previous requests. This does
+not prohibit durable resource state, authentication state represented by a
+token, or caching.
 
 - e.g. TCP: stateful, UDP: statless
  
 ### REST: Cacheable or Non-Cacheable
 
-Must support caching of data
+Responses identify whether and for how long they are cacheable. A REST system
+does not require every response to be cached.
 
 - Caching: storing data for future use
  
@@ -103,8 +115,8 @@ Indicates request status as well as other details
 |1xx|Informational|request received, continuing process<br><br>- 102 Processing: received request, response not yet available|
 |2xx|successful|request successfully received, understood and accepted<br><br>- 200 OK: request succeeded<br>- 201 Created: request succeeded, resource created|
 |3xx|redirection|further action needs to be taken in order to complete request<br><br>- 301 Moved Permanently: Request resource has been moved, server indicates its new location|
-|4xx|client error|request contains bad syntax or can't be fulfiled<br><br>- 403 Unauthorized: Client must authenticate to get response<br>- 404 Not Found: Requested resource was not found|
-|5xx|server error|Server failed to fulfill an apparently valid request<br><br>- 500 Internal Serval Error: Server encountered something unexpected / doesn't know how to handle|
+|4xx|client error|The request cannot be fulfilled as sent.<br><br>- 401 Unauthorized: Valid authentication credentials are required<br>- 403 Forbidden: The server understood the request but refuses to fulfill it<br>- 404 Not Found: The requested resource was not found or the server is unwilling to disclose it|
+|5xx|server error|The server failed to fulfill an apparently valid request.<br><br>- 500 Internal Server Error: The server encountered an unexpected condition|
  
 ## REST API Authentication
 
@@ -125,7 +137,9 @@ Sends username/password in every request encoded in Base64
  
 ### Bearer Authentication
 
-Uses a token (bearer token) as an HTTP header in each request to verify the client's identity
+Uses a bearer token in an HTTP authorization field. Possession authorizes the
+request according to the token's scope; a bearer token does not by itself prove
+the presenter's identity.
 
 ![1) Request token 
 2) Grant token 
@@ -139,13 +153,15 @@ Client app
 € 
 Resource server ](https://graph.microsoft.com/v1.0/users\('heechan2003092@gmail.com'\)/onenote/resources/0-325f97ace86ff944bac5c74cf3f15288!1-248C0BA94E4FE209!sa3e6ce5d21024a4eaf3f26d41f2fef6b/$value)
 
-- Client first obtains a token by authenticating with an authorization server
+- The client obtains a token through an authorization flow; the exact flow may
+  authenticate a user, a client, both, or neither
 - Client includes the token in the HTTP authorization header
 - Attacker can steal token to gain access / token expires to mitigate this
  
 ### API Key Authentication
 
-Uses Static key issued by the API provider
+Uses a key issued by the API provider. An API key often identifies a calling
+project or application and may not authenticate an end user.
 
 ![API call 
 Authorization: X-API-Key abcd1234 
@@ -156,22 +172,25 @@ Client app
 Resource server ](https://graph.microsoft.com/v1.0/users\('heechan2003092@gmail.com'\)/onenote/resources/0-aec61f60b446bc44bde5e4a4312035d4!1-248C0BA94E4FE209!sa3e6ce5d21024a4eaf3f26d41f2fef6b/$value)
 
 - Client uses this key in each API call for authentication
-- Static, remains valid until revoked
+- Lifetime and rotation behavior are provider defined
 - Sent in
     - HTTP authorization header
-    - URL (e.g. add ?api_key=abcd1234 to the end of the url) / not recommended
-    - a cookie
+    - URL query parameters are possible but discouraged because URLs are
+      commonly logged and leaked through history or referrers
 - Easier to implement than tokens
 - Good for tracking API usage / often used by cloud services and third-party APIs
 - Recommended to rotate regularly for security
  
 ### OAuth 2.0
 
-Provides access delegation, granting third-party applications limited access to resources on behalf of the resource's owner
+OAuth 2.0 is an authorization framework for granting a client limited access to
+protected resources.
 
-- Secure framework that grants access via access tokens
+- Security depends on the selected flow and deployment; current deployments
+  should follow the OAuth security best-current-practice guidance and use TLS
 - Examples
-    - Logging with Google
+    - Sign-in experiences use OpenID Connect or another authentication layer on
+      top of OAuth; OAuth alone is not a login protocol
     - Connecting apps to social media accounts
     - Calendar integration
 - Used widely in web applications
@@ -182,7 +201,9 @@ Provides access delegation, granting third-party applications limited access to 
 2. Resource owner grants authorization by logging into their account and giving permission
 3. Client app exchanges the authorization grant for an access token from auth server
 4. auth server provides access token to client app (like bearer authentication)
-    1. Tokens expire after short period, OAuth2.0 provides refresh tokens without requiring user to login everytime
+    1. Access-token lifetimes are policy dependent. An authorization server may
+       optionally issue a refresh token so the client can request a new access
+       token without repeating the user interaction.
 5. client app sends access token to server
 6. server validates the token and provides the requested resource
 

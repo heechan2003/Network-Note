@@ -8,7 +8,7 @@ aliases:
 
 # Network Protocols
 
-Set of rules defining how data should be communicated between over a network
+A set of rules defining how data is communicated over a network.
  
 ## Standard
 
@@ -26,7 +26,8 @@ Develops many of the technologies used on local area networks
 Open Community that defines protocols used on the internet
 
 - TCP, IP, UDP, HTTP, DNS, etc
-- Publishes standards in documents called RFCs (Requests for Comments)
+- Publishes technical documents called RFCs (Requests for Comments); RFCs have
+  several statuses, and not every RFC is an Internet Standard
  
 ## Network Speed
 
@@ -38,7 +39,7 @@ Measured in bits per second Kbps, Mbps, Gbps, etc
 
 ![[Attachments/Networking/Network Protocols/Exported image 20260724140717-0.png|1 kilobit Kb 1,000 bits 1 megabit Mb 1,000,000 bit...]]
 
-- Speed mismatch will cause the link to stay down
+- If two interfaces cannot agree on a common speed, the link may stay down
  
 ### Throughput
 
@@ -54,17 +55,22 @@ Rate of successful data delivery (bits/sec)
 |   |   |
 |---|---|
 |Half-duplex|Device can't send and receive data at the same time (e.g. hub)|
-|Full-duplex|Communication mode where data can be sent and received simultaenously|
+|Full-duplex|Communication mode where data can be sent and received simultaneously|
 
-- Duplex mismatch will cause the link to be up but with collision
+- A duplex mismatch can leave the link up while causing poor performance,
+  late collisions on the half-duplex side, and FCS errors on the full-duplex
+  side
  
 ### Speed / Duplex Autonegotiation
 
 ![[Attachments/Networking/Network Protocols/Exported image 20260724140720-2.png|SpeedDuplex Autonegotiation Jeremys Autonegotiatio...]]
 
-Auto negotiation on Cisco-device interfaces by default
+Autonegotiation is the normal default on modern Ethernet interfaces and selects
+the best mutually supported parameters.
  
 Non-Autonegotiation
 
-- Speed Detection is possible
-- 10Mbps, 100Mbps: Switched to default Half-duplex
+- Some 10/100-Mb/s interfaces can detect speed through parallel detection, but
+  they cannot infer duplex this way; historically, this could cause a
+  half-duplex fallback and a duplex mismatch
+- 1000BASE-T normally relies on autonegotiation for required link parameters

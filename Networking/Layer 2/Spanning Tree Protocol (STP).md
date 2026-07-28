@@ -5,12 +5,15 @@ status: imported
 aliases:
   - STP
   - Spanning Tree Protocol
+sources:
+  - https://www.cisco.com/c/en/us/tech/lan-switching/spanning-tree-protocol/index.html
 ---
 
 # Spanning Tree Protocol (STP)
 
-IEEE 802.1D.  
-Prevents Layer 2 loops by placing redundant ports in a blocking state, disabling the interface
+Spanning Tree Protocol prevents Layer 2 forwarding loops by creating a
+loop-free active topology and placing redundant paths in a non-forwarding
+state. The interface remains operational for STP control traffic.
  
 ## Versions
 
@@ -18,25 +21,29 @@ Prevents Layer 2 loops by placing redundant ports in a blocking state, disabling
 
 |   |   |
 |---|---|
-|STP (802.1D)|Original STP, All VLANs share one STP instance / can't load balance|
-|Rapid STP (802.1w)|Much faster converging/adapting / can't load balance|
-|Multiple STP (802.1s)|Modified RSTP mechanics / group multiple VLANs into different instances to perform load balancing (e.g. VLAN 1-5 \> instance 1, VLAN 6-10 \> instance 2)￼**Standard for larger networks**|
+|STP (originally IEEE 802.1D)|Original spanning-tree operation, generally one common instance|
+|RSTP (originally IEEE 802.1w)|Rapid convergence while retaining a single common instance|
+|MSTP (originally IEEE 802.1s)|Maps multiple VLANs to independently calculated RSTP instances, allowing topology engineering and reducing instance count|
  
 **Cisco**
 
 |   |   |
 |---|---|
-|PVST+ (Per-VLAN spanning Tree Plus)|Upgrade to 802.1D, VLAN has its own STP instance / Load Balance|
-|Rapid PVST+|Upgrade to 802.1W / load balance￼**Standard for medium to small networks**|
+|PVST+ (Per-VLAN Spanning Tree Plus)|Cisco implementation with an 802.1D-style instance per VLAN|
+|Rapid PVST+|Cisco implementation with an RSTP-style instance per VLAN|
+
+The original amendments have been incorporated into the maintained IEEE
+802.1Q standard. Choice among MSTP, Rapid PVST+, and other implementations is a
+design and interoperability decision, not a fixed network-size rule.
  
 ## STP Port States
 
 |   |   |   |
 |---|---|---|
-|Forwarding|Stable|Root/Designated Ports￼Default, send and receive normal traffic, BPDUs  <br>Learns MAC address  <br>Receives BPDUs and direct them to system module  <br>Switched frames from other ports are advanced  <br>Receives and responds to network management messages|
-|Blocking|Stable|Non-desginated Ports￼Act as backup, Enter forwarding state if an interface fails  <br>Receive STP BPDUs  <br>Does not forward STP BPDUs  <br>Does not learn MAC addresses|
-|Listening|Transitional|Root/Designated Ports  <br>Enter listening state from blocking state  <br>15 seconds by deafult (determined by forward delay timer)  <br>Forwards / Receives STP BPDUs|
-|Learning|Transitional|Root/Designated Ports￼Enter learning state from listening state￼15 seconds by default (determined by forward dealy timer)￼Sends / Receives STP BPDUs￼Learns MAC address|
+|Forwarding|Stable|Root/designated ports forward user frames, learn source MAC addresses, and process BPDUs|
+|Blocking|Stable|Non-designated ports receive BPDUs but do not forward user frames or learn source MAC addresses|
+|Listening|Transitional|Participates in STP but does not learn or forward user frames; 15 seconds with default forward delay|
+|Learning|Transitional|Learns source MAC addresses but does not yet forward user frames; 15 seconds with default forward delay|
 
 ![[Attachments/Networking/Spanning Tree Protocol (STP)/Exported image 20260724103659-0.png|STP Port State SendReceive Frame MAC address BPDUS...]]
 
@@ -46,9 +53,9 @@ Prevents Layer 2 loops by placing redundant ports in a blocking state, disabling
 
 |   |   |   |
 |---|---|---|
-|Hello|Root Bridges sends Hello BPDUs, other switches send Hello BPDUs out of their designated ports|2 sec|
+|Hello|The root originates configuration information; designated bridges transmit updated configuration BPDUs|2 sec|
 |Forward Delay|Time each switch stays in both listening and learning states|15 sec|
-|Max Age|How long an interface will wait after ceasing to receive Hello BPDUs to change the STP topology￼Timer reset when Hello BPDU is received  <br>Max age timer reaching to 0 \> switch reevaluate STP choices (root bridge, local root, desginated and non-designated port)|20 sec|
+|Max Age|How long stored configuration-BPDU information remains valid without being refreshed; expiration causes STP to reevaluate the topology|20 sec|
  
 ## BPDU (Bridge Protocol Data Unit)
 
@@ -58,7 +65,8 @@ Prevents Layer 2 loops by placing redundant ports in a blocking state, disabling
 
 - Bridge Priority can only be changed in units of 4096
     - Default: 32768
-- STP-enabled switches send/receive HelloBPDUs out of all interfaces, defaul timer is 2 seconds
+- STP-enabled switches process BPDUs on participating interfaces; the default
+  hello time is 2 seconds
 - Switch receiving HelloBPDU on an interface knows that interface is connected to another switch
  
 ## Root Bridge
@@ -67,7 +75,8 @@ Switch assumes it is the root bridge / only gives up position when it receives s
 
 - Bridge ID field is used to elect a root bridge for the network / lowest Bridge ID = root bridge
 - All ports on the root bridge are put in a forwarding state (designated ports), and other switches in topology must have a path to reach the root bridge
-- Once the topology has converged, only the root bridge sends BPDU
+- Once converged, the root originates the root information and downstream
+  designated bridges transmit their own updated configuration BPDUs
  
 ## Root Cost
 
@@ -76,15 +85,19 @@ Switch assumes it is the root bridge / only gives up position when it receives s
 
 ## STP Load Balancing
 
-different interfaces and switches are used in different vlans on same LAN
+Per-VLAN or multiple-instance implementations can select different active paths
+for different VLANs.
  
 ## Process
 
 1. The switch with lowest bridge ID is elected as the root bridge
-2. Each remaining switch will select ONE of its interfaces to be its root port. Interface with the lowest root cost will be root port (forwarding state)￼Root Port Selection:
+2. Each non-root switch selects one root port. Root-port selection compares:
     1. Lowest Root Cost
     2. Lowest neighbor bridge ID
-    3. Lowest neighbor port ID (Used when root cost tied, Port priority + port number)
-3. Each remaining Collision Domain will select ONE interface to be a desginated port , the other port in the collision domain will be a non-designated (blocking)￼Designated Port Selection:
+    3. Lowest sender port ID
+    4. Lowest local receiver port ID
+3. Each Layer 2 segment selects one designated port; other redundant ports on
+   that segment become non-designated. Designated-port selection compares:
     1. Interface on switch with Lowest Root Cost
     2. Interface on switch with Lowest bridge ID
+    3. Lowest sender port ID

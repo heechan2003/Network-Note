@@ -7,7 +7,7 @@ status: imported
 # arp Command Reference
 
 ```text
-arp - display and modify the IP-to-MAC address translation tables
+arp - display and modify IPv4-to-link-layer neighbor-cache entries
 ```
  
 ## Syntax:
@@ -26,5 +26,10 @@ arp [options] [inet_addr]
  
 ## Notes:
 
-- Type/dynamic: learned via ARP, Type/static: default entry
-- Static ARP entries are used for security purposes (mitigate ARP poisoning attacks)
+- Dynamic entries are learned and aged by the system; static entries are
+  manually configured and normally do not age in the same way
+- A static entry can pin a known IPv4/MAC mapping for a small, explicitly
+  managed set of peers, but it does not generally secure a LAN against ARP
+  spoofing and creates operational overhead
+- Command syntax and privileges vary by operating system; modern Linux normally
+  uses `ip neigh`

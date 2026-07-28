@@ -8,7 +8,8 @@ aliases:
 
 # OpenSSL
 
-openssl - Test SSL/TLS connections, generate keys/certs, convert formats, inspect certificates, and more
+`openssl` tests TLS connections, generates keys and certificates, converts
+formats, and inspects cryptographic material.
  
 ## Syntax:
 
@@ -22,7 +23,7 @@ openssl \<command\> [options]
 s_client: Connect to TLS service and show certificate + handshake info  
 x509: View, convert, or verify certificates  
 genrsa: Generate RSA private key  
-genpkey: Genral key generation
+genpkey: General-purpose private-key generation
 ```
  
 ## Options:
@@ -30,14 +31,13 @@ genpkey: Genral key generation
 ```text
 -connect  
 -servername \<host\>  
--quiet: Suppresses most OpenSSL output  
-s
+-quiet: Suppresses some `s_client` output
 ```
 
 ## Examples:
 
 ```text
-openssl s_client -connect example.com:443
+openssl s_client -connect example.com:443 -servername example.com
 ```
 
 ```text
@@ -54,5 +54,10 @@ openssl genrsa -out key.pem 2048
  
 ## Notes:
 
-- RSA is common but EC keys (elliptic curve) are preferred
-- -servername \<host\> when testing SNI-based servers
+- Algorithm choice depends on compatibility, security policy, and application
+  requirements; do not assume that every elliptic-curve key is preferable to
+  every RSA key
+- Use `-servername <host>` when testing a name-based TLS virtual host
+- `s_client` can complete a handshake even when certificate verification
+  reports an error; inspect the verification result or use
+  `-verify_return_error` when failure should stop the command

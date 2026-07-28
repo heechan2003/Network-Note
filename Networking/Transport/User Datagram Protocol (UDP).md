@@ -5,6 +5,9 @@ status: imported
 aliases:
   - UDP
   - UDP (User Datagram Protocol)
+sources:
+  - https://www.rfc-editor.org/rfc/rfc768
+  - https://www.rfc-editor.org/rfc/rfc8085
 ---
 
 # User Datagram Protocol (UDP)
@@ -16,11 +19,19 @@ Connectionless transport protocol
  
 ## UDP Headers
 
-8byte header  
-Source port, Dest port, Length and Internet checksum / 32bits
+The UDP header is 8 bytes: four 16-bit fields for source port, destination
+port, length, and checksum.
+
+- The checksum can be zero (disabled) in IPv4, although applications should
+  enable it
+- The checksum is required by default in IPv6; narrowly scoped zero-checksum
+  exceptions exist for specific tunnel protocols
 
 ![[Attachments/Networking/User Datagram Protocol (UDP)/Exported image 20260724103748-0.png|Screenshot 20250804 at 5.11.07 PM.png]]  
 
 ## Multiplexing/Demultiplexing
 
-Uses destination IP + port number / single server-side socket
+The operating system normally demultiplexes a datagram using the transport
+protocol and local address/port. A connected UDP socket can also be associated
+with a particular peer address/port. Socket-sharing and wildcard-binding rules
+are operating-system dependent.

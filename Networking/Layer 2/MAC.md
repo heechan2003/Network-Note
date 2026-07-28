@@ -4,27 +4,35 @@ domain: networking
 status: imported
 ---
 
-# Medium Access Protocol (MAC)
+# Media Access Control (MAC)
 
 Ensures multiple devices can share a link
  
 ## MAC Address (Layer 2, Data Link Layer)
 
-Used locally to get frame from one interface to another. 48 bit MAC addresses are burned into NIC
+Ethernet commonly uses 48-bit MAC addresses to identify interfaces on a local
+link. An interface may have a manufacturer-assigned address, a locally
+administered address, or a software-selected address.
 
-- Local interface on LAN has 48 bits (12 hexadecimals) MAC address and 32 bit IP address
-- Globally Unique
-- First 3 bytes are OUI (Organizationally Unique Identifier) assigned to the company
-- Last 3 bytes are unique to the device itself
-- UAA (Universally Administered Address) or LAA (Loacally Administered Address)
-    - Identifiable by the 7th bit of MAC address, U/L bit (UAA: 0, LAA: 1)
-    - Opposite meaning for IPv6 / inverted for EUI-64
+- An EUI-48 address is 48 bits, normally written as 12 hexadecimal digits
+- A universally administered address uses an IEEE-assigned organizational
+  prefix and an extension value allocated by that organization; uniqueness
+  depends on correct allocation
+- A locally administered address can be assigned by software and need only be
+  unique within its operational scope
+- The U/L bit is the second least-significant bit of the first octet (`0` for
+  universally administered, `1` for locally administered)
+- Modified EUI-64 formation inverts the U/L bit when deriving an IPv6 interface
+  identifier; this does not reverse the meaning of the bit in the MAC address
 - Ingress Traffic: Movement of data or traffic into a network or system
-    - Fills CAM table as Dinamically-learned MAC addresses
-- Egress Traffic: Movent of data out of a network or external destination
+    - Source-address learning creates dynamically learned MAC-table entries
+- Egress traffic: Movement of data out of a network or toward an external
+  destination
  
 ## Channel Partitioning
 
 Pre-divide channels into slices/time frequency
 
-- TDMA / FDMA: cellular (4g, 5g) rarely in wired LAN
+- TDMA and FDMA divide access by time or frequency. Cellular systems use more
+  advanced combinations of these ideas; modern switched wired Ethernet uses
+  dedicated full-duplex links instead.

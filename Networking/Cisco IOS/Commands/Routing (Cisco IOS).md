@@ -7,178 +7,122 @@ status: imported
 # Routing (Cisco IOS)
 
 ```text
-sh ip route: view routing table
+show ip route
 ```
 
-- ```text
-    L - Local: A route to the actual IP address configured on the interface, /32
-    ```
-    
-    ```text
-    Local Route: Keep the packet, don't forward
-    ```
-    
+Common route-source codes include:
 
-```text
-C - Connected: A route to the network the interface is connected to
-```
+- `L`: local host route for an address assigned to the router
+- `C`: directly connected network
+- `S`: static route
+- `O`: route learned through OSPF
 
-- ```text
-    S - Static: Static route configured
-    ```
-    
-    ```text
-    [Administrative Distance / Metric]
-    ```
-    
+Values in brackets are shown as `[administrative-distance/metric]`.
 
 ```text
-O - OSPF configured route
-```
- 
-```text
-sh ip protocol: show routing protocol being used
+show ip protocols
 ```
 
-- ```text
-    Router ID
-    ```
-    
-    ```text
-    Manual configuration
-    ```
-    
-    ```text
-    Highest IP add on loopback interface
-    ```
-    
-    ```text
-    Highest IP address on physical interface
-    ```
-    
- 
-```text
-router [protocol] [process-id]: configure protocol for router
-```
+This reports configured IPv4 routing protocols and many of their parameters.
+Router-ID selection is protocol- and platform-specific. For OSPF, explicitly
+configure a stable router ID rather than relying on automatic selection.
 
 ```text
-rip
+router rip
+router eigrp autonomous-system
+router ospf process-id
 ```
 
-```text
-eigrp
-```
-
-```text
-ospf
-```
- 
 ```text
 clear ip ospf process
 ```
- 
-```text
-sh ip ospf neighbor  
-sh ip ospf int [interface-name]  
-sh ip ospf database
-```
- 
-// Global Configuration Mode
- 
-```text
-ip route [dest-ip-address] [netmask] [next-hop]: Configure static route  
-ip route [dest-ip-address] [netmask] [exit-interface]: Proxy ARP used to configure next hop of specific network interface  
-ip route [dest-ip-address] [netmask] [exit-interface] [next-hop]: Configure static route on specific network interface  
-ip route [dest-ip-address] [netmask] [next-hop] [distance-metric]:
-```
+
+This restarts the local OSPF process and its adjacencies; use it cautiously.
 
 ```text
-Default AD if distance-metric not specified
+show ip ospf neighbor
+show ip ospf interface [interface-name]
+show ip ospf database
 ```
  
 ```text
-clear ip route *: Clear all dynamic routes
+! Global configuration mode
+ip route destination-address mask next-hop-address [distance]
+ip route destination-address mask exit-interface [distance]
+ip route destination-address mask exit-interface next-hop-address [distance]
 ```
 
-```text
-Flushes its table and recalculates paths
-```
+The final value is administrative distance, not a route metric. A next-hop-only
+route is recursively resolved. An exit-interface-only route is most suitable
+for point-to-point links; on a multi-access Ethernet network it can cause the
+router to resolve each destination as if it were directly connected. A fully
+specified route supplies both interface and next hop.
 
 ```text
-clear ip route [ip-address]: Clear routes for specific address
-```
- 
-// Router Configuration Mode
- 
-```text
-router-id [router-id]: Manually configure router id
-```
- 
-```text
-auto-summary: Automatically converts advertised networks to classful networks
+clear ip route *
+clear ip route address
 ```
 
-```text
-RIPv1: kept on by default, disable it when configuring protocol via no
-```
- 
-```text
-network [ip-address] [wildcard-mask] \<option\>: look for interfaces with an IP address that is in the specified range / classful if subnet mask is not specified
-```
+These operational commands clear matching IPv4 routes. Routing protocols may
+reinstall learned routes; behavior varies by route source and platform.
 
 ```text
-area [area-number]: Activate OSPF on the interface in the specified area. Router will try to become OSPF neighbors with other OSPF-activated neighbor routers
-```
- 
-```text
-passive-interface [interface-id]: Tells the router to stop sending advertisements to specified interface
+! OSPF router configuration mode
+router-id router-id
 ```
 
-```text
-default: replaced with interface-id, set all interfaces to passiver-interface
-```
- 
-```text
-maximum-paths [path-number]: Configure maximum paths for router
-```
- 
-```text
-default-information originate: Inject and advertise a default route into a dynamic routing protocol
-```
+`auto-summary` is a legacy RIP/EIGRP behavior that summarizes at classful
+boundaries. Availability and defaults vary by protocol and IOS release. RIPv1
+is inherently classful; use RIPv2 or another current routing protocol where
+classless routing is required.
 
 ```text
-OSPF, Default route 0.0.0.0 0.0.0.0 must be configured
-```
- 
-```text
-auto-cost reference-bandwidth [bandwidth]: Configurate reference bandwidth
+network address wildcard-mask area area-id
 ```
 
-```text
-usually greater than fastest link in the network
-```
-
-- ```text
-    Cost = reference bandwidth (default 100) / interface bandwidth
-    ```
-    
-    ```text
-    Any Cost lower than 1 is rounded up to 1
-    ```
-    
- 
-// Interface Configuration Mode
- 
-```text
-ip ospf cost [cost]: Configure cost on the interface  
-ip ospf [proccess-id] area [area-id]: activate OSPF directly on interface  
-ip ospf network [option]: change interface ospf link type
-```
+In OSPF router configuration mode, this selects matching interfaces and assigns
+them to an area. RIP and EIGRP use different `network` syntax; do not copy the
+OSPF form into those processes.
 
 ```text
-point-to-point: serial
+passive-interface interface-id
+passive-interface default
+no passive-interface interface-id
 ```
 
+For OSPF and EIGRP, a passive interface does not form neighbors or send routing
+protocol packets, but its connected prefix can still be advertised. Exact RIP
+behavior differs.
+
 ```text
-broadcast: ethernet
+maximum-paths path-count
 ```
+
+This sets the maximum number of eligible parallel routes; equal- or
+unequal-cost behavior depends on the routing protocol and its other settings.
+
+```text
+default-information originate [always]
+```
+
+In OSPF, the command normally advertises a default only when one exists in the
+local routing table. The `always` keyword removes that prerequisite.
+
+```text
+auto-cost reference-bandwidth megabits-per-second
+```
+
+Configure the same value throughout the OSPF domain and high enough to
+differentiate relevant link speeds. On common IOS releases, the default
+reference bandwidth is 100 Mbit/s and calculated costs have a minimum of 1.
+
+```text
+! Interface configuration mode
+ip ospf cost cost
+ip ospf process-id area area-id
+ip ospf network network-type
+```
+
+Examples of OSPF network types include `broadcast` and `point-to-point`.
+Choose the type to match the Layer 2 topology; it is not determined solely by
+whether the interface is Ethernet or serial.

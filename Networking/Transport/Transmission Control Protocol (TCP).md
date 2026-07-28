@@ -5,6 +5,10 @@ status: imported
 aliases:
   - TCP
   - TCP (Transmission Control Protocol)
+sources:
+  - https://www.rfc-editor.org/rfc/rfc9293
+  - https://www.rfc-editor.org/rfc/rfc5681
+  - https://www.rfc-editor.org/rfc/rfc6928
 ---
 
 # Transmission Control Protocol (TCP)
@@ -79,7 +83,8 @@ Mechanism that allows receiver to manage the data flow from the sender to preven
 Manages at which rate data is sent over a network
 
 - **Congestion:** Increases loss rate, increases unnecessary retransmissions
-- **CWND field:** How many bytes can be sent without overflowing routers, computed by sender
+- **CWND state variable:** A sender-side congestion limit; it is not a field in
+  the TCP header
 - **RWND**
 - **SendBase:** The oldest unACKed byte (lowest sequence number still pending)
 - **NextSeqNum:** The sequence number of the next new byte the sender can transmit
@@ -88,15 +93,21 @@ Manages at which rate data is sent over a network
  
 **Control Phase**
 
-1. Slow start, CWND starts at 1MSS (Maximum Segment Size)
+1. Slow start begins with an implementation-selected initial congestion window.
+   RFC 6928 permits an upper bound of
+   `min(10 × MSS, max(2 × MSS, 14,600 bytes))`; a sender may use less.
 2. On each ACK: CWND += 1MSS -\> exponential growth / 1, 2, 4, 8
-3. Ends when condo reaches ssthresh (slow start threshold)
+3. Slow start ends when `cwnd` reaches `ssthresh` (the slow-start threshold)
  
 **AIMD (Additive Increase, Multiplicative Decrease)**
 
-1. No matter how many MSS only each RTT CWND += 1
-2. Timeout: CWND = 1, ssthresh = CWND/2
-3. Triple duplicate ACKs: CWND = CWND/2, fast retransmit
+1. During congestion avoidance, classic TCP increases `cwnd` by roughly one
+   MSS per round trip
+2. On the first retransmission timeout for a loss, RFC 5681 sets `ssthresh` to
+   no more than `max(FlightSize / 2, 2 × SMSS)` and resets `cwnd` to one
+   full-sized segment
+3. Fast retransmit/recovery behavior after duplicate ACKs depends on the
+   congestion-control and recovery algorithm
 
 ![[Attachments/Networking/Transmission Control Protocol (TCP)/Exported image 20260724103808-7.png|Screenshot 20250820 at 4.41.34 PM.png]]  
 
@@ -107,4 +118,4 @@ Manages at which rate data is sent over a network
 |TCP Tahoe|CWND = 1 on timeout or 3 dup ACKS|
 |TCP Reno|CWND = 1 on timeout, CWND = CWND/2 on 3 dup ACKS|
 |TCP newReno|Improved Recovery|
-|TCP SACK|Selective ACKs|
+|SACK|A TCP option and loss-recovery mechanism that reports noncontiguous received data; it is not a separate congestion-control algorithm by itself|

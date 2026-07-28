@@ -9,19 +9,22 @@ aliases:
 
 # Wide Area Network (WAN)
 
-Network that extends over a large geographic area  
-Connect geographically separate LANs
+Network that connects sites or users across a broader geographic or provider
+infrastructure. A WAN can use private services, the public Internet, or both.
 
-- Typically refered to an enterprise's private connections that connect their offices, data centers, sites etc
+- In enterprise networking, the term often refers to connectivity among
+  offices, data centers, cloud environments, and remote users
  
 ## WAN Connections
 
 ### Leased Line
 
-Dedicated physical link, connecting two sites
+Dedicated provider service connecting two endpoints.
 
-- Uses Serial Connection (PPP or HDLC encapsulation)
-- High cost, higher installation lead time, slower speed
+- Legacy leased lines often used synchronous serial links with PPP or HDLC;
+  modern services may use Ethernet, wavelengths, or other provider handoffs
+- Cost, installation lead time, and speed depend on provider and service level;
+  a leased line is not inherently slow
  
 **Leased Line Standard**
 
@@ -44,7 +47,7 @@ Provide Internet connectivity to customer over phone lines / can share phone lin
 Provides internet access via the same CATV (Cabel Television) line used for TV service  
 **Cable Modem:** Convert data into a format suitable to be sent over cable line
 
-- Preferred in SOHO
+- Common in areas served by cable broadband; availability and suitability vary
  
 ## Redundant Internet Connections
 
@@ -54,23 +57,30 @@ Provides internet access via the same CATV (Cabel Television) line used for TV s
  
 ## MPLS (Multi Protocol Label Switching) VPN
 
-MLPS networks are shared infrastructure, many customer enterprises connect to and share the same infrastructure to make WAN connections
+MPLS provider networks can carry isolated VPN services for many customers over
+shared infrastructure.
  
 ### Terms
 
 - CE (Customer Edge) Router
-    - Doesn't use MLPS
-    - Layer 3: Uses OSPF to share routing info
-    - Layer 2: As CE Routers are directly connected / WAN interfaces in the same subnet
+    - Does not normally participate in the provider's MPLS label-switched core
+    - For a Layer 3 VPN, the CE and PE can exchange routes using static routing,
+      BGP, OSPF, or another supported protocol
+    - A Layer 2 VPN presents a Layer 2 service whose customer-facing topology
+      depends on the service
 - PE (Provider Edge) Router
-    - Layer 3: Uses OSPF to share routing info
+    - Maintains customer VPN state and exchanges customer routes according to
+      the service design
 - P (Provider Core) Router
  
 ### Operation
 
-- PE routers receive frame from CE router / add a label to the frame
-- Labels are used to make forwarding decisions / not IP addresses
-- Multiple technologies can be used to connect to a service provider's MPLS network for WAN service / ie. wifi, ethernet(fiber), serial etc
+- An ingress PE receives a customer packet or frame and imposes the labels
+  needed for the service and transport
+- Core P routers normally forward labeled packets using label tables; egress PE
+  processing removes labels and delivers customer traffic
+- Access to an MPLS VPN can use provider-supported Ethernet, optical, serial,
+  or other last-mile services
  
 **Layer 3 MPLS VPN**
 
@@ -82,6 +92,6 @@ CE and PE form routing protocol peers
 
 ![[Attachments/Networking/Wide Area Network (WAN)/Exported image 20260724103531-2.png|CE CE Office A Office B OSPF OSPF]]
 
-### CE routers form routing protocol peerings with each other
-
-### Entire service provider network is transparent to the customer
+For a Layer 2 VPN, CE devices can appear to share a Layer 2 segment and may form
+routing adjacencies directly. The provider core is logically transparent to
+that customer Layer 2 service.

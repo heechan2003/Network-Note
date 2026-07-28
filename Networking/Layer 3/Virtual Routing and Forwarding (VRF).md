@@ -21,8 +21,10 @@ Used to divide a single router into multiple virtual routers
 
 ![[Attachments/Networking/Virtual Routing and Forwarding (VRF)/Exported image 20260724103534-0.png|.10 192.168.1.024 .1 R1 1 192.168.2.024 10 GOO VRF...]]
 
-- Interfaces (Layer 3) & routers are configured to be in specific VRF instance
-- Separated routing tables created for each VRF
+- Layer 3 interfaces and VRF-aware routing processes are associated with a
+  specific VRF instance
+- A separate routing and forwarding table is maintained for each VRF
 - Router Interfaces, SVI & Routed ports on multilayer switches can be configured in a VRF
-- Traffic in one VRF can't be forwared out of an interface in another VRF
-    - VRF Leaking configured to allow traffice to pass between VRFs
+- Traffic in one VRF is not forwarded through another VRF by default
+    - Deliberate route leaking and policy can provide controlled inter-VRF
+      connectivity

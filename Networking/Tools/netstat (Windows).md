@@ -22,7 +22,7 @@ netstat [options]
 -a: display all connections and listening ports  
 -n: display addresses and ports in numerical form  
 -r: routing table  
--o display the process ID (PID) associated with each connection
+-o: display the process ID (PID) associated with each connection
 ```
  
 ## Examples:
@@ -32,9 +32,14 @@ netstat -ano
 ```
 
 ```text
-netsat -an 5: update output every 5 seconds
+netstat -an 5
 ```
 
-```text
-netstat -an | Select-String "LISTENING": show program listening for connections
+Updates the output every 5 seconds.
+
+```powershell
+netstat -an | Select-String "LISTENING"
 ```
+
+The PowerShell pipeline filters for listening sockets; it does not identify the
+program unless PID information such as `-o` is also requested and correlated.

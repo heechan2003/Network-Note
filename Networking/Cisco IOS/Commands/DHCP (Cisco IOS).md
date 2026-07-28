@@ -7,7 +7,7 @@ status: imported
 # DHCP (Cisco IOS)
 
 ```text
-sh ip dhcp binding: show configured dhcp binded user
+show ip dhcp binding: show leases allocated by the local IOS DHCP server
 ```
  
 // Global Configuration Mode  
@@ -33,8 +33,13 @@ lease {day hours minutes | infinite}: specify lease time
 
 ```text
 // Interface Configuration Mode  
-ip helper-address ip-addr: configure ip address of the DHCP server at the helper address, DHCP option 82 / dhcp relay agent
+ip helper-address <server-address>: relay selected UDP broadcasts, including
+DHCP/BOOTP, to the configured destination
 ```
+
+`ip helper-address` does not by itself mean "DHCP option 82." IOS helper
+forwarding includes several UDP services by default unless the forwarded
+protocol list is changed.
  
 ```text
 ip address dhcp: configure ip address for interface using dhcp

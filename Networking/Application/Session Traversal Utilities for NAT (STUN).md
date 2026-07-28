@@ -5,20 +5,30 @@ status: imported
 aliases:
   - STUN
   - Session Traversal Utilities for NAT
+sources:
+  - https://www.rfc-editor.org/rfc/rfc8489
+  - https://www.rfc-editor.org/rfc/rfc8656
 ---
 
 # Session Traversal Utilities for NAT (STUN)
 
-Network mirror that allows device to ask the server on the internet of their public IP and Port
+STUN lets an endpoint learn the server-reflexive transport address that a STUN
+server observes and perform connectivity checks. It is commonly used as part of
+ICE for WebRTC and other real-time communications.
 
-- Device behind a router only knows its internal, private IP address. However, to connect through UDP, host must know their public IP and port the router has assigned to that specific connection
-- Most modern communications use WebRTC or SIP
+- A NAT can map an internal address/port to an external address/port; STUN
+  Binding responses carry the observed mapping
+- STUN is a tool used by protocols such as ICE, not a complete NAT-traversal
+  solution by itself
  
-Port: UDP 3478 (Default)  
-Packet Types: Binding Request, Binding Success
+Default ports: 3478 for UDP or TCP and 5349 for TLS or DTLS
+Common messages: Binding Request and Binding Success Response
  ![[Attachments/Networking/Session Traversal Utilities for NAT (STUN)/Exported image 20260724140538-0.jpeg|Definition of STUN PCMag]]
 
-STUN doesn't always work  
-Behind Symmetric NAT (Restrictive firewall). the router will change port for every destination making STUN useless
+STUN-derived mappings are not always reusable. With endpoint-dependent
+("symmetric") NAT mapping, the external mapping can change for each
+destination, so direct peer connectivity may fail.
 
-- TURN (Traversal Using Relays around NAT): TURN server acts as a middleman, passing all the data between two hosts (Expensive, slower but 100% workrate)
+- TURN allocates a relayed transport address on a server when a direct path is
+  unavailable. Relaying adds bandwidth cost and latency and improves
+  reachability, but cannot guarantee success through every firewall or outage.

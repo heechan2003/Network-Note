@@ -8,7 +8,8 @@ aliases:
 
 # ipconfig (Windows)
 
-ipconfig - display current TCP/IP network configuration, contorl the DHCP client
+`ipconfig` displays Windows TCP/IP configuration and controls selected DNS and
+DHCP client operations.
  
 ## Syntax:
 
@@ -21,11 +22,14 @@ ipconfig
 ```text
 /all: display current basic TCP/IP configuration for all network adapters  
 /release: releases the current IP address back to DHCP server  
-/renew: forces pc to request a new IP address from DHCP server'  
+/renew: requests renewal of the current DHCP lease; the server can renew the same address
 /displaydns: display dns caches  
 /flushdns: clears the DNS resolver cache
 ```
  
 ## Notes:
 
-- 169.254.1.0 - 169.254.254.255 (APIPA address) means computer failed to reach the DHCP server
+- A Windows host can self-assign an IPv4 link-local (APIPA) address in the
+  usable `169.254.1.0` through `169.254.254.255` range when no DHCP lease is
+  available. This indicates link-local autoconfiguration, not proof of one
+  specific DHCP-server fault.

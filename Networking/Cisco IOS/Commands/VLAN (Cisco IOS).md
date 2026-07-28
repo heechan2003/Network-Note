@@ -7,181 +7,96 @@ status: imported
 # VLAN (Cisco IOS)
 
 ```text
-sh vlan brief
+show vlan brief
+```
+
+The output includes VLAN ID, name, status, and assigned access ports.
+
+```text
+VLAN 1 is the default VLAN on traditional Catalyst switches.
 ```
 
 ```text
-Vlan Name
+VLANs 1002–1005 are legacy reserved/default VLANs on many Catalyst platforms.
+VLAN IDs 0 and 4095 are reserved and cannot be configured as ordinary VLANs.
+```
+
+Exact reserved-VLAN behavior is platform-dependent.
+
+```text
+show vlan [options]
+show interfaces trunk
+show vtp status
+show spanning-tree mst configuration
 ```
 
 ```text
-Status
+! Interface or interface-range configuration mode
+switchport mode access
+switchport mode trunk
+switchport mode dynamic {auto | desirable}
 ```
 
-```text
-Ports
-```
-
-```text
-Vlan 1: default vlan
-```
-
-```text
-1002, 1003, 1004, 1005 / default vlan, cannot be deleted
-```
-
-```text
-0, 4095 vlans reserved and can't be used
-```
+Dynamic modes require DTP support and should usually be replaced with an
+explicit access or trunk mode. Available modes vary by platform.
  
 ```text
-sh vlan [options]
+switchport voice vlan vlan-id
+```
+
+This assigns the voice VLAN advertised to a supported IP phone. Voice traffic
+is normally tagged; ordinary access-VLAN traffic from an attached endpoint is
+normally untagged.
+ 
+```text
+switchport access vlan vlan-id
+```
+
+This assigns an access VLAN to the interface; it does not necessarily create
+the VLAN in the VLAN database.
+ 
+```text
+switchport trunk encapsulation dot1q
+switchport trunk native vlan vlan-id
+switchport trunk allowed vlan {vlan-list | add vlan-list | remove vlan-list | all | none}
+```
+
+The encapsulation command exists only on platforms that support a choice of
+trunk encapsulation. `add` and `remove` modify the allowed list; they do not
+create or delete VLANs. The default allowed list is all VLANs.
+
+```text
+! Global configuration mode
+vlan vlan-id
+interface vlan vlan-id
+```
+
+The first enters VLAN configuration mode. The second configures an SVI; the SVI
+becoming operational also depends on platform and VLAN/port state.
+
+```text
+vtp version {1 | 2 | 3}
+vtp mode {server | client | transparent | off} [vlan | mst]
+vtp primary {vlan | mst}
+vtp domain domain-name
+vtp password password [hidden]
+```
+
+VTP syntax and support vary. VTP version 3 uses a primary server for changes;
+`off` support is also platform/release-dependent. Treat VTP domain and password
+configuration as operationally sensitive.
+
+```text
+! VLAN configuration mode
+name vlan-name
 ```
 
 ```text
-private-vlan
+! Router subinterface configuration mode
+encapsulation dot1Q vlan-id [native]
 ```
 
-```text
-remote-span
-```
- 
-```text
-sh interfaces trunk
-```
-
-```text
-Port
-```
-
-```text
-Mode
-```
-
-```text
-Encapsulation (dot1q or ISL)
-```
-
-```text
-Status
-```
-
-```text
-Native VLAN
-```
- 
-```text
-sh vtp status  
-sh vtp devices  
-sh spanning-tree mst configuration
-```
- 
-// Interface Range Configuration Mode  
-sw mode [options]
-
-```text
-access
-```
-
-```text
-trunk
-```
-
-```text
-dynamic
-```
- 
-```text
-// Voice Mode  
-sw voice vlan vlan-num: Create Voice vlan
-```
-
-```text
-Traffic from IP phone will be tagged
-```
- 
-// Access Mode  
-sw access vlan [vlan-number]: Create VLAN on interfaces
- 
-// Trunk Mode  
-sw trunk encapsulation dot1q  
-sw trunk native vlan [vlan-number]: change native vlan  
-sw trunk allowed vlan [options]  
-vlan-numbers: allow vlans on the interface  
-add: allow vlan that doesn't exist  
-remove: remove from allowed vlan  
-all: allow all vlan / defualt of trunk
- 
-```text
-// Global Configuration Mode
-```
- 
-```text
-vlan [vlan-number]: Enter VLAN configuration mode  
-int vlan [vlan-number]: SVI configuration on VLAN
-```
- 
-```text
-vtp version [2 | 3]
-```
- 
-```text
-vtp mode [options] [vlan | mst]: enable vtp
-```
-
-```text
-server
-```
-
-```text
-client
-```
-
-```text
-transparent
-```
-
-```text
-off: vtp version 3, disables vtp / doesn't participate
-```
- 
-```text
-vtp primary [option]: set vtp primary feature
-```
-
-```text
-mst
-```
-
-```text
-vlan
-```
- 
-```text
-vtp domain domain-name: change domain name
-```
- 
-```text
-vtp password [password] [hidden]: set vtp password
-```
- 
-```text
-// VLAN Configuration Mode
-```
- 
-```text
-name [vlan-name]: configure name for VLAN
-```
- 
-```text
-// Subinterface Configuration Mode
-```
- 
-```text
-encapsulation [trunk-mode] [vlan-number]  
-encapsulation [trunk-mode] [vlan-number] native: Configure native VLAN on a router
-```
- 
-// Native VLAN configuration on default interface
+This applies 802.1Q tagging to a routed subinterface. At most one subinterface
+on the physical interface should be configured as native.
 
 ![[Attachments/Networking/VLAN (Cisco IOS)/Exported image 20260724103134-0.png|interface GigabitEthernet00 ip address 192.168.1.6...]]

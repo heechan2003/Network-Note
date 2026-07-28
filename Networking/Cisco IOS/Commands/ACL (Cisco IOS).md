@@ -19,8 +19,11 @@ access-list acl-num {deny | permit | remark} [ip-address] [wildcard-mask]: Confi
 ```
 
 ```text
-access-list acl-num permit any: configure last as implicit deny
+access-list <acl-number> permit any
 ```
+
+This is an explicit catch-all permit. Every ACL already has an implicit deny at
+the end; adding `permit any` makes that implicit deny unreachable.
  
 ```text
 access-list acl-num [permit | deny] protocol src-ip dest-ip: configure extended ACL
@@ -31,7 +34,7 @@ ip access-list standard {acl-name | acl-number}: enter standard name ACL config 
 ```
  
 ```text
-ip access-list extended {acl-name | acl-number}: enter extedned name ACL config mode
+ip access-list extended {acl-name | acl-number}: enter extended ACL configuration mode
 ```
  
 ```text
@@ -65,15 +68,15 @@ ip access-group acl-num {out | in}: Add interface to acl group
 // Name ACL config mode
  
 ```text
-[seq-num] {deny | permit} ip wildcard-mask: configure ACE in standard named ACL
+[seq-num] {deny | permit} {host <source-ip> | <source-ip> <wildcard-mask> | any}
 ```
  
 ```text
-[seq-num] {permit | deny} protocol src-ip [option] host dest-ip [option]: configure ACE in extended named ACL
+[seq-num] {permit | deny} <protocol> <source> [source-port] <destination> [destination-port] [options]
 ```
 
 - ```text
-    tcp/udp protocol: [sign] port-number
+    TCP/UDP port operator: {eq | gt | lt | neq} <port>
     ```
     
     ```text

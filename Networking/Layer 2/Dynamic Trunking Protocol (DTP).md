@@ -9,43 +9,51 @@ aliases:
 
 # Dynamic Trunking Protocol (DTP)
 
-Cisco proprietary protocol that allows Cisco switches to dynamically determine interface status without manual configuration
+Cisco-proprietary protocol used on supported switch platforms to negotiate
+whether a link operates as an access link or an 802.1Q trunk.
 
 - Access Port or Trunk Port
-- DTP should be disabled on all interfaces: security issues
-- prefers ISL over 802.1q
+- Statically configure access and trunk links when dynamic negotiation is not
+  required
+- Disable DTP with `switchport nonegotiate` where supported, especially toward
+  non-Cisco devices and untrusted endpoints
+- ISL is a legacy Cisco encapsulation and is not supported on many modern
+  platforms; current trunks normally use IEEE 802.1Q
  
-## dynamic desirable mode interface forms trunk with
+## Dynamic Desirable
 
-- access leads to mismatch in interfaces
+Actively attempts to form a trunk and typically succeeds with a peer in trunk,
+dynamic desirable, or dynamic auto mode. An access/trunk mismatch can cause
+connectivity or VLAN-isolation problems.
 
 ```text
-switchport mode trunk / doesn't disable dtp
+switchport mode trunk
+switchport nonegotiate
 ```
 
 ```text
-swtichport mode access / disables dtp
+switchport mode access
+switchport nonegotiate
 ```
 
-- ```text
-    switchport mode dynamic desirable
-    ```
-    
-    ```text
-    Actively form trunk with other switches
-    ```
-    
-- ```text
-    switchport mode dynamic auto / default administrative mode
-    ```
-    
-    ```text
-    Does not try to actively form trunk with other switches
-    ```
+```text
+switchport mode dynamic desirable
+```
+
+```text
+switchport mode dynamic auto
+```
+
+Dynamic auto waits for the peer to initiate negotiation. Defaults and even DTP
+support vary by switch model and software release.
     
  
-**static access**: access port that belongs to a single VLAN that doesn't change
+**Static access:** An access port administratively assigned to one data VLAN.
  
 ```text
-switchport nonegotiate: disable DTP negotiation
+switchport nonegotiate
 ```
+
+On platforms that support the command, this stops transmission of DTP
+negotiation frames. The port's access or trunk mode must be configured
+separately.

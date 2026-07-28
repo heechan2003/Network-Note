@@ -6,29 +6,26 @@ status: imported
 
 # SNMP (Cisco IOS)
 
-// Global Configuration Mode  
-snmp-server community community-str [option]: Configure SNMP community strings
-
 ```text
-ro: read only, no Set Messages
+! Global configuration mode
+snmp-server community community-string {ro | rw} [access-list]
 ```
 
-```text
-rw: read/write, can use Set Messages
-```
- 
-```text
-snmp-server host ip-addr version {2c | 3} community-str: Specify the NMS, version, and the community
-```
- 
-```text
-snmp-server enable traps [option]: configure trap types to send to the NMS
-```
+`ro` permits read operations; `rw` can also permit SET operations. Community
+strings are cleartext-equivalent shared secrets, so restrict them with an ACL
+and prefer SNMPv3 authentication and privacy where supported.
 
 ```text
-snmp linkdown linkup
+snmp-server host manager-address version 2c community-string
 ```
 
+SNMPv3 host syntax uses a configured SNMPv3 username and security level rather
+than an SNMPv2c community string.
+
 ```text
-config
+snmp-server enable traps [notification-type]
 ```
+
+Available notification types, such as link-state or configuration
+notifications, vary by platform and release. Configure only the required
+notifications and verify the destination and source interface.

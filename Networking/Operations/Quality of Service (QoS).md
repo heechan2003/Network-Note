@@ -24,7 +24,8 @@ Overall capacity of the link, measured in bits per second / capacity of the wire
  
 ### Latency
 
-Delay or waittime in a system / length of the wire
+End-to-end delay. It includes propagation, transmission, queueing, and
+processing components rather than only physical path length.
  
 **Delay**  
 One-way Delay: Amount of time it takes for traffic to go from src to dest  
@@ -32,7 +33,8 @@ Two-way Delay: Amount of time it takes for traffic to go from src to dest and re
 
 ![[Attachments/Networking/Quality of Service (QoS)/Exported image 20260724140731-0.png|oneway delay PH1 PH2 twoway delay]]
 
-- Propagation Delay: Time taken for signal to travel physically at the speed of light
+- Propagation delay: Time for a signal to traverse the medium, at a fraction of
+  the speed of light determined by that medium
 - Transmission Delay: Time require to push packet to the wire / depends on speed of interface
 - Queueing Delay: Time a packet waits in the router buffer
 - Processing Delay: Time router to inspect the packet header and determine route
@@ -49,21 +51,21 @@ Variation in one-way delay between packets sent by the same application
 
 - Can be cause by faulty cables, device's packet queues getting full
  
-### Decent Standard
+### Voice Planning Targets
 
-One-way delay: 150ms or less  
-Jitter: 30ms or less  
-Loss: 1% or less
+One-way latency around 150 ms or less is a common conversational-voice design
+target. Acceptable jitter and packet loss depend on codec, concealment, jitter
+buffer, application, and service objective; 30 ms jitter and 1% loss are useful
+rules of thumb, not universal standards.
  
 ## Queuing
 
-Received Messages \> Forwarded Messages / Messages are placed in a queue
-
-- Forwarded in First in First Out (FIFO) manner
+When an output cannot transmit immediately, packets wait in one or more queues.
+FIFO is one possible discipline; class-based schedulers use several queues.
  
 ### Tail Drop
 
-Last arrived packet is dropped when queue reaches treshold
+Newly arriving packets are dropped when a FIFO queue is full.
 
 ![[Attachments/Networking/Quality of Service (QoS)/Exported image 20260724140732-1.png|packet packet packet packet GO2 packet packet pack...]]
 
@@ -75,8 +77,8 @@ Last arrived packet is dropped when queue reaches treshold
 
 |   |   |
 |---|---|
-|Random Early Detection (RED)|Random packets dropped when queue reaches treshold|
-|Weighted Random Early Detection (WRED)|### Control which packets are dropped depending on traffic class|
+|Random Early Detection (RED)|Probabilistically drops or marks packets as average queue depth grows, before the queue is full|
+|Weighted Random Early Detection (WRED)|Uses different RED profiles based on markings or traffic class|
  
 ### Queueing / Congestion Management
 
@@ -89,16 +91,18 @@ Last arrived packet is dropped when queue reaches treshold
 |Shaping|Buffers traffic in a queue if the traffic rate goes over the configured rate|
 |Policing|Drops traffic if a traffic rate goes over the configured rate|
  
-## Classfication
+## Classification
 
 Organizes network traffic into network classes (Categories)
 
 - ACL (Access Control List)
-- NBAR (Network Based Application Recongnition): Deep packet inspection
+- NBAR (Network-Based Application Recognition): Cisco application
+  classification using protocol inspection and other attributes
 
 ### PCP (Priority Code Point) / CoS (Class of Service)
 
-### Field of 802.1Q tag (Ethernet header) used to identify high/low priority traffic
+The three-bit PCP field in an 802.1Q tag carries a Layer 2 traffic-class
+marking.
 
 ![[Attachments/Networking/Quality of Service (QoS)/Exported image 20260724140739-5.png|Ethernet Header 802.1Q tag format 16 bits 3 1 12 b...]]
 
@@ -128,15 +132,17 @@ Organizes network traffic into network classes (Categories)
 |---|---|
 |Default Forwarding (DF)|best effort traffic  <br>000000 / DSCP 0|
 |Expedited Forwarding (EF)|low loss / latency / jitter traffic (usually voice)  <br>Voice Traffic  <br>101110 / DSCP 46|
-|Assured Forwarding (AF)|12 standard values / 4 classes, all packets in a class have the same priority. Three levels of precendence in each class (higher = more likely to drop)<br><br>![[Attachments/Networking/Quality of Service (QoS)/Exported image 20260724140747-8.png]]<br><br>example<br><br>![[Attachments/Networking/Quality of Service (QoS)/Exported image 20260724140749-9.png]]<br><br>// Formula to convert AF value to Decimal DSCP: 8X + 2Y<br><br>  <br>![[Attachments/Networking/Quality of Service (QoS)/Exported image 20260724140750-10.png]]<br><br>AF2x: High Priority Data  <br>AF3x: Streaming Video  <br>AF4x: Interactive Video|
+|Assured Forwarding (AF)|12 codepoints in four forwarding classes, each with three drop-precedence values. A higher drop-precedence number means the packet is more eligible for drop within that AF class.<br><br>![[Attachments/Networking/Quality of Service (QoS)/Exported image 20260724140747-8.png]]<br><br>![[Attachments/Networking/Quality of Service (QoS)/Exported image 20260724140749-9.png]]<br><br>Decimal DSCP for `AFxy`: `8x + 2y`<br><br>![[Attachments/Networking/Quality of Service (QoS)/Exported image 20260724140750-10.png]]|
 |Class Selector (CS)|A set of 8 standard value, provides backward compatibility with IPP<br><br>![[Attachments/Networking/Quality of Service (QoS)/Exported image 20260724140752-11.png]]|
  
 ### Trust Boundaries
 
-Security Checkpoint in a network where their QoS markings are trustd or not trusted
+Policy boundary where the network decides whether to preserve an incoming QoS
+marking or reclassify/remark the traffic.
 
-- trusted: device will forward the message without changing the markings
-- not trusted: device will change the markings according to the configured policy
+- Trusted: The policy may preserve the marking
+- Not trusted: The policy derives or rewrites the marking from trusted
+  attributes
 - Done via configuration on the switch port connected to the phone
 
 ![[Attachments/Networking/Quality of Service (QoS)/Exported image 20260724140753-12.png|Trust Boundary EF EF CoS5 CoS5 PC1 PH1 SW1 R1 R2 P...]]

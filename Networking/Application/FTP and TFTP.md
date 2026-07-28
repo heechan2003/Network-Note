@@ -12,7 +12,7 @@ aliases:
 
 # File Transfer Protocol (FTP) and Trivial File Transfer Protocol (TFTP)
 
-Transfer files over a network
+FTP and TFTP are distinct protocols for transferring files over a network.
 
 - client-server model
 - Username / password for authentication, no encryption
@@ -21,7 +21,8 @@ Transfer files over a network
 
 ## Secure Alternatives
 
-FSTP: FTP over SSL/TLS￼SFTP: SSH File Transfer Protocol
+- FTPS: FTP protected by TLS
+- SFTP: SSH File Transfer Protocol; despite the name, it is not FTP
  
 ## Connection
 
@@ -29,7 +30,9 @@ FSTP: FTP over SSL/TLS￼SFTP: SSH File Transfer Protocol
 
 ![[Attachments/Networking/FTP and TFTP/Exported image 20260724140554-1.png|TCP Connection FTP Control Connection FTP Commands...]]  
 
-**FTP data connection (TCP 20)**: files, data transferred
+**FTP data connection:** Transfers file and directory data. In active mode the
+server traditionally uses TCP source port 20; in passive mode the client
+connects to a server-selected port advertised over the control connection.
 
 ![[Attachments/Networking/FTP and TFTP/Exported image 20260724140555-2.png|FTP Control Connection Commands Replies TCP Connec...]]  
 
@@ -37,7 +40,8 @@ FSTP: FTP over SSL/TLS￼SFTP: SSH File Transfer Protocol
  
 ## Trivial File Transfer Protocol
 
-Only allow client to copy a file to or from a server / UDP 69
+Allows a client to read or write a file using a small, lock-step protocol.
+The initial request is sent to UDP port 69.
 
 - lightweight, simple
 - No authentication / No encryption
@@ -56,12 +60,14 @@ Only allow client to copy a file to or from a server / UDP 69
 
 |   |   |
 |---|---|
-|Connection|TFTP client sends a request to server, server responds / connection established|
+|Request|The client sends a read or write request to UDP port 69; TFTP does not establish a transport connection|
 |Data Transfer|Client and server exchange TFTP messages / exchange data and acknowledgements|
 |Connection Termination|Last data message sent, final acknowledgement received / connection terminated|
  
 ### TID (Transfer ID)
 
-random ports selected for source and destination of data transfer
+The client selects a local transfer identifier (UDP port). The server replies
+from its own newly selected TID, and the rest of the exchange uses that port
+pair rather than server port 69.
 
 ![[Attachments/Networking/FTP and TFTP/Exported image 20260724140600-5.png|Src 50000 Dst 69 Src 60000 Dst 50000 Src 50000 Dst...]]

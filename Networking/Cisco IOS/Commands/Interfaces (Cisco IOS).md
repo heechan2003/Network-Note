@@ -7,56 +7,25 @@ status: imported
 # Interfaces (Cisco IOS)
 
 ```text
-sh ip int brief: show interface briefs of device
+show ip interface brief: summarize IPv4 interface status and addressing
 ```
 
-```text
-interface
-```
-
-```text
-IP-Address
-```
-
-```text
-Method
-```
-
-- ```text
-    Status: : Layer 1 status / cable plugged
-    ```
-    
-    - ```text
-        administratively down: interface disabled
-        ```
-        
-        ```text
-        Switch: administratively up by default
-        ```
-        
-        - ```text
-            Router: administratively down by default
-            ```
-            
-            ```text
-            no shut to enable them
-            ```
-            
-
-```text
-Protocol: Layer 2 status
-```
+Columns include interface, IP address, assignment method, interface status, and
+line-protocol status. `administratively down` means the interface is disabled
+by configuration. Default administrative state varies by platform and interface
+type; use `no shutdown` to enable an administratively disabled interface.
  
 ```text
-sh int [interface-name]: show detailed information of interface
+show interfaces [interface-name]: show detailed interface information
 ```
 
 ```text
-Runts: frames smaller than minimum size (64bytes)
+Runts: Ethernet frames smaller than the 64-byte minimum
 ```
 
 ```text
-Giants: frames larger than the maximum size (1518 bytes)
+Giants: frames larger than the interface's accepted maximum; the threshold
+depends on encapsulation, configured MTU, and platform
 ```
 
 ```text
@@ -64,23 +33,25 @@ CRC: frames that failed the CRC check (in the Ethernet FCS trailer)
 ```
 
 ```text
-Frame: frames that have an incorrect format
+Frame: received frames with alignment or framing errors; exact counter meaning
+varies by interface and platform
 ```
 
 ```text
-Input errors: total various counters
+Input errors: aggregate receive-error counter
 ```
 
 ```text
-Output erros: frames that switch sent, but failed
+Output errors: Aggregate counter for transmission-side errors
 ```
 
 ```text
-Reliability: Increased due to cable type mismatch
+Reliability: IOS rolling reliability value (commonly shown out of 255); errors
+can lower it. A cable, optics, or duplex problem is one possible cause.
 ```
  
 ```text
-sh ip int status
+show interfaces status
 ```
 
 ```text
@@ -111,54 +82,45 @@ Speed
 Type
 ```
  
-// Global Configuration Mode
+```text
+! Global configuration mode
+ip routing
+interface interface-name
+interface range interface-range
+default interface interface-name
+```
+
+`ip routing` enables IPv4 routing on a multilayer switch when the platform
+supports it. `interface range` enters configuration mode for multiple
+interfaces. `default interface` resets an interface to platform defaults.
+
+```text
+interface loopback number
+interface tunnel number
+interface vlan vlan-id
+```
+
+These create or enter a loopback, tunnel, or switched virtual interface (SVI).
+
+```text
+! Tunnel-interface configuration mode
+tunnel source {source-address | interface-name}
+tunnel destination destination-address
+```
+
+Configure tunnel reachability deliberately. Learning the tunnel destination
+through the tunnel itself can cause recursive-routing failures.
  
 ```text
-ip routing: Enable Layer 3 Routing on a switch  
-int [option] [interface-name]: enter interface configuration mode of the interface
+! Interface configuration mode
+ip address address mask
+no shutdown
+description description
+speed {auto | supported-value}
+duplex {auto | full | half}
+no switchport
+ip mtu bytes
 ```
 
-```text
-l: create loopback interface
-```
-
-```text
-tunnel tunnel-num: create tunnel interface
-```
-
-```text
-// OSPF routing between tunnels must not include the physical interface in the network
-```
-
-```text
-tunnel source interface-name
-```
-
-```text
-tunnel destination ip-addr
-```
-
-```text
-// Inteface Configuration Mode
-```
- 
-```text
-vlan vlan-num: SVI
-```
-
-```text
-int range [interface-type], [start-number] - [end-number]: enter interface range configuration mode  
-default int [interface-name]: configure to default
-```
- 
-// Interface configuration Mode
- 
-```text
-ip add [ip-address] [net-mask]: assign ip to interface  
-no shut: enable interface  
-desc [description]: add description to current interface  
-speed [10 | 100 | auto]: configure 10Mbps, 100Mbps, Auto speed  
-duplex [full | half | auto]: configure full, half, auto duplex  
-no switchport: Configures the interface as a routed port (Layer 3 Port)  
-ip mtu [mtu-length]: Configure MTU settings in bytes
-```
+Supported speeds, duplex settings, routed-port conversion, and MTU commands
+vary by interface hardware and platform.

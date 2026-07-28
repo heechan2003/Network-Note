@@ -27,7 +27,7 @@ sh file systems
     ```
     
     ```text
-    netowrk: external file systems
+    network: external file systems
     ```
     
  
@@ -41,7 +41,7 @@ copy source destination: copy files
 ```
 
 - ```text
-    copy tftp flash Copy file from tftp server to flash
+    copy tftp: flash:
     ```
     
     ```text
@@ -62,5 +62,11 @@ boot system filepath: configure filepath (IOS file) used to boot
  
 ```text
 ip ftp username username: configure username that the device will be using when connecting to an FTP server  
-ip ftp password password: configure password that the device will be using when connecting to an FTP server
+ip ftp password <password>: configure the password used when connecting to an FTP server
 ```
+
+FTP and TFTP do not protect file contents or credentials in transit. Prefer a
+supported authenticated and encrypted transfer method such as SCP for
+production administration, and verify image integrity before changing boot
+configuration. The `delete` command is destructive; confirm the exact
+filesystem path and a recovery image first.

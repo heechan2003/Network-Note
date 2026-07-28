@@ -9,11 +9,14 @@ aliases:
 
 # Content Distribution Network (CDN)
 
-Distributed servers closed to users, many small servers (e.g. Cloudflare, Akamai, Amazon)
+A content delivery network uses distributed edge locations to serve or relay
+content closer to users and reduce latency or origin load.
  
 Content Access Process
 
-1. User clicks website
-2. DNS resolves webiste.com and returns a CNAME pointing to CDN (ClodflareCDN.com)
-3. CDN DNS maps request to closest CDN server
-4. Content delivered to user over HTTP from CloudflareCDN.com
+1. A client requests a site's hostname
+2. DNS and/or anycast routing directs the client toward an appropriate CDN edge
+3. Edge selection can consider geography, network conditions, capacity,
+   policy, and cached content—not simply physical distance
+4. The edge serves cached content or retrieves it from the origin while
+   preserving the requested application hostname

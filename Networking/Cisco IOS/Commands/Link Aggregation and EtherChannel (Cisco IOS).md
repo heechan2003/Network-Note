@@ -7,127 +7,40 @@ status: imported
 # Link Aggregation and EtherChannel (Cisco IOS)
 
 ```text
-sh etherchannel load-balance: Display etherchannel load-balancing details
+show etherchannel load-balance
+show etherchannel summary
+show etherchannel port-channel
 ```
 
+Common summary flags include `P` (bundled), `R` (Layer 3), `S` (Layer 2),
+`U` (in use), `D` (down), and `s` (suspended). Flags vary by release.
+
 ```text
-Load-Balancing Configuration: inputs used to calculate
+! Global configuration mode
+port-channel load-balance hash-method
 ```
+
+Example hash inputs include source, destination, or combined MAC/IP addresses;
+supported methods vary by platform. Hashing normally keeps a flow on one member
+and does not split a single flow across every link.
  
 ```text
-sh etherchannel summary
-```
+! Global configuration mode
+interface port-channel group-id
 
-```text
-P: bundled in port-channel
-```
-
-```text
-R: Layer-3
-```
-
-```text
-S: Layer-2
-```
-
-```text
-U: in use
-```
-
-```text
-D: down
-```
-
-```text
-s: suspended
+! Member-interface or interface-range configuration mode
+channel-group group-id mode {active | passive | desirable | auto | on}
+channel-protocol {lacp | pagp}
 ```
  
-```text
-sh etherchannel port-channel
-```
-
-```text
-EC state: port activity
-```
- 
-// Global Configuration Mode
- 
-```text
-port-channel load-balance [options]: Change load-balancing configuration
-```
-
-```text
-dst-ip
-```
-
-```text
-dst-mac
-```
-
-```text
-src-dst-ip
-```
-
-```text
-src-dst-mac
-```
-
-```text
-src-ip
-```
-
-```text
-src-mac
-```
- 
-```text
-int po [int-num]: create port channel for static LAG
-```
- 
-// Interface Range Configuration Mode
- 
-```text
-channel-group [group-id] mode [options]: Configure interfaces to a channel group
-```
- 
-// PAgP
+PAgP uses `desirable`/`auto`:
 
 ![[Attachments/Networking/Link Aggregation and EtherChannel (Cisco IOS)/Exported image 20260724103144-0.png|auto auto no EtherChannel desirable auto EtherChan...]]
 
-```text
-auto
-```
-
-```text
-desirable
-```
- 
-// LACP
+LACP uses `active`/`passive`:
 
 ![[Attachments/Networking/Link Aggregation and EtherChannel (Cisco IOS)/Exported image 20260724103145-1.png|passive passive no EtherChannel active passive Eth...]]
 
-```text
-passive
-```
-
-```text
-active
-```
- 
-// Static
-
-```text
-on
-```
- 
-```text
-channel-protocol [options]: LACP or PAgP configured on interfaces
-```
-
-```text
-LACP
-```
-
-```text
-PAgP
-```
+`channel-group ... mode on` creates a static EtherChannel without negotiation.
+LACP uses `active`/`passive`; PAgP uses `desirable`/`auto`. Protocol support,
+member limits, and hashing options vary by platform.

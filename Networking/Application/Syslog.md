@@ -6,7 +6,8 @@ status: imported
 
 # Syslog
 
-insdustry standard protocol for message logging
+Syslog is a family of standards and implementations for event-message logging.
+The illustrated message syntax and configuration terms below are Cisco-style.
 
 - Messages displayed in CLI / saved in device's RAM / Sent to external Syslog server
  
@@ -23,7 +24,7 @@ insdustry standard protocol for message logging
 |facility|process on the device that generated the message|
 |severity|severity of the logged event|
 |MNEMONIC|short code for the message, indicates what happened|
-|description|detailed infor about the event being reported|
+|description|Detailed information about the event being reported|
  
 ### Security Levels
 
@@ -35,5 +36,5 @@ insdustry standard protocol for message logging
 |---|---|
 |Console Line|Message displayed in the CLI when connected to the device via console port|
 |VTY Line|Message displayed in the CLI when connected to the device via Telnet/SSH|
-|Buffer|Messages saved to RAM, all messages (level 0 - level 7) are displayed|
-|External Server|Configure the device to send Syslog messages to an external server / UDP 514|
+|Buffer|Messages saved to RAM according to the configured severity threshold and buffer size|
+|External server|Traditional syslog commonly uses UDP 514; reliable TCP transports and TLS-protected syslog are also available when supported|

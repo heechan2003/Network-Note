@@ -9,10 +9,14 @@ aliases:
 
 # VLAN Trunking Protocol (VTP)
 
-Configure VLANs on a central VTP server switch, other switches will synchronize VLAN database to the server
+VTP is a Cisco-proprietary protocol that distributes supported VLAN or MST
+database changes within a configured VTP domain. Because an unexpected database
+update can have broad impact, many networks use VTP transparent/off mode or VTP
+version 3 with an explicitly selected primary server.
 
 - All Switches must be configured with same VTP domain name, VTP version
-- VTP server will forward latest advertisement (revision number) to VTP transparent/clients
+- Clients accept newer valid advertisements for the configured domain and
+  database; revision behavior differs by VTP version
  
 ## Mode
 
@@ -20,26 +24,31 @@ Configure VLANs on a central VTP server switch, other switches will synchronize 
 
 VTP server mode / add, modify, delete VLANs
 
-- Stores database in non-volatile RAM (NVRAM)
+- On common Cisco IOS/IOS XE platforms, the VLAN database is stored in
+  `vlan.dat` in flash; storage details vary by platform and VTP version
  
 ### VTP Clients
 
 VTP client mode / can't add, modify, delete VLANs
 
-- Synchronize their VLAN database to the server with higest revision number
-- Switch with no VTP domain will join VTP domain name from VTP advertisement
+- Synchronize supported databases from valid advertisements with a newer
+  revision
+- Older VTP versions can learn a domain name when none is configured; do not
+  rely on this behavior as a secure deployment method
  
 ### VTP Transparent
 
 Doesn't participate in VTP domains (does not sync in VLAN database)
 
-- Forward VTP advertisements in the same domain
+- Forwarding behavior depends on VTP version; transparent switches do not apply
+  received VLAN database updates to their local database
 - Also can configure VLANs
  
 ## VTP 3
 
 - Improved password handling
-- Compatible with VTPv2
+- Can interoperate with older versions for supported features, but a VTPv3
+  domain requires deliberate migration planning
  
 ### Mode
 
@@ -50,13 +59,13 @@ Doesn't participate in VTP domains (does not sync in VLAN database)
  
 ### VLAN Feature
 
-Separate database for VLAN, MST, UNKNOWN
+VTPv3 supports separate VLAN and MST databases.
  
 **VLAN**  
 normal VLAN  
 extended VLAN: VLAN 1006 - 4094  
 private VLAN  
-RSPAN VLAN: Remote span
+RSPAN VLAN: Remote SPAN
  
 **MST**  
 region configuration  

@@ -6,7 +6,9 @@ status: imported
 
 # arp Command Examples
 
-arp - manage address resolution protocol cache on a system
+The legacy `arp` command displays or changes IPv4 neighbor-cache entries. Syntax
+and required privileges vary by operating system; modern Linux generally uses
+`ip neigh`.
  
 ## Syntax:
 

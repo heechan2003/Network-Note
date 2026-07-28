@@ -21,12 +21,12 @@ nmap [options] target
 ```text
 -p PORTS  
 -F: Fast scan (top 100 ports)  
--p-: all 65k ports
+-p-: ports 1 through 65535
 ```
  
 ```text
 # scan types  
--sS: SYN scan (stealth)  
+-sS: TCP SYN (half-open) scan
 -sT: TCP connect scan  
 -sU: UDP scan  
 -sV: Service and version detection  
@@ -50,6 +50,8 @@ nmap -sV example.com
  
 ## Notes:
 
-- Aggressive scans can be noisy, avoid on networks not owned
-- sudo for more accurate OS and port detection
+- Scan only systems for which you have explicit authorization; probes can
+  trigger controls or disrupt fragile devices
+- SYN scanning, OS detection, and some other features require raw-packet
+  privileges (commonly root/administrator)
 - Powerful when paired with scripts

@@ -19,17 +19,19 @@ Share information with and discover information about neighboring devices
 Cisco Proprietary Protocol
 
 - CDP messages are periodically sent to multicast MAC address 0100.0CCC.CCCC
-- Received CDP messages are proccessed and discarded / not forwared
-- CDPv2 Messages sent every 60 seconds
-- CDP holdtime: 180 seconds / discarded from CDP neighbor table
+- Received CDP messages are processed locally and are not forwarded
+- Common Cisco defaults are a 60-second advertisement interval and a
+  180-second hold time; verify the platform configuration
 - Although CDP can report native VLAN mismatch, Not designed to pull VLAN database from neighbor (Role of VTP)
-- Cisco made PD (Powered Devices) support CDP to be used in order to determine actual power requirement (e.g. provide power to access points connected to Cisco Switches)
+- Cisco devices can use CDP to exchange power requirements beyond basic
+  physical-layer PoE classification
  
 ## LLDP
 
-Insdustry Standard Protocol (IEEE 802.1AB)
+Industry-standard protocol (IEEE 802.1AB)
 
 - LLDP messages are periodically sent to multicast MAC address 0180.C200.000E
-- LLDP Messages sent every 30 seconds
-- LLDP holdtime: 120 seconds
-- Reinitialization delay: timer delay the actual initialization of LLDP / 2 seconds by default
+- Common defaults are a 30-second advertisement interval and a 120-second hold
+  time; verify the platform configuration
+- The reinitialization delay prevents immediate LLDP restart after disablement;
+  a common Cisco default is 2 seconds

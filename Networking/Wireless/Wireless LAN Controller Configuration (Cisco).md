@@ -2,9 +2,16 @@
 type: procedure
 domain: networking
 status: imported
+sources:
+  - https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-17/config-guide/b_wl_17_17_cg/m_data_dtls.html
 ---
 
 # Wireless LAN Controller Configuration (Cisco)
+
+This imported procedure and its screenshots describe a legacy Cisco AireOS WLC
+workflow, not the current Catalyst 9800 IOS XE interface. Verify commands,
+menus, supported security modes, and lifecycle status against the exact
+controller model and software release before using it.
 
 ![[Attachments/Networking/Wireless LAN Controller Configuration (Cisco)/Exported image 20260724103223-0.png|.100.100.100 WLC1 P Por Port 2 CAPWAP CAPWAP F01 F...]]
 
@@ -13,46 +20,50 @@ status: imported
  
 ## Switch
 
-// Global Configuration Mode  
-vlan vlan-num
+```text
+vlan <vlan-id>
+```
  
 ```text
-int range f0/6 - f0/8  
-// Interface Configuration Mode: f0/6 - f0/8  
-sw mode access  
-sw access vlan-num  
+interface range FastEthernet0/6 - 8
+switchport mode access
+switchport access vlan <vlan-id>
 spanning-tree portfast
 ```
  
 ```text
-int range f0/1 - f0/2  
-// Interface Configuration Mode: f0/1 - f0/2  
-channel-group 1 mode on / Only static can be used for WLC  
-interface port-channel 1  
-sw mode trunk  
-sw trunk allowed vlan vlan-nums
+interface range FastEthernet0/1 - 2
+channel-group 1 mode on
+interface Port-channel1
+switchport mode trunk
+switchport trunk allowed vlan <vlan-list>
+```
+
+Static link aggregation was required by several AireOS controller generations;
+do not generalize this requirement to Catalyst 9800 controllers or every WLC.
+ 
+```text
+interface vlan <vlan-id>
+ip address <address> <mask>
 ```
  
 ```text
-int vlan vlan-num  
-// Interface Configuration Mode: Vlans  
-ip add ip-addr netmask
+ip dhcp pool VLAN<vlan-id>
+network <network-address> <mask>
+default-router <router-address>
+option 43 ip <controller-address>
 ```
- 
-```text
-ip dhcp pool VLANvlan-num  
-// DHCP Configuration Mode  
-network netwrork-addr netmask  
-default-router router-addr  
-option 43 ip WLC-ip-addr: tells the APs of the IP adress of their WLC
-```
+
+DHCP option 43 encoding and discovery behavior depend on the AP and controller
+family; validate the required format rather than copying this example blindly.
 
 ```text
 Required if WLC is not in the same subnet with the APs
 ```
  
-// Global Configuration Mode  
-ntp master: configure device as ntp server
+`ntp master` makes a Cisco IOS device serve time derived from its local clock.
+Prefer synchronization to reliable upstream sources; do not treat an
+unsynchronized router clock as authoritative time.
  
 ## WLC Initial Setup
 
@@ -75,14 +86,15 @@ ntp master: configure device as ntp server
 - **Service Port:** Dedicated Management port / used for out-of-band management / Must connect to switch access port as it only supports one VLAN
 - **Distribution System Port**: Standard network ports that connect to DS, used for data traffic / Usually connect to switch trunk ports / can form a LAG
 - **Console Port:** Standard console port RJ45, USB
-- **Redundancy Port:** Connect to another WLC to form High avaliability pair
+- **Redundancy Port:** Connects to another compatible WLC to form a
+  high-availability pair
  
 **Interfaces:** WLC Logical Interfaces
 
 - **Management Interface**: Management traffic such as Telnet, SSH, HTTP, HTTPS, RADIUS authentication, NTP, Syslog etc / CAPWAP tunnels are formed
 - **Redundancy Management Interface:** Connect and manage standby WLC via active WLC when two WLCs are connected
 - **Virtual Interface:** Interface used when communicating with wireless clients to relay DHCP requests, perform web authentication, support mobility management
-- **Service Port Interface:** Service port is used, inteface is bound to it
+- **Service Port Interface:** Logical interface bound to the service port
 - **Dynamic Interface**: used to map a WLAN to a VLAN
  
 // Internal Interface
@@ -113,8 +125,10 @@ ntp master: configure device as ntp server
 
 ![[Attachments/Networking/Wireless LAN Controller Configuration (Cisco)/Exported image 20260724103246-13.png|WLANs Edit Internal Back Apply General Security Qo...]]
 
-- WPA - WPA2, Key Management: PSK used in CCNA
-- ASCII with longer than 8 characters
+- The screenshot shows legacy WPA/WPA2 PSK configuration. Prefer WPA3 or an
+  appropriate WPA2/WPA3 transition mode when client support permits.
+- WPA2 PSKs are 8–63 ASCII characters or exactly 64 hexadecimal characters;
+  use a high-entropy secret rather than merely satisfying the minimum length.
 
 // QoS
 
@@ -143,7 +157,8 @@ ntp master: configure device as ntp server
 
 ![[Attachments/Networking/Wireless LAN Controller Configuration (Cisco)/Exported image 20260724103256-18.png|Access Control Lists New ... Apply Enable Counters...]] ![[Attachments/Networking/Wireless LAN Controller Configuration (Cisco)/Exported image 20260724103257-19.png|Access Control Lists New Back Apply Access Control...]] ![[Attachments/Networking/Wireless LAN Controller Configuration (Cisco)/Exported image 20260724103258-20.png|Access Control Lists Edit Back Add New Rule Genera...]] ![[Attachments/Networking/Wireless LAN Controller Configuration (Cisco)/Exported image 20260724103303-21.png|Access Control Lists Rules New Back Apply Sequence...]]
 
-// CPU Access Control Lists  
-Limit access to the CPU of the WLC / Limits devices able to connect to the WLC via Telnet/SSH, HTTP/HTTPS, SNMP info, etc
+CPU ACLs restrict traffic addressed to the controller control plane. Prefer
+encrypted management protocols such as SSH, HTTPS, and SNMPv3; disable Telnet,
+HTTP, and SNMPv1/v2c where they are not explicitly required.
 
 ![[Attachments/Networking/Wireless LAN Controller Configuration (Cisco)/Exported image 20260724103304-22.png|CPU Access Control Lists Apply Enable CPU ACL ACL ...]]

@@ -36,13 +36,12 @@ Some devices are connected, not all
 
 ![[Attachments/Networking/Network Topologies/Exported image 20260724140805-4.png|Data Center Ethernet Fiber Office A SERVICE PROVID...]]
 
-### WAN over shared Infrastructure (Internet VPN)
+### WAN over Shared Infrastructure (Internet VPN)
 
 ![[Attachments/Networking/Network Topologies/Exported image 20260724140807-5.png|Physical connection Data Center to Internet IPsec ...]]
 
-|   |   |   |   |
-|---|---|---|---|
 |Topology|Simplicity|Quality|Availability|
+|---|---|---|---|
 |Hub-and-Spoke (Star)|Med|Med|Low|
 |Full-Mesh|Very Low|High|Very High|
 |Partial-Mesh|Low|High|High|

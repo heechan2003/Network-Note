@@ -16,7 +16,8 @@ sh startup-config: Configuration file that will be loaded on restart of the devi
 ```
  
 ```text
-write: save configuration  
-write-memory  
+write memory: legacy command to save the running configuration
 copy running-config startup-config
 ```
+
+Prefer the explicit `copy running-config startup-config` form in procedures.

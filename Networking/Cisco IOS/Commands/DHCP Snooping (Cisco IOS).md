@@ -26,7 +26,8 @@ no ip dhcp snooping information option: disable DHCP msg option 82 tagging
 ip dhcp snooping trust: Convert port to trusted interface
  
 ```text
-ip dhcp snooping limit rate number: configurate the rate DHCP messages are allowed to the interface
+ip dhcp snooping limit rate <packets-per-second>: limit incoming DHCP messages
+on the interface
 ```
 
 ```text

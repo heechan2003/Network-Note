@@ -5,14 +5,24 @@ status: imported
 aliases:
   - DNS
   - DNS (Domain Name System)
+sources:
+  - https://www.rfc-editor.org/rfc/rfc1034
+  - https://www.rfc-editor.org/rfc/rfc1035
+  - https://www.rfc-editor.org/rfc/rfc4033
+  - https://www.rfc-editor.org/rfc/rfc2308
 ---
 
 # Domain Name System (DNS)
 
-Translates hostname to IP addresses, provides aliasing (CNAME, MX) and load distribution
+DNS is a distributed naming database. It stores many kinds of records,
+including address mappings (A/AAAA), aliases (CNAME), mail-routing data (MX),
+service metadata, and delegation information.
 
-- Uses UDP by default
-- Domain: Component of URL that indicates the location or organization type
+- Traditional DNS uses both UDP and TCP port 53. UDP is common for ordinary
+  queries; TCP is required for operations such as zone transfer and is also
+  used when responses are large or transport policy requires it.
+- A domain is a subtree of the DNS namespace. Labels such as `.com` do not
+  reliably identify an organization's type or physical location.
  
 ## DNS Hierarchy
 
@@ -41,9 +51,9 @@ Domains contained within another domain
  
 ### Label
 
-Between 0 and 63 bytes in length
+An ordinary label is 1 to 63 octets in wire format.
 
-- Root Node has a special reserved label written ""
+- The root node has a special zero-length label
 - All children node have different label
 - Not sufficient to identify a node in the tree
  
@@ -56,14 +66,17 @@ The series of labels from the node to the root, Read with dots separating the la
 ![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140459-2.png|httpapi.www.example.com. . Root Protocol TLD SLD S...]]  
 
 **Fully Qualified Domain Name (FQDN)**  
-Absolute domain name that ends in a dot (indicates that the name is complete and is relative to the root of the name space)
+An absolute domain name. In presentation form, a trailing dot explicitly
+indicates the root, for example `www.example.com.`.
 
 - Like a file system path that starts with a leading slash /
  
 **Relative Name**  
-Domain name that does not end in a dot, Often has origin (domain name of the zone) automatically appened to them for convenience
+A domain name that does not end in a dot. A resolver or zone-file parser can
+append a configured origin or search suffix, depending on context.
 
-- e.g. infoblocks.com -\> [www.infoblocks.com](http://www.infoblocks.com)
+- For example, with origin `example.com.`, the relative name `www` can be
+  expanded to `www.example.com.`
  
 ### Delegation
 
@@ -85,26 +98,30 @@ Name Servers
 ![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140502-4.png|query query resolver name name server query server...]]  
 
 **Authoritative Name Server**  
-Primary function is to answer iterative queries for data in its authoritative zone
+Answers authoritatively for data in one or more zones. Whether the incoming
+query requests recursion is separate from whether the server is authoritative.
  
 **Recursive Name Server:** Name server willing to handle recursive queries
 
-- All recurisve name servers also cache / Also referred to as Caching Name server
+- Recursive servers commonly cache answers, but recursion and caching are
+  distinct functions
  
 ### Zone Transfer
 
 ![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140504-5.png|primary zone transfer carAndory name server ne DNS...]]
 
-Primary Name Server: Zone data received from disk  
-Secondary Name Server: Zone data received from primary name server through zone transfer
+Primary server: Provides the editable source version of a zone
+Secondary server: Obtains zone data using full or incremental zone transfer
+from a configured transfer source. A deployment can have multiple transfer
+relationships rather than one fixed primary-to-secondary chain.
  
 ### BIND DNS Server
 
 Berkeley Internet Name Domain
 
 - Open Source
-- BIND version 9 (2000)
-- Configuration largerly through named.conf and zone data files
+- The actively maintained major release family is BIND 9
+- Configuration is largely managed through `named.conf` and zone data files
  
 ### Windows DNS Server
 
@@ -114,18 +131,20 @@ Integrated with Microsoft's Active Directory
  
 ## Name Resolver
 
-Client Half of the DNS's Client-Server System
+Client side of DNS resolution.
 
-- Not a separate pieces of software like DNS server / Often part of Operating System
-- Low level format of a DNS message is complex, resolver obviate need for all applications to understand it
+- A stub resolver may be an operating-system library or service; a host can
+  also run a local caching or validating resolver
+- Resolver APIs keep applications from having to construct DNS wire messages
  
 ### Operation
 
 1. Take application requests for data in DNS and translates them into DNS queries
-2. Resolver awaits for response
+2. The resolver waits for a response
     1. Retransmits after timeout
     2. Fallback to querying a different name server, or a different naming service
-3. Reponse received, resolver unmarshals it into data structure and passes to application
+3. When a response arrives, the resolver parses it into a data structure and
+   returns the result or error to the application
  
 ### Convenience
 
@@ -143,28 +162,34 @@ Ordered list of domain suffixes the resolver will try one by one
 
 Process by which resolvers and name servers cooperate to locate data stored in DNS
 
-- Top-Down by default
+Stub resolvers usually send recursive queries to a configured recursive
+resolver. That resolver may follow referrals iteratively from the root or use
+forwarders and cached data.
  ![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140506-6.png|com edu gov mil infoblox]]
 
 1. From root name servers, if no better match is found
 2. The roots can refer any querier to the name servers authoritative for top-level zone
-3. Qurier then queries the name servers for that top-level zone, which refer it to the name servers for second-level zone
+3. The querier then asks a name server for the top-level zone, which can refer
+   it to an authoritative server for a delegated child zone
  
 ### Iterative Query
 
-local DNS queries each level step by step
+The requester asks each server for the best answer or referral that server can
+provide and follows the referral itself.
 
 ![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140507-7.png|Screenshot 20250803 at 10.52.23 PM.png]]  
 
 ### Recursive Query
 
-Burden the search on contacted DNS server to resolve and return IP address
+The contacted server assumes responsibility for returning a final answer or
+error, potentially resolving several record types rather than only an IP
+address.
 
 ![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140512-8.png|Screenshot 20250803 at 10.53.35 PM.png]]
 
 **Server Selection:** Recursive name server chooses which name server to query
 
-- Most zones have more the one name server
+- Most zones have more than one name server
 - BIND name servers use RTT to choose
     - Time how long a response takes
     - Favor quickest name server to respond
@@ -172,13 +197,14 @@ Burden the search on contacted DNS server to resolve and return IP address
 **Forwarder:** Recursive Name server that receives recursive query, forwards to another name server
 
 - Forwarder assumes the responsibility for resolving the query
-- Replies to first name server, which realys the answer to resolver
+- Replies to the first name server, which relays the answer to the resolver
  
 ## DNS Messages
 
 DNS Queries and Responses
 
-- Usually UDP
+- Usually UDP for ordinary queries, with TCP available and required in several
+  cases
 - Both Message types shares common format
  
 ### Format
@@ -187,8 +213,9 @@ DNS Queries and Responses
 
 Header
 
-- qr bit: query or response
-- rd bit: recursive or non-recursive (iterative)
+- QR bit: query or response
+- RD bit: recursion desired
+- RA bit: recursion available
  
 Question
 
@@ -205,8 +232,10 @@ Answer, Authority and Additional
 TLD (Top level domain) servers are usually cached in local servers
 
 - Local database of address mappings that improves name resolution performance
-- Cached with TTL (Time to Live), once TTL is over, cache deleted
-- Caches entries may be out-of-date, if name host changes IP address it might not be known until TTL expires
+- Cached records count down their TTL and normally become unusable when it
+  expires; explicitly configured stale-answer behavior is an exception
+- Cached data can be out of date until its TTL expires, so record changes
+  should account for existing caches
  
 ## Resource Records
 
@@ -218,17 +247,16 @@ Group of resource records that share the same
 - Class
 - Type
  
-**RRSet Order**
-
-- Round Robin: First record rotated in the end in next response
-- Random: Records returned in random order
-- Fixed: Record always returned in same order, order in which they appear in zone data
+The order of same-type records in an RRset generally has no protocol meaning and
+clients must not depend on it. Servers may rotate, randomize, or preserve an
+order. Record types such as MX and SRV carry explicit preference or priority
+fields with defined semantics.
  
 ### A Record
 
 Hostname (name) to IPv4 addresses (value)
 
-- To map single domain name to multipe IPv4, use multiple A records
+- To map one owner name to multiple IPv4 addresses, use multiple A records
 
 ![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140516-10.png|Presentation format ownername TTL IN A 32bit IPv4 ...]]  
 
@@ -255,7 +283,9 @@ Pointer Record, Functional opposite of A/AAAA record. Maps IP address back to do
 Type of DNS record that maps an alias domain name to canonical (true) domain name (e.g. [www.google.com](http://www.google.com) (name) to google.com (value))
 
 - Singletons, if domain name has CNAME attached may not have other record types
-- Queries for record type other than CNAME wouldn't match CNAME
+- Except for limited protocol-required records such as DNSSEC data, a CNAME
+  owner must not also have other record types. When another type is requested,
+  DNS processing returns the CNAME and follows its target.
 
 ![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140520-13.png|Presentation format ownername TTL IN CNAME domainn...]]  
 
@@ -279,8 +309,10 @@ SRV-smart client looks up SRV records for destination before falling back to A o
 
 Associate free-format text with a domain name
 
-- Single, double-quoted string can be up to 255 bytes
-- Possible to use multiple double-quoted strings, treated as they were concatenated
+- Each DNS `<character-string>` can contain up to 255 octets
+- A TXT record can contain multiple character-strings. Whether an application
+  concatenates them is defined by that application's protocol, not by generic
+  DNS semantics alone.
 
 ![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140528-16.png|Presentation format ownername TTL IN TXT string st...]]  
 
@@ -292,13 +324,15 @@ Defines how zone is managed, replicated and cached
 - Every DNS zone must have exactly one SOA record
  
 MNAME: Domain name of the primary name server of the zone  
-RNAME: Special encoding of the email address of a person responsible for the zone  
-negative-caching-TTL: NXDOMAIN (No domain name), NODATA (No data of that type)
+RNAME: DNS-name encoding of a mailbox responsible for the zone
+MINIMUM: Used with the SOA record's TTL to derive the negative-cache TTL for
+NXDOMAIN and NODATA responses
  
-Serial Numebrs: 32 bit value that acts as version indicator / Compared using clock arithmetic
+Serial number: 32-bit zone version value compared using serial-number
+arithmetic
 
 - Manually edited zones: YYYYMMDDVV format
-- Automatically edited zones: Incremeted each time a change is made
+- Automatically edited zones: Incremented each time a change is made
 
 ![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140530-17.png|Presentation format ownername TTL IN SOA mname rna...]]  
 
@@ -312,33 +346,41 @@ Serial Number drives zone replication mechanism
 If a refresh query fails
 
 - Waits retry interval tries again
-- If refreshes fail for duration of the expiration interval, stops answering queries for that zone entirely, returning SERVFAIL (Server Fail)
+- If refreshes fail for the duration of the expire interval, a secondary stops
+  serving the expired zone; resulting client behavior can include trying other
+  authoritative servers or receiving `SERVFAIL`
 
 ### NS Record
 
 Domain (name) to hostname of authoritative name server for this domain (value)  
-Delegation Purpose: Stitches enitre DNS namespace by telling resolvers that server is authoritative
+Delegation stitches the DNS namespace together by identifying the authoritative
+name servers for a child zone.
 
 - Stitches namespace together
 - Domain names of the root name servers provided as NS records
 - Parent zone sends a recursive name server a referral (NS record)
-- Glue Address Records: A and AAAA records for the name servers to complete delegation
+- Glue address records: A/AAAA records supplied by the parent when needed to
+  reach an in-bailiwick delegated name server
 
 ![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140532-18.png|Presentation format ownername TTL IN NS name serve...]]  
 
 ### Wildcard Names
 
-Type of label in a domain name replaced with "*"
-
-- Match one or more labels
+An asterisk label can be the source of synthesized answers when a queried name
+does not exist and the DNS closest-encloser rules permit it. DNS wildcards are
+not general regular expressions and do not override an existing closer name or
+a delegation.
 
 ![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140533-19.png|For example, take this zone data in infoblox.com I...]]  
 
 ## DNSSEC (DNS Security Extension)
 
-Uses digital signatures to verify the authenticity of DNS records and prevent  
-cache poisoning attacks
+Uses digital signatures and a chain of trust so validating resolvers can check
+the origin and integrity of signed DNS RRsets, including authenticated denial
+of existence.
 
-- Response signed by private key of a DNS server
-- Requester verify using the corresponding public key
-- Digital signature also provides the integrity of the response data, confidentiality is not an issue for DNS records
+- Zone data is signed with a zone private key; signing need not occur on the
+  authoritative server that answers the query
+- A validating resolver verifies signatures through DNSKEY and DS records
+- DNSSEC helps detect forged signed data but does not provide confidentiality,
+  availability, or protection for unsigned zones

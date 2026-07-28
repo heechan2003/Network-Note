@@ -7,7 +7,7 @@ status: imported
 # Errdisable Recovery (Cisco IOS)
 
 ```text
-sh errdisable recovery
+show errdisable recovery
 ```
  
 // Global Configuration Mode
@@ -17,7 +17,8 @@ errdisable recovery cause errdisable-cause: enable errdisable recovery for speci
 ```
 
 ```text
-Doesn't recover if unauthorized device is connected
+After the interval, IOS attempts to recover the interface. If the triggering
+condition persists, the port can immediately become err-disabled again.
 ```
 
 ```text

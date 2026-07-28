@@ -15,7 +15,8 @@ ip dns server: configure router as DNS server
 ip host hostname ip-address: configure hostname/IP mappings
  
 ```text
-ip name-server hostname: configure DNS server for lookup if requested record is not in the table
+ip name-server <server-address>: configure a recursive DNS server for device
+lookups
 ```
  
 ```text
@@ -23,7 +24,9 @@ ip domain name domain-name: Configure device's domain name
 ```
 
 ```text
-Mandatory for RSA key generation
+On classic IOS workflows, the hostname and domain name form the default RSA key
+name and are commonly configured before `crypto key generate rsa`. Exact
+requirements vary when a key label or newer key-management syntax is used.
 ```
  
 ```text

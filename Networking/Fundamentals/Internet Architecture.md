@@ -14,7 +14,7 @@ Interconnected ISPs
 
 ### ISP
 
-Internet Service Providers, provides web access to businesses and consumers
+Internet service providers provide Internet access to businesses and consumers.
 
 - Access ISPs: connect users
 - Regional ISPs: cluster access ISPs
@@ -22,11 +22,14 @@ Internet Service Providers, provides web access to businesses and consumers
  
 ### IXP
 
-Internet exchange points; connects different ISPs e.g. data centers, CDNs
+Internet exchange points are shared infrastructure where networks such as ISPs,
+content providers, and CDNs exchange traffic.
  
 ### AS
 
-Autonomous system, collection of interconnected IP networks (Fundamental building blocks of the internet)
+An autonomous system is a group of IP networks operated by one or more entities
+under a common administration and routing policy. Autonomous systems are
+fundamental building blocks of the Internet.
  
 ### Edge
 
@@ -38,19 +41,21 @@ Network of interconnected routers
  
 ### Access Networks
 
-Telecommunications network that connect end-users (edges) to their core
+Telecommunications networks that connect end users at the edge to a provider's
+core network.
  
 ### Server
 
 - Handles requests from multiple workstations at the same time
-- Runs Applications that send and retrieve data for workstations that make requests
-- Virtual Server Clustering to acheive redundancy
-- SMTP (SMTP/emails), FTP (FTP), RADIUS (User authorization and authentication), Web Servers (HTTP/HTTPS)
+- Runs applications that send and retrieve data for clients
+- Virtual-server clustering can provide redundancy
+- Examples include mail (SMTP), file-transfer (FTP), authentication and
+  authorization (RADIUS), and web (HTTP/HTTPS) servers
  
 |   |   |
 |---|---|
 |DSL|Uses telephone lines; asymmetric (unbalanced) speed|
-|Cabel|Uses coaxial cable|
+|Cable|Uses coaxial cable|
 |Fiber|High speed, pulses of light through thin strands of glass/plastic|
 |Wireless|WiFi, 4g/5g|
 |Enterprise networks|Mix of wired (Ethernet) and wireless|
@@ -60,9 +65,9 @@ Telecommunications network that connect end-users (edges) to their core
 
 |   |   |
 |---|---|
-|Application|Network service to users and apps (HTTP, SMTP/emaill, FTP)|
-|Transport|Ensures reliable and fast delivery of data between programs running on devices (TCP/UDP)|
-|Network|Handles routing: fining path or data from sender to receiver across internet (IP-internet protocol)|
+|Application|Network services for users and applications (HTTP, SMTP/email, FTP)|
+|Transport|Provides process-to-process communication services, which may include reliability, flow control, and congestion control (TCP/UDP)|
+|Network|Handles addressing and routing data from sender to receiver across interconnected networks (IP)|
 |Link|Moves data within the same network (Ethernet, WiFi) / local connection|
 |Physical|Transfers actual bits over physical medium (wires, cable, fiber, air)|
  
@@ -82,7 +87,7 @@ Telecommunications network that connect end-users (edges) to their core
  
 **Purposes**
 
-- Defines the network function that occur at each layer
+- Defines the network functions that occur at each layer
 - Facilitates an understanding of how information travels throughout a network
  
 ## TCP/IP

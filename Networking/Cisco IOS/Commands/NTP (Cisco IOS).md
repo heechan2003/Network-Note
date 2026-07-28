@@ -7,58 +7,52 @@ status: imported
 # NTP (Cisco IOS)
 
 ```text
-sh clock
+show clock
+show clock detail
+show ntp associations
+show ntp status
+```
+
+In `show clock`, a leading asterisk indicates that the time is not
+authoritative.
+
+```text
+clock timezone zone-name hours-offset [minutes-offset]
+clock set hh:mm:ss day month year
+calendar set hh:mm:ss day month year
+```
+
+The calendar commands apply only to devices with a hardware calendar.
+
+```text
+clock update-calendar
+clock read-calendar
 ```
 
 ```text
-Asterisk * means time is not authoritative
+! Global configuration mode
+ntp source interface-name
+ntp server server-address [prefer]
+ntp peer peer-address
+ntp master [stratum]
 ```
 
-```text
-sh ntp associations  
-sh ntp status  
-sh clock detail
-```
+`ntp source` selects the source interface for NTP packets. `ntp server`
+configures a client/server association, while `ntp peer` configures a symmetric
+active association. `ntp master` makes the device serve its local clock as a
+reference; use it only when an intentionally isolated network has no better
+time source. Its default configured stratum is 8 on common IOS releases, but
+platform and release behavior should be checked.
  
 ```text
-clock timezone timezone hour-difference-from-UTC: configure time with timezone  
-clock set: configure software time  
-calendar set: configure hardware time
-```
- 
-```text
-clock update-calendar: sync calendar to clock  
-clock read-calendar: sync clock to calendar
-```
- 
-// Global Configuration Mode  
-ntp source loopback-interface-name: configure interface that sends out ntp packets
-
-```text
-Configured with loopback interface
-```
- 
-```text
-ntp server host [prefer]: configure ntp server of the client
-```
- 
-```text
-ntp master: configure as ntp server
+ntp authenticate
+ntp authentication-key key-number md5 key
+ntp trusted-key key-number
+ntp server server-address key key-number
 ```
 
-```text
-default stratum is 8 for server, 7 for local reference clock
-```
-
-```text
-ntp peer ref-clock-host: configure ntp symmetric active mode
-```
- 
-```text
-ntp authenticate: enable ntp authentication  
-ntp authentication-key key-number md5 key: create NTP authentication key  
-ntp trusted-key key-number: specify trusted key  
-ntp server ip-addr key key-number: use key to configure ntp server from client
-```
+This is legacy symmetric-key NTP authentication. Key storage and supported
+algorithms vary by IOS/IOS XE release; protect configuration secrets and prefer
+current platform guidance.
 
 ![[Attachments/Networking/NTP (Cisco IOS)/Exported image 20260724103157-0.png|R3configntp authenticate R3configntp authenticatio...]]

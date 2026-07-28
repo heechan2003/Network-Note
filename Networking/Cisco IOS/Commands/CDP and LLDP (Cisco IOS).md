@@ -37,10 +37,13 @@ lldp reinit seconds: specify delay time in seconds for LLDP to initialize
 ```
  
 ```text
-lldp tlv-select management-address: Prevent the switch's IP address from being visible in LLDP without disabling
+no lldp tlv-select management-address: suppress the management-address TLV
 ```
+
+The positive `lldp tlv-select management-address` command enables that TLV;
+the `no` form suppresses it on platforms supporting this syntax.
  
-// Interface Configuraiton Mode  
+// Interface Configuration Mode
 cdp enable: enable cdp by interface
  
 ```text
