@@ -6,51 +6,54 @@ status: imported
 
 # Data Serialization
 
-Process of Converting data into a standardized format/structure that can be stored or transmitted and reconstructed
+The process of converting data into a defined representation that can be stored or transmitted and later reconstructed.
 
 ![[Attachments/Foundations/Data Serialization/Exported image 20260724140704-0.png|Data serialization languages allow us to represent...]]
 
 ## JSON (JavaScript Object Notation)
 
-Open standard file format and data interchange format that use human-readable text to store and transmit data objects
+An open text-based data-interchange format.
 
-- Derived from Java Script but is language-independent / whitespace insignificant
+- Derived from JavaScript syntax but language-independent
+- Insignificant whitespace is allowed between tokens; whitespace inside strings is data
 - Four primitive data types
     - String: Surrounded by double quotes
     - Number: Numeric value
     - Boolean: True or False
     - Null: null / intentional absence of any object value
-- Two Structured Data types
+- Two structured data types
     - Object: Unordered list of key-value pairs
         - Surrounded by curly brackets {}
         - key: string, value: any valid JSON data type
-        - Each key pair seperated by commas / no comma after last pair
+        - Each member is separated by a comma; standard JSON does not allow a trailing comma
         - Nested Object
 
 ![[Attachments/Foundations/Data Serialization/Exported image 20260724140709-1.png|key value object device name R1, vendor Cisco, Obj...]]
 
-- Array: Series of values seperated by commas
+- Array: Ordered series of values separated by commas
     - No key-value pairs
     - Series of values separated by commas
  
 ## XML (Extensible Markup Language)
 
-Developed as a markup languge (ie. HTML, are used to format text) / used as data serialization language
+An extensible markup language that can represent structured data.
 
 ![[Attachments/Foundations/Data Serialization/Exported image 20260724140711-2.png|? xml version1.0 encodingUTF8? ShowIpInterfaceBrie...]]
 
-- less Human-readable than JSON
-- Whitespace insignificant
-- used by REST APIs
-- \<key\>value\<key\>
+- Often more verbose than JSON
+- Whitespace between tags can be character data; whether an application treats it as significant depends on the document and processor
+- Can be used as a REST API representation
+- `<key>value</key>`
  
-## YAML (YAML ain't Markup Language)
+## YAML (YAML Ain't Markup Language)
 
 Used by network automation tool Ansible
 
 ![[Attachments/Foundations/Data Serialization/Exported image 20260724140713-3.png|ip_interfaces Interface GigabitEthernet00 IPAddres...]]
 
 - Very human-readable
-- Whitespace significant
-- starts with --- / - is used to indicate a list
-- key:value
+- Indentation is significant in block style
+- Indentation with spaces conveys block structure
+- `---` can explicitly mark the start of a document but is optional for a single bare document
+- `-` introduces an item in a block sequence
+- Mapping entry: `key: value`

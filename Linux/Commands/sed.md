@@ -51,4 +51,4 @@ sed -e 's/foo/bar/g' -e '/DEBUG/d' file.txt
  
 ## Notes:
 
-- Used with piplelines for text processing
+- Used in pipelines for text processing

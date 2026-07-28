@@ -8,15 +8,14 @@ aliases:
 
 # Hardware Security Module (HSM)
 
-Physically tamper-proof box that lives in a data center and is connected to the network
+A physical device that safeguards and manages cryptographic keys and performs cryptographic operations. HSMs may be network appliances, expansion cards, or other hardware modules, and commonly provide tamper-evident or tamper-resistant protections.
 
 - Physical vault for cryptographic keys
  
 ## Secure Key Generation and Storage
 
-Generate high-quality cryptographic keys and store them in a way that makes extraction physically or computationally impossible
+Generates cryptographic keys and protects them against unauthorized use or extraction. The strength of those protections depends on the product, configuration, and applicable validation level.
  
 ## Cryptographic Processing
 
-Performs senstive operations like signing digital certificates (SSL/TLS/HTTPS), transaction signing  
-and key exchange behalf of application servers. Offloads resource-intensive and sensitive tasks from the application server
+Performs sensitive operations such as TLS private-key operations, certificate or transaction signing, and key establishment on behalf of applications. This can keep key material inside the HSM and offload cryptographic work from application servers.

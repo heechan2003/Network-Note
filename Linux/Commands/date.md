@@ -11,7 +11,7 @@ date - prints or sets the system date and time
 ## Syntax:
 
 ```bash
-sed [options] [+format]
+date [options] [+format]
 ```
  
 ## Options:

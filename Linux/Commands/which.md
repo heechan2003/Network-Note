@@ -6,7 +6,7 @@ status: imported
 
 # which
 
-which - locates the executable file associated with given command
+`which` searches directories in `PATH` for executable files matching a command name.
  
 ## Syntax:
 
@@ -28,4 +28,4 @@ which -a cat: display all possible locations for cat command
  
 ## Notes:
 
-- PATH variable: which only searches directories listed in the $PATH environment
+- `which` does not reliably describe shell aliases, functions, or built-ins. In a POSIX shell, `command -v NAME` is often the more complete lookup.

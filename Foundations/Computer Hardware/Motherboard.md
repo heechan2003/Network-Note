@@ -13,13 +13,13 @@ status: imported
 - Power
 - Airflow
 
-## Expension Slots
+## Expansion Slots
 
-Physical sockets built into the motherboard, that allows you to insert expansion card (adpater card) to PCIe (PCI Express)
+Physical connectors on the motherboard that accept expansion cards. PCI Express (PCIe) is the current general-purpose expansion interconnect.
  
 Modern standard of expansion slots
 
-- Lane: single, dedicated communication link between device and motherboard chipset (CPU)
+- Lane: One bidirectional serial link between a device and the processor or chipset
 - Scalability: Multiple lanes, higher bandwidth available to the card
  
 |   |   |
@@ -35,7 +35,7 @@ add feature or increase capability that the motherboard itself doesn't provide
 |   |   |
 |---|---|
 |Sound Card|High-end audio, multiple inputs|
-|Video Card|Integrated GPU, discrete graphics|
+|Video Card|Discrete graphics processing|
 |Capture Card|Videos as an input|
 |Network Interface Card (NIC)|Ethernet Connection, Additional Connection (Server, Router)|
 
@@ -43,7 +43,7 @@ add feature or increase capability that the motherboard itself doesn't provide
 
 |   |   |
 |---|---|
-|ATX||
-|MicroATX|Limited expansion slots, similar power, mounting points|
-|ITX|Screw compatible with ATX, single purpose computing|
+|ATX|Full-size desktop motherboard form factor|
+|MicroATX|Smaller than ATX, typically with fewer expansion slots|
+|Mini-ITX|Compact form factor, typically with one expansion slot|
  ![[Attachments/Foundations/Motherboard/Exported image 20260724102915-0.png|XIX snav TO MiniITX VIA WA MicroATX Standard ATX]]

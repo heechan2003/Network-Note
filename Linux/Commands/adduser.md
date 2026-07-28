@@ -6,12 +6,12 @@ status: imported
 
 # adduser
 
-adduser - creates a new user account on a Linux system
+`adduser` is a Debian-family front end for creating or modifying user accounts and groups.
  
 ## Syntax:
 
 ```bash
-chown [options] username
+adduser [options] username
 ```
  
 ## Options:
@@ -28,5 +28,5 @@ sudo adduser username1
  
 ## Notes:
 
-- Requires Authority: sudo commad
-- By default, creates the user's home directory, assigns available UID/GID and prompts to set a new password
+- Creating an account normally requires root privileges, commonly obtained with `sudo`.
+- For a regular user, defaults are controlled by `/etc/adduser.conf`; they commonly include creating a home directory, assigning available UID/GID values, and prompting for a password.

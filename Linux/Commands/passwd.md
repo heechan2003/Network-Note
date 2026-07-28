@@ -6,20 +6,20 @@ status: imported
 
 # passwd
 
-passwd - changes user's password, manage password info of other accounts
+`passwd` changes a user's password and, with sufficient privileges, manages password state for other accounts.
  
 ## Syntax:
 
 ```bash
-chown [options] username
+passwd [options] [username]
 ```
  
 ## Options:
 
 ```text
--d: removes user's password  
--l: lock specified account, disable password login  
--u: unlock specified account, enable password login  
+-d: delete the password, leaving the account passwordless; whether login is then possible depends on authentication policy
+-l: lock the password; this does not disable other authentication methods such as SSH keys
+-u: unlock the password
 -e: forces user to change the password the next time they log in
 ```
  
@@ -39,5 +39,5 @@ sudo passwd -e username1
  
 ## Notes:
 
-- Requires Authority: sudo commad
+- Managing another user's password normally requires root privileges.
 - Password information is stored in /etc/shadow, readable only by the root user

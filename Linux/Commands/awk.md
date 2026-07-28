@@ -26,7 +26,7 @@ NF: number of fields in current line
 ## Options:
 
 ```text
--F \<delimiter\>: set input field separator (default is space)  
+-F \<delimiter\>: set the input field separator (the default treats runs of spaces and tabs as separators)
 -v var=value: assign variable before execution  
 -f \<file\>: Execute awk program from file
 ```

@@ -8,16 +8,16 @@ aliases:
 
 # Basic Input/Output System (BIOS)
 
-Software used to start the computer / the firmware
+Firmware that initializes the computer's hardware and begins the operating-system boot process.
 
 - Stored on ROM or flash memory
-- Initalizes CPU and memory, building the workspace
-- Start the OS
+- Initializes the CPU, memory, and other hardware
+- Selects a boot device and transfers control to the next-stage boot loader
  
 ## Types
 
 - Legacy BIOS
-- UEFI BIOS
+- Unified Extensible Firmware Interface (UEFI)
 
 ## BIOS Setting
 
@@ -38,7 +38,7 @@ Del, F1, F2, Ctrl-S, Ctrl-Alt-S
 
 - CPU fans
 - Chassis fans
-- Motherboards integrated fan controller
+- Motherboard's integrated fan controller
  
 ### Password Management
 

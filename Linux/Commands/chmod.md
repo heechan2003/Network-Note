@@ -6,7 +6,7 @@ status: imported
 
 # chmod
 
-chmod - Control read, write, and execute permissions for user, group and others on files and directories in a Unix-like systems
+`chmod` controls read, write, and execute permission bits for the owner, group, and others on files and directories in Unix-like systems.
  
 ## Syntax:
 
@@ -60,6 +60,6 @@ chmod 700 secret.txt
  
 ## Notes:
 
-- Directories require execute (x) to be accessible
+- Directories require execute (`x`) permission to be traversed
 - Combine with ls -l to check permissions visually
 - Used in scripts to make scripts executable

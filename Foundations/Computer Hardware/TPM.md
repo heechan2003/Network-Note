@@ -8,16 +8,16 @@ aliases:
 
 # Trusted Platform Module (TPM)
 
-Hardware component designed to provide root-of-trust functions for a single computer or device. Dedicated crypto-processor chip that stores cryptographic ey and performs cryptographic operations in secure, isolated environment
+A Trusted Platform Module provides hardware-backed root-of-trust functions for a computer or device. It may be implemented as a discrete chip, integrated hardware, or firmware-backed TPM, and can protect keys and perform defined cryptographic operations in an isolated environment.
  
-## Secure Boot
+## Measured Boot and Secure Boot
 
-TPM stores cryptographic hashes of the OS boot components
+During measured boot, firmware and software measurements are extended into the TPM's Platform Configuration Registers (PCRs). Secure Boot separately verifies authorized boot components before executing them; a TPM can record measurements but is not, by itself, the Secure Boot verifier.
  
 ## Disk Encryption Key Storage
 
-TPM securely stores the key used to encrypt the entire hard drive
+A disk-encryption system can use a TPM to seal or protect key material so that it is released only when policy conditions, such as expected platform measurements, are satisfied. The implementation determines whether the TPM stores a key, wraps it, or protects another unlocking secret.
  
 ## Platform Integrity
 
-Provides hardware attestation. Cryptographically prove to a remote system that computer is running a known, untampered configuration
+Supports attestation by signing selected platform measurements so that a verifier can evaluate the device's reported state.

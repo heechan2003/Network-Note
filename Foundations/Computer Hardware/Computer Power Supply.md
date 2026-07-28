@@ -8,9 +8,9 @@ aliases:
 
 # Computer Power Supply
 
-Computers use DC voltage and most power sources provice AC
+Computer components use direct current (DC), while utility mains supply alternating current (AC).
 
-- Convert 120V AC or 240V AC to 3.3V DC, 5V DC and 12V DC
+- A computer power supply converts mains AC into regulated DC rails such as +3.3 V, +5 V, and +12 V.
  
 ## AC (Alternating Current)
 
@@ -20,15 +20,15 @@ Direction of current constantly reverses
  
 ## DC (Direct Current)
 
-Current moves in one direction with constant voltage
+Current flows in one direction. A DC voltage can be constant or can vary while retaining the same polarity.
  
 ## Amp
 
-Amphere, the rate of electron flow past a point in one second
+The ampere is the SI unit of electric current. One ampere equals one coulomb of charge passing a point per second.
  
 ## Voltage
 
-Electrical pressure pushin through the electrons
+Electric potential difference between two points, measured in volts.
  
 ## Watt
 
@@ -41,8 +41,8 @@ Measurement of real power use
 |+5V|Motherboard components|
 |+3.3V|M.2 slots, RAM slots, motherboard logic circuits|
 |+5 VSB|Standby Voltage|
-|-12 V|Integrated LAN, older serial ports|
+|-12 V|Legacy serial-port circuitry and other low-current legacy uses|
  
 ## 24-pin motherboard power
 
-Provides +3.3.V, +/-5V, +/-12V. Compatible with 20pin
+The ATX main power connector provides +3.3 V, +5 V, +12 V, -12 V, and +5 V standby, together with control and ground conductors. Connector compatibility depends on the motherboard and power-supply specifications.

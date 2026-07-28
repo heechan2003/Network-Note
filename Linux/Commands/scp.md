@@ -6,7 +6,7 @@ status: imported
 
 # scp
 
-SCP - Secure copy, transfer files between local and remote systems over ssh
+OpenSSH `scp` securely copies files between local and remote systems. Current OpenSSH versions use the SFTP protocol over an SSH connection by default.
  
 ## Syntax:
 
@@ -17,7 +17,8 @@ scp [options] source target
 ## Options:
 
 ```text
--p PORT  
+-P PORT: connect to the specified SSH port
+-p: preserve modification times, access times, and permission modes
 -i FILE  
 -r: Recursively copy directories  
 -v: verbose mode
@@ -26,15 +27,15 @@ scp [options] source target
 ## Examples:
 
 ```bash
-scp -P 2220 ~/Documents/file.txt kangheechan@remote.example.com:~/backup/
+scp -P 2220 ~/Documents/file.txt user@remote.example.com:~/backup/
 ```
 
 ```bash
-scp -i ~/.ssh/id_rsa ~/Documents/file.txt kangheechan@remote.example.com:~/backup/
+scp -i ~/.ssh/id_rsa ~/Documents/file.txt user@remote.example.com:~/backup/
 ```
 
 ```bash
-scp -r ~/Projects kangheechan@remote.example.com:~/backup/
+scp -r ~/Projects user@remote.example.com:~/backup/
 ```
  
 ## Notes:
@@ -42,4 +43,4 @@ scp -r ~/Projects kangheechan@remote.example.com:~/backup/
 - Default port is 22
 - Store aliases in ~/.ssh/config for convenience
 - -r when copying folders, otherwise files are copied
-- Ensure remote directory exsist, use mkdir -p first
+- Ensure the remote directory exists; create it separately if needed.

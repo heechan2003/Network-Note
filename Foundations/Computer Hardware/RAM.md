@@ -8,7 +8,7 @@ aliases:
 
 # Random Access Memory (RAM)
 
-Temporary storage of data and instructions that the CPU is currently working or needs quick access to
+Volatile working storage for data and instructions that the CPU is using or needs to access quickly.
 
 ## Memory
 
@@ -16,13 +16,13 @@ Temporary storage of data and instructions that the CPU is currently working or 
 
 Memory with additional parity bit
 
-- Won't always detect error, can't correct error
+- Detects some bit errors but cannot correct them.
  
 ### Error Correction Code (ECC)
 
-Detects Error and corrects on the fly
+Uses an error-correcting code to detect and, depending on the code, correct memory errors. Common server memory can correct single-bit errors and detect many multi-bit errors.
  
 ### Multi-channel memory
 
-Multiplies the throughput with indepedent memory buses
+Uses independent memory channels to increase aggregate bandwidth when supported by the memory controller and populated in a compatible configuration.
  ![[Attachments/Foundations/RAM/Exported image 20260724102857-0.png|111]]

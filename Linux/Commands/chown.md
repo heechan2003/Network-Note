@@ -44,4 +44,4 @@ chown username:groupname example.c
  
 ## Notes:
 
-- Requires Authority: sudo commad
+- Changing a file's owner normally requires root privileges. An unprivileged owner may be allowed to change the file's group to one of that user's supplementary groups.

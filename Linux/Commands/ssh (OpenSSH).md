@@ -8,7 +8,7 @@ aliases:
 
 # ssh (OpenSSH)
 
-SSH - Secure shell, remote login and command execution
+OpenSSH `ssh` provides encrypted remote login and command execution.
  
 ## Syntax:
 
@@ -27,15 +27,15 @@ ssh [options] username@host [command]
 ## Examples:
 
 ```bash
-ssh -p 2220 kangheechan@remote.example.com
+ssh -p 2220 user@remote.example.com
 ```
 
 ```bash
-ssh -i ~/.ssh/id_rsa kangheechan@remote.example.com
+ssh -i ~/.ssh/id_rsa user@remote.example.com
 ```
 
 ```bash
-ssh kangheechan@remote.example.com "ls -la ~/Projects"
+ssh user@remote.example.com "ls -la ~/Projects"
 ```
   
 ## Notes:
