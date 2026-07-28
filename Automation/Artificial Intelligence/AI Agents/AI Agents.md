@@ -1,3 +1,9 @@
+---
+type: concept
+domain: automation
+status: imported
+---
+
 # AI Agents
 
 System that can
@@ -8,7 +14,7 @@ System that can
 4. Perform that action through allowed tool
 5. Inspect the result
 6. Continue until it reaches a stopping condition
- ![Goal and instructions V Environment Observe Decide...](Exported%20image%2020260724101809-0.png)  
+ ![[Attachments/Automation/AI Agents/Exported image 20260724101809-0.png|Goal and instructions V Environment Observe Decide...]]
 
 ## Core Model
 
@@ -56,7 +62,7 @@ Stopping conditions
  
 ## Main Component
 
-![Trigger V Controller Model proposes a tool call or...](Exported%20image%2020260724101812-1.png)
+![[Attachments/Automation/AI Agents/Exported image 20260724101812-1.png|Trigger V Controller Model proposes a tool call or...]]
 
 ### Trigger
 

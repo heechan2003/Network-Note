@@ -1,3 +1,13 @@
+---
+type: concept
+domain: automation
+status: imported
+aliases:
+  - State and Memory
+---
+
+# State and Memory for AI Agents
+
 ## Working State
 
 Information neede during one run

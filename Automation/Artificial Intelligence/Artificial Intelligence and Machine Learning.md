@@ -1,6 +1,16 @@
-# AI
+---
+type: concept
+domain: automation
+status: imported
+aliases:
+  - AI
+  - ML
+  - AI-ML
+---
 
-### Types
+# Artificial Intelligence and Machine Learning
+
+## Types
 
 |   |   |
 |---|---|
@@ -51,16 +61,16 @@ use ML to learn patterns existing data and create new content
 **Troubleshooting**: Produce solutions or diagnostics based on log files or error messages  
 **Script Generation**: Automatically generate network automation scripts
  
-# ML
+## Machine Learning
 
 Machine Learning subset of AI that focuses on enabling computers to learn from data and improve without explicit programming
 
-![Artificial Intelligence Machine Learning Supervise...](Exported%20image%2020260724140653-0.png)   
+![[Attachments/Automation/Artificial Intelligence and Machine Learning/Exported image 20260724140653-0.png|Artificial Intelligence Machine Learning Supervise...]]
 ## Supervised Learning
 
 Trained on labeled data, correct answers provided to make predictions, classification on new data
 
-![Classified as cat Labeled training data cat dog ca...](Exported%20image%2020260724140656-1.png)
+![[Attachments/Automation/Artificial Intelligence and Machine Learning/Exported image 20260724140656-1.png|Classified as cat Labeled training data cat dog ca...]]
 
 - By training labeled examples, model learns to classify new, unseen data with high accuracy
 - Advantages
@@ -74,7 +84,7 @@ Trained on labeled data, correct answers provided to make predictions, classific
 
 Given unlabled data, taksed with finding patterns, relationships within the data
 
-![Cluster 1 Unlabeled training data cat Cluster 2 1 ...](Exported%20image%2020260724140657-2.png)
+![[Attachments/Automation/Artificial Intelligence and Machine Learning/Exported image 20260724140657-2.png|Cluster 1 Unlabeled training data cat Cluster 2 1 ...]]
 
 - Advantages:
     - No need for labeled data
@@ -87,7 +97,7 @@ Given unlabled data, taksed with finding patterns, relationships within the data
 
 Model learns by interacting with the environment, receiving rewards or penalties bases on its action maximizing performance over time
 
-![1 RewardPenalty Action Learn](Exported%20image%2020260724140659-3.png)
+![[Attachments/Automation/Artificial Intelligence and Machine Learning/Exported image 20260724140659-3.png|1 RewardPenalty Action Learn]]
 
 - Applications: Self-driving cars, game AI, robotics
 - Advantages
@@ -103,7 +113,7 @@ Specialized subset of ML that uses multi-layered neutral networks to handle larg
 
 - Data is passed through multiple layes of node each extracting increasingly abstract features
 
-![cat Input layer Output layer Hidden layers](Exported%20image%2020260724140701-4.png)
+![[Attachments/Automation/Artificial Intelligence and Machine Learning/Exported image 20260724140701-4.png|cat Input layer Output layer Hidden layers]]
 
 - Advantages:
     - Handle large, unstructured datasets like images, audio, text
@@ -112,7 +122,7 @@ Specialized subset of ML that uses multi-layered neutral networks to handle larg
     - Resource intensive
     - Model can be blackbox
  
-# Cisco Catalyst Center
+## Cisco Catalyst Center
 
 Features variety of AI-enabled features to identify issues before they impact users, reduce the time required to resolve issues, increase performance and security of the network
  

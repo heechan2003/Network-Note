@@ -1,3 +1,13 @@
+---
+type: concept
+domain: automation
+status: imported
+aliases:
+  - Tools
+---
+
+# Tool Design for AI Agents
+
 ## Designing Tools
  
 ### Good Tool

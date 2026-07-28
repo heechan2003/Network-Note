@@ -1,4 +1,12 @@
-# Methodologies
+---
+type: concept
+domain: automation
+status: imported
+aliases:
+  - Methodologies
+---
+
+# AI Agent Design Methodologies
  
 ## Design Patterns
 
@@ -16,7 +24,7 @@ ReAct means combining reasoning with actions.
 
 - Repeatedly decides what information it needs, uses a tool, observes result, decides again.
 
-![Need evidence call tool inspect result call anothe...](Exported%20image%2020260724101824-0.png)  
+![[Attachments/Automation/AI Agent Design Methodologies/Exported image 20260724101824-0.png|Need evidence call tool inspect result call anothe...]]
 
 ### Plan-and-execute
 
@@ -28,7 +36,7 @@ System creates plan, perform steps, revise the plan as new evidence appears
 
 The allowed process is represented as states and transitions
 
-![Alert received Evidence collection Analysis Report...](Exported%20image%2020260724101825-1.png)
+![[Attachments/Automation/AI Agent Design Methodologies/Exported image 20260724101825-1.png|Alert received Evidence collection Analysis Report...]]
 
 - Provides predictable boundaries while leaving selected decisions to model. Often easier to test than a completely open-ended loop
  

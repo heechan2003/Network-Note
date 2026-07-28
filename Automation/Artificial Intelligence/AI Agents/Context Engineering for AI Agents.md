@@ -1,3 +1,13 @@
+---
+type: concept
+domain: automation
+status: imported
+aliases:
+  - Context
+---
+
+# Context Engineering for AI Agents
+
 ## Context Engineering
 
 Bulding the input
