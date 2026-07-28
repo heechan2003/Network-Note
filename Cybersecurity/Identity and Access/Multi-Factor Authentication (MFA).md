@@ -1,4 +1,13 @@
-# Multi-Factor Authentication
+---
+type: concept
+domain: cybersecurity
+status: imported
+aliases:
+  - Multi-Factor Authentication
+  - MFA
+---
+
+# Multi-Factor Authentication (MFA)
 
 Providing more than just username/password to prove identity blocking 99.2% of attacks  
 Involves combination of two or more of

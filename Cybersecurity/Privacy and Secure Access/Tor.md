@@ -1,3 +1,9 @@
+---
+type: concept
+domain: cybersecurity
+status: imported
+---
+
 # Tor
 
 Distributed anonymous communication service using an overlay newtork
@@ -6,7 +12,7 @@ Distributed anonymous communication service using an overlay newtork
  
 ## Components
 
-![Unencrypted Link Tor Network Encrypted Link Client...](Exported%20image%2020260724140936-0.png)
+![[Attachments/Cybersecurity/Tor/Exported image 20260724140936-0.png|Unencrypted Link Tor Network Encrypted Link Client...]]
 
 **Client**: User of Tor network, Onion Proxy (OP) fetches directories and creates virtual circuits on the network behalf of users
  
@@ -20,7 +26,7 @@ Distributed anonymous communication service using an overlay newtork
 
 Data send in fixed size (bytes)
 
-![2 1 509 bytes CircID CMD DATA 2 1 2 6 2 1 498 Circ...](Exported%20image%2020260724140938-1.png)  
+![[Attachments/Cybersecurity/Tor/Exported image 20260724140938-1.png|2 1 509 bytes CircID CMD DATA 2 1 2 6 2 1 498 Circ...]]
 
 ## Operation
 
@@ -29,7 +35,7 @@ Data send in fixed size (bytes)
     - AES key negotiated with each router
     - Messages divided into equal sized cells
 
-![Alice Bob C2 M OR2 M M C2 C3 C3 OR1 OR3 C1 C2 C3 P...](Exported%20image%2020260724140939-2.png)  
+![[Attachments/Cybersecurity/Tor/Exported image 20260724140939-2.png|Alice Bob C2 M OR2 M M C2 C3 C3 OR1 OR3 C1 C2 C3 P...]]
 
 1. Client opens Tor Browser
     1. downloads list of all available Tor Realys from directory
@@ -51,4 +57,4 @@ Anonymizes the server as well, Neither side know other's IP
 1. Server picks relays to act as instruction points, publishes them to distributed directory
 2. Request Connection, Tor client finds introduction points
 3. Both client and server agree on rendezvous point, neutral relay where two circuits meet
- ![You your circuit 3 hops rendezvous point servers c...](Exported%20image%2020260724140941-3.png)
+ ![[Attachments/Cybersecurity/Tor/Exported image 20260724140941-3.png|You your circuit 3 hops rendezvous point servers c...]]

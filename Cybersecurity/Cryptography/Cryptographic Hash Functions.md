@@ -1,10 +1,20 @@
-# Hash
+---
+type: concept
+domain: cybersecurity
+status: imported
+aliases:
+  - Hash
+---
+
+# Cryptographic Hash Functions
 
 Function H() takes as input an aribtary length message and outputs a fixed-length string; message signature
 
 - Also called Hash Values, Hash Codes, Digests, Hashes
 
-![large message m H Hash Function Hm](Exported%20image%2020260724141031-0.png) ![MD2 128, 1989 MD4 128, 1990 MD5 128, 1991 SHA0, 19...](Exported%20image%2020260724141036-1.png)  
+![[Attachments/Cybersecurity/Cryptographic Hash Functions/Exported image 20260724141031-0.png|large message m H Hash Function Hm]] ![[Attachments/Cybersecurity/Cryptographic Hash Functions/Exported image 20260724141036-1.png|MD2 128, 1989 MD4 128, 1990 MD5 128, 1991 SHA0, 19...]]
+
+## Security Properties
 
 ### Collision Resistance
 
@@ -48,7 +58,7 @@ Authentication code using a secret (shared / symmetric) key when calculating dig
 
 - Message came from someone that knows the key
 - Provides Integrity and Authentication, Can't provide non-repudiation ()
- ![63vb2a ... KEY KEY de71f2 ... de71f2 ...](Exported%20image%2020260724141037-2.png)  
+ ![[Attachments/Cybersecurity/Cryptographic Hash Functions/Exported image 20260724141037-2.png|63vb2a ... KEY KEY de71f2 ... de71f2 ...]]
 
 ### HMAC (Keyed-Hash based Message Authentication Code)
 
@@ -59,14 +69,14 @@ Critical tool for achieving both message integrity and authentication
 - Can't provide non-repudiation, No public verifiability
 - Ideal for client-server architecture
 
-![shared secret S HMAC Hm,s message H . m Hm,s m m a...](Exported%20image%2020260724141039-3.png)
+![[Attachments/Cybersecurity/Cryptographic Hash Functions/Exported image 20260724141039-3.png|shared secret S HMAC Hm,s message H . m Hm,s m m a...]]
 
 HMAC takes both the message and secret key as inputs, process invloves running the data an the authentication key through a hash function twice
  
 Alice sends message m along with H(m, s)  
 Alice and Bob only know the secret key s  
 Bob independently calculates the hash using shared secret and compares it to the received value
- ![Secret key padded 1st Magic mask flips half of key...](Exported%20image%2020260724141040-4.png)  
+ ![[Attachments/Cybersecurity/Cryptographic Hash Functions/Exported image 20260724141040-4.png|Secret key padded 1st Magic mask flips half of key...]]
 
 ## Hash Chain
 
@@ -87,7 +97,7 @@ Links page sequentially, verifies page 1 to trust page 2 and so on
 - hash value of last page Pn appended to previous page Pn-1, until first page
 - Hash value of first page P1 signed with private key of base station (BS), verified by receivers using public key of BS, recursively authenticates each page
 
-![h sign Sigh1 hash P P2 n2 Pn1 .. hash hash hash .....](Exported%20image%2020260724141042-5.png)  
+![[Attachments/Cybersecurity/Cryptographic Hash Functions/Exported image 20260724141042-5.png|h sign Sigh1 hash P P2 n2 Pn1 .. hash hash hash .....]]
 
 ## Merkle Hash Tree
 
@@ -95,7 +105,7 @@ Allow pre-authentication of a set of value with a single digital signature (root
 
 - Revealing value vi, reveal all value assigned to te sibling vertices on the path from vi' to the root
 
-![MT Verify data integrity h18 118 Thash Red circles...](Exported%20image%2020260724141044-6.png)
+![[Attachments/Cybersecurity/Cryptographic Hash Functions/Exported image 20260724141044-6.png|MT Verify data integrity h18 118 Thash Red circles...]]
 
 1. Verify Root's signature
 2. Verify P1, assuming 8 leaves (prove P1 is part of original data set)

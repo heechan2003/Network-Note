@@ -1,4 +1,13 @@
-# Port-based Network Access Control (IEEE 802.1X)
+---
+type: concept
+domain: cybersecurity
+status: imported
+aliases:
+  - Port-based Network Access Control (IEEE 802.1X)
+  - PNAC
+---
+
+# IEEE 802.1X Port-Based Network Access Control
 
 Used to limit network access for clients connected to a LAN or WAN until they authenticate Prevents clients from arbitrarily connecting to the network without state remediation (process of identifying and fixing vulnerabilities or breaches in the computer system)
 
@@ -8,18 +17,18 @@ Used to limit network access for clients connected to a LAN or WAN until they au
 
 3-party communication
 
-![W.Device Supplicant Authenticator AP RADIUS Auth. ...](Exported%20image%2020260724141247-0.png)  
+![[Attachments/Cybersecurity/IEEE 802.1X Port-Based Network Access Control/Exported image 20260724141247-0.png|W.Device Supplicant Authenticator AP RADIUS Auth. ...]]
 
 ### Supplicant
 
-### Device that wants to connect to the network
+Device that wants to connect to the network
 
 - Uses EAP
 - Can't use higher layer protocols until verified
  
 ### Authenticator
 
-### Device that provides access to the network (AP/Switch)
+Device that provides access to the network (AP/Switch)
 
 - Acts as a relay between supplicant and AS
 - Two Virtual Ports
@@ -29,7 +38,7 @@ Used to limit network access for clients connected to a LAN or WAN until they au
  
 ### Authentication Server (AS)
 
-### The device that receives client credentials and permit/denies access
+The device that receives client credentials and permit/denies access
 
 - Kerberos, LDAP or AD
  
@@ -39,7 +48,7 @@ Authentication Protocol / Defines standard set of authentication functions used 
 
 - Operates on IEEE 802.1X Mostly but not restricted to
 
-![Supplicant Authenticator Authentication server 1. ...](Exported%20image%2020260724141248-1.png) ![Client authenticates Multiple message exchanged ba...](Exported%20image%2020260724141250-2.png)
+![[Attachments/Cybersecurity/IEEE 802.1X Port-Based Network Access Control/Exported image 20260724141248-1.png|Supplicant Authenticator Authentication server 1. ...]] ![[Attachments/Cybersecurity/IEEE 802.1X Port-Based Network Access Control/Exported image 20260724141250-2.png|Client authenticates Multiple message exchanged ba...]]
 
 1. 802.11 Association: Supplicant establishes basic layer 2 LAN/WLAN connection with authenticator
 2. Port Blocked: 802.1X controlled port blocked (Only allow EAP authentication traffic to pass through uncontrolled port)
@@ -76,7 +85,7 @@ Clients provide a username and password to authenticate, mutual authentication i
 - Not secure
 - Developed by Cisco
 
-![Challenge phrases Encrypted challenge phrases II O...](Exported%20image%2020260724141255-3.png)  
+![[Attachments/Cybersecurity/IEEE 802.1X Port-Based Network Access Control/Exported image 20260724141255-3.png|Challenge phrases Encrypted challenge phrases II O...]]
 
 ### EAP-FAST (EAP Flexbile Authentication via Secure Tunneling)
 
@@ -85,20 +94,20 @@ Clients provide a username and password to authenticate, mutual authentication i
 - secure TLS tunnel established between client and authentication server
 - Client and Server communicate further in tunnel to authenticate/authorize client
 
-![1. PAC provisioning 2. Encrypted TLS Tunnel 3. Aut...](Exported%20image%2020260724141256-4.png)  
+![[Attachments/Cybersecurity/IEEE 802.1X Port-Based Network Access Control/Exported image 20260724141256-4.png|1. PAC provisioning 2. Encrypted TLS Tunnel 3. Aut...]]
 
 ### PEAP (Protected EAP)
 
-### Like EAP-FAST, PEAP establishes secure TLS tunnel
+Like EAP-FAST, PEAP establishes secure TLS tunnel
 
 - Client Uses AS Digital Certificate to authenticate the server
 - Client must be authenticate through tunnel as well ie. MS-CHAP (Microsoft Challenge-Handshake Authentication Protocol)
 
-![1. Digital certificate 2. Encrypted TLS Tunnel 3. ...](Exported%20image%2020260724141257-5.png)  
+![[Attachments/Cybersecurity/IEEE 802.1X Port-Based Network Access Control/Exported image 20260724141257-5.png|1. Digital certificate 2. Encrypted TLS Tunnel 3. ...]]
 
 **PEAP Message Exchange / Authentication**
 
-![6. EAPRequestStartPEAP 7. Server Certificate TLSba...](Exported%20image%2020260724141259-6.png) ![9. EAPRequestIdentity 10. EAPResponseIdentity real...](Exported%20image%2020260724141301-7.png)
+![[Attachments/Cybersecurity/IEEE 802.1X Port-Based Network Access Control/Exported image 20260724141259-6.png|6. EAPRequestStartPEAP 7. Server Certificate TLSba...]] ![[Attachments/Cybersecurity/IEEE 802.1X Port-Based Network Access Control/Exported image 20260724141301-7.png|9. EAPRequestIdentity 10. EAPResponseIdentity real...]]
 
 1. Server sends digital certificate for the client to verify
 2. TLS tunnel established between supplicant and AS once verified
@@ -113,4 +122,4 @@ Every Client also has digital certificate, Client and Server authenticates each 
 
 - Hard to Implement / Most Secure
 
-![1. Digital Certificates 2. Encrypted TLS Tunnel 00...](Exported%20image%2020260724141302-8.png)
+![[Attachments/Cybersecurity/IEEE 802.1X Port-Based Network Access Control/Exported image 20260724141302-8.png|1. Digital Certificates 2. Encrypted TLS Tunnel 00...]]

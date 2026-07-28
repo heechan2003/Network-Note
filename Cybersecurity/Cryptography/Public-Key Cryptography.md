@@ -1,11 +1,20 @@
-# Asymmetric Key
+---
+type: concept
+domain: cybersecurity
+status: imported
+aliases:
+  - Asymmetric Key
+  - Asymmetric-Key Cryptography
+---
+
+# Public-Key Cryptography
 
 Public Key Cryptography
 
 - Sender, Receiver does not share secret key
 - Public encryption key known to all, Private Decyrption key known only to receiver
 
-![K Bobs public B key PK Bobs private B key plaintex...](Exported%20image%2020260724141112-0.png)  
+![[Attachments/Cybersecurity/Public-Key Cryptography/Exported image 20260724141112-0.png|K Bobs public B key PK Bobs private B key plaintex...]]
 
 ## RSA (Asymmetric Encryption)
 
@@ -45,7 +54,7 @@ Encrypt group key with each recipient's public key -\> O(t) ciphertext size, onl
 
 - Linear cipher text O(t) for key distribution
 
-![Server side Node side Broadcast Ot ciphertext PK1 ...](Exported%20image%2020260724141113-1.png)  
+![[Attachments/Cybersecurity/Public-Key Cryptography/Exported image 20260724141113-1.png|Server side Node side Broadcast Ot ciphertext PK1 ...]]
 
 ### Shamir Secret Sharing
 
@@ -84,7 +93,7 @@ Store list of certs that user trusts, managed by users themselves
 
 Set of roles, policies, hardware, software and procedures needed to create, manage, distribute, use, store and revoke digital certificates and manage key-encryption
 
-![Alice Bob KO O Registration Certification Validati...](Exported%20image%2020260724141115-2.png)  
+![[Attachments/Cybersecurity/Public-Key Cryptography/Exported image 20260724141115-2.png|Alice Bob KO O Registration Certification Validati...]]
 
 **Key Points of PKI Security**
 
@@ -92,13 +101,13 @@ Set of roles, policies, hardware, software and procedures needed to create, mana
 - RA/VA/CAs are responsible
 - Encryption algorithms are secure
 
-![KCA K X CAs private key Invalid certificate Certif...](Exported%20image%2020260724141117-3.png)  
+![[Attachments/Cybersecurity/Public-Key Cryptography/Exported image 20260724141117-3.png|KCA K X CAs private key Invalid certificate Certif...]]
 
 ### RA (Registration Authority)
 
 Verify the identity of entity
 
-![Photo Card John GITREN CENTENNIAL PLAZA Jale Citig...](Exported%20image%2020260724141119-4.png)
+![[Attachments/Cybersecurity/Public-Key Cryptography/Exported image 20260724141119-4.png|Photo Card John GITREN CENTENNIAL PLAZA Jale Citig...]]
 
 - Alice request for certificate, provided proof of identity to RA
 - RA verifies identity and gives approval to CA
@@ -109,7 +118,7 @@ Binds public key to particular entity
 
 - Hierarchical Structure: Root CA (level 1) \> Subordinate CA (level 2)
 
-![KA Digital Alices public key signature encrypt K A...](Exported%20image%2020260724141121-5.png)
+![[Attachments/Cybersecurity/Public-Key Cryptography/Exported image 20260724141121-5.png|KA Digital Alices public key signature encrypt K A...]]
 
 - Provides public key with proofed identity
 - CA creates certificate binding Alice to its public key
@@ -117,13 +126,13 @@ Binds public key to particular entity
 **CA Authority Hierarchy**  
 Root CA (Level 1), Subordinate CAs (Level 2+)
 
-![Chain of trust Start from Root CA Top down Upperle...](Exported%20image%2020260724141126-6.png)  
+![[Attachments/Cybersecurity/Public-Key Cryptography/Exported image 20260724141126-6.png|Chain of trust Start from Root CA Top down Upperle...]]
 
 ### VA (Validation Authority)
 
 Verify the digtial certificates
 
-![KO Certificate from Alice Verification Bob X . Val...](Exported%20image%2020260724141127-7.png)
+![[Attachments/Cybersecurity/Public-Key Cryptography/Exported image 20260724141127-7.png|KO Certificate from Alice Verification Bob X . Val...]]
 
 - Bob sends certs to VA
 - VA verifies signature of certs and sends results back to Bob
@@ -136,9 +145,9 @@ Cryptographic technique analogous to hand-written signatures
 - Integrity: Private key encrypted message, if message modified can't decrypt
 - Non-repudiation: Private key, Public key pair confirms the user
 - No confidentiality as decrypted with public key
- ![Bobs message, m Bobs private B key m,KBm Dear Alic...](Exported%20image%2020260724141129-8.png)
+ ![[Attachments/Cybersecurity/Public-Key Cryptography/Exported image 20260724141129-8.png|Bobs message, m Bobs private B key m,KBm Dear Alic...]]
 
 Bob Signs m by encrypting with his private key, creating signed message, PrivateKeyBob(m)  
 Alice receives m with signature: m, PrivateKeyBob(m)  
 Alice verifies with PublicKeyBob(PrivateKeyBob(m)) = m
- ![Bob sends digitally signed message Alice verifies ...](Exported%20image%2020260724141130-9.png)
+ ![[Attachments/Cybersecurity/Public-Key Cryptography/Exported image 20260724141130-9.png|Bob sends digitally signed message Alice verifies ...]]

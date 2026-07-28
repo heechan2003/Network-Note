@@ -1,4 +1,12 @@
-# IPSec (Site-to-Site)
+---
+type: concept
+domain: cybersecurity
+status: imported
+aliases:
+  - IPSec (Site-to-Site)
+---
+
+# IPsec Site-to-Site VPNs
 
 VPN between two devices used to connect two sites together over the internet
 
@@ -16,7 +24,7 @@ Security association established before sending data from sending to receiving e
     - IP is connectionless
     - IPSec is connection oriented
 
-![headquarters Internet branch office 200.168.1.100 ...](Exported%20image%2020260724140908-0.png)  
+![[Attachments/Cybersecurity/IPsec Site-to-Site VPNs/Exported image 20260724140908-0.png|headquarters Internet branch office 200.168.1.100 ...]]
 
 ### SAD (Security Association Database)
 
@@ -53,7 +61,7 @@ Applications that doesn't need confidentiality, supports data integrity, source 
  
 ## Operation Mode
 
-![Formats Transport mode Transport mode with AH with...](Exported%20image%2020260724140910-1.png)  
+![[Attachments/Cybersecurity/IPsec Site-to-Site VPNs/Exported image 20260724140910-1.png|Formats Transport mode Transport mode with AH with...]]
 
 ### Transport Mode
 
@@ -68,7 +76,7 @@ All of IP including header etc. is encapsulated
 - New IP header added by Firewall/Routers
 - EndHost IPSec aware or Edge routers/firewalls IPSec aware
 
-![encrypted, cant be read VPN IP Header Header Route...](Exported%20image%2020260724140912-2.png) ![enchilada authenticated encrypted new IP ESP origi...](Exported%20image%2020260724140913-3.png)
+![[Attachments/Cybersecurity/IPsec Site-to-Site VPNs/Exported image 20260724140912-2.png|encrypted, cant be read VPN IP Header Header Route...]] ![[Attachments/Cybersecurity/IPsec Site-to-Site VPNs/Exported image 20260724140913-3.png|enchilada authenticated encrypted new IP ESP origi...]]
 
 **Office A Router Convert original datagram to IPSec datagram**
 
@@ -103,8 +111,8 @@ new GRE Packet then encapsulated within an IPSec VPN header and new IP header
 For given datagram, indicates what to do with arriving datagram
 
 - If it should use IPSec
-- Which SA to use: Decided via source/dest IP addresses, protocol number  ![IPSec Outbound Processing Outbound IP packet e.g.,...](Exported%20image%2020260724140918-4.png)  
-![IPSec Inbound Processing Deliver packet to higher ...](Exported%20image%2020260724140920-5.png)  
+- Which SA to use: Decided via source/dest IP addresses, protocol number  ![[Attachments/Cybersecurity/IPsec Site-to-Site VPNs/Exported image 20260724140918-4.png|IPSec Outbound Processing Outbound IP packet e.g.,...]]
+![[Attachments/Cybersecurity/IPsec Site-to-Site VPNs/Exported image 20260724140920-5.png|IPSec Inbound Processing Deliver packet to higher ...]]
 
 ## DMVPN (Dynamic Multipoint VPN)
 
@@ -112,4 +120,4 @@ Allows routers to dynamically create a full mesh of IPsec tunnels without having
 
 - Configuration Simplicity of hub-and-spoke, Efficiency of direct spoke-to-spoke communication
 
-![2 The hub router gives each router 1 Configure IPs...](Exported%20image%2020260724140921-6.png)
+![[Attachments/Cybersecurity/IPsec Site-to-Site VPNs/Exported image 20260724140921-6.png|2 The hub router gives each router 1 Configure IPs...]]

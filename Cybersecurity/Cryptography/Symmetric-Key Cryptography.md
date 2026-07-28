@@ -1,6 +1,14 @@
-# Symmetric Key
+---
+type: concept
+domain: cybersecurity
+status: imported
+aliases:
+  - Symmetric Key
+---
 
-![K S K S 1 plaintext encryption ciphertext decrypti...](Exported%20image%2020260724141048-0.png) ![Shared Key Easy to forge messages MAC Message Auth...](Exported%20image%2020260724141054-1.png)
+# Symmetric-Key Cryptography
+
+![[Attachments/Cybersecurity/Symmetric-Key Cryptography/Exported image 20260724141048-0.png|K S K S 1 plaintext encryption ciphertext decrypti...]] ![[Attachments/Cybersecurity/Symmetric-Key Cryptography/Exported image 20260724141054-1.png|Shared Key Easy to forge messages MAC Message Auth...]]
 
 Shares same (symmetric) key
  
@@ -25,8 +33,8 @@ E function that takes k-bit Key and an n-bit plaintext block to produce n-bit Ci
 
 Cipher Block: Same cipher text produced for repeated input block
 
-![t1 m1 HTTP1.1 block c1 k329aM02 cipher 17 m17 HTTP...](Exported%20image%2020260724141055-2.png)  
-![CBC Operations CBC Time 1 Time 2 Time n .. P1 P2 P...](Exported%20image%2020260724141057-3.png)
+![[Attachments/Cybersecurity/Symmetric-Key Cryptography/Exported image 20260724141055-2.png|t1 m1 HTTP1.1 block c1 k329aM02 cipher 17 m17 HTTP...]]
+![[Attachments/Cybersecurity/Symmetric-Key Cryptography/Exported image 20260724141057-3.png|CBC Operations CBC Time 1 Time 2 Time n .. P1 P2 P...]]
 
 **Mechanism**  
 Encryption: $C_{i} = E_{k} \left(F_{i} \oplus C_{i - 1}\right)$
@@ -44,13 +52,13 @@ Sender: Send one random value with very first message block, XOR with input bloc
 
 - c(0) is an IV transmitted to receiver in clear
 
-![First block c1 Ksm1 c0 mi ci1 block Subsequent blo...](Exported%20image%2020260724141058-4.png)  
+![[Attachments/Cybersecurity/Symmetric-Key Cryptography/Exported image 20260724141058-4.png|First block c1 Ksm1 c0 mi ci1 block Subsequent blo...]]
 
 Receiver: Decrypt with Ks, receiver knows c(i - 1), so the message
 
 - IV sent only once
 
-![si Ksci mi ci1](Exported%20image%2020260724141100-5.png)  
+![[Attachments/Cybersecurity/Symmetric-Key Cryptography/Exported image 20260724141100-5.png|si Ksci mi ci1]]
 
 ### DES (Data Encryption Standard)
 
@@ -88,7 +96,7 @@ Same Ciphertext produced using CBC mode can be used to decrypt plaintext
 - Block Size 128 bits, Key Sizes 128, 196, 256 bits
 - 10 rounds, 12 rounds, 14 rounds per key sizes
 
-![AES Structure 128192256 bit key Repeat One block o...](Exported%20image%2020260724141102-6.png)  
+![[Attachments/Cybersecurity/Symmetric-Key Cryptography/Exported image 20260724141102-6.png|AES Structure 128192256 bit key Repeat One block o...]]
 
 **Mechanism**  
 At the very last round, MixColumns stage is skipped
@@ -110,10 +118,10 @@ Faster, leaner siblings of block ciphers. Encrypts one bit (or byte) at a time i
  
 ### XOR + PRNG Logic
 
-![Ci Pi O Si Pi Ci O Si](Exported%20image%2020260724141103-7.png)
+![[Attachments/Cybersecurity/Symmetric-Key Cryptography/Exported image 20260724141103-7.png|Ci Pi O Si Pi Ci O Si]]
 
 Keystream (S): pseudo-random sequence of bits generated from a secret key and an IV (Initalization vector)
 
 - Keystream should never be reused
 
-![1. C1 P1 S 2. C2 P2 0 S 3. An attacker can XOR the...](Exported%20image%2020260724141108-8.png)
+![[Attachments/Cybersecurity/Symmetric-Key Cryptography/Exported image 20260724141108-8.png|1. C1 P1 S 2. C2 P2 0 S 3. An attacker can XOR the...]]

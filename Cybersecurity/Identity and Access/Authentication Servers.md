@@ -1,4 +1,12 @@
-# Authentication Server
+---
+type: concept
+domain: cybersecurity
+status: imported
+aliases:
+  - Authentication Server
+---
+
+# Authentication Servers
 
 - User negotiate with AS to idenfiy self
 - AS provides a non-corruptible authentication credential
@@ -22,13 +30,13 @@ Set of Managed nodes that share the same Kerberos Database
 - Resides on Kerberos master computer system (secured in physical room), All changes made here, requires master password
 - Read-Only copy of the Kerberos database reside on other Kerberos computer system
 
-![A Kerberos environment consists of A Kerberos serv...](Exported%20image%2020260724141241-0.png)  
+![[Attachments/Cybersecurity/Authentication Servers/Exported image 20260724141241-0.png|A Kerberos environment consists of A Kerberos serv...]]
 
 ### Kerberos 4
 
 Basic third-party authentication scheme
 
-![Client C Authentication Server AS TGS Server B Cli...](Exported%20image%2020260724141242-1.png)  
+![[Attachments/Cybersecurity/Authentication Servers/Exported image 20260724141242-1.png|Client C Authentication Server AS TGS Server B Cli...]]
 
 ## AAA Server
 
@@ -45,11 +53,11 @@ Framework for controlling and monitoring user of a computer system
  
 ### RADIUS
 
-### Centralized Authentication, authorization and accounting management for user/host to access a network service/resource
+Centralized Authentication, authorization and accounting management for user/host to access a network service/resource
 
-### An open standard protocol: UDP 1812 and 1813
+An open standard protocol: UDP 1812 and 1813
 
-- ### An open standard protocol: UDP 1812 and 1813
+- An open standard protocol: UDP 1812 and 1813
     
 - Combines Authentication and Authorization / hard to decouple
 - Uses UDP
@@ -61,7 +69,7 @@ Authenticator sends RADIUS access request message (Grant access to supplicant vi
  
 ### TACACS+
 
-### A Cisco Propriety Protocol: TCP 49
+A Cisco Propriety Protocol: TCP 49
 
 - Separates AAA, separate Authentication solutions can be used with TACACS+ for authorization and accounting
 - uses TCP
