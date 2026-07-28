@@ -1,7 +1,7 @@
 ---
 type: concept
 domain: cloud
-status: imported
+status: reviewed
 aliases:
   - Decoupling Overview
   - Application Integration Overview

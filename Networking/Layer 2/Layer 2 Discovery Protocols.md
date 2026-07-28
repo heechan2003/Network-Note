@@ -1,7 +1,7 @@
 ---
 type: concept
 domain: networking
-status: imported
+status: reviewed
 aliases:
   - CDP - LLDP
   - Layer 2 Discovery Protocol

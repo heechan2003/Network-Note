@@ -1,7 +1,7 @@
 ---
 type: concept
 domain: cybersecurity
-status: imported
+status: reviewed
 aliases:
   - Port-based Network Access Control (IEEE 802.1X)
   - PNAC

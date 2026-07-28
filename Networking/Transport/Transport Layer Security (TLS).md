@@ -1,7 +1,7 @@
 ---
 type: concept
 domain: networking
-status: imported
+status: reviewed
 aliases:
   - TLS
   - Transport Layer Security
@@ -36,9 +36,9 @@ algorithms and certificate validation.
 
 ### Historical TLS 1.2 RSA Handshake
 
-The imported diagrams below illustrate a historical TLS 1.2 handshake using RSA
-key transport and separate encryption/MAC keys. This is not the TLS 1.3
-handshake and should not be used as a current deployment recommendation.
+The diagrams below illustrate a historical TLS 1.2 handshake using RSA key
+transport and separate encryption/MAC keys. This is not the TLS 1.3 handshake
+and should not be used as a current deployment recommendation.
 
 - Negotiates protocol parameters, authenticates peers as configured, and
   establishes shared traffic keys

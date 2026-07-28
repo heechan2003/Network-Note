@@ -1,7 +1,7 @@
 ---
 type: concept
 domain: networking
-status: imported
+status: reviewed
 aliases:
   - NAT
   - NAT (Network Address Translation)

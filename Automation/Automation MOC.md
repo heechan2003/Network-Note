@@ -1,7 +1,7 @@
 ---
 type: moc
 domain: automation
-status: draft
+status: reviewed
 ---
 
 # Automation

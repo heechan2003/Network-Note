@@ -1,7 +1,7 @@
 ---
 type: concept
 domain: networking
-status: imported
+status: reviewed
 aliases:
   - RSTP
   - Rapid Spanning Tree

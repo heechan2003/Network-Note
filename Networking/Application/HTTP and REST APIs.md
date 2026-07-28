@@ -1,7 +1,7 @@
 ---
 type: concept
 domain: networking
-status: imported
+status: reviewed
 aliases:
   - HTTP
   - REST API
@@ -75,8 +75,6 @@ Each REST request contains the information needed to understand it without
 requiring server-side client-session context from previous requests. This does
 not prohibit durable resource state, authentication state represented by a
 token, or caching.
-
-- e.g. TCP: stateful, UDP: statless
  
 ### REST: Cacheable or Non-Cacheable
 
@@ -97,13 +95,8 @@ does not require every response to be cached.
 
 ![[Attachments/Networking/HTTP and REST APIs/Exported image 20260724104000-5.png|IP TCP Header Header Verb URI Additional Headers D...]]
 
-HTTP Verb: POST, GET, PUT, PATCH, DELETE  
+HTTP Verb: POST, GET, PUT, PATCH, DELETE
 URI (Uniform Resource Identifier): indicates resource its trying to access
-
-![https://sandboxdnac.cisco.com/dna/intent/api/v1/network-device 
-scheme 
-authority 
-path ](https://graph.microsoft.com/v1.0/users\('heechan2003092@gmail.com'\)/onenote/resources/0-88b6ae43ad9c484a9450a2fbfb308b5c!1-248C0BA94E4FE209!sa3e6ce5d21024a4eaf3f26d41f2fef6b/$value)  
 
 ### HTTP Response
 
@@ -117,15 +110,8 @@ Indicates request status as well as other details
 |3xx|redirection|further action needs to be taken in order to complete request<br><br>- 301 Moved Permanently: Request resource has been moved, server indicates its new location|
 |4xx|client error|The request cannot be fulfilled as sent.<br><br>- 401 Unauthorized: Valid authentication credentials are required<br>- 403 Forbidden: The server understood the request but refuses to fulfill it<br>- 404 Not Found: The requested resource was not found or the server is unwilling to disclose it|
 |5xx|server error|The server failed to fulfill an apparently valid request.<br><br>- 500 Internal Server Error: The server encountered an unexpected condition|
- 
-## REST API Authentication
 
-![Who are 
-. . 
-you? 
-API call 
-API 
-Data ](https://graph.microsoft.com/v1.0/users\('heechan2003092@gmail.com'\)/onenote/resources/0-00d25e2f364e1a408f3c61002e0c6fdd!1-248C0BA94E4FE209!sa3e6ce5d21024a4eaf3f26d41f2fef6b/$value)  
+## REST API Authentication
 
 ### Basic Authentication
 
@@ -141,18 +127,6 @@ Uses a bearer token in an HTTP authorization field. Possession authorizes the
 request according to the token's scope; a bearer token does not by itself prove
 the presenter's identity.
 
-![1) Request token 
-2) Grant token 
-.. 
-€ 
-Auth server 
-Client app 
-3) API call with token 
-... 
-4) Response 
-€ 
-Resource server ](https://graph.microsoft.com/v1.0/users\('heechan2003092@gmail.com'\)/onenote/resources/0-325f97ace86ff944bac5c74cf3f15288!1-248C0BA94E4FE209!sa3e6ce5d21024a4eaf3f26d41f2fef6b/$value)
-
 - The client obtains a token through an authorization flow; the exact flow may
   authenticate a user, a client, both, or neither
 - Client includes the token in the HTTP authorization header
@@ -162,14 +136,6 @@ Resource server ](https://graph.microsoft.com/v1.0/users\('heechan2003092@gmail.
 
 Uses a key issued by the API provider. An API key often identifies a calling
 project or application and may not authenticate an end user.
-
-![API call 
-Authorization: X-API-Key abcd1234 
-... 
-.. 
-€ 
-Client app 
-Resource server ](https://graph.microsoft.com/v1.0/users\('heechan2003092@gmail.com'\)/onenote/resources/0-aec61f60b446bc44bde5e4a4312035d4!1-248C0BA94E4FE209!sa3e6ce5d21024a4eaf3f26d41f2fef6b/$value)
 
 - Client uses this key in each API call for authentication
 - Lifetime and rotation behavior are provider defined
@@ -206,25 +172,3 @@ protected resources.
        token without repeating the user interaction.
 5. client app sends access token to server
 6. server validates the token and provides the requested resource
-
-![1) Authorization Request 
-The account owner granting 
-2) Authorization grant 
-access to their data (e.g., 
-Resource owner 
-logging in via Google). 
-... 
-The app requesting access 
-3) Authorization grant 
-(e.g., a scheduling app). 
-Issues access tokens after 
-Client app 
-4) Access token 
-user approval (e.g., Google's 
-Auth server 
-OAuth service). 
-5) Access token 
-Hosts the protected resource 
-6) Protected resource 
-(e.g., Google Calendar data). 
-Resource server ](https://graph.microsoft.com/v1.0/users\('heechan2003092@gmail.com'\)/onenote/resources/0-83489b891e1f354daee8cfeb9ca045c1!1-248C0BA94E4FE209!sa3e6ce5d21024a4eaf3f26d41f2fef6b/$value)

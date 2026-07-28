@@ -1,7 +1,7 @@
 ---
 type: moc
 domain: cybersecurity
-status: draft
+status: reviewed
 ---
 
 # Defensive Controls

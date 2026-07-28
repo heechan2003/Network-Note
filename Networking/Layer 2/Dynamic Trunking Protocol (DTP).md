@@ -1,7 +1,7 @@
 ---
 type: concept
 domain: networking
-status: imported
+status: reviewed
 aliases:
   - DTP
   - DTP (Dynamic Trunking Protocol)

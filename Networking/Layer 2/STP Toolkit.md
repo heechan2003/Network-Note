@@ -1,7 +1,7 @@
 ---
 type: reference
 domain: networking
-status: imported
+status: reviewed
 ---
 
 # STP Toolkit (STP Optional Features)

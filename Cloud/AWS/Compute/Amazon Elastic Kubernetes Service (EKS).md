@@ -1,7 +1,7 @@
 ---
 type: concept
 domain: cloud
-status: imported
+status: reviewed
 aliases:
   - EKS
   - Elastic Kubernetes Service

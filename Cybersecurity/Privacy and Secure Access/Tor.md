@@ -1,7 +1,7 @@
 ---
 type: concept
 domain: cybersecurity
-status: imported
+status: reviewed
 sources:
   - https://spec.torproject.org/intro/
   - https://spec.torproject.org/dir-spec/client-operation.html
@@ -35,7 +35,8 @@ descriptors.
 ## Cell
 
 Tor transports relay messages in cells. Modern specifications include multiple
-cell formats; do not infer one universal byte length from the imported diagram.
+cell formats; do not infer one universal byte length from the accompanying
+diagram.
 
 ![[Attachments/Cybersecurity/Tor/Exported image 20260724140938-1.png|2 1 509 bytes CircID CMD DATA 2 1 2 6 2 1 498 Circ...]]
 

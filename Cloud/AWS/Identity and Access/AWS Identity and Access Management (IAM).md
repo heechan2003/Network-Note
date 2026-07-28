@@ -1,7 +1,7 @@
 ---
 type: concept
 domain: cloud
-status: imported
+status: reviewed
 aliases:
   - IAM
   - Identity and Access Management

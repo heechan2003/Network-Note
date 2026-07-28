@@ -1,7 +1,7 @@
 ---
 type: command
 domain: networking
-status: imported
+status: reviewed
 ---
 
 # Inline Power (Cisco IOS)

@@ -1,7 +1,7 @@
 ---
 type: concept
 domain: networking
-status: imported
+status: reviewed
 sources:
   - https://www.rfc-editor.org/rfc/rfc8200
   - https://www.rfc-editor.org/rfc/rfc4291

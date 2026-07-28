@@ -1,7 +1,7 @@
 ---
 type: concept
 domain: cybersecurity
-status: imported
+status: reviewed
 aliases:
   - IDS
 sources:
@@ -88,7 +88,7 @@ Open-source network IDS and IPS.
 
 Packet acquisition and decoding, protocol inspection, detection, logging, and
 alerting are configured components; Snort 3's internal architecture should not
-be inferred solely from the imported diagram.
+be inferred solely from the accompanying diagram.
 
 ### Rules
 

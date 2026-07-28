@@ -1,7 +1,7 @@
 ---
 type: concept
 domain: networking
-status: imported
+status: reviewed
 aliases:
   - EIGRP
   - Enhanced Interior Gateway Routing Protocol

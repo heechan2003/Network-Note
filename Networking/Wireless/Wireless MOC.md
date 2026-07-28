@@ -1,7 +1,7 @@
 ---
 type: moc
 domain: networking
-status: draft
+status: reviewed
 ---
 
 # Wireless Networking

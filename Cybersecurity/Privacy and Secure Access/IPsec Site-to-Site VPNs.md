@@ -1,7 +1,7 @@
 ---
 type: concept
 domain: cybersecurity
-status: imported
+status: reviewed
 aliases:
   - IPSec (Site-to-Site)
 sources:

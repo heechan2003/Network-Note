@@ -1,7 +1,7 @@
 ---
 type: moc
 domain: cloud
-status: draft
+status: reviewed
 ---
 
 # Amazon Web Services (AWS)

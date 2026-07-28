@@ -1,7 +1,7 @@
 ---
 type: concept
 domain: cloud
-status: imported
+status: reviewed
 sources:
   - https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html
   - https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-feature-availability.html

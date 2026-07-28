@@ -1,7 +1,7 @@
 ---
 type: concept
 domain: automation
-status: imported
+status: reviewed
 aliases:
   - Configuration Management Tool
 sources:

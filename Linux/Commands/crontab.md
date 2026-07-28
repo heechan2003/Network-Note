@@ -1,7 +1,7 @@
 ---
 type: command
 domain: linux
-status: imported
+status: reviewed
 ---
 
 # crontab

@@ -1,7 +1,7 @@
 ---
 type: concept
 domain: cybersecurity
-status: imported
+status: reviewed
 aliases:
   - Authentication Protocol Overview
 ---

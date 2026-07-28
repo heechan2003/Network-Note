@@ -1,7 +1,7 @@
 ---
 type: moc
 domain: cybersecurity
-status: draft
+status: reviewed
 ---
 
 # Threats and Attacks

@@ -1,7 +1,7 @@
 ---
 type: moc
 domain: foundations
-status: draft
+status: reviewed
 ---
 
 # Foundations

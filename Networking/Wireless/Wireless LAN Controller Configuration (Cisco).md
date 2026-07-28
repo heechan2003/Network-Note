@@ -1,17 +1,17 @@
 ---
 type: procedure
 domain: networking
-status: imported
+status: reviewed
 sources:
   - https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-17/config-guide/b_wl_17_17_cg/m_data_dtls.html
 ---
 
 # Wireless LAN Controller Configuration (Cisco)
 
-This imported procedure and its screenshots describe a legacy Cisco AireOS WLC
-workflow, not the current Catalyst 9800 IOS XE interface. Verify commands,
-menus, supported security modes, and lifecycle status against the exact
-controller model and software release before using it.
+This procedure and its screenshots describe a legacy Cisco AireOS WLC workflow,
+not the current Catalyst 9800 IOS XE interface. Verify commands, menus,
+supported security modes, and lifecycle status against the exact controller
+model and software release before using it.
 
 ![[Attachments/Networking/Wireless LAN Controller Configuration (Cisco)/Exported image 20260724103223-0.png|.100.100.100 WLC1 P Por Port 2 CAPWAP CAPWAP F01 F...]]
 

@@ -1,7 +1,7 @@
 ---
 type: concept
 domain: linux
-status: imported
+status: reviewed
 ---
 
 # Linux

@@ -1,7 +1,7 @@
 ---
 type: reference
 domain: linux
-status: imported
+status: reviewed
 ---
 
 # Linux Filesystem Hierarchy

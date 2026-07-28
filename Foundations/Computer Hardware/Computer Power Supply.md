@@ -1,7 +1,7 @@
 ---
 type: concept
 domain: foundations
-status: imported
+status: reviewed
 aliases:
   - Power Supply
 ---

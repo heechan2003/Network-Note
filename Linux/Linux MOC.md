@@ -1,7 +1,7 @@
 ---
 type: moc
 domain: linux
-status: draft
+status: reviewed
 ---
 
 # Linux
