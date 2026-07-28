@@ -1,19 +1,30 @@
+---
+type: concept
+domain: foundations
+status: imported
+aliases:
+  - Number Systems
+---
+
+# Number Systems and IPv4 Calculations
+
 |   |   |
 |---|---|
 |b|binary (base 2)|
 |d|decimal (base 10)|
 |x|hexadecimal (base 16)|
- ![Binary Hexadecimal 1 JEREMYS IT LAB Ob11011011 0x ...](Exported%20image%2020260724140724-0.png)   
-### Wildcard Masks
+ ![[Attachments/Foundations/Number Systems and IPv4 Calculations/Exported image 20260724140724-0.png|Binary Hexadecimal 1 JEREMYS IT LAB Ob11011011 0x ...]]
+
+## Wildcard Masks
 
 Inverted subnet mask
 
-![11111111.11111111.11111111.00000000 255 255 255 0 ...](Exported%20image%2020260724140728-1.png)  
+![[Attachments/Foundations/Number Systems and IPv4 Calculations/Exported image 20260724140728-1.png|11111111.11111111.11111111.00000000 255 255 255 0 ...]]
 
 0 = must match  
 1 = doesn't have to match
  
-### Magic Number Method (IPv4 Subnet Calculation)
+## Magic Number Method (IPv4 Subnet Calculation)
 
 Octets - 0, 8, 16, 24, 32  
 2 sqrs - 2, 4, 8, 16, 32, 64, 128, 256

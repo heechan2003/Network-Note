@@ -1,6 +1,12 @@
+---
+type: concept
+domain: foundations
+status: imported
+---
+
 # Motherboard
  
-### Form Factors
+## Form Factors
 
 - Physical size
 - Basic layout
@@ -40,4 +46,4 @@ add feature or increase capability that the motherboard itself doesn't provide
 |ATX||
 |MicroATX|Limited expansion slots, similar power, mounting points|
 |ITX|Screw compatible with ATX, single purpose computing|
- ![XIX snav TO MiniITX VIA WA MicroATX Standard ATX](Exported%20image%2020260724102915-0.png)
+ ![[Attachments/Foundations/Motherboard/Exported image 20260724102915-0.png|XIX snav TO MiniITX VIA WA MicroATX Standard ATX]]

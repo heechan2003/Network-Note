@@ -1,4 +1,12 @@
-# Random Access Memory
+---
+type: concept
+domain: foundations
+status: imported
+aliases:
+  - Random Access Memory
+---
+
+# Random Access Memory (RAM)
 
 Temporary storage of data and instructions that the CPU is currently working or needs quick access to
 
@@ -17,4 +25,4 @@ Detects Error and corrects on the fly
 ### Multi-channel memory
 
 Multiplies the throughput with indepedent memory buses
- ![111](Exported%20image%2020260724102857-0.png)
+ ![[Attachments/Foundations/RAM/Exported image 20260724102857-0.png|111]]

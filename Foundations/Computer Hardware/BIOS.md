@@ -1,4 +1,12 @@
-# Basic Input/Output System
+---
+type: concept
+domain: foundations
+status: imported
+aliases:
+  - Basic Input/Output System
+---
+
+# Basic Input/Output System (BIOS)
 
 Software used to start the computer / the firmware
 
@@ -6,7 +14,7 @@ Software used to start the computer / the firmware
 - Initalizes CPU and memory, building the workspace
 - Start the OS
  
-### Types
+## Types
 
 - Legacy BIOS
 - UEFI BIOS

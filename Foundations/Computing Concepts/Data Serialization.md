@@ -1,8 +1,14 @@
+---
+type: concept
+domain: foundations
+status: imported
+---
+
 # Data Serialization
 
 Process of Converting data into a standardized format/structure that can be stored or transmitted and reconstructed
 
-![Data serialization languages allow us to represent...](Exported%20image%2020260724140704-0.png)  
+![[Attachments/Foundations/Data Serialization/Exported image 20260724140704-0.png|Data serialization languages allow us to represent...]]
 
 ## JSON (JavaScript Object Notation)
 
@@ -21,7 +27,7 @@ Open standard file format and data interchange format that use human-readable te
         - Each key pair seperated by commas / no comma after last pair
         - Nested Object
 
-![key value object device name R1, vendor Cisco, Obj...](Exported%20image%2020260724140709-1.png)  
+![[Attachments/Foundations/Data Serialization/Exported image 20260724140709-1.png|key value object device name R1, vendor Cisco, Obj...]]
 
 - Array: Series of values seperated by commas
     - No key-value pairs
@@ -31,7 +37,7 @@ Open standard file format and data interchange format that use human-readable te
 
 Developed as a markup languge (ie. HTML, are used to format text) / used as data serialization language
 
-![? xml version1.0 encodingUTF8? ShowIpInterfaceBrie...](Exported%20image%2020260724140711-2.png)
+![[Attachments/Foundations/Data Serialization/Exported image 20260724140711-2.png|? xml version1.0 encodingUTF8? ShowIpInterfaceBrie...]]
 
 - less Human-readable than JSON
 - Whitespace insignificant
@@ -42,7 +48,7 @@ Developed as a markup languge (ie. HTML, are used to format text) / used as data
 
 Used by network automation tool Ansible
 
-![ip_interfaces Interface GigabitEthernet00 IPAddres...](Exported%20image%2020260724140713-3.png)
+![[Attachments/Foundations/Data Serialization/Exported image 20260724140713-3.png|ip_interfaces Interface GigabitEthernet00 IPAddres...]]
 
 - Very human-readable
 - Whitespace significant

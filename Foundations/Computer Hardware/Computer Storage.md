@@ -1,3 +1,13 @@
+---
+type: concept
+domain: foundations
+status: imported
+aliases:
+  - Storage
+---
+
+# Computer Storage
+
 ## HDD (Hard Disk Drives)
 
 Volatile memory
@@ -26,7 +36,7 @@ High speed for SSD communication
 
 Computer interface used to connect storage devices to motherboard
 
-![CLR CMOS SHORT CLEAR CMOS OPEN NORMAL MMMEDDE 14 1...](Exported%20image%2020260724102907-0.png)  
+![[Attachments/Foundations/Computer Storage/Exported image 20260724102907-0.png|CLR CMOS SHORT CLEAR CMOS OPEN NORMAL MMMEDDE 14 1...]]
 
 |   |   |
 |---|---|
@@ -45,6 +55,6 @@ A smaller, 7-pin connector used for data transfer between the drive and the moth
  
 ### eSATA
 
-![SATA eSATA L](Exported%20image%2020260724102909-1.png)
+![[Attachments/Foundations/Computer Storage/Exported image 20260724102909-1.png|SATA eSATA L]]
 
 External SATA supports exxternal drives using cable
