@@ -1,0 +1,9 @@
+{
+  "attachmentFolderPath": "Attachments/${noteFolderName:{pick:{from:'start',index:0}}}/${noteFileName}",
+  "attachmentRenameMode": "All",
+  "generatedAttachmentFileName": "${noteFileName}-img-${date:{momentJsFormat:'YYYYMMDD-HHmmss'}}",
+  "shouldDeleteOrphanAttachments": false,
+  "shouldHandleRenames": true,
+  "shouldRenameAttachmentFolder": true,
+  "version": "11.5.0"
+}
