@@ -10,6 +10,10 @@ status: draft
 
 - [[Cybersecurity/Fundamentals/Cybersecurity Fundamentals|Cybersecurity Fundamentals]]
 
+## Threats and Attacks
+
+- [[Cybersecurity/Threats and Attacks/Threats and Attacks MOC|Threats and Attacks]]
+
 ## Cryptography
 
 - [[Cybersecurity/Cryptography/Cryptography MOC|Cryptography]]
@@ -22,6 +26,14 @@ status: draft
 
 - [[Cybersecurity/Privacy and Secure Access/Privacy and Secure Access MOC|Privacy and Secure Access]]
 
+## Wireless Security
+
+- [[Cybersecurity/Wireless Security/Wireless Security MOC|Wireless Security]]
+
+## Defensive Controls
+
+- [[Cybersecurity/Defensive Controls/Defensive Controls MOC|Defensive Controls]]
+
 ## Detection and Analysis
 
-- [[Cybersecurity/Detection and Analysis/JA4+ Network Fingerprinting|JA4+ Network Fingerprinting]]
+- [[Cybersecurity/Detection and Analysis/Detection and Analysis MOC|Detection and Analysis]]
