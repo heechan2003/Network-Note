@@ -23,6 +23,27 @@ Use broad, stable folders for domains and subdomains. Express facets such as
 vendor, protocol layer, platform, and certification through properties and
 links rather than deep folder nesting.
 
+## Reference Material (agents only)
+
+A shared CCNP reference set lives one directory above this vault at
+`../references/` (`~/CCNP/references/`). It is not part of this repository and is
+not synced with the vault. It exists so agents can check scope, depth, and facts
+when explaining or updating notes for the user; it is not user-facing content and
+must not be copied into the vault wholesale.
+
+- Read `../references/README.md` first. It explains how the pieces fit together.
+- `scope/*-exam-topics.pdf` define exam scope (ENCOR 350-401 v1.2 and
+  ENARSI 300-410 v1.1 are separate exams; do not blend them). `scope/*-course-overview.pdf`
+  and the v1.1-to-v1.2 release notes indicate teaching depth and what changed.
+- `private/ocg/` holds the user's purchased Official Cert Guides. Use them for
+  explanation, but do not quote them at length, paste their text into notes, or
+  commit them anywhere.
+- `source-registry.yaml` indexes every reference plus Cisco docs and RFCs, each
+  with an `authority` level and an `accessed` date. Cite sources by registry key
+  (for example `encor_ocg_2e`), not by file path.
+- Consult these when adding or revising substantive material, and record primary
+  supporting URLs in a note's `sources` property when verifying facts.
+
 ## Filenames and Headings
 
 - Use readable, vault-wide unique filenames with official product, command, and
