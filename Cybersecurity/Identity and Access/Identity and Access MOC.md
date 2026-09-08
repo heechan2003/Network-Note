@@ -11,4 +11,4 @@ status: reviewed
 - [[Cybersecurity/Identity and Access/Multi-Factor Authentication (MFA)|Multi-Factor Authentication (MFA)]]
 
 ## Network Access Control
-- [[Cybersecurity/Identity and Access/IEEE 802.1X Port-Based Network Access Control.md|IEEE 802.1X Port-Based Network Access Control]]
+- [[Cybersecurity/Identity and Access/IEEE 802.1X Port-Based Network Access Control|IEEE 802.1X Port-Based Network Access Control]]

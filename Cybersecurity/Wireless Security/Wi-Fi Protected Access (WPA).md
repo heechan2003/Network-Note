@@ -136,5 +136,5 @@ the attack is not simply “receiving multiple GTKs.”
 ## Related Notes
 - [[Cybersecurity/Wireless Security/Wired Equivalent Privacy (WEP)|Wired Equivalent Privacy (WEP)]]
 - [[Networking/Wireless/Wireless Networking|Wireless networking]]
-- [[Cybersecurity/Identity and Access/IEEE 802.1X Port-Based Network Access Control.md|IEEE 802.1X Port-Based Network Access Control]]
+- [[Cybersecurity/Identity and Access/IEEE 802.1X Port-Based Network Access Control|IEEE 802.1X Port-Based Network Access Control]]
 - [[Cybersecurity/Cryptography/Diffie-Hellman Key Exchange|Diffie-Hellman Key Exchange]]

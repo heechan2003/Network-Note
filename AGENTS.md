@@ -5,7 +5,6 @@
 Network-Note is a private technical knowledge base maintained in Obsidian. Its
 stable top-level areas are:
 
-- `Inbox`
 - `Networking`
 - `Cloud`
 - `Cybersecurity`
@@ -13,7 +12,7 @@ stable top-level areas are:
 - `Automation`
 - `Foundations`
 - `Attachments`
-- `Archive`
+- `Templates`
 
 Each knowledge domain has a root Map of Content named `<Domain> MOC.md`. Every
 note belongs to one primary domain and should be reachable from at least one

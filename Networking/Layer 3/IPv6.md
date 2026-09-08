@@ -47,7 +47,7 @@ Private address that are not used over the internet
 Automatically generated on IPv6 interfaces
 - address block FE80::/10
 - Communicate within single link (subnet)
-- Routing protocol peerings ([[Networking/Layer 3/Open Shortest Path First Version 3 (OSPFv3)|OSPFv3]] uses link-local addresses for neighbor adjacencies)
+- Routing protocol peerings ([[Networking/Layer 3/Open Shortest Path First (OSPF)#OSPFv3|OSPFv3]] uses link-local addresses for neighbor adjacencies)
 - NDP (Neighbor Discovery Protocol, IPv6 ARP replacement)
 - Next hop address for static routes
 ![[Attachments/Networking/IPv6/Exported image 20260724103438-3.png|PC1 PC2 Dst 2001DB802 2 2 2 E 2001DB801 64 2001DB8...]] 
