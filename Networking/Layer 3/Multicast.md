@@ -113,6 +113,15 @@ Forward multicast traffic only when another router requests it
 Central router that acts as a meeting point for sources and receivers
 - All multicast traffic forwarded to the RP
 - All routers must know IP address of the RP
+- 3 ways to learn RP: static configuration, Auto-RP, BSR
+
+**Auto-RP (Cisco Proprietary)**
+- Candidate RP: Router that announces itself as RP / Sends RP Announcement on 224.0.1.39
+- Mapping Agent: Listens RP Announcement from RP Candidates and makes lists of possible RPs, elects RPs and informs the network with RP Mapping on 224.0.1.40
+
+**Bootstrap (BSR) (PIMv2 Standard)**
+- Candidate BSR: router that collects information from all available RPs in network, advertises throughout the network (similar to mapping agent)
+- Candidate RP: Routers advertising themselves to become RP
 
 **Root Path Tree (RPT)**
 ![[Multicast-img-20260908-175751.png]]
