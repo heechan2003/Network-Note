@@ -5,19 +5,16 @@ status: reviewed
 ---
 
 # arp Command Examples
-
 The legacy `arp` command displays or changes IPv4 neighbor-cache entries. Syntax
 and required privileges vary by operating system; modern Linux generally uses
 `ip neigh`.
  
 ## Syntax:
-
 ```text
 arp [option]
 ```
  
 ## Options:
-
 ```text
 -a: display the current ARP cache table  
 -d [IP]: delete the ARP cache entry for IP  
@@ -25,7 +22,6 @@ arp [option]
 ```
  
 ## Examples:
-
 ```text
 arp -d 192.168.1.100
 ```

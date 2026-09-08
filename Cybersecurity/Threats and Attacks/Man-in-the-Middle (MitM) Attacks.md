@@ -8,14 +8,12 @@ aliases:
 ---
 
 # Man-in-the-Middle (MitM) Attacks
-
 An active intermediary positions itself on, or redirects, a communication path
 to observe, relay, suppress, replay, or modify traffic. End-to-end authenticated
 encryption can prevent useful reading or modification even when the path is
 controlled.
 
 ## ARP Spoofing and Poisoning
-
 - Compromises Confidentiality and Integrity
 - Mitigations can include DAI with valid bindings, static mappings for suitable
   infrastructure, segmentation, endpoint detection, and authenticated
@@ -31,7 +29,6 @@ controlled.
 ![[Attachments/Cybersecurity/Man-in-the-Middle (MitM) Attacks/Exported image 20260724141156-0.png|ARP request Who is 10.0.0.1? 10.0.0.10 10.0.0.1 AR...]]
 
 ## DNS Hijacking
-
 An attacker changes resolver configuration, compromises a resolver or
 authoritative path, or forges an accepted response so a name resolves to an
 attacker-chosen destination. DNS hijacking can enable interception but is not
@@ -42,7 +39,6 @@ risk.
 ![[Attachments/Cybersecurity/Man-in-the-Middle (MitM) Attacks/Exported image 20260724141157-1.png|Step 2 Forward the traffic to the malicious server...]]
 
 ## Related Notes
-
 - [[Networking/Layer 2/Address Resolution Protocol (ARP)|Address Resolution Protocol (ARP)]]
 - [[Cybersecurity/Defensive Controls/Dynamic ARP Inspection (DAI)|Dynamic ARP Inspection (DAI)]]
 - [[Cybersecurity/Defensive Controls/DHCP Snooping|DHCP Snooping]]

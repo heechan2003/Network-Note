@@ -8,20 +8,15 @@ aliases:
 ---
 
 # Dynamic ARP Inspection (DAI)
-
 Filter ARP messages received on untrusted ports.
-
 - Enabled VLANs generally begin with interfaces untrusted
 - Keep end-host-facing ports untrusted. Trust only controlled infrastructure
   paths, such as an uplink toward a legitimate router, after validating the
   topology; a trusted port bypasses normal DAI checks
 
 ## Attacks
-
 ### ARP Poisoning (Man-in-the-Middle)
-
 Similar to DHCP poisoning, Involves manipulating target's ARP tables so traffic is sent to the attacker.
-
 - An attacker can send forged ARP requests or replies claiming another
   device's IP-to-MAC mapping
 - Hosts may update neighbor caches from unsolicited or gratuitous ARP depending
@@ -29,7 +24,6 @@ Similar to DHCP poisoning, Involves manipulating target's ARP tables so traffic 
   reply to arrive last
 
 ## Operation
-
 - Inspect Sender MAC and sender IP fields of ARP messages received on untrusted ports
 - Commonly checks sender bindings against the DHCP snooping table; validation
   options can also check Ethernet/ARP address consistency
@@ -38,7 +32,6 @@ Similar to DHCP poisoning, Involves manipulating target's ARP tables so traffic 
   during legitimate bursts
 
 ## Related Notes
-
 - [[Cybersecurity/Defensive Controls/DHCP Snooping|DHCP Snooping]]
 - [[Networking/Layer 2/Address Resolution Protocol (ARP)|Address Resolution Protocol (ARP)]]
 - [[Networking/Cisco IOS/Commands/DAI (Cisco IOS)|DAI commands for Cisco IOS]]

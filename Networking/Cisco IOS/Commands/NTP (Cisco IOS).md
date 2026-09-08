@@ -5,36 +5,38 @@ status: reviewed
 ---
 
 # NTP (Cisco IOS)
-
+## Verification
 ```text
-show clock
-show clock detail
-show ntp associations
-show ntp status
+# show clock
+# show clock detail
+# show ntp associations
+# show ntp status
 ```
 
 In `show clock`, a leading asterisk indicates that the time is not
 authoritative.
 
+## Manual Time
 ```text
-clock timezone zone-name hours-offset [minutes-offset]
-clock set hh:mm:ss day month year
-calendar set hh:mm:ss day month year
+# clock set <hh:mm:ss> <day> <month> <year>
+# calendar set <hh:mm:ss> <day> <month> <year>
 ```
 
 The calendar commands apply only to devices with a hardware calendar.
 
+## Hardware Calendar
 ```text
-clock update-calendar
-clock read-calendar
+# clock update-calendar
+# clock read-calendar
 ```
 
+## Associations
 ```text
-! Global configuration mode
-ntp source interface-name
-ntp server server-address [prefer]
-ntp peer peer-address
-ntp master [stratum]
+(config)# clock timezone <zone-name> <hours-offset> [<minutes-offset>]
+(config)# ntp source <interface-name>
+(config)# ntp server <server-address> [prefer]
+(config)# ntp peer <peer-address>
+(config)# ntp master [<stratum>]
 ```
 
 `ntp source` selects the source interface for NTP packets. `ntp server`
@@ -43,12 +45,13 @@ active association. `ntp master` makes the device serve its local clock as a
 reference; use it only when an intentionally isolated network has no better
 time source. Its default configured stratum is 8 on common IOS releases, but
 platform and release behavior should be checked.
- 
+
+## Authentication
 ```text
-ntp authenticate
-ntp authentication-key key-number md5 key
-ntp trusted-key key-number
-ntp server server-address key key-number
+(config)# ntp authenticate
+(config)# ntp authentication-key <key-number> md5 <key>
+(config)# ntp trusted-key <key-number>
+(config)# ntp server <server-address> key <key-number>
 ```
 
 This is legacy symmetric-key NTP authentication. Key storage and supported

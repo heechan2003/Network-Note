@@ -7,17 +7,14 @@ aliases:
 ---
 
 # ssh (OpenSSH)
-
 OpenSSH `ssh` provides encrypted remote login and command execution.
  
 ## Syntax:
-
 ```bash
 ssh [options] username@host [command]
 ```
  
 ## Options:
-
 ```text
 -p PORT  
 -i FILE  
@@ -25,7 +22,6 @@ ssh [options] username@host [command]
 ```
  
 ## Examples:
-
 ```bash
 ssh -p 2220 user@remote.example.com
 ```
@@ -39,6 +35,5 @@ ssh user@remote.example.com "ls -la ~/Projects"
 ```
   
 ## Notes:
-
 - Default port is 22
 - Store aliases in ~/.ssh/config for convenience

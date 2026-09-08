@@ -7,15 +7,11 @@ aliases:
 ---
 
 # Grounding and Structured Output for AI Agents
-
 An agent's final answer should be based on observed evidence.
-
 - Distinguish what an alarm claimed, what live tools observed, what the system inferred, and what remains uncertain.
  
 ## Structured Output
-
 Easier to validate, display, store, and test
-
 - Validation should check both syntax and allowed values.
 - Improves consistency
 

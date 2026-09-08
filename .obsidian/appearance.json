@@ -1,1 +1,7 @@
-{}
+{
+  "enabledCssSnippets": [
+    "heading-colors",
+    "compact-table-spacing"
+  ],
+  "showRibbon": true
+}

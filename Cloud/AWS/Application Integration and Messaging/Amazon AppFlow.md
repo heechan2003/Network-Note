@@ -9,10 +9,8 @@ sources:
 ---
 
 # Amazon AppFlow
-
 Fully managed integration service for transferring data between supported
 software-as-a-service (SaaS) applications, AWS services, and custom connectors.
-
 - Sources include supported SaaS applications such as Salesforce, Slack, and
   Zendesk
 - Destinations can include Amazon S3, Amazon Redshift, and supported SaaS or

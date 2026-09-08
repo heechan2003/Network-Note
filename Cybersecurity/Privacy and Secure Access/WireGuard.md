@@ -7,12 +7,10 @@ sources:
 ---
 
 # WireGuard
-
 WireGuard is an open-source Layer 3 VPN protocol and tunnel interface with a
 small fixed cryptographic design. Performance and operational suitability must
 be measured for the platform and deployment rather than assumed to be superior
 to every IPsec or OpenVPN configuration.
-
 - Encapsulates IP packets over UDP
 - Uses a NoiseIK-based handshake with Curve25519, ChaCha20-Poly1305, BLAKE2s,
   and HKDF

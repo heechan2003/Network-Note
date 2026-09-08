@@ -5,15 +5,12 @@ status: reviewed
 ---
 
 # Media Access Control (MAC)
-
 Ensures multiple devices can share a link
  
 ## MAC Address (Layer 2, Data Link Layer)
-
 Ethernet commonly uses 48-bit MAC addresses to identify interfaces on a local
 link. An interface may have a manufacturer-assigned address, a locally
 administered address, or a software-selected address.
-
 - An EUI-48 address is 48 bits, normally written as 12 hexadecimal digits
 - A universally administered address uses an IEEE-assigned organizational
   prefix and an extension value allocated by that organization; uniqueness
@@ -30,9 +27,7 @@ administered address, or a software-selected address.
   destination
  
 ## Channel Partitioning
-
 Pre-divide channels into slices/time frequency
-
 - TDMA and FDMA divide access by time or frequency. Cellular systems use more
   advanced combinations of these ideas; modern switched wired Ethernet uses
   dedicated full-duplex links instead.

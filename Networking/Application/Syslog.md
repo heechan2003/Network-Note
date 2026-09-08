@@ -5,19 +5,15 @@ status: reviewed
 ---
 
 # Syslog
-
 Syslog is a family of standards and implementations for event-message logging.
 The illustrated message syntax and configuration terms below are Cisco-style.
-
 - Messages displayed in CLI / saved in device's RAM / Sent to external Syslog server
  
 ## Message Format
-
 ![[Attachments/Networking/Syslog/Exported image 20260724140615-0.png|Seq time stamp facilityseverity MNEMONIC descripti...]] ![[Attachments/Networking/Syslog/Exported image 20260724140616-1.png|Feb 11 030255.304 LINK3UPDOWN Interface GigabitEth...]]
-
 - seq, time stamp might not be displayed
 
-|   |   |
+|Message Field|Description|
 |---|---|
 |seq|Order/sequence of the message|
 |timestamp|Time the message was generated|
@@ -27,12 +23,10 @@ The illustrated message syntax and configuration terms below are Cisco-style.
 |description|Detailed information about the event being reported|
  
 ### Security Levels
-
 ![[Attachments/Networking/Syslog/Exported image 20260724140618-2.png|Level Keyword Description 0 Emergency System is un...]]  
 
 ### Line
-
-|   |   |
+|Logging Destination|Behavior|
 |---|---|
 |Console Line|Message displayed in the CLI when connected to the device via console port|
 |VTY Line|Message displayed in the CLI when connected to the device via Telnet/SSH|

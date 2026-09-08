@@ -7,7 +7,6 @@ aliases:
 ---
 
 # AWS App Runner
-
 A managed service that builds and deploys HTTP web applications and APIs from a
 supported source repository or container image and manages service scaling,
 load balancing, and TLS endpoints. It is not a general-purpose container

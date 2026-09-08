@@ -5,52 +5,33 @@ status: reviewed
 ---
 
 # CDP and LLDP (Cisco IOS)
+## Status
+- `# sh cdp`: display device CDP information
+- `# sh cdp traffic`: display CDP packet counters
+- `# sh cdp interface`
+- `# sh cdp neighbors [detail]`; the `detail` option also displays IP addresses
+- `# sh lldp`
+- `# sh lldp traffic`
+- `# sh lldp interface`
+- `# sh lldp neighbors`
 
-```text
-sh cdp: cdp information of device  
-sh cdp traffic: cdp packets / messages  
-sh cdp interface  
-sh cdp neighbors [option]
-```
-
-```text
-detail: displays IP addresses as well
-```
- 
-```text
-sh lldp  
-sh lldp traffic  
-sh lldp interface  
-sh lldp neighbors
-```
- 
-// Global Configuration Mode  
-cdp run: enable cdp globally / ran by default  
-cdp timer seconds: Configure CDP timer  
-cdp holdtime seconds: Configure CDP holdtime
- 
-```text
-lldp run: enable lldp globally / disabled by default  
-lldp timer seconds  
-lldp holdtime seconds: How long a receiving neighbor should keep the information before discarding it  
-lldp reinit seconds: specify delay time in seconds for LLDP to initialize
-```
- 
-```text
-no lldp tlv-select management-address: suppress the management-address TLV
-```
+## Protocol Settings
+- `(config)# cdp run`: enable CDP globally; it is enabled by default on many platforms
+- `(config)# cdp timer <seconds>`: configure the CDP advertisement timer
+- `(config)# cdp holdtime <seconds>`: configure the CDP hold time
+- `(config)# lldp run`: enable LLDP globally; it is disabled by default on many platforms
+- `(config)# lldp timer <seconds>`
+- `(config)# lldp holdtime <seconds>`: set how long a receiving neighbor retains the
+  information
+- `(config)# lldp reinit <seconds>`: set the delay before LLDP initializes
+- `(config)# no lldp tlv-select management-address`: suppress the management-address TLV
 
 The positive `lldp tlv-select management-address` command enables that TLV;
-the `no` form suppresses it on platforms supporting this syntax.
- 
-// Interface Configuration Mode
-cdp enable: enable cdp by interface
- 
-```text
-lldp transmit: enable lldp on specific interface (tx)  
-lldp receive: enable lldp on specific interface (rx)
-```
+the `no` form suppresses it on platforms supporting this syntax
 
-```text
+## Interface Participation
+- `(config-if)# cdp enable`: enable CDP on the interface
+- `(config-if)# lldp transmit`: enable LLDP transmission on the interface
+- `(config-if)# lldp receive`: enable LLDP reception on the interface
+
 Enable both to send and receive lldp messages, lldp must be enabled globally too
-```

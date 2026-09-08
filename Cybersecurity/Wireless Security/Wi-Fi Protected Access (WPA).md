@@ -10,11 +10,9 @@ sources:
 ---
 
 # Wi-Fi Protected Access (WPA)
-
 WPA, WPA2, and WPA3 are Wi-Fi Alliance certification generations built on IEEE
 802.11 security mechanisms. Certification requirements and optional suites
 vary by generation and program release.
-
 - **Personal mode:** WPA/WPA2-Personal commonly uses one shared passphrase
   (8–63 ASCII characters) from which a 256-bit PSK/PMK is derived, or a raw
   64-hex-digit PSK. WPA3-Personal uses SAE instead of the WPA2 PSK exchange.
@@ -30,9 +28,7 @@ MIC covers selected address, priority, and data fields, not a generic timestamp.
 ![[Attachments/Cybersecurity/Wi-Fi Protected Access (WPA)/Exported image 20260724141406-1.png|GMK 128 bits GMK 128 bits GTK 256 bits GTK 128 bit...]]
 
 ## GTK (Group Temporal Key)
-
 Group key shared with all authenticated clients of AP.
-
 - Protects broadcast and multicast data sent by the AP
 - Derived from GMK (Group Master Key)
 - A client protects an uplink unicast frame with its pairwise key. The AP can
@@ -41,9 +37,7 @@ Group key shared with all authenticated clients of AP.
   implementation/configuration-dependent.
 
 ## WPA
-
 ### TKIP (Temporal Key Integrity Protocol)
-
 Legacy transition design for WEP-era hardware. TKIP is obsolete and must not be
 used in current deployments.
 
@@ -54,7 +48,6 @@ per-packet RC4 keying material.
 ![[Attachments/Cybersecurity/Wi-Fi Protected Access (WPA)/Exported image 20260724141408-2.png|WPA Personal TKIP Keys and keys everywhere PSK Pas...]]
 
 ### Four-Way Handshake
-
 Confirms that the station and AP possess the PMK and derives/installs fresh
 pairwise keys. It runs after authentication, including on a new association or
 key transition.
@@ -73,12 +66,9 @@ key transition.
 ![[Attachments/Cybersecurity/Wi-Fi Protected Access (WPA)/Exported image 20260724141412-4.png|WEP IV extended to 48bit IV Reuse 100 years for re...]]
 
 ## WPA2
-
 ### CCMP (Counter Mode with Cipher Block Chaining Message Authentication Protocol)
-
 Mandatory baseline data protection for WPA2 certification, subject to program
 version and device role. Some deployments also negotiate other suites.
-
 - CCMP instantiates AES-CCM, an AEAD construction combining CTR-mode
   encryption with CBC-MAC authentication
 
@@ -89,11 +79,9 @@ tag length; it should not be called universally “the most secure protocol.”
 ![[Attachments/Cybersecurity/Wi-Fi Protected Access (WPA)/Exported image 20260724141417-5.png|Nonce Counter C1 Increment counter Key AES Encrypt...]]
 
 **Integrity:** CBC-MAC (Cipher Block Chaining Message Authentication Code) used as MIC.
-
 - Plaintext block with additional data to AES CBC mode, Last step produces MAC ensuring authentication and integrity
 
 ## WPA3
-
 - WPA3-Personal uses SAE; WPA3-Enterprise uses IEEE 802.1X/EAP
 - CCMP remains supported and GCMP is used by selected higher-security or
   performance suites; WPA3 does not universally mean GCMP
@@ -105,18 +93,15 @@ tag length; it should not be called universally “the most secure protocol.”
   resumption/roaming details still matter
 
 ### GCMP (Galois/Counter Mode Protocol)
-
 AEAD mode based on AES-GCM. It can offer high throughput on suitable hardware,
 but is not inherently “more secure” than correctly used CCMP. Nonce reuse is
 catastrophic.
-
 - Higher Data Throughput
 
 **Confidentiality (Encryption):** AES
 **Integrity:** GMAC (Galois Message Authentication Code) used as a MIC
 
 ### SAE (Simultaneous Authentication of Equals)
-
 Password-authenticated key exchange based on the Dragonfly family. SAE derives
 a high-entropy PMK while resisting passive offline dictionary attacks; it does
 not turn a weak password into a strong one or prevent online guessing.
@@ -125,19 +110,15 @@ not turn a weak password into a strong one or prevent online guessing.
 ![[Attachments/Cybersecurity/Wi-Fi Protected Access (WPA)/Exported image 20260724141419-7.png|Client CONFIRM Phase AP Random a, A, q HashKCK, sA...]]
 
 ### OWE (Opportunistic Wireless Encryption)
-
 The client and AP perform unauthenticated Diffie-Hellman during association and
 derive an individual PMK, followed by normal key establishment.
-
 - Intended to replace unencrypted open WLANs with per-client over-the-air
   encryption
 - Provides no authentication of the AP or user and is vulnerable to an active
   person-in-the-middle impersonating the network
 
 ## WPA2 and WPA3 Threats
-
 ### KRACK (Key Reinstallation Attack)
-
 Primarily an implementation attack against retransmission handling in the
 four-way or related key handshakes. A vulnerable peer reinstalls an already
 installed key—commonly after a retransmitted message 3—and can reset nonces or
@@ -145,7 +126,6 @@ replay state. Patched implementations must not reset state on reinstallation;
 the attack is not simply “receiving multiple GTKs.”
 
 ### Dragonblood
-
 - Transition-mode and negotiation behavior can expose downgrade or
   compatibility risks when WPA2 remains available
 - Early SAE implementations and groups had timing/cache side channels and
@@ -154,7 +134,6 @@ the attack is not simply “receiving multiple GTKs.”
   passwords, and disabling unnecessary transition mode reduce these risks
 
 ## Related Notes
-
 - [[Cybersecurity/Wireless Security/Wired Equivalent Privacy (WEP)|Wired Equivalent Privacy (WEP)]]
 - [[Networking/Wireless/Wireless Networking|Wireless networking]]
 - [[Cybersecurity/Identity and Access/IEEE 802.1X Port-Based Network Access Control.md|IEEE 802.1X Port-Based Network Access Control]]

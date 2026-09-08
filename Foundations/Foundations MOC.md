@@ -5,9 +5,7 @@ status: reviewed
 ---
 
 # Foundations
-
 ## Computer Hardware
-
 - [[Foundations/Computer Hardware/Computer Hardware Overview|Computer Hardware Overview]]
 - [[Foundations/Computer Hardware/BIOS|Basic Input/Output System (BIOS)]]
 - [[Foundations/Computer Hardware/CPU|Central Processing Unit (CPU)]]
@@ -20,6 +18,11 @@ status: reviewed
 - [[Foundations/Computer Hardware/TPM|Trusted Platform Module (TPM)]]
 
 ## Computing Concepts
-
 - [[Foundations/Computing Concepts/Data Serialization|Data Serialization]]
-- [[Foundations/Computing Concepts/Number Systems and IPv4 Calculations|Number Systems and IPv4 Calculations]]
+
+## Operating Systems
+- [[Operating System Fundamentals]]
+- [[Kernel]]
+- [[Process]]
+- [[System Call]]
+- [[Virtual Memory]]

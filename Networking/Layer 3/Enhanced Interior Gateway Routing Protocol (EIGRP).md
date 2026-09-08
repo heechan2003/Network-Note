@@ -7,42 +7,117 @@ aliases:
   - Enhanced Interior Gateway Routing Protocol
 ---
 
-Tuesday, December 23, 2025  
-1:34 PM
-
 # Enhanced Interior Gateway Routing Protocol (EIGRP)
+An advanced distance-vector interior gateway protocol
+![[Enhanced Interior Gateway Routing Protocol (EIGRP)-img-20260825-152558.png]]
 
-An advanced distance-vector interior gateway protocol.
 
-- multicast address 224.0.0.10
-- Equal-cost multipath can install multiple successor routes by default
-- Unequal-cost load balancing can be enabled with `variance`; additional paths
-  must satisfy the feasibility condition
-- AS number must match between routers
+## Packets
+EIGRP uses Reliable Transport Protocol (RTP) to deliver packets between neighbors
+- Reliable (packets are acknowledged) and ordered
+- Multicast address 224.0.0.10
 
-|   |   |
-|---|---|
-|Feasible Distance|The router's metric value to the router's destination|
-|Reported Distance (Advertised Distance)|Neighbor's metric value to the route's destination|
-|Successor|Route with the lowest metric to the destination (the best route)|
-|Feasible Successor|An alternate route whose reported distance is lower than the current successor's feasible distance|
- 
-## Metric Calculation
+| Packets | Function                                                                                                        |
+| ------- | --------------------------------------------------------------------------------------------------------------- |
+| Hello   | Used for Neighbor Discovery, Recovery / Includes K-Values (Must match between neighbors) / Multicast or Unicast |
+| Update  | Exchange routing information / Full = Unicast / Partial = Multicast                                             |
+| Query   | Used when EIGRP router lost information and doesn't have backup path                                            |
+| Reply   | Response to query                                                                                               |
+| ACK     | Acknowledge the receipt of update, query and reply / Unicast                                                    |
+### Adjacency
+Hello Packets exchanged both ways before adjacency is established
+Initial Updates exchanged as part of adjacency initialization
+- AS number / K values / primary address in subnet must match between routers
+- Hello and Hold intervals does not have to match / Each router advertises its hold time in Hello packets, neighbor determine how long sender remains valid
+- Split horizon: Router does not advertise a route back out the same interface which it learned it
 
-With classic default K-values, the composite metric uses the minimum configured
-bandwidth along the path and the sum of configured interface delays, scaled by
-the EIGRP metric formula. It is not a direct addition of raw bandwidth and
-delay. Wide metrics extend the calculation on newer implementations.
- 
-## K-Values
+## Topology Table
+Per-destination topology information
+![[Enhanced Interior Gateway Routing Protocol (EIGRP)-img-20260825-154942.png]]
 
-K-Values must match between routers
+| Term                                    | Definition                                                                                       |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Feasible Distance                       | The router's metric value to the router's destination                                            |
+| Reported Distance (Advertised Distance) | Neighbor's metric value to the route's destination                                               |
+| Successor                               | Route with the lowest metric to the destination (the best route)                                 |
+| Feasible Successor                      | Alternate routes whose reported distance is lower than the current successor's feasible distance |
 
-|   |   |
-|---|---|
+### DUAL
+Diffusing Update Algorithm (DUAL) is EIGRP's loop-free path-selection and convergence algorithm
+- Selects the successor and feasible successors using the feasibility condition
+- If the successor fails and a feasible successor exists, DUAL installs it immediately without querying neighbors
+- If none exists, coordinates queries and replies through affected part of the network
+
+| State                 | Meaning                                                                                                |
+| --------------------- | ------------------------------------------------------------------------------------------------------ |
+| Passive               | Stable route with a usable successor                                                                   |
+| Active                | No feasible successor exists, so DUAL sends Queries and waits for Replies before selecting a new route |
+| Stuck In Active (SIA) | A route remains Active because a required Reply was not received in time                               |
+
+## Metric
+Default Static Values:
+- Bandwidth: Bandwidth on the interface
+- Delay: Reflects time taken for packet to cross the link
+
+Dynamic Values:
+- Load: Packet rate and bandwidth on the interface / change over time
+- Reliability: Reliability at 255/255 is 100% / value decrease with issue
+
+### K-Value
+Values to scale numbers in metric calculation
+- must match between routers
+
 |K-Value|Default|
+|---|---|
 |K1 (Bandwidth)|1|
 |K2 (Load)|0|
 |K3 (Delay)|1|
 |K4 (Reliability)|0|
 |K5 (Reliability)|0|
+### Calculation
+![[Enhanced Interior Gateway Routing Protocol (EIGRP)-img-20260825-213452.png]]
+`Metric = [K1*bandwidth(slowest link on path) + ((K2*bandwidth)/(256-load))+K3*delay (sum of delays on path)]`
+- If K is not equal to 0: `Metric = Metric*[K5/(reliability+K4)]`
+
+**Classic Metric**: 32-bit
+`Classic Metric = 256 * (scaled bandwidth + scaled delay)`
+- `Scaled Bandwidth = 10^7 / bandwidth`
+- `Scaled Delay = total delay / 10`
+
+**Wide Metric**: 64-bit / better precision and scaling / K6: jitter, energy..
+`Wide Metric = Minimum Throughput + Total Latency`
+- `Minimum Throughput = (10^7 * 65535) / bandwidth`
+- `Total Latency = (delay * 65536) / 10`
+
+### Load Balancing
+EIGRP normally load shares across equal-cost successor paths
+- `variance`: Share traffic between successors and feasible successors in a proportional way
+- allows eligible feasible successors with a metric less than or equal to the successor feasible distance multiplied by the variance value to also be installed
+- `Feasible Succesor FD ≤ Successor FD * variance`
+- A route must first meet the feasibility condition
+- `variance 1` retains equal-cost load balancing
+- The number of installed paths is limited by `maximum-paths`
+
+## Stub Routing
+Prevents Stub routers (routers not expected to be used as transit path) from receiving query packets from their neighbors
+- Reduces query traffic
+- Prevent Stuck in Active problem
+
+**Process**
+1. EIGRP stub router advertises its stub status during EIGRP hello process
+2. Neighbors receive and mark router as stub in topology table
+3. Hub loses a route, check router's stub status, skips sending queries to stub
+4. The stub router continues to receive all routes from neighbors and maintain complete routing table / limits routes that are advertised
+
+### Stub Options
+Limit what route is advertised by stub router
+- Default: Connected + Summary
+
+| Stub Option   | What the stub advertises                            |
+| ------------- | --------------------------------------------------- |
+| Connected     | Directly connected networks                         |
+| Summary       | Summary routes                                      |
+| Receive-only  | Not advertise any network                           |
+| Static        | Redistributed static routes                         |
+| Redistributed | Redistributed routes                                |
+| Leak-map      | Selectively allows specific routes to be advertised |

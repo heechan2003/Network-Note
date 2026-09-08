@@ -5,17 +5,14 @@ status: reviewed
 ---
 
 # sed
-
 sed - Stream editor for filtering and transforming text
  
 ## Syntax:
-
 ```bash
 sed [options] 'command' [file...]
 ```
  
 ## Command:
-
 ```text
 s/pattern/replacement/: substitute first occurrence of pattern per line  
 s/pattern/replacement/g: substitute all occurrences in a line  
@@ -26,7 +23,6 @@ a: append text after a line
 ```
  
 ## Options:
-
 ```text
 -i: edit file in-place (Overwrite original)  
 -e: multiple commands in one invocation  
@@ -36,7 +32,6 @@ a: append text after a line
 ```
  
 ## Examples:
-
 ```bash
 sed 's/foo/bar/' file.txt
 ```
@@ -50,5 +45,4 @@ sed -e 's/foo/bar/g' -e '/DEBUG/d' file.txt
 ```
  
 ## Notes:
-
 - Used in pipelines for text processing

@@ -5,14 +5,14 @@ status: reviewed
 ---
 
 # HSRP (Cisco IOS)
-
+## Verification
 ```text
-sh standby brief
+# sh standby brief
 ```
- 
-// Interface Configuration Mode  
-standby version 2: change standby version  
-standby [group-number] ip [ip-address]: Configure virtual IP  
-standby [group-number] priority [priority]: Configure priority  
-standby [group-number] preempt: Allow this router to take the active role when
-its priority is higher
+
+## Group Settings
+- `(config-if)# standby version 2`: select HSRP version 2
+- `(config-if)# standby [<group-number>] ip [<ip-address>]`: configure the virtual IP address
+- `(config-if)# standby [<group-number>] priority [<priority>]`: configure the priority
+- `(config-if)# standby [<group-number>] preempt`: allow this router to take the active role
+  when its priority is higher

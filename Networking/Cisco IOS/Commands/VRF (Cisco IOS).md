@@ -1,34 +1,60 @@
 ---
 type: command
 domain: networking
-status: reviewed
+status: verified
+sources:
+  - https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_mp-multi-vrf-vrf-lite.html
+  - https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-17/configuration_guide/rtng/b_1717_rtng_9600_cg/configuring_vrf_lite.html
+last_verified: 2026-09-01
 ---
 
 # VRF (Cisco IOS)
-
+## Verification
 ```text
-show vrf
-show ip route vrf vrf-name
-ping vrf vrf-name destination-address
+# show vrf [detail]
+# show ip vrf interfaces
+# show ip route vrf <vrf-name> [<ipv4-prefix>]
+# show ipv6 route vrf <vrf-name>
+# show ip cef vrf <vrf-name> [<ipv4-prefix>]
+# ping vrf <vrf-name> <destination-address>
+# traceroute vrf <vrf-name> <destination-address>
 ```
 
-Modern IOS/IOS XE syntax:
-
+## Modern IOS/IOS XE
+### Definition
 ```text
-! Global configuration mode
-vrf definition vrf-name
-
-! Interface configuration mode
-vrf forwarding vrf-name
+(config)# vrf definition <vrf-name>
+(config-vrf)# address-family ipv4
+(config-vrf-af)# exit-address-family
+(config-vrf)# address-family ipv6
+(config-vrf-af)# exit-address-family
 ```
 
-Legacy IPv4-only VRF syntax:
-
+### Interface Assignment
 ```text
-ip vrf vrf-name
-ip vrf forwarding vrf-name
+(config-if)# vrf forwarding <vrf-name>
+(config-if)# ip address <ipv4-address> <subnet-mask>
+(config-if)# ipv6 address <ipv6-prefix>/<prefix-length>
 ```
 
-Assigning or changing an interface's VRF removes its configured IP addresses on
-many IOS/IOS XE platforms. Apply the VRF first, then configure the addresses,
-and verify the exact behavior on the target release.
+## Static Routes
+```text
+(config)# ip route vrf <vrf-name> <destination-prefix> <subnet-mask> {<next-hop-address> | <exit-interface>}
+(config)# ipv6 route vrf <vrf-name> <destination-prefix>/<prefix-length> {<next-hop-address> | <exit-interface>}
+```
+
+The route is installed only in the specified VRF
+Inter-VRF or global-to-VRF route leaking requires additional explicit configuration
+
+## Legacy IPv4-Only
+### Definition
+```text
+(config)# ip vrf <vrf-name>
+```
+
+### Interface Assignment
+```text
+(config-if)# ip vrf forwarding <vrf-name>
+```
+
+Apply the VRF first, then configure the addresses

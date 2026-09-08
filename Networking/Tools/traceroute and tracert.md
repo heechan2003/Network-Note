@@ -8,21 +8,18 @@ aliases:
 ---
 
 # traceroute and tracert
-
 `traceroute` (Unix-like systems) and `tracert` (Windows) elicit responses from
 successive hop limits to estimate a path. Load balancing, filtering, return-path
 differences, and routing changes can make the displayed path incomplete or
 non-unique.
  
 ## Syntax:
-
 ```text
 tracert [options] destination
 traceroute [options] destination
 ```
  
 ## Options:
-
 ```text
 Windows tracert:
 -d: do not resolve addresses to hostnames
@@ -38,7 +35,6 @@ Typical Unix traceroute:
 Unix options vary by implementation.
  
 ## Examples:
-
 ```text
 tracert -d google.com
 ```
@@ -48,7 +44,6 @@ tracert -h 15 8.8.8.8
 ```
  
 ## Notes:
-
 - A missing reply at hop 3 does not prove a failure between hops 2 and 3. A
   router can forward transit traffic while filtering or rate-limiting the
   control-plane response.

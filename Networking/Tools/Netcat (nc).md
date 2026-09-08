@@ -7,19 +7,16 @@ aliases:
 ---
 
 # Netcat (nc)
-
 `nc` (Netcat) reads and writes data across TCP or UDP network connections.
 Options vary among OpenBSD, GNU, traditional, and vendor implementations, so
 check the local `nc` manual.
  
 ## Syntax:
-
 ```text
 nc [options] host port
 ```
  
 ## Options:
-
 ```text
 -v: verbose mode  
 -l: listen mode for inbound connections  
@@ -30,7 +27,6 @@ nc [options] host port
 ```
  
 ## Examples:
-
 ```text
 nc example.com 80
 ```
@@ -44,7 +40,6 @@ nc -n 192.168.1.10 22
 ```
  
 ## Notes:
-
 - Netcat can act as a client or server, making it extremely versatile
 - Useful for authorized service testing and simple data transfers
 - `-z` performs zero-I/O connection probing; use it only on systems you are

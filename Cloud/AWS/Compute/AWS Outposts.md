@@ -7,10 +7,8 @@ aliases:
 ---
 
 # AWS Outposts
-
 AWS-managed infrastructure installed at a customer or colocation site and
 connected to a home AWS Region.
-
 - Low latency to local systems
 - Data residency requirements
 - Hybrid Cloud

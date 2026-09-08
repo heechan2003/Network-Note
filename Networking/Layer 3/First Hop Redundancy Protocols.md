@@ -10,7 +10,6 @@ sources:
 ---
 
 # First Hop Redundancy Protocols
-
 Computer networking protocol designed to protect the default gateway used on a sub-network by allowing two or more routers to provide backup for that address
 
 ![[Attachments/Networking/First Hop Redundancy Protocols/Exported image 20260724103422-0.png|PC4 Gratuitous ARP R2 SW2 SW4 .4 DG Hello! .253 .2...]]  
@@ -27,7 +26,6 @@ Computer networking protocol designed to protect the default gateway used on a s
  ![[Attachments/Networking/First Hop Redundancy Protocols/Exported image 20260724103423-1.png|FHRP Terminology Multicast IP Virtual MAC Cisco pr...]]  
 
 ## HSRP (Hot Standby Router Protocol)
-
 - Cisco proprietary
 - Active, standby routers
 - Multiple subnets/VLANS can configure different active router to load balance
@@ -43,9 +41,7 @@ Computer networking protocol designed to protect the default gateway used on a s
 ![[Attachments/Networking/First Hop Redundancy Protocols/Exported image 20260724103424-2.png|PC4 R2 .253 SW2 SW4 DG .253 .2 .252 DG STANDBY ACT...]]  
 
 ## VRRP (Virtual Router Redundancy Protocol)
-
 IETF-standard first-hop redundancy protocol.
-    
 - Master, backup routers
 - Multiple subnets/VLANS can configure different active router to load balance
 - Multicast IPv4 address: 224.0.0.18
@@ -57,7 +53,6 @@ IETF-standard first-hop redundancy protocol.
 ![[Attachments/Networking/First Hop Redundancy Protocols/Exported image 20260724103426-3.png|PC4 R2 .253 SW2 SW4 DG .253 .2 .252 DG BACKUP MAST...]]
 
 ## GLBP (Gateway Load Balancing Protocol)
-
 - Cisco proprietary
 - Load balances among multiple routers within a single subnet
 - 1 AVG (Active Virtual Gateway), up to 4 AVF (Active Virtual Forwarders) assigned by AVG

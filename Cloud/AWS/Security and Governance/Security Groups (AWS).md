@@ -11,21 +11,17 @@ sources:
 ---
 
 # AWS Security Groups
-
 A security group is a stateful virtual firewall associated with supported
 network interfaces and resources.
-
 - Examples include EC2 network interfaces, RDS databases, EFS mount targets,
   and supported load balancers.
 - Response traffic for an allowed connection is permitted regardless of rules
   in the reverse direction.
 
 ## EC2
-
 ![[Attachments/Cloud/Security Groups (AWS)/Exported image 20260724102603-0.png|Your Computer IP XX.XX.XX.XX Security Group 1 Port...]]
 
 Controls traffic allowed to and from an EC2 network interface.
-
 - Rules allow traffic; security groups have no deny rules.
 - A newly created security group has no inbound rules and normally starts with
   an allow-all outbound rule. If that outbound rule is removed and no outbound
@@ -39,15 +35,12 @@ A security-group reference selects private network interfaces associated with
 the referenced group; it does not copy that group's rules and is not transitive.
 
 ## ELB
-
 ![[Attachments/Cloud/Security Groups (AWS)/Exported image 20260724102607-2.png|LOAD BALANCER HTTPS HTTP HTTP Restricted From anyw...]] ![[Attachments/Cloud/Security Groups (AWS)/Exported image 20260724102611-3.png|Load Balancer Security Group Type 1 Protocol Port ...]]
 
 ## Database
-
 Allow database port from the application security group not from 0.0.0.0/0
 
 ### Bad Configuration
-
 DB Security Group
 
 Inbound:
@@ -55,7 +48,6 @@ TCP 3306 (MySQL)
 Source: 0.0.0.0/0
 
 ### Good Configuration
-
 SG-DB
 
 Inbound:

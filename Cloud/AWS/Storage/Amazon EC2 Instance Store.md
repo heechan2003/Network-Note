@@ -10,11 +10,9 @@ sources:
 ---
 
 # Amazon EC2 Instance Store
-
 Instance store provides temporary block storage on disks physically attached
 to the host computer. Availability, size, and device type depend on the EC2
 instance type.
-
 - Data survives an instance reboot, but is erased when the instance is stopped,
   hibernated, or terminated.
 - Data can also be lost because of an underlying disk failure or some recovery

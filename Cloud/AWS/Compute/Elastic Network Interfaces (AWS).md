@@ -8,10 +8,8 @@ aliases:
 ---
 
 # Elastic Network Interfaces (AWS)
-
 Logical network interface in one Availability Zone and VPC subnet. It can be
 attached to supported resources such as EC2 instances.
-
 - Primary private IPv4, one or more secondary IPv4
 - Optional IPv6 addresses and IPv4 prefix assignments where supported
 - A public IPv4 address or Elastic IP is mapped to a private IPv4 address; it

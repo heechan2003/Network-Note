@@ -9,19 +9,16 @@ sources:
 ---
 
 # Transport-Layer Port Numbers
-
 ## Ranges
-
 Designated by IANA (Internet Assigned Numbers Authority)
 
-|   |   |
+|Port Category|Range|
 |---|---|
 |Well-known|0 - 1023|
 |Registered|1024 - 49151|
 |Ephemeral / private / dynamic|49152 - 65535|
  
 ## Session Multiplexing
-
 Transport-layer ports let an endpoint direct traffic to the appropriate local
 application. Network flows are commonly distinguished by protocol plus source
 and destination IP addresses and ports. This is different from application
@@ -31,8 +28,7 @@ transport connection.
 ![[Attachments/Networking/Transport-Layer Port Numbers/Exported image 20260724103811-0.png|TCPSrc 50000 Dst 80 TCPSrc 55000 Dst 80 SRV1 PC1 T...]]  
 
 ## Common Ports
-
-|   |   |
+|Service|Transport and Port|
 |---|---|
 |FTP (File Transfer) Data / FTP Control|tcp/20, tcp/21|
 |SSH (Secure shell)|tcp/22|

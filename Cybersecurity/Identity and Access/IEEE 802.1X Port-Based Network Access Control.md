@@ -12,11 +12,9 @@ sources:
 ---
 
 # IEEE 802.1X Port-Based Network Access Control
-
 IEEE 802.1X controls access through IEEE 802 LAN ports. It uses EAP over LAN
 (EAPOL) between a peer and an authenticator and can support authorization,
 key-management, and MACsec or Wi-Fi security integration.
-
 - A supplicant authenticates through the switch or AP controlling its logical
   port; physical proximity alone is neither the identity nor the security
   boundary
@@ -24,24 +22,19 @@ key-management, and MACsec or Wi-Fi security integration.
   not the definition of 802.1X
  
 ## Entities
-
 3-party communication
 
 ![[Attachments/Cybersecurity/IEEE 802.1X Port-Based Network Access Control/Exported image 20260724141247-0.png|W.Device Supplicant Authenticator AP RADIUS Auth. ...]]
 
 ### Supplicant
-
 The peer seeking network access, commonly implemented by supplicant software on
 an endpoint.
-
 - Uses EAP
 - Ordinary controlled-port traffic is restricted until authorization, although
   deployments can provide limited pre-authentication or remediation access
  
 ### Authenticator
-
 Device that provides access to the network (AP/Switch)
-
 - Acts as a relay between supplicant and AS
 - The uncontrolled port carries authentication/key-management traffic needed
   to establish access; the controlled port carries authorized data
@@ -49,14 +42,12 @@ Device that provides access to the network (AP/Switch)
   with a protected shared secret or secured RADIUS transport to the backend
  
 ### Authentication Server (AS)
-
 The EAP server verifies the selected EAP method and returns success, failure,
 and authorization attributes. It is commonly reached over RADIUS. The server
 can consult identity stores such as LDAP or Active Directory, but those stores
 are not themselves the 802.1X authentication server protocol.
  
 ## EAP (Extensible Authentication Protocol)
-
 EAP is a framework that carries authentication methods; EAP is not itself one
 credential algorithm. IEEE 802.1X uses EAPOL on the access LAN, while EAP is
 also used by other link technologies.
@@ -97,9 +88,7 @@ validation. Protect RADIUS transport and validate EAP-server certificates at
 the supplicant.
  
 ### LEAP (Lightweight EAP)
-
 Clients provide a username and password to authenticate, mutual authentication is provided by both client and the server sending a challenge phrase to each other
-
 - Dynamic WEP keys used, changed frequently
 - Obsolete and vulnerable to offline password attacks; do not deploy
 - Developed by Cisco
@@ -107,7 +96,6 @@ Clients provide a username and password to authenticate, mutual authentication i
 ![[Attachments/Cybersecurity/IEEE 802.1X Port-Based Network Access Control/Exported image 20260724141255-3.png|Challenge phrases Encrypted challenge phrases II O...]]
 
 ### EAP-FAST (EAP Flexible Authentication via Secure Tunneling)
-
 - Developed by Cisco
 - Uses a Protected Access Credential (PAC) or certificate-based provisioning to
   establish a protected tunnel between peer and EAP server
@@ -117,10 +105,8 @@ Clients provide a username and password to authenticate, mutual authentication i
 ![[Attachments/Cybersecurity/IEEE 802.1X Port-Based Network Access Control/Exported image 20260724141256-4.png|1. PAC provisioning 2. Encrypted TLS Tunnel 3. Aut...]]
 
 ### PEAP (Protected EAP)
-
 PEAP establishes a TLS tunnel to the EAP server and carries an inner
 authentication method.
-
 - The client must validate the server certificate and expected server name
 - PEAP-MSCHAPv2 remains common but relies on password-based MSCHAPv2 and is
   vulnerable when clients accept rogue-server certificates; prefer a
@@ -141,10 +127,8 @@ authentication method.
 6. Tunnel Teardown
  
 ### EAP-TLS (EAP Transport Layer Security)
-
 EAP-TLS uses client and server certificates for mutual authentication and
 exports keying material. EAP-TLS with TLS 1.3 is specified by RFC 9190.
-
 - Correct certificate issuance, private-key protection, server-name
   validation, revocation handling, and authorization policy are essential
 - It is generally phishing-resistant when correctly configured, but no EAP

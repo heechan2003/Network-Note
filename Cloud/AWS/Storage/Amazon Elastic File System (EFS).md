@@ -12,11 +12,9 @@ sources:
 ---
 
 # Amazon Elastic File System (EFS)
-
 Amazon EFS is a managed, elastic NFS file system for Linux-compatible
 workloads. Multiple supported compute clients can access the same file system
 through mount targets.
-
 - Regional file systems store data redundantly across multiple Availability
   Zones; One Zone file systems store data within one Availability Zone.
 - Capacity grows and shrinks automatically as files are added and removed.
@@ -31,16 +29,13 @@ through mount targets.
 ![[Attachments/Cloud/Amazon Elastic File System (EFS)/Exported image 20260724102745-0.png|useast1a useast1b useast1c EC2 Instances EC2 Insta...]]
 
 ## Performance
-
 **Performance Mode**
-
 - General Purpose is recommended and provides the lowest per-operation latency.
 - Max I/O is a previous-generation mode for highly parallel workloads that can
   tolerate higher latency. It is unavailable for One Zone file systems and
   file systems using Elastic throughput.
 
 **Throughput Mode**
-
 - Elastic (default) automatically scales throughput with workload activity and
   is recommended for spiky or unpredictable access.
 - Provisioned sets throughput independently of stored capacity.
@@ -48,7 +43,6 @@ through mount targets.
   the Standard storage class.
 
 ## Storage Classes
-
 ![[Attachments/Cloud/Amazon Elastic File System (EFS)/Exported image 20260724102747-1.png|000 000 000 000 no access 000 for 60 days EFS Stan...]]
 
 **Standard:** frequently accessed files with the lowest latency.
@@ -58,7 +52,6 @@ accessed only a few times each quarter.
 times per year or less; it has access charges and a 90-day minimum duration.
 
 **Availability and Durability**
-
 - Regional file systems use Standard, IA, and Archive classes across multiple
   Availability Zones.
 - One Zone file systems use One Zone and One Zone-IA classes within a single
@@ -66,10 +59,8 @@ times per year or less; it has access charges and a 90-day minimum duration.
   so use backups where the data cannot be recreated.
 
 ### Lifecycle Management
-
 Lifecycle policies can transition files into IA and Archive based on last
 access, and optionally transition them back to Standard on access.
-
 - Lifecycle transitions do not delete files.
 - Available transition intervals depend on the destination class; current
   defaults are 30 days without access for IA and 90 days for Archive.

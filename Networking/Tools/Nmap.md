@@ -7,17 +7,14 @@ aliases:
 ---
 
 # Nmap
-
 nmap - Discover hosts, open ports, services, OS info, vulnerabilities (with scripts)
  
 ## Syntax:
-
 ```text
 nmap [options] target
 ```
  
 ## Options:
-
 ```text
 -p PORTS  
 -F: Fast scan (top 100 ports)  
@@ -35,7 +32,6 @@ nmap [options] target
 ```
  
 ## Examples:
-
 ```text
 nmap example.com
 ```
@@ -49,7 +45,6 @@ nmap -sV example.com
 ```
  
 ## Notes:
-
 - Scan only systems for which you have explicit authorization; probes can
   trigger controls or disrupt fragile devices
 - SYN scanning, OS detection, and some other features require raw-packet

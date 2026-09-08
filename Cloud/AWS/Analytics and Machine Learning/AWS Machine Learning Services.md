@@ -12,7 +12,6 @@ sources:
 ---
 
 # AWS Machine Learning Services
-
 Bedrock: managed access to foundation models and generative-AI capabilities,
 including model customization, knowledge bases, guardrails, and agents.
 Rekognition: image and video analysis, including label and face-related APIs;
@@ -25,7 +24,6 @@ Lex: conversational voice and text interfaces.
 Connect: cloud contact center; it integrates AI capabilities but is not itself
 only an ML service.
 Comprehend: natural-language processing.
-
 - Comprehend Medical is HIPAA eligible when used under the applicable AWS
   Business Associate Addendum and configured appropriately; that does not make
   a workload automatically compliant.

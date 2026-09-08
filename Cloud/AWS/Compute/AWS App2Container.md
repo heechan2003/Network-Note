@@ -9,9 +9,7 @@ sources:
 ---
 
 # AWS App2Container
-
 Command-line migration tool used to package existing application into containers
-
 - Analyzes supported Java and ASP.NET applications running on-premises or on
   EC2
 - Can generate a container image and deployment artifacts for Amazon ECR,

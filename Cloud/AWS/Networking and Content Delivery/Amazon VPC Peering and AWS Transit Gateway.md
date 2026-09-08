@@ -13,10 +13,8 @@ sources:
 ---
 
 # Amazon VPC Peering and AWS Transit Gateway
-
 VPC peering privately routes traffic directly between two VPCs using the AWS
 network.
-
 - Resources can communicate with private addresses when routing and security
   rules permit, but the VPCs remain separate administrative and routing domains
 - IPv4 and IPv6 CIDR blocks must not overlap
@@ -33,9 +31,7 @@ network.
 ![[Attachments/Cloud/Amazon VPC Peering and AWS Transit Gateway/Exported image 20260724102810-1.png|1 VPC A VPC Peering A B VPC Peering A C VPC B VPC ...]]
 
 ## AWS Transit Gateway
-
 Regional virtual router for VPCs and on-premises networks.
-
 - Hub and Spoke model
 - Can centralize routing through one or more transit-gateway route tables
 - Transitive Routing Supported
@@ -47,9 +43,7 @@ Regional virtual router for VPCs and on-premises networks.
 ![[Attachments/Cloud/Amazon VPC Peering and AWS Transit Gateway/Exported image 20260724102813-2.png|AWS Direct Connect Gateway Amazon VPC Amazon VPC T...]]
 
 ### Transit Gateway + VPN ECMP
-
 ECMP means equal-cost multipath routing.
-
 - Transit Gateway can distribute eligible flows across equal-cost paths for
   supported attachment types. VPN ECMP must be enabled and requires compatible
   dynamic routing; it does not split one flow packet-by-packet
@@ -57,7 +51,6 @@ ECMP means equal-cost multipath routing.
 ![[Attachments/Cloud/Amazon VPC Peering and AWS Transit Gateway/Exported image 20260724102815-3.png|VPC VPC attachment Corporate data center VPC VPC a...]]
 
 ### Transit Gateway + Direct Connect
-
 A Direct Connect gateway and transit virtual interface can connect customer
 networks to one or more Transit Gateways, including supported cross-account
 associations. It is not a direct physical circuit between AWS accounts.

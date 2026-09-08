@@ -5,65 +5,34 @@ status: reviewed
 ---
 
 # DAI (Cisco IOS)
-
+## Verification
 ```text
-sh ip arp inspection  
-sh ip arp inspection interfaces
-```
- 
-// Global Configuration Mode  
-ip arp inspection vlan vlan-num: enable arp inspection
- 
-```text
-ip arp inspection validate [options]
+# sh ip arp inspection
+# sh ip arp inspection interfaces
 ```
 
-```text
+## Validation
+- `(config)# ip arp inspection vlan <vlan-id>`: enable ARP inspection
+- `(config)# ip arp inspection validate {[src-mac] [dst-mac] [ip]}`
+
 Must configure them together for multiple checks (ie. validate dst-mac ip src-mac)
-```
 
-- ```text
-    dst-mac: validation of dest MAC-addr in header and actual target MAC addr
-    ```
-    
-    ```text
-    Drops packet if invalid
-    ```
-    
+Configure the options together when multiple checks are required, for example
+`validate dst-mac ip src-mac`.
 
-```text
-ip: validates permitted sender and target IP fields in ARP requests and responses
-```
+|Option|Validation|
+|---|---|
+|`dst-mac`|Compares the destination MAC address in the Ethernet header with the target MAC address in the ARP body; drops invalid packets|
+|`ip`|Validates permitted sender and target IP fields in ARP requests and responses|
+|`src-mac`|Compares the source MAC address in the Ethernet header with the sender MAC address in the ARP body; drops invalid packets|
+## Interface Controls
+- `(config-if)# ip arp inspection trust`: configure the port as trusted
+- `(config-if)# ip arp inspection limit rate <packets-per-second> [burst interval <seconds>]`
 
-- ```text
-    src-mac: validation of source MAC-addr in header and actual source MAC addr
-    ```
-    
-    ```text
-    Drops packet if invalid
-    ```
-    
- 
-// Interface configuration Mode  
-ip arp inspection trust: configure port as trusted
- 
-```text
-ip arp inspection limit rate number [burst interval second]
-```
-
-```text
 limit crossed: interface is err-disabled
-```
 
-```text
 On many Catalyst platforms, the default limit on untrusted interfaces is 15
 ARP packets per second; confirm the exact platform and release.
-```
 
-```text
-rate: amount of packet allowed in one second
-```
-
-```text
-burst interval: configured seconds for rate
-```
+`rate` is the number of packets allowed per second. `burst interval` sets the
+measurement interval in seconds.

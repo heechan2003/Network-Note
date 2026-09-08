@@ -8,10 +8,8 @@ sources:
 ---
 
 # Tor
-
 Tor is a distributed overlay designed to anonymize low-latency TCP-based
 applications.
-
 - It reduces what any one relay normally learns, but does not guarantee
   anonymity against endpoint compromise, application identification, global
   traffic correlation, malicious downloads, or user mistakes
@@ -19,7 +17,6 @@ applications.
   ordinary Internet destination
  
 ## Components
-
 ![[Attachments/Cybersecurity/Tor/Exported image 20260724140936-0.png|Unencrypted Link Tor Network Encrypted Link Client...]]
 
 **Client**: User of Tor network, Onion Proxy (OP) fetches directories and creates virtual circuits on the network behalf of users
@@ -33,7 +30,6 @@ consensus; directory caches distribute consensus documents and relay
 descriptors.
  
 ## Cell
-
 Tor transports relay messages in cells. Modern specifications include multiple
 cell formats; do not infer one universal byte length from the accompanying
 diagram.
@@ -41,7 +37,6 @@ diagram.
 ![[Attachments/Cybersecurity/Tor/Exported image 20260724140938-1.png|2 1 509 bytes CircID CMD DATA 2 1 2 6 2 1 498 Circ...]]
 
 ## Operation
-
 - Circuits are built incrementally hop by hop. Tor creates and reuses circuits
   according to purpose and isolation rules; a “new circuit about every ten
   minutes” is a simplified client behavior, not a guarantee that all existing
@@ -71,14 +66,12 @@ diagram.
        the user
  
 ## Onion Services
-
 Onion services provide responder-location anonymity and end-to-end
 authentication within Tor. The client and service normally do not learn each
 other's network IP, but application behavior or compromise can still reveal
 identity.
  
 ### Operation
-
 1. The service establishes introduction points and publishes an encrypted,
    signed descriptor through onion-service directories
 2. Request Connection, Tor client finds introduction points

@@ -5,42 +5,31 @@ status: reviewed
 ---
 
 # DHCP (Cisco IOS)
+## Bindings
+- `# show ip dhcp binding`: show leases allocated by the local IOS DHCP server
 
-```text
-show ip dhcp binding: show leases allocated by the local IOS DHCP server
-```
- 
-// Global Configuration Mode  
-ip dhcp excluded-address bottom-range-ip-addr top-range-ip-addr: Specify range of addresses that won't be given to DHCP clients
- 
-```text
-ip dhcp pool pool-name: create a DHCP pool, enter dhcp configuration mode
-```
- 
-// DHCP configuration Mode  
-network network-addr netmask: specify subnet of addresses to be assigned to clients
- 
-```text
-dns-server ip-addr: specify dns server that DHCP clients use
-```
- 
-```text
-domain-name network-name: domain name of network  
-default-router ip-addr: specify default gateway  
-lease {day hours minutes | infinite}: specify lease time
-```
- ![[Attachments/Networking/DHCP (Cisco IOS)/Exported image 20260724103202-0.png|R1configip dhcp excludedaddress 192.168.1.1 192.16...]]  
+## Excluded Addresses
+- `(config)# ip dhcp excluded-address <start-address> [<end-address>]`: exclude an
+  address range from allocation
 
-```text
-// Interface Configuration Mode  
-ip helper-address <server-address>: relay selected UDP broadcasts, including
-DHCP/BOOTP, to the configured destination
-```
+## Address Pools
+- `(config)# ip dhcp pool <pool-name>`: create a DHCP pool and enter DHCP pool
+  configuration mode
+- `(dhcp-config)# network <network-address> <subnet-mask>`: specify the subnet assigned to clients
+- `(dhcp-config)# dns-server <server-address>`: specify a DNS server for clients
+- `(dhcp-config)# domain-name <domain-name>`: specify the network domain name
+- `(dhcp-config)# default-router <router-address>`: specify the default gateway
+- `(dhcp-config)# lease {<days> [<hours> [<minutes>]] | infinite}`: specify the lease time
+
+![[Attachments/Networking/DHCP (Cisco IOS)/Exported image 20260724103202-0.png|R1configip dhcp excludedaddress 192.168.1.1 192.16...]]
+
+## Relay
+- `(config-if)# ip helper-address <server-address>`: relay selected UDP broadcasts,
+  including DHCP/BOOTP, to the configured destination
 
 `ip helper-address` does not by itself mean "DHCP option 82." IOS helper
 forwarding includes several UDP services by default unless the forwarded
 protocol list is changed.
- 
-```text
-ip address dhcp: configure ip address for interface using dhcp
-```
+
+## Client Addressing
+- `(config-if)# ip address dhcp`: configure the interface address using DHCP

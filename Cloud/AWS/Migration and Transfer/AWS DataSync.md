@@ -11,11 +11,9 @@ sources:
 ---
 
 # AWS DataSync
-
 AWS DataSync is a managed online data-transfer service for moving or
 periodically synchronizing data between supported on-premises, edge,
 other-cloud, and AWS storage locations.
-
 - Supported locations include Amazon S3, Amazon EFS, Amazon FSx, NFS, SMB,
   HDFS, object storage, and Azure Blob Storage. Valid source/destination
   combinations and feature support vary by location.
@@ -25,7 +23,6 @@ other-cloud, and AWS storage locations.
   rate.
 
 ## Operation
-
 **Task:** defines the source, destination, task mode, verification, filtering,
 scheduling, bandwidth, and metadata-handling options.
 
@@ -42,7 +39,6 @@ over the network.
 ![[Attachments/Cloud/AWS DataSync/Exported image 20260724102553-0.png|Region OnPremises AWS Storage Resources NFS or SMB...]]
 
 ### Task Modes
-
 - **Enhanced mode:** lists, prepares, transfers, and verifies data in parallel.
   It supports a defined subset of transfer pairs, including S3-to-S3 and
   certain transfers into S3.
@@ -52,5 +48,4 @@ over the network.
 A task's mode cannot be changed after the task is created.
 
 ### Transfer between AWS storage Services
-
 ![[Attachments/Cloud/AWS DataSync/Exported image 20260724102555-1.png|Amazon S3 Amazon S3 7 Amazon EFS AWS DataSync Amaz...]]

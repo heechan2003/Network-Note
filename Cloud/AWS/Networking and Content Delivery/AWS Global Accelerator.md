@@ -10,11 +10,9 @@ sources:
 ---
 
 # AWS Global Accelerator
-
 Improves the network path and availability for supported TCP and UDP
 applications by giving clients static anycast entry points into the AWS global
 network.
-
 - TCP termination at the edge: For TCP listeners, Global Accelerator terminates
   the client connection at an edge location and establishes a connection to
   the endpoint
@@ -33,20 +31,15 @@ network.
 ![[Attachments/Cloud/AWS Global Accelerator/Exported image 20260724102335-0.png|America Edge location Europe Private AWS Public AL...]]
 
 ## Operation
-
 ### Anycast IP addresses
-
 An IPv4 accelerator receives two static IPv4 addresses. A dual-stack
 accelerator receives two static IPv4 and two static IPv6 addresses.
-
 - The addresses are advertised from the AWS edge network
 - A user connects to a nearby available edge location through those addresses
 
 ### Fast Lane
-
 The client-to-edge segment still uses the client's network and the internet.
 After ingress, traffic spends more of its path on the AWS global network to
 reach a healthy endpoint.
-
 - This reduces public-internet hops; it does not remove the public internet
   from the complete client path

@@ -13,25 +13,20 @@ sources:
 ---
 
 # Amazon VPC Observability
-
 ## Flow Logs
-
 Records metadata about IP flows to and from supported network interfaces. Flow
 logs aggregate data and publish it asynchronously; they are not packet captures
 or a guaranteed real-time feed.
-
 - Entire VPC: VPC Flow Logs
 - Single Subnet: Subnet Flow Logs
 - Single ENI: Elastic Network Interface (ENI) Flow Logs
 
 ### Storage
-
 S3: Long term storage, Athena Analysis, Compliance
 CloudWatch Logs: Operational monitoring
 Amazon Data Firehose: Delivery to supported destinations
 
 ### Information
-
 - Source IP, destination IP
 - Source port, destination port
 - Protocol
@@ -45,10 +40,8 @@ and are delivered on a best-effort basis. Check the documented limitations
 before using them as an audit or accounting source.
 
 ## Traffic Mirroring
-
 Copies filtered inbound and outbound packets from a supported source network
 interface and encapsulates them in VXLAN for analysis.
-
 - Targets can be another network interface, a Network Load Balancer, or a
   Gateway Load Balancer endpoint
 - Captures packet content for deeper visibility, subject to filters, packet

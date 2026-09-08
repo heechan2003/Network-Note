@@ -11,16 +11,13 @@ sources:
 ---
 
 # Amazon Simple Email Service (SES)
-
 Managed service for sending email through an API or SMTP interface.
-
 - Supports outbound sending and inbound email processing in Regions where the
   respective endpoints are available
 - Sender identities, sandbox status, quotas, DKIM configuration, suppression
   lists, and receiving resources are Region-specific
 
 ## Pinpoint
-
 Amazon Pinpoint's engagement features are no longer available to new customers,
 and AWS will end support on October 30, 2026. Existing users should follow the
 AWS migration guidance. Messaging channel APIs for SMS, voice, push, and

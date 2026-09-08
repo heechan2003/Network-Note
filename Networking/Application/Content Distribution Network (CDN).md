@@ -8,7 +8,6 @@ aliases:
 ---
 
 # Content Distribution Network (CDN)
-
 A content delivery network uses distributed edge locations to serve or relay
 content closer to users and reduce latency or origin load.
  

@@ -11,17 +11,15 @@ sources:
 ---
 
 # Address Resolution Protocol (ARP)
-
 Resolves an IPv4 address to a link-layer address, such as an Ethernet MAC
 address, on the local link.
 
-|   |   |
-|---|---|
-|ARP request|Normally broadcast on the local link|
-|ARP response|Normally unicast to the requester; broadcast replies are also possible|
+| ARP Type     | Definition                                                             |
+| ------------ | ---------------------------------------------------------------------- |
+| ARP request  | Normally broadcast on the local link                                   |
+| ARP response | Normally unicast to the requester; broadcast replies are also possible |
  
 **Broadcast Domain:** Group of devices that receive a broadcast frame sent by any of the members
-
 - `ffff.ffff.ffff`: Ethernet broadcast MAC address
  
 1. Broadcast ARP request with target IP
@@ -33,12 +31,10 @@ address, on the local link.
 ![[Attachments/Networking/Address Resolution Protocol (ARP)/Exported image 20260724140626-1.png|ally it is a two message exchange request and repl...]]  
 
 ## Gratuitous ARP
-
 A gratuitous ARP is an unsolicited ARP request or reply that announces the
 sender's own IPv4-to-MAC mapping. RFC 5227 specifies ARP Announcements as
 broadcast ARP requests with the sender and target IP fields set to the address
 being announced.
-
 - Commonly sent to the broadcast MAC address
 - Can update neighboring ARP caches and switch MAC-address tables after a
   failover or address move

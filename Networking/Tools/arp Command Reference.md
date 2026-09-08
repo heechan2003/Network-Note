@@ -5,19 +5,16 @@ status: reviewed
 ---
 
 # arp Command Reference
-
 ```text
 arp - display and modify IPv4-to-link-layer neighbor-cache entries
 ```
  
 ## Syntax:
-
 ```text
 arp [options] [inet_addr]
 ```
  
 ## Options:
-
 ```text
 -a: displays the current ARP entries  
 -s: add a static entry to ARP table  
@@ -25,7 +22,6 @@ arp [options] [inet_addr]
 ```
  
 ## Notes:
-
 - Dynamic entries are learned and aged by the system; static entries are
   manually configured and normally do not age in the same way
 - A static entry can pin a known IPv4/MAC mapping for a small, explicitly

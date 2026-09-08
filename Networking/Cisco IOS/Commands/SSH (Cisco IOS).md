@@ -5,45 +5,46 @@ status: reviewed
 ---
 
 # SSH (Cisco IOS)
-
+## Session Logging
 ```text
-terminal monitor
+# terminal monitor
 ```
 
 This displays monitor-level logging messages on the current VTY session.
 
+## Server Setup
 ```text
-! Global configuration mode
-hostname device-name
-ip domain name example.invalid
-crypto key generate rsa
-ip ssh version 2
+(config)# hostname <device-name>
+(config)# ip domain name <domain-name>
+(config)# crypto key generate rsa
+(config)# ip ssh version 2
 ```
 
 Traditional IOS RSA key generation requires a hostname and domain name.
 Supported key types, key sizes, and SSH algorithms vary by platform and
 release; disable obsolete algorithms when the platform permits.
 
+## Line Access
 ```text
-line console 0
-line vty first-line last-line
+(config)# line console 0
+(config)# line vty <first-line> <last-line>
 ```
 
 These commands enter console- or virtual-terminal-line configuration mode.
 
 ```text
-password line-password
-login
-login local
+(config-line)# password <line-password>
+(config-line)# login
+(config-line)# login local
 ```
 
 `login` uses the configured line password. `login local` authenticates against
 the local username database. Prefer individual accounts and protected secrets.
 
 ```text
-exec-timeout minutes seconds
-transport input {ssh | telnet | all | none}
-access-class access-list-number-or-name in
+(config-line)# exec-timeout <minutes> <seconds>
+(config-line)# transport input {ssh | telnet | all | none}
+(config-line)# access-class <acl-name-or-number> in
 ```
 
 `exec-timeout` logs out an idle session on that line. Permit SSH and exclude

@@ -5,17 +5,14 @@ status: reviewed
 ---
 
 # ping
-
 ping - test network connectivity and measure response time
  
 ## Syntax:
-
 ```text
 ping \<hostname or IP address\>
 ```
  
 ## Common Options
-
 Options are platform specific.
 
 ```text
@@ -31,7 +28,6 @@ Typical Unix-like systems:
 ```
  
 ## Notes:
-
 - `ping` normally sends ICMP Echo Requests and reports Echo Replies
 - A timeout is ambiguous: the destination or an intermediate path might be
   unavailable, ICMP might be filtered or rate-limited, or the response might

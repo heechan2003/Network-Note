@@ -5,17 +5,14 @@ status: reviewed
 ---
 
 # chmod
-
 `chmod` controls read, write, and execute permission bits for the owner, group, and others on files and directories in Unix-like systems.
  
 ## Syntax:
-
 ```bash
 chmod [options] mode file
 ```
  
 ## Permissions:
-
 ```text
 r: Read: 4  
 w: Write: 2  
@@ -39,13 +36,11 @@ a: all
 ```
  
 ## Options:
-
 ```text
 -R: apply changes to all files and directories recursively
 ```
  
 ## Examples:
-
 ```bash
 chmod u+x script.sh
 ```
@@ -59,7 +54,6 @@ chmod 700 secret.txt
 ```
  
 ## Notes:
-
 - Directories require execute (`x`) permission to be traversed
 - Combine with ls -l to check permissions visually
 - Used in scripts to make scripts executable

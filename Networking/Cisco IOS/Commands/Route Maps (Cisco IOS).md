@@ -1,0 +1,76 @@
+---
+type: command
+domain: networking
+status: verified
+sources:
+  - https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_iri-ip-prot-indep-0.html
+  - https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_iri-pbr.html
+  - https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-s1.html
+last_verified: 2026-08-25
+---
+
+# Route Maps (Cisco IOS)
+If-then logic of route map: if (match condition) then (set value)
+![[Route Maps (Cisco IOS)-img-20260825-015809.png]]
+
+## Verification
+```text
+# show route-map [<route-map-name>]
+```
+
+## Configuration
+```text
+(config)# route-map <route-map-name> [permit | deny] [<sequence-number>]
+(config)# no route-map <route-map-name> [permit | deny] [<sequence-number>]
+```
+
+Route-map sequences are evaluated in ascending sequence order. A sequence with
+no `match` clause matches everything. The effect of `permit` or `deny` depends
+on the feature that applies the route map.
+
+## Matching
+```text
+(config-route-map)# match ip address {<acl-name-or-number> | prefix-list <prefix-list-name>}
+(config-route-map)# match ipv6 address {<acl-name> | prefix-list <prefix-list-name>}
+(config-route-map)# match tag <tag-value> [<tag-value>] ...
+(config-route-map)# match route-type {local | internal | external [type-1 | type-2] | level-1 | level-2}
+```
+
+- IP prefix list matches routes by destination prefix
+- `match tag` selects routes carrying an administrative tag
+- `match route-type` selects routes by protocol-specific types such as internal or external
+
+## Redistribution
+```text
+(config-route-map)# set tag <tag-value>
+(config-route-map)# set metric <metric>
+```
+
+- Route tags mark routes for later filtering and loop prevention during redistribution a tag does not change path selection by itself
+- `set metric`assigns the metric used by the destination protocol, meaning and exact syntax depend on that protocol
+
+## Policy-Based Routing
+### Verification
+```text
+# show ip policy
+# show ip local policy
+```
+
+### Next-Hop Selection
+```text
+(config-route-map)# set ip next-hop <next-hop-address> [<next-hop-address>] ...
+```
+
+### Transit Traffic
+```text
+(config-if)# ip policy route-map <route-map-name>
+```
+
+### Locally Generated Traffic
+```text
+(config)# ip local policy route-map <route-map-name>
+```
+
+See [[Networking/Cisco IOS/Commands/ACL (Cisco IOS)|ACL commands]],
+[[Networking/Cisco IOS/Commands/IP Prefix Lists (Cisco IOS)|IP prefix-list commands]],
+and [[Networking/Layer 3/Policy Based Routing (PBR)|Policy-Based Routing]].

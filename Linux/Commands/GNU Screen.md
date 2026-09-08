@@ -7,17 +7,14 @@ aliases:
 ---
 
 # GNU Screen
-
 GNU Screen is a terminal multiplexer that runs multiple terminal sessions, supports detaching and reattaching, and lets programs continue after the controlling terminal disconnects.
  
 ## Syntax:
-
 ```bash
 screen [options] [command [arguments]]
 ```
  
 ## Options:
-
 ```text
 -ls: list running sessions  
 -S session_name: set the name of a new session
@@ -42,7 +39,6 @@ d: detach the current Screen session
 ```
  
 ## Examples:
-
 ```bash
 screen -ls
 ```
@@ -56,6 +52,5 @@ screen -r backup
 ```
  
 ## Notes:
-
 - Use `-S` to create a named session for easier management.
 - Useful for long-running SSH commands, scripts, or server tasks.

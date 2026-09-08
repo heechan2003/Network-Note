@@ -10,9 +10,7 @@ sources:
 ---
 
 # AWS Application Integration Overview
-
 These services solve different integration problems:
-
 - Amazon SQS buffers messages for pull-based consumers and persists them until
   deletion or expiry
 - Amazon SNS pushes one publication to multiple subscribers

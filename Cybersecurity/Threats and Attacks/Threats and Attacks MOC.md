@@ -5,7 +5,6 @@ status: reviewed
 ---
 
 # Threats and Attacks
-
 - [[Cybersecurity/Threats and Attacks/Denial-of-Service (DoS) Attacks|Denial-of-Service (DoS) Attacks]]
 - [[Cybersecurity/Threats and Attacks/DNS Tunneling|DNS Tunneling]]
 - [[Cybersecurity/Threats and Attacks/Malware|Malware]]

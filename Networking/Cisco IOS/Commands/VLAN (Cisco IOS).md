@@ -5,95 +5,97 @@ status: reviewed
 ---
 
 # VLAN (Cisco IOS)
-
+## Verification
 ```text
-show vlan brief
+# show vlan brief
 ```
-
 The output includes VLAN ID, name, status, and assigned access ports.
 
+VLAN 1 is the default VLAN on traditional Catalyst switches
+VLANs 1002–1005 are legacy reserved/default VLANs on many Catalyst platforms
+VLAN IDs 0 and 4095 are reserved and cannot be configured as ordinary VLANs
+Exact reserved-VLAN behavior is platform-dependent
+
 ```text
-VLAN 1 is the default VLAN on traditional Catalyst switches.
+# show vlan [<options>]
+# show vlan id <vlan-id>
+# show interfaces trunk
+# show vtp status
 ```
 
+## Switchports
+### Mode
 ```text
-VLANs 1002–1005 are legacy reserved/default VLANs on many Catalyst platforms.
-VLAN IDs 0 and 4095 are reserved and cannot be configured as ordinary VLANs.
-```
-
-Exact reserved-VLAN behavior is platform-dependent.
-
-```text
-show vlan [options]
-show interfaces trunk
-show vtp status
-show spanning-tree mst configuration
-```
-
-```text
-! Interface or interface-range configuration mode
-switchport mode access
-switchport mode trunk
-switchport mode dynamic {auto | desirable}
+(config-if)# switchport mode access
+(config-if)# switchport mode trunk
+(config-if)# switchport mode dynamic {auto | desirable}
 ```
 
 Dynamic modes require DTP support and should usually be replaced with an
-explicit access or trunk mode. Available modes vary by platform.
- 
+explicit access or trunk mode
+- Administrative mode
+
+### Voice VLAN
 ```text
-switchport voice vlan vlan-id
+(config-if)# switchport voice vlan <vlan-id>
 ```
 
-This assigns the voice VLAN advertised to a supported IP phone. Voice traffic
-is normally tagged; ordinary access-VLAN traffic from an attached endpoint is
-normally untagged.
- 
+This assigns the voice VLAN advertised to a supported IP phone
+- Voice traffic is normally tagged
+- ordinary access-VLAN traffic from an attached endpoint is normally untagged.
+
+### Access VLAN
 ```text
-switchport access vlan vlan-id
+(config-if)# switchport access vlan <vlan-id>
 ```
 
-This assigns an access VLAN to the interface; it does not necessarily create
-the VLAN in the VLAN database.
- 
+This assigns an access VLAN to the interface
+- does not necessarily create the VLAN in the VLAN database
+- If assigned VLAN is deleted, port remains assigned to the VLAN but is inactive until the VLAN is recreated
+
+### Trunks
 ```text
-switchport trunk encapsulation dot1q
-switchport trunk native vlan vlan-id
-switchport trunk allowed vlan {vlan-list | add vlan-list | remove vlan-list | all | none}
+(config-if)# switchport trunk encapsulation dot1q
+(config-if)# switchport trunk native vlan <vlan-id>
+(config-if)# switchport trunk allowed vlan {<vlan-list> | add <vlan-list> | remove <vlan-list> | all | none}
 ```
 
-The encapsulation command exists only on platforms that support a choice of
-trunk encapsulation. `add` and `remove` modify the allowed list; they do not
-create or delete VLANs. The default allowed list is all VLANs.
+- `add` and `remove` modify the allowed list; they do not create or delete VLANs
+- The default allowed list is all VLANs.
 
+## VLAN Database
 ```text
-! Global configuration mode
-vlan vlan-id
-interface vlan vlan-id
-```
-
-The first enters VLAN configuration mode. The second configures an SVI; the SVI
-becoming operational also depends on platform and VLAN/port state.
-
-```text
-vtp version {1 | 2 | 3}
-vtp mode {server | client | transparent | off} [vlan | mst]
-vtp primary {vlan | mst}
-vtp domain domain-name
-vtp password password [hidden]
-```
-
-VTP syntax and support vary. VTP version 3 uses a primary server for changes;
-`off` support is also platform/release-dependent. Treat VTP domain and password
-configuration as operationally sensitive.
-
-```text
-! VLAN configuration mode
-name vlan-name
+(config)# vlan <vlan-id>
 ```
 
 ```text
-! Router subinterface configuration mode
-encapsulation dot1Q vlan-id [native]
+(config-vlan)# name <vlan-name>
+```
+
+## SVIs
+```text
+(config)# interface vlan <vlan-id>
+```
+
+The SVI becoming operational also depends on platform and VLAN/port state.
+
+## VTP
+```text
+# vtp primary {vlan | mst}
+(config)# vtp version {1 | 2 | 3}
+(config)# vtp mode {server | client | transparent | off} [vlan | mst]
+(config)# vtp domain <domain-name>
+(config)# vtp password <password> [hidden]
+(config)# vtp pruning
+```
+
+- VTP version 3 uses a primary server for changes;
+- `off` support is also platform/release-dependent
+- Treat VTP domain and password configuration as operationally sensitive.
+
+## Router-on-a-Stick
+```text
+(config-subif)# encapsulation dot1Q <vlan-id> [native]
 ```
 
 This applies 802.1Q tagging to a routed subinterface. At most one subinterface

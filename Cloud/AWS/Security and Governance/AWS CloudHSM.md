@@ -11,10 +11,8 @@ sources:
 ---
 
 # AWS CloudHSM
-
 AWS CloudHSM provides dedicated, single-tenant hardware security modules for
 generating, storing, and using cryptographic keys.
-
 - AWS manages the HSM appliances and service infrastructure; the customer
   manages HSM users, credentials, keys, applications, availability design, and
   backups.
@@ -25,7 +23,6 @@ generating, storing, and using cryptographic keys.
 ![[Attachments/Cloud/AWS CloudHSM/Exported image 20260724102634-0.png|AWS manages the Hardware SSL Connection User manag...]]
 
 ## High Availability
-
 A cluster can contain multiple synchronized HSMs. For high availability, AWS
 recommends at least two HSMs placed in different Availability Zones. A
 single-HSM cluster remains a single point of failure.
@@ -33,7 +30,6 @@ single-HSM cluster remains a single point of failure.
 ![[Attachments/Cloud/AWS CloudHSM/Exported image 20260724102635-1.png|Availability Zone 1 CloudHSM 1 CloudHSM Client Ava...]]
 
 ## Integration
-
 ![[Attachments/Cloud/AWS CloudHSM/Exported image 20260724102636-2.png|CloudHSM Connector Amazon RDS RDS DB Instance KMS ...]]
 
 AWS KMS can use a CloudHSM cluster as a custom key store. KMS then provides the

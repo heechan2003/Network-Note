@@ -1,0 +1,6 @@
+/* Collapse the required blank line above rendered tables. */
+.markdown-source-view.mod-cm6
+  .cm-line:has(+ .cm-table-widget):not(.cm-active) {
+  line-height: 0;
+  min-height: 0;
+}

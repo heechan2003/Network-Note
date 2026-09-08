@@ -8,16 +8,12 @@ aliases:
 ---
 
 # Layer 2 Discovery Protocols
-
 Share information with and discover information about neighboring devices
-
 - host name, IP address, device type, VLAN etc
 - Often considered a security risk
  
 ## CDP (Cisco Discovery Protocol)
-
 Cisco Proprietary Protocol
-
 - CDP messages are periodically sent to multicast MAC address 0100.0CCC.CCCC
 - Received CDP messages are processed locally and are not forwarded
 - Common Cisco defaults are a 60-second advertisement interval and a
@@ -27,9 +23,7 @@ Cisco Proprietary Protocol
   physical-layer PoE classification
  
 ## LLDP
-
 Industry-standard protocol (IEEE 802.1AB)
-
 - LLDP messages are periodically sent to multicast MAC address 0180.C200.000E
 - Common defaults are a 30-second advertisement interval and a 120-second hold
   time; verify the platform configuration

@@ -1,0 +1,10 @@
+/*
+ * Microsoft OneNote heading colors.
+ * These apply in Reading View and Live Preview in every color scheme.
+ */
+
+body {
+  --h1-color: #a882ff;
+  --h2-color: #5b9bd5;
+  --h3-color: #9dc3e6;
+}

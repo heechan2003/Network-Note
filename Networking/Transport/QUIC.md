@@ -10,7 +10,6 @@ sources:
 ---
 
 # QUIC
-
 QUIC is a secure, multiplexed transport protocol over UDP. It evolved from an
 earlier Google protocol and was standardized by the IETF. HTTP/3 uses QUIC, but
 QUIC does not universally replace TCP.
@@ -18,9 +17,7 @@ QUIC does not universally replace TCP.
 ![[Attachments/Networking/QUIC/Exported image 20260724103839-0.png|What is QUIC protocol, and how to use through Rust...]]  
 
 ## Stream Multiplexing
-
 QUIC treats different objects (image, css, script..) as independent streams
-
 - Loss of a TCP segment can delay delivery for all HTTP/2 streams sharing that
   TCP connection. QUIC provides independent ordered byte streams, so loss on
   one stream does not normally block delivery on another.
@@ -31,22 +28,18 @@ QUIC treats different objects (image, css, script..) as independent streams
   the peer stop transmitting on a stream; it is not the flow-control limit.
  
 ## Connection Migration
-
 Connection IDs allow endpoints and cooperating infrastructure to associate
 packets with a connection independently of the IP-address/port four-tuple.
 Endpoints can issue and retire connection IDs, so a CID need not stay constant
 for the life of a connection.
-
 - TCP identifies connections using 4-tuple (Source IP, Source Port, Dest IP, Dest Port)
 - Packet numbers increase within each packet-number space and are not reused.
   ACK frames report one or more received packet-number ranges; acknowledgment
   frequency is controlled separately and is not simply "every Nth packet."
  
 ## Handshake
-
 QUIC integrates transport setup with a TLS 1.3 handshake; it does not perform a
 separate TCP handshake.
-
 - Initial Keys: Derived from Destination Connection ID
 - Handshake keys protect TLS handshake data after the Initial exchange
 - **1-RTT handshake:** A new connection can normally establish transport and
@@ -57,9 +50,7 @@ separate TCP handshake.
   must restrict it to operations that are safe under replay.
  
 ## Header Form
-
 **Long Header (Connection Setup):**
-
 - Packet types:
     - Initial: Starts the Handshake
         - The client chooses an initial destination connection ID and a source
@@ -76,6 +67,5 @@ separate TCP handshake.
 Used for 1-RTT packets after keys are available. It contains a flags byte, an
 optional destination connection ID, and a protected packet number followed by
 protected payload.
-
 - A client can actively migrate a connection. A server does not initiate
   migration, but it can advertise a preferred address for the client to use.

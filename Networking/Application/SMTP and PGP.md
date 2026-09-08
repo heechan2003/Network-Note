@@ -12,20 +12,16 @@ sources:
 ---
 
 # SMTP and Pretty Good Privacy (PGP)
-
 ## Pretty Good Privacy (PGP)
-
 OpenPGP is a message-format standard for encryption and digital signatures,
 commonly used with email and files. End-to-end security depends on correct key
 validation, endpoint security, and metadata handling.
-
 - OpenPGP keys can be validated through a web of trust, direct verification,
   organizational policy, or another trust model
 
 ![[Attachments/Networking/SMTP and PGP/Exported image 20260724140631-0.png|KA KAHm Ks m H. KA . Ks. m Internet Ks K B. KBKs K...]]  
 
 ### PGP Software
-
 - Creates or imports public/private key material; modern OpenPGP supports
   algorithms including Ed25519 signatures and X25519 encryption as well as
   compatible RSA keys
@@ -34,7 +30,6 @@ validation, endpoint security, and metadata handling.
   MD5 is obsolete and is not a current OpenPGP recommendation.
  
 ### Operation
-
 1. Alice hashes the message and creates a digital signature with her private
    signing key
 2. OpenPGP generates a random session key and encrypts the message and

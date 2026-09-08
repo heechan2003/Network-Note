@@ -9,7 +9,6 @@ sources:
 ---
 
 # Power over Ethernet (PoE)
-
 Allow Power Sourcing Equipment (PSE) to provide power to Powered Devices (PD) over an Ethernet Cable
 
 The maximum power sourced by the PSE differs from the guaranteed maximum
@@ -21,7 +20,6 @@ available at the PD because cable loss is allowed.
 |Type 2 (PoE+)|802.3at|2|30 W|25.5 W|
 |Type 3 (four-pair PoE)|802.3bt|4|60 W|51 W|
 |Type 4 (four-pair PoE)|802.3bt|4|90 W|71.3 W|
-
 Cisco UPOE is a vendor-specific 60 W technology that preceded IEEE Type 3;
 UPOE+ is Cisco's branding for 90 W, IEEE 802.3bt-compatible power.
 
@@ -29,22 +27,18 @@ UPOE+ is Cisco's branding for 90 W, IEEE 802.3bt-compatible power.
 
 PDs receive DC power from the PSE. A switch or injector may receive AC or DC
 input; the PSE function does not imply that the same unit always converts AC.
-
 - A device connects to a PoE-capable port
 - The PSE performs detection before applying normal operating power
 - Classification and optional data-link negotiation determine the allocated
   power, subject to the PSE's power budget
  
 ## PoE Power Classification Override
-
 Power Policing configured to prevent a PD from taking too much power
-
 - Ignore the device's class and use a manually configured limit
 - Depending on platform and policy, shut down or err-disable the port and
   generate a syslog message when the device exceeds the limit
  
 ## Cisco IOS PoE Modes
-
 Exact keywords and behavior vary by switch family and software release.
 
 |Mode|Typical Cisco IOS behavior|

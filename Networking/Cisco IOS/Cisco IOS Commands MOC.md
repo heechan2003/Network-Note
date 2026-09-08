@@ -2,35 +2,87 @@
 type: moc
 domain: networking
 status: reviewed
+sources:
+  - https://www.cisco.com/c/en/us/support/docs/dial-access/asynchronous-connections/17016-techtip-conventions.html
 ---
 
 # Cisco IOS Commands
+## Prompt Markers
+Command references omit the device name and use these compact markers:
 
+|Marker|IOS context|
+|---|---|
+|`>`|User EXEC|
+|`#`|Privileged EXEC|
+|`(config)#`|Global configuration|
+|`(config-if)#`|Interface configuration|
+|`(config-if-range)#`|Interface-range configuration|
+|`(config-line)#`|Line configuration|
+|`(config-router)#`|Routing-protocol configuration|
+|`(config-router-af)#`|Routing-protocol address-family configuration|
+|`(config-router-af-interface)#`|EIGRP address-family interface configuration|
+|`(config-router-af-topology)#`|EIGRP address-family topology configuration|
+|`(config-vlan)#`|VLAN configuration|
+|`(config-mst)#`|MST configuration|
+|`(config-subif)#`|Router subinterface configuration|
+|`(config-access-map)#`|VLAN access-map configuration|
+|`(config-route-map)#`|Route-map configuration|
+|`(config-std-nacl)#`|Standard named ACL configuration|
+|`(config-ext-nacl)#`|Extended named ACL configuration|
+|`(dhcp-config)#`|DHCP pool configuration|
+|`(config-keychain)#`|Key-chain configuration|
+|`(config-keychain-key)#`|Key-chain key configuration|
+## Syntax Notation
+Syntax symbols describe what can be entered and are not typed literally:
+
+| Form           | Meaning                                        |
+| -------------- | ---------------------------------------------- |
+| `keyword`      | Fixed keyword or value entered literally       |
+| `<value>`      | Required user-supplied value                   |
+| `[element]`    | Optional element                               |
+| `{a \| b}`     | One required choice                            |
+| `[a \| b]`     | One optional choice                            |
+| `[x {a \| b}]` | Optional group with a required internal choice |
+| `...`          | Preceding element can repeat                   |
 ## Command references
-
-- [[Networking/Cisco IOS/Commands/ACL (Cisco IOS)|ACL]]
-- [[Networking/Cisco IOS/Commands/CDP and LLDP (Cisco IOS)|CDP and LLDP]]
+### Device and Interface Fundamentals
 - [[Networking/Cisco IOS/Commands/Configuration (Cisco IOS)|Configuration]]
-- [[Networking/Cisco IOS/Commands/DAI (Cisco IOS)|DAI]]
-- [[Networking/Cisco IOS/Commands/DHCP (Cisco IOS)|DHCP]]
-- [[Networking/Cisco IOS/Commands/DHCP Snooping (Cisco IOS)|DHCP Snooping]]
-- [[Networking/Cisco IOS/Commands/DNS (Cisco IOS)|DNS]]
 - [[Networking/Cisco IOS/Commands/Enable (Cisco IOS)|Enable]]
-- [[Networking/Cisco IOS/Commands/Errdisable Recovery (Cisco IOS)|Errdisable Recovery]]
-- [[Networking/Cisco IOS/Commands/FTP (Cisco IOS)|FTP]]
-- [[Networking/Cisco IOS/Commands/HSRP (Cisco IOS)|HSRP]]
-- [[Networking/Cisco IOS/Commands/Inline Power (Cisco IOS)|Inline Power]]
 - [[Networking/Cisco IOS/Commands/Interfaces (Cisco IOS)|Interfaces]]
-- [[Networking/Cisco IOS/Commands/IPv6 (Cisco IOS)|IPv6]]
+
+### Layer 1
+- [[Networking/Cisco IOS/Commands/Inline Power (Cisco IOS)|Inline Power]]
+
+### Layer 2
+- [[Networking/Cisco IOS/Commands/CDP and LLDP (Cisco IOS)|CDP and LLDP]]
+- [[Networking/Cisco IOS/Commands/DAI (Cisco IOS)|DAI]]
+- [[Networking/Cisco IOS/Commands/DHCP Snooping (Cisco IOS)|DHCP Snooping]]
+- [[Networking/Cisco IOS/Commands/Errdisable Recovery (Cisco IOS)|Errdisable Recovery]]
 - [[Networking/Cisco IOS/Commands/Link Aggregation and EtherChannel (Cisco IOS)|Link Aggregation and EtherChannel]]
-- [[Networking/Cisco IOS/Commands/Logging (Cisco IOS)|Logging]]
 - [[Networking/Cisco IOS/Commands/MAC Address Table (Cisco IOS)|MAC Address Table]]
-- [[Networking/Cisco IOS/Commands/NAT (Cisco IOS)|NAT]]
-- [[Networking/Cisco IOS/Commands/NTP (Cisco IOS)|NTP]]
 - [[Networking/Cisco IOS/Commands/Port Security (Cisco IOS)|Port Security]]
-- [[Networking/Cisco IOS/Commands/Routing (Cisco IOS)|Routing]]
-- [[Networking/Cisco IOS/Commands/SNMP (Cisco IOS)|SNMP]]
-- [[Networking/Cisco IOS/Commands/SSH (Cisco IOS)|SSH]]
 - [[Networking/Cisco IOS/Commands/STP (Cisco IOS)|STP]]
 - [[Networking/Cisco IOS/Commands/VLAN (Cisco IOS)|VLAN]]
+
+### Layer 3
+- [[Networking/Cisco IOS/Commands/ACL (Cisco IOS)|ACL]]
+- [[Networking/Cisco IOS/Commands/BGP (Cisco IOS)|BGP]]
+- [[Networking/Cisco IOS/Commands/DHCP (Cisco IOS)|DHCP]]
+- [[Networking/Cisco IOS/Commands/EIGRP (Cisco IOS)|EIGRP]]
+- [[Networking/Cisco IOS/Commands/HSRP (Cisco IOS)|HSRP]]
+- [[Networking/Cisco IOS/Commands/IP Prefix Lists (Cisco IOS)|IP Prefix Lists]]
+- [[Networking/Cisco IOS/Commands/IPv6 (Cisco IOS)|IPv6]]
+- [[Networking/Cisco IOS/Commands/Multicast (Cisco IOS)|Multicast]]
+- [[Networking/Cisco IOS/Commands/NAT (Cisco IOS)|NAT]]
+- [[Networking/Cisco IOS/Commands/OSPF (Cisco IOS)|OSPF]]
+- [[Networking/Cisco IOS/Commands/Route Maps (Cisco IOS)|Route Maps]]
+- [[Networking/Cisco IOS/Commands/Routing (Cisco IOS)|Routing]]
 - [[Networking/Cisco IOS/Commands/VRF (Cisco IOS)|VRF]]
+
+### Application and Management Services
+- [[Networking/Cisco IOS/Commands/DNS (Cisco IOS)|DNS]]
+- [[Networking/Cisco IOS/Commands/FTP (Cisco IOS)|FTP]]
+- [[Networking/Cisco IOS/Commands/Logging (Cisco IOS)|Logging]]
+- [[Networking/Cisco IOS/Commands/NTP (Cisco IOS)|NTP]]
+- [[Networking/Cisco IOS/Commands/SNMP (Cisco IOS)|SNMP]]
+- [[Networking/Cisco IOS/Commands/SSH (Cisco IOS)|SSH]]

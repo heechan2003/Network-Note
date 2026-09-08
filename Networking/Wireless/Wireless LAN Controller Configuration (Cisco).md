@@ -7,19 +7,16 @@ sources:
 ---
 
 # Wireless LAN Controller Configuration (Cisco)
-
 This procedure and its screenshots describe a legacy Cisco AireOS WLC workflow,
 not the current Catalyst 9800 IOS XE interface. Verify commands, menus,
 supported security modes, and lifecycle status against the exact controller
 model and software release before using it.
 
 ![[Attachments/Networking/Wireless LAN Controller Configuration (Cisco)/Exported image 20260724103223-0.png|.100.100.100 WLC1 P Por Port 2 CAPWAP CAPWAP F01 F...]]
-
 - WLC Connected to SW1 via Static LAG
 - SW configured as both DHCP, NTP Server
  
 ## Switch
-
 ```text
 vlan <vlan-id>
 ```
@@ -66,9 +63,7 @@ Prefer synchronization to reliable upstream sources; do not treat an
 unsynchronized router clock as authoritative time.
  
 ## WLC Initial Setup
-
 ![[Attachments/Networking/Wireless LAN Controller Configuration (Cisco)/Exported image 20260724103225-1.png|Welcome to the Cisco Wizard Configuration Tool Use...]]
-
 - Management Interface setup
 - LAG: NO by default / must type yes
 - DHCP bridging mode: no
@@ -76,13 +71,10 @@ unsynchronized router clock as authoritative time.
 - RADIUS server: no
  
 ## CISCO WLC GUI
-
 ### CONTROLLER
-
 ![[Attachments/Networking/Wireless LAN Controller Configuration (Cisco)/Exported image 20260724103227-2.png|1 2 3 4 5 6 7 8 CISCO CISCO 9 1 Service port 2 Con...]]
 
 **Ports:** WLC physical ports that cables connect to
-
 - **Service Port:** Dedicated Management port / used for out-of-band management / Must connect to switch access port as it only supports one VLAN
 - **Distribution System Port**: Standard network ports that connect to DS, used for data traffic / Usually connect to switch trunk ports / can form a LAG
 - **Console Port:** Standard console port RJ45, USB
@@ -90,7 +82,6 @@ unsynchronized router clock as authoritative time.
   high-availability pair
  
 **Interfaces:** WLC Logical Interfaces
-
 - **Management Interface**: Management traffic such as Telnet, SSH, HTTP, HTTPS, RADIUS authentication, NTP, Syslog etc / CAPWAP tunnels are formed
 - **Redundancy Management Interface:** Connect and manage standby WLC via active WLC when two WLCs are connected
 - **Virtual Interface:** Interface used when communicating with wireless clients to relay DHCP requests, perform web authentication, support mobility management
@@ -106,17 +97,14 @@ unsynchronized router clock as authoritative time.
 ![[Attachments/Networking/Wireless LAN Controller Configuration (Cisco)/Exported image 20260724103233-6.png|Interfaces New Back Apply Interface Name Guest VLA...]] ![[Attachments/Networking/Wireless LAN Controller Configuration (Cisco)/Exported image 20260724103237-7.png|Interfaces Edit Back Apply General Information Int...]]  
 
 ### WLAN
-
 // New WLAN
 
 ![[Attachments/Networking/Wireless LAN Controller Configuration (Cisco)/Exported image 20260724103239-8.png|WLANS Entries 1 1 of 1 Current Filter None Change ...]] ![[Attachments/Networking/Wireless LAN Controller Configuration (Cisco)/Exported image 20260724103240-9.png|WLANs New Back Apply Type WLAN Profile Name Guest ...]] ![[Attachments/Networking/Wireless LAN Controller Configuration (Cisco)/Exported image 20260724103242-10.png|General Security Qos PolicyMapping Advanced Profil...]]
-
 - Enable status for new WLAN
 
 // Configuration
 
 ![[Attachments/Networking/Wireless LAN Controller Configuration (Cisco)/Exported image 20260724103243-11.png|WLANS Entries 1 1 of 1 Current Filter None Change ...]]
-
 - Click 1 / WLAN ID
 
 ![[Attachments/Networking/Wireless LAN Controller Configuration (Cisco)/Exported image 20260724103244-12.png|WLANs Edit Internal Back Apply General Security Qo...]]
@@ -124,7 +112,6 @@ unsynchronized router clock as authoritative time.
 // Layer 2 Security
 
 ![[Attachments/Networking/Wireless LAN Controller Configuration (Cisco)/Exported image 20260724103246-13.png|WLANs Edit Internal Back Apply General Security Qo...]]
-
 - The screenshot shows legacy WPA/WPA2 PSK configuration. Prefer WPA3 or an
   appropriate WPA2/WPA3 transition mode when client support permits.
 - WPA2 PSKs are 8–63 ASCII characters or exactly 64 hexadecimal characters;
@@ -133,14 +120,12 @@ unsynchronized router clock as authoritative time.
 // QoS
 
 ![[Attachments/Networking/Wireless LAN Controller Configuration (Cisco)/Exported image 20260724103251-14.png|WLANs Edit Internal Back Apply General Security Qo...]]
-
 - Platinum: Voice
 - Gold: Video
 - Silver: Best Effort
 - Bronze: Background
  
 ### WIRELESS
-
 ![[Attachments/Networking/Wireless LAN Controller Configuration (Cisco)/Exported image 20260724103252-15.png|All APs Entries 1 2 of 2 Current Filter None Chang...]]
 
 // AP Operational Modes
@@ -148,11 +133,9 @@ unsynchronized router clock as authoritative time.
 ![[Attachments/Networking/Wireless LAN Controller Configuration (Cisco)/Exported image 20260724103253-16.png|General Credentials Interfaces High Availability I...]]  
 
 ### MANAGEMENT
-
 ![[Attachments/Networking/Wireless LAN Controller Configuration (Cisco)/Exported image 20260724103254-17.png|Summary SNMP Protocols v1Disabled v2cEnabled v3Ena...]]  
 
 ### SECURITY
-
 // Access Control Lists
 
 ![[Attachments/Networking/Wireless LAN Controller Configuration (Cisco)/Exported image 20260724103256-18.png|Access Control Lists New ... Apply Enable Counters...]] ![[Attachments/Networking/Wireless LAN Controller Configuration (Cisco)/Exported image 20260724103257-19.png|Access Control Lists New Back Apply Access Control...]] ![[Attachments/Networking/Wireless LAN Controller Configuration (Cisco)/Exported image 20260724103258-20.png|Access Control Lists Edit Back Add New Rule Genera...]] ![[Attachments/Networking/Wireless LAN Controller Configuration (Cisco)/Exported image 20260724103303-21.png|Access Control Lists Rules New Back Apply Sequence...]]

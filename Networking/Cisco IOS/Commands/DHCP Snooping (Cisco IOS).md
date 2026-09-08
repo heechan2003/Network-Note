@@ -5,31 +5,21 @@ status: reviewed
 ---
 
 # DHCP Snooping (Cisco IOS)
-
+## Verification
 ```text
-sh ip dhcp snooping binding
+# sh ip dhcp snooping binding
 ```
- 
-// Global Configuration Mode  
-ip dhcp snooping: enable dhcp snooping  
-ip dhcp snooping vlan vlan-num: enable dhcp snooping
 
-```text
+## Activation
+- `(config)# ip dhcp snooping`: enable DHCP snooping globally
+- `(config)# ip dhcp snooping vlan <vlan-id>`: enable DHCP snooping for a VLAN
+
 Require both above commands to enable dhcp snooping
-```
- 
-```text
-no ip dhcp snooping information option: disable DHCP msg option 82 tagging
-```
- 
-// Interface Configuration Mode  
-ip dhcp snooping trust: Convert port to trusted interface
- 
-```text
-ip dhcp snooping limit rate <packets-per-second>: limit incoming DHCP messages
-on the interface
-```
+- `(config)# no ip dhcp snooping information option`: disable DHCP option 82 insertion
 
-```text
+## Interface Controls
+- `(config-if)# ip dhcp snooping trust`: configure the port as trusted
+- `(config-if)# ip dhcp snooping limit rate <packets-per-second>`: limit incoming DHCP
+  messages on the interface
+
 limit crossed: interface becomes err-disabled
-```

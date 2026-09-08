@@ -5,9 +5,7 @@ status: reviewed
 ---
 
 # Linux Commands
-
 ## Command references
-
 - [[Linux/Commands/adduser|adduser]]
 - [[Linux/Package Management/APT|apt]]
 - [[Linux/Commands/awk|awk]]

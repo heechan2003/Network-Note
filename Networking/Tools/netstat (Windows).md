@@ -7,17 +7,14 @@ aliases:
 ---
 
 # netstat (Windows)
-
 netstat - displays information about active network connections
  
 ## Syntax:
-
 ```text
 netstat [options]
 ```
  
 ## Options:
-
 ```text
 -a: display all connections and listening ports  
 -n: display addresses and ports in numerical form  
@@ -26,7 +23,6 @@ netstat [options]
 ```
  
 ## Examples:
-
 ```text
 netstat -ano
 ```

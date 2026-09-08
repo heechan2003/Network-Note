@@ -11,21 +11,17 @@ sources:
 ---
 
 # AWS Certificate Manager (ACM)
-
 AWS Certificate Manager provisions, manages, renews, and deploys supported
 public and private TLS certificates.
 
 ![[Attachments/Cloud/AWS Certificate Manager (ACM)/Exported image 20260724102623-0.png|ACM cates 8 es Sc HTTPS provision and maintain TLS...]]
 
 ## ACM Certificates
-
 ### Public Certificates
-
 Publicly trusted certificates for internet-facing domains and APIs.
 
 **Validation**
 Prove control of every requested domain before certificate issuance.
-
 - DNS validation (recommended)
 - Email validation
 
@@ -36,7 +32,6 @@ than assuming renewal will always succeed.
 **Imported and exportable certificates**
 
 ![[Attachments/Cloud/AWS Certificate Manager (ACM)/Exported image 20260724102625-1.png|ACM ACM Events Daily Certificate Expiry Lambda Rul...]]
-
 - Certificates generated elsewhere can be imported, but ACM does not renew
   imported certificates.
 - Public ACM certificates created with export enabled can be exported with
@@ -46,20 +41,16 @@ than assuming renewal will always succeed.
   renewed certificate to external infrastructure.
 
 ### Private Certificates
-
 Private certificates require AWS Private CA or another private CA. Private CA
 has separate lifecycle, trust-distribution, and pricing considerations.
 
 ## Integration
-
 ### ELB
-
 ![[Attachments/Cloud/AWS Certificate Manager (ACM)/Exported image 20260724102630-2.png|Application Load Balancer With HTTP HTTPS redirect...]]
 
 The certificate must be in the same Region as the load balancer.
 
 ### Amazon API Gateway
-
 ![[Attachments/Cloud/AWS Certificate Manager (ACM)/Exported image 20260724102631-3.png|useast1 linked certificate CloudFront ACM API Gate...]]
 
 Create a custom domain name in API Gateway and use a certificate in the Region

@@ -7,18 +7,15 @@ aliases:
 ---
 
 # OpenSSL
-
 `openssl` tests TLS connections, generates keys and certificates, converts
 formats, and inspects cryptographic material.
  
 ## Syntax:
-
 ```text
 openssl \<command\> [options]
 ```
  
 ## Commands:
-
 ```text
 s_client: Connect to TLS service and show certificate + handshake info  
 x509: View, convert, or verify certificates  
@@ -27,7 +24,6 @@ genpkey: General-purpose private-key generation
 ```
  
 ## Options:
-
 ```text
 -connect  
 -servername \<host\>  
@@ -35,7 +31,6 @@ genpkey: General-purpose private-key generation
 ```
 
 ## Examples:
-
 ```text
 openssl s_client -connect example.com:443 -servername example.com
 ```
@@ -53,7 +48,6 @@ openssl genrsa -out key.pem 2048
 ```
  
 ## Notes:
-
 - Algorithm choice depends on compatibility, security policy, and application
   requirements; do not assume that every elliptic-curve key is preferable to
   every RSA key

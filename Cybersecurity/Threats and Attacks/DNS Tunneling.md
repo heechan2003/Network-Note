@@ -8,7 +8,6 @@ aliases:
 ---
 
 # DNS Tunneling
-
 Networks often permit DNS to approved resolvers, which can give DNS traffic a
 path across security boundaries. Well-designed policy does not allow arbitrary
 DNS to every destination.
@@ -22,6 +21,5 @@ context; unusual DNS alone is not proof of compromise.
 ![[Attachments/Cybersecurity/DNS Tunneling/Exported image 20260724141149-0.png|Organizations Intranet Internet Local DNS Resolver...]]
 
 ## Related Notes
-
 - [[Networking/Application/Domain Name System (DNS)|Domain Name System (DNS)]]
 - [[Cybersecurity/Defensive Controls/Firewalls|Firewalls]]

@@ -5,17 +5,14 @@ status: reviewed
 ---
 
 # grep
-
 grep - search for patterns in files or input streams
  
 ## Syntax:
-
 ```bash
 grep [options] pattern [file...]
 ```
  
 ## Options:
-
 ```text
 -i: case-insensitive search  
 -r: recursive search in directories  
@@ -27,7 +24,6 @@ grep [options] pattern [file...]
 ```
  
 ## Examples:
-
 ```bash
 grep "ERROR" logfile.log
 ```

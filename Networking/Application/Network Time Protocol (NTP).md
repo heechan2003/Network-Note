@@ -10,9 +10,7 @@ sources:
 ---
 
 # Network Time Protocol (NTP)
-
 Automatic syncing time over a network
-
 - Synchronizes clocks to UTC-based time; NTP does not distribute a local time
   zone
 - NTP clients request time from NTP servers
@@ -22,9 +20,7 @@ Automatic syncing time over a network
 - UDP port 123
  
 ## Stratum
-
 Distance of an NTP server from the original reference clock
-
 - Reference Clock: Atomic clock or GPS clock / stratum 0 within the NTP hierarchy
 - NTP servers directly connected to reference clock: stratum 1, primary servers
 - Strata 1 through 15 represent synchronized servers at increasing distance;

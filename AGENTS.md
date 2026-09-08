@@ -50,8 +50,7 @@ status: draft
 
 Allowed values:
 
-- `type`: `concept`, `reference`, `procedure`, `command`, `moc`, `lab`, or
-  `troubleshooting`
+- `type`: `concept`, `reference`, `procedure`, `command`, `moc`, or `lab`
 - `domain`: `networking`, `cloud`, `cybersecurity`, `linux`, `automation`, or
   `foundations`
 - `status`: `draft`, `reviewed`, `verified`, or `deprecated`
@@ -73,12 +72,55 @@ Status meanings:
 ## Content Layout
 
 - Keep commands, output, and explanatory prose distinct.
+- Table spacing is discretionary: do not automatically add blank lines above or
+  below Markdown tables. A table may directly follow a heading. After ordinary
+  prose, retain a leading blank line only when correct Obsidian parsing is more
+  important than compact source formatting. Keep top-level bullet lists directly
+  after their introducing line without a blank line.
 - Use typed code fences such as `bash`, `powershell`, `python`, `json`, `yaml`,
   `console`, or `text`.
 - Preserve exact command spelling and significant whitespace.
+- Give every Markdown table a concise, non-empty header row with semantic
+  column names inferred from its content; do not use blank or generic headers.
 - Scope time-sensitive syntax, limits, and behavior to the relevant version,
   platform, or verification date.
 - Put primary supporting URLs in `sources` when verifying factual material.
+
+### Cisco IOS Command Formatting
+
+- Keep H2 and H3 headings concise and concept-based, such as
+  `## Verification`, `## Static Routes`, or `### Interface Assignment`. Do not
+  use IOS modes, long task sentences, or individual commands as headings.
+- Group commands under the same heading only when they belong to the same
+  concept. Use an H3 when a concept has meaningful subdivisions.
+- Prefix every displayed command or configuration line, including inline
+  command definitions, with a compact IOS prompt marker that omits the device
+  name: `>` for user EXEC, `#` for privileged EXEC, `(config)#` for global
+  configuration, and the appropriate parenthesized marker for a submode.
+- In abstract syntax, write fixed keywords and fixed numeric values literally.
+  Enclose each required user-supplied value in angle brackets using a concise
+  kebab-case name, such as `<vlan-id>` or `<interface-name>`.
+- Use `[element]` for an optional element and `[<value>]` for an optional
+  user-supplied value. Use `{a | b}` for one required choice, `[a | b]` for one
+  optional choice, and `[x {a | b}]` for an optional group containing a
+  required internal choice. Append `...` only when the preceding element can
+  repeat.
+- Treat `< >`, `[ ]`, `{ }`, `|`, and `...` as metasyntax that the reader does
+  not type. Put numeric ranges, defaults, and platform-dependent constraints in
+  explanatory prose rather than overloading the placeholder.
+- Use actual values rather than metavariables in concrete examples and literal
+  transcripts.
+- Show CLI transitions by changing the marker on the following command. Do not
+  add separate **Mode:**, **Starting mode:**, or **Enters:** annotations.
+- Treat compact markers as context annotations rather than literal prompts.
+  Keep abstract prompt-marked syntax in `text` fences; use `console` only for
+  literal device prompts, command output, or interactive transcripts.
+- Do not use `//` or an IOS `!` comment solely as a Markdown section label.
+- Never nest a fenced code block directly under a list marker. Use inline code
+  for short keywords in a list, or place a multi-line command block at the top
+  level.
+- Keep explanatory prose outside command fences. Retain `!` only when it is
+  part of literal IOS configuration or captured output.
 
 ## Links and Attachments
 

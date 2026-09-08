@@ -2,54 +2,45 @@
 type: command
 domain: networking
 status: reviewed
+sources:
+  - https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irb-bi-fwd-det-0-1.html
+  - https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_irg-sup-for-bfd.html
+  - https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_ire-rte-auth.html
 ---
 
 # Routing (Cisco IOS)
-
+## Routing Table and Protocols
 ```text
-show ip route
+# show ip route
 ```
-
-Common route-source codes include:
 
 - `L`: local host route for an address assigned to the router
 - `C`: directly connected network
 - `S`: static route
-- `O`: route learned through OSPF
+- `O`: core OSPF route
+	- `IA`: routes learned through an ABR (internal OSPF)
+	- `E1/2`: external type 1 (metric includes internal cost) / 2 (metric normally dominates)
+	- `N1/2`: NSSA external type 1/2
+- `D`: EIGRP internal
+	- `EX`: external
+- `B`: BGP
+- `R`: RIP
 
 Values in brackets are shown as `[administrative-distance/metric]`.
 
 ```text
-show ip protocols
+# show ip protocols
 ```
 
 This reports configured IPv4 routing protocols and many of their parameters.
 Router-ID selection is protocol- and platform-specific. For OSPF, explicitly
 configure a stable router ID rather than relying on automatic selection.
 
+## Static Routes
 ```text
-router rip
-router eigrp autonomous-system
-router ospf process-id
-```
-
-```text
-clear ip ospf process
-```
-
-This restarts the local OSPF process and its adjacencies; use it cautiously.
-
-```text
-show ip ospf neighbor
-show ip ospf interface [interface-name]
-show ip ospf database
-```
- 
-```text
-! Global configuration mode
-ip route destination-address mask next-hop-address [distance]
-ip route destination-address mask exit-interface [distance]
-ip route destination-address mask exit-interface next-hop-address [distance]
+(config)# ip route <destination-address> <subnet-mask> <next-hop-address> [<administrative-distance>]
+(config)# ip route <destination-address> <subnet-mask> <exit-interface> [<administrative-distance>]
+(config)# ip route <destination-address> <subnet-mask> <exit-interface> <next-hop-address> [<administrative-distance>]
 ```
 
 The final value is administrative distance, not a route metric. A next-hop-only
@@ -58,71 +49,64 @@ for point-to-point links; on a multi-access Ethernet network it can cause the
 router to resolve each destination as if it were directly connected. A fully
 specified route supplies both interface and next hop.
 
+## Route Removal
 ```text
-clear ip route *
-clear ip route address
+# clear ip route *
+# clear ip route <address>
 ```
 
 These operational commands clear matching IPv4 routes. Routing protocols may
 reinstall learned routes; behavior varies by route source and platform.
 
-```text
-! OSPF router configuration mode
-router-id router-id
-```
-
+## Protocol Settings
+### Automatic Summarization
 `auto-summary` is a legacy RIP/EIGRP behavior that summarizes at classful
 boundaries. Availability and defaults vary by protocol and IOS release. RIPv1
 is inherently classful; use RIPv2 or another current routing protocol where
 classless routing is required.
 
+### Multipath
 ```text
-network address wildcard-mask area area-id
-```
-
-In OSPF router configuration mode, this selects matching interfaces and assigns
-them to an area. RIP and EIGRP use different `network` syntax; do not copy the
-OSPF form into those processes.
-
-```text
-passive-interface interface-id
-passive-interface default
-no passive-interface interface-id
-```
-
-For OSPF and EIGRP, a passive interface does not form neighbors or send routing
-protocol packets, but its connected prefix can still be advertised. Exact RIP
-behavior differs.
-
-```text
-maximum-paths path-count
+(config-router)# maximum-paths <path-count>
 ```
 
 This sets the maximum number of eligible parallel routes; equal- or
 unequal-cost behavior depends on the routing protocol and its other settings.
 
-```text
-default-information originate [always]
+### Administrative Distance
+```
+(config-router)# distance eigrp <internal-ad> <external-ad>
+(config-router)# distance ospf external <ad> inter-area <ad> intra-area <ad>
 ```
 
-In OSPF, the command normally advertises a default only when one exists in the
-local routing table. The `always` keyword removes that prerequisite.
-
+## Authentication Key Chains
 ```text
-auto-cost reference-bandwidth megabits-per-second
+(config)# key chain <key-chain-name>
+(config-keychain)# key <key-id>
+(config-keychain-key)# key-string <key-string>
 ```
 
-Configure the same value throughout the OSPF domain and high enough to
-differentiate relevant link speeds. On common IOS releases, the default
-reference bandwidth is 100 Mbit/s and calculated costs have a minimum of 1.
-
+## Bidirectional Forwarding Detection (BFD)
 ```text
-! Interface configuration mode
-ip ospf cost cost
-ip ospf process-id area area-id
-ip ospf network network-type
+# show bfd neighbors [details]
 ```
 
-Examples of OSPF network types include `broadcast` and `point-to-point`.
-Choose the type to match the Layer 2 topology; it is not determined solely by
-whether the interface is Ethernet or serial.
+### Session Parameters
+```text
+(config-if)# bfd interval <transmit-interval-ms> min_rx <receive-interval-ms> multiplier <multiplier>
+```
+
+`interval`: sets the desired minimum transmit interval
+`min_rx`: sets the required minimum receive interval
+`multiplier`: controls how many missed packets cause session to be down
+
+### IGP Registration
+```text
+(config-router)# bfd all-interfaces
+(config-if)# ip ospf bfd
+```
+
+### BGP Registration
+```text
+(config-router)# neighbor <neighbor-address> fall-over bfd
+```

@@ -10,74 +10,59 @@ sources:
 ---
 
 # Cryptographic Hash Functions
-
 A cryptographic hash function maps an arbitrary-length input to a fixed-length
 digest. A digest is not a digital signature and provides no authenticity by
 itself.
-
 - Also called Hash Values, Hash Codes, Digests, Hashes
 
 ![[Attachments/Cybersecurity/Cryptographic Hash Functions/Exported image 20260724141031-0.png|large message m H Hash Function Hm]] ![[Attachments/Cybersecurity/Cryptographic Hash Functions/Exported image 20260724141036-1.png|MD2 128, 1989 MD4 128, 1990 MD5 128, 1991 SHA0, 19...]]
 
 ## Security Properties
-
 ### Collision Resistance
-
 Computationally difficult to produce m and m' such that H(m) = H(m')  
 Find two files with same hash
-
 - Measured by the amount of work that would be needed to find a collision for hash function with high probability
 - For an ideal \(L\)-bit hash, generic collision search takes about
   \(2^{L/2}\) work because of the birthday bound
  
 ### Preimage Resistance (Irreversibility)
-
 Given random hash_value, computationally infeasible to find an x so that H(x) = hash_value  
 Given the hash, find the file
-
 - Measured by amount of work needed to have high probability of finding a preimage
 - For an ideal \(L\)-bit hash, generic preimage search takes about \(2^L\)
   work; weaknesses in a specific function can reduce this
  
 ### Second Preimage Resistance
-
 Computationally infeasible to find a second input that has the same hash value as any other specified input  
 Given a file, find another file with the same hash
-
 - Given input \(x\), it should be computationally infeasible to find a
   different \(x'\) such that \(H(x)=H(x')\)
 - Security depends on the function, digest length, and message structure; the
   generic bound is not a guarantee for every construction
  
 ### Pseudorandom-Looking Output and Avalanche
-
 A well-designed cryptographic hash has output that appears uniformly
 distributed for ordinary analysis, and a small input change typically changes
 about half the output bits. These are useful design/testing properties but do
 not replace formal collision, preimage, or second-preimage analysis.
  
 ### SHA-1
-
 SHA-1 produces a 160-bit digest, but practical collisions have been
 demonstrated. Do not use SHA-1 where collision resistance is required, such as
 new digital signatures or certificate issuance. Use a currently approved
 SHA-2 or SHA-3 family algorithm as required by the protocol and policy.
  
 ## MAC (Message Authentication Code)
-
 A MAC uses a shared secret key to authenticate a message and detect
 modification.
-
 - Successful verification shows that an entity with the shared key generated
   the tag; it does not distinguish which key holder
 - A MAC does not provide public verifiability or non-repudiation
  ![[Attachments/Cybersecurity/Cryptographic Hash Functions/Exported image 20260724141037-2.png|63vb2a ... KEY KEY de71f2 ... de71f2 ...]]
 
 ### HMAC (Keyed-Hash based Message Authentication Code)
-
 Standard hash-based MAC construction for message integrity and symmetric
 origin authentication.
-
 - Type of MAC that is based on hash functions along with a secret key
 - Does not provide non-repudiation or public verifiability
 
@@ -98,7 +83,6 @@ knows secret key \(s\), recomputes the tag and compares it in constant time.
  ![[Attachments/Cybersecurity/Cryptographic Hash Functions/Exported image 20260724141040-4.png|Secret key padded 1st Magic mask flips half of key...]]
 
 ## Hash Chain
-
 Repeated hashing of a seed
 
 1. Client generates a one-way chain from a random secret; a password needs an
@@ -119,7 +103,6 @@ next page in the current page so authenticated content is verified
 sequentially.
  
 ### Code Dissemination
-
 - Image fragmented into fix size segments - pages P
 - hash value of last page Pn appended to previous page Pn-1, until first page
 - Hash value of first page P1 signed with private key of base station (BS), verified by receivers using public key of BS, recursively authenticates each page
@@ -127,11 +110,9 @@ sequentially.
 ![[Attachments/Cybersecurity/Cryptographic Hash Functions/Exported image 20260724141042-5.png|h sign Sigh1 hash P P2 n2 Pn1 .. hash hash hash .....]]
 
 ## Merkle Hash Tree
-
 Allows a set of values to be committed by one root hash. A membership proof
 reveals the sibling hashes along the path from a leaf to the root. A signature
 on the root can authenticate the commitment when its signing key is trusted.
-
 - To reveal value \(v_i\), provide \(v_i\) and the sibling hashes needed to
   recompute the root
 
@@ -146,9 +127,7 @@ on the root can authenticate the commitment when its signing key is trusted.
     1. Compared with signed Root from BS, then P1 is authentic
  
 ### Code Dissemination
-
 Non-sequential revelation: Unlike hash chain, verify packets in any order / vital for lossy wireless networks where packets arrive out of order or some are lost
-
 - Firmware image split into pages
 - Each page further split into packets, Merkle tree built for each page's packets
 - Root of each page's tree is used in hash chain across pages

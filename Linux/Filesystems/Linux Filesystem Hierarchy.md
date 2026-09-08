@@ -5,9 +5,7 @@ status: reviewed
 ---
 
 # Linux Filesystem Hierarchy
-
 ## Directories
-
 | Directory | Purpose |
 |---|---|
 |`/bin`|Essential command binaries used by all users; on many current distributions this is a symbolic link into `/usr`|
