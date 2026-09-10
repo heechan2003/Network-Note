@@ -55,9 +55,6 @@ SSM receivers join a specific `(S,G)` channel and do not use an RP
 (config)# ip pim rp-address <rp-address> [<access-list>] bidir
 ```
 
-Recognize these commands and the shared-tree model. Bidirectional PIM and MSDP
-are ENCOR concepts; detailed deployment is beyond this reference's baseline.
-
 ## IGMP Membership
 ```text
 (config-if)# ip igmp version {2 | 3}
@@ -65,13 +62,10 @@ are ENCOR concepts; detailed deployment is beyond this reference's baseline.
 (config-if)# ip igmp static-group <group-address>
 ```
 
-`join-group` makes the router itself a group member, so it receives the stream.
-`static-group` instead creates a permanent outgoing-interface entry without the
-router receiving the stream; use both deliberately in labs rather than as
-general receiver configuration.
+`join-group` makes the router itself a group member, so it receives the stream
+`static-group` instead creates a permanent outgoing-interface entry without the router receiving the stream
 
 ## IGMP Snooping
-IGMP snooping is Layer 2, but is kept here because it controls multicast forwarding within a VLAN
 
 ```text
 # show ip igmp snooping [vlan <vlan-id>]
@@ -88,10 +82,8 @@ IGMP snooping is Layer 2, but is kept here because it controls multicast forward
 (config)# ip igmp snooping querier address <ipv4-address>
 ```
 
-Snooping is commonly enabled by default on Catalyst switches. Configure a
-snooping querier only when the VLAN has no multicast router sending IGMP
-queries. Command availability and defaults vary by Catalyst platform and IOS XE
-release.
+Snooping is commonly enabled by default on Catalyst switches
+Configure a snooping querier only when the VLAN has no multicast router sending IGMP queries
 
 ## IPv6 Multicast
 ```text
@@ -108,6 +100,5 @@ release.
 (config-if)# ipv6 mld join-group <ipv6-multicast-address>
 ```
 
-IPv6 multicast uses MLD rather than IGMP. Enable IPv6 unicast routing and IPv6
-addressing before enabling IPv6 multicast routing. IPv6 PIM is sparse mode on
-current IOS XE platforms.
+IPv6 multicast uses MLD rather than IGMP
+Enable IPv6 unicast routing and IPv6 addressing before enabling IPv6 multicast routing

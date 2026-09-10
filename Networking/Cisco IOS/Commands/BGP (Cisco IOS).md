@@ -64,7 +64,7 @@ last_verified: 2026-09-01
 - `update-source` must agree with the address the remote neighbor is configured
 
 ## Route Origination
-`network` statement requires an exact matching route in the local routing table; it does not enable BGP on an interface
+`network` statement requires an exact matching route in the local routing table / it does not enable BGP on an interface
 - address-family activation makes the intended address-family membership clear
 - session configuration is shared, activation and routing policy are applied within each address family
 

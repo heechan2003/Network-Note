@@ -256,25 +256,25 @@ Routers send periodic Hello packets to discover and maintain neighbors.
 
 ![[Attachments/Networking/Open Shortest Path First (OSPF)/Exported image 20260724103406-1.png|Connection between R1,R2 comes up or OSPF is activ...]]
 ### Down State
-Doesn't know about any OSPF neighbors, sends OSPF hello message  
+Doesn't know about any OSPF neighbors, R1 sends OSPF hello message
 R1 is in Down State
  
 ### Init State
 R2 receives Hello Packet, add an entry for R1 to its OSPF neighbor table  
-Hello packet received, own Router ID is not in the hello packet  
+Hello packet received, own Router ID is not in the hello packet
 R2 inserts R1 in Init state
  
 ### 2-way State
 R2 sends Hello packet containing RID of both routers  
-R1 inserts R2 in 2-Way state. R1 sends another Hello packet containing both
-router IDs.
-Both Routers are in 2-way State  
+R1 inserts R2 in 2-Way state
+R1 sends another Hello packet containing both RIDs
+Both Routers are in 2-way State
 Ready to share LSAs to build a common LSDB
  
 ### Exstart State
 Router with Higher RID: Master, Initiates the exchange, Other Router: Slave  
 Initial Database Description (DBD) packets negotiate the master/slave roles and
-sequence number. The router with the higher router ID becomes master.
+sequence number
  
 ### Exchange State
 Exchange DBDs which contain list of the LSAs in their LSDB (expressed as LSA headers)
@@ -286,9 +286,8 @@ LSU (Link State Update) messages send LSAs
 LSAck messages to acknowledge that they received the LSAs
  
 ### Full State
-The neighbors are fully adjacent and have synchronized the LSAs within the
-relevant flooding scope. On broadcast networks, DROthers normally remain
-2-Way with one another while becoming Full with the DR and BDR.
+The neighbors are fully adjacent and have synchronized the LSAs within the relevant flooding scope
+On broadcast networks, DROthers normally remain 2-Way with one another while becoming Full with the DR and BDR
 - Continues to send and listen hello packets (10 sec by default)
 - Dead timer reset (40 sec) when hello packet is received / neighbor removed when 0
 - Routers continue to share LSAs as the network changes to synchronize LSDB

@@ -31,6 +31,7 @@ Multicast IP address represent group of receives
 | 224.0.0.22  |         | IGMPv3-capable Routers            |
 | 224.0.0.18  |         | VRRP                              |
 | 224.0.0.102 |         | HSRPv2                            |
+
 ### IP to MAC Mapping
 **IPv4**
 ![[Multicast-img-20260908-153442.png]]
@@ -93,10 +94,22 @@ Unprune a pruned interface
 
 ### Reverse Path Forwarding (RPF)
 Router check source IP address of the multicast packet using unicast routing table
-- Next Hop and Outgoing interface that is used to reach the source
+- Next Hop and Outgoing interface that is used to reach the source must match with the interface that source IP address used
 - Success: Multicast packet was received on interface used to reach the source
 - Discarded: Multicast packet received on another interface (causes loop)
 ![[Multicast-img-20260908-170250.png]]
+
+### Multicast Forwarding State (mroute entry)
+Each entry is keyed as (\*, G) for the shared tree or (S, G) for a source tree
+
+**Incoming interface (IIF)**
+RPF interface toward the RP (for \*, G) or toward the source (for S, G)
+- packet is accepted only if it arrives on this interface; the RPF check enforces it
+
+**Outgoing Interface List (OIL)**
+interfaces with downstream receivers, added by a received IGMP membership report or PIM Join and removed by a Prune or timeout
+- The router replicates an accepted packet out every interface in the OIL
+- An empty OIL (Null) means no downstream receivers, so the traffic is dropped and the router sends a Prune upstream
 
 ### Dense Mode
 Flood multicast traffic on all its interfaces except interface where received
@@ -123,7 +136,14 @@ Central router that acts as a meeting point for sources and receivers
 - Candidate BSR: router that collects information from all available RPs in network, advertises throughout the network (similar to mapping agent)
 - Candidate RP: Routers advertising themselves to become RP
 
-**Root Path Tree (RPT)**
+**PIM Designated Router**
+Router that will forward PIM Join message from receiver to RP
+- PIM Hello messages are used to elect a DR for each multi-access network
+
+**Rendezvous Point Tree (RPT)**
+Shared tree rooted at the RP, written (\*, G)
+- Wildcard \* means any source sending to group G
+- Receivers join the RPT toward the RP before any source is known
 ![[Multicast-img-20260908-175751.png]]
 1. Video server forwards multicast packet to R1
 2. R1 encapsulates first multicast packet in PIM Register message to RP
@@ -134,10 +154,56 @@ Central router that acts as a meeting point for sources and receivers
 4. R6 checks unicast routing table to find RP, sends PIM Join toward R4 on path
 5. R4 checks unicast routing table to find RP, sends PIM Join toward RP
 
-**Source Path Tree (SPT)**
+**Shortest Path Tree (SPT)**
+Source tree rooted at the source itself, written (S, G)
+- S is the unicast address of the source, G is the multicast group
+- One entry per source, built by an RPF check toward S
 ![[Multicast-img-20260908-181035.png]]
 1. R6 received multicast traffic through RP, learns source address on traffic
 2. Decides to use SPT instead of RPT (R6 > R2 > R1)
 3. R6 Sends PIM Join toward R2 > R1
 4. R1 and R2 forward multicast traffic through R6
 5. R6 sends PIM Prune toward RP
+
+**Source Specific Multicast (SSM)**
+PIM-SM restricted to source tress / Only builds SPTs toward sources, No RPs
+- Requires IGMPv3
+- Receiver can receive the group from a specified source / From IGMPv3
+![[Multicast-img-20260909-214048.png]]
+
+### Bidirectional PIM
+Never build SPT (S, G) entry, only allow (\*, G) for shared tree
+- Designed for multicast network with many sources and receivers talking to each other
+- Traffic can flow up and down the shared tree
+- Does not use PIM Register/Stop mechanism: No way for RP to tell source to stop sending traffic
+- Designated Forwarder: Only router on segment allowed to send multicast traffic towards RP
+	- Election: Lowest metric to RP -> Highest IP address
+	- Replaces RPF check as loop prevention
+
+### PIM Assert
+Two routers upstream of the same multi-access segment forward the same (S, G)
+- Duplicate traffic to receivers
+- One forwarder per (S, G) per segment
+
+**Tie Breakers**
+1. Lowest administrative distance back to source
+2. Lowest unicast metric to source
+3. Highest IP address on segment
+
+## Multicast Source Discovery Protocol (MSDP)
+Connects RPs so sources in one PIM-SM domain can be learned by receivers in another
+- RP only knows sources registered within its own domain
+- MSDP peers form a TCP session on port 639
+![[Multicast-img-20260908-231253.png]]
+
+### Source Active (SA)
+Source Active Messages contain S,G information for RPs in PIM-SM domains
+- RP sends SA message describing the source to its MSDP peers
+- Peer RP sends PM Join toward the source
+- Receiving domain builds its own (S, G) tree straight to the source, not through the remote RP
+
+### Anycast RP
+Multiple RPs in one domain share the same IP address advertised to IGP
+- Sources and receivers reach the nearest RP through unicast routing
+- MSDP between the RPs keeps their source lists identical
+- Provides RP redundancy and load sharing

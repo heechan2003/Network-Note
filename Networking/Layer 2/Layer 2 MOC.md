@@ -13,9 +13,6 @@ status: reviewed
 ## Address resolution
 - [[Networking/Layer 2/Address Resolution Protocol (ARP)|Address Resolution Protocol]]
 
-## LAN design
-- [[Networking/Layer 2/Local Area Network (LAN)|Local Area Network]]
-
 ## Discovery and aggregation
 - [[Networking/Layer 2/Layer 2 Discovery Protocols|CDP and LLDP]]
 - [[Networking/Layer 2/Link Aggregation and EtherChannel|Link Aggregation and EtherChannel]]
@@ -43,3 +40,6 @@ status: reviewed
 
 ## Related Physical Layer
 - [[Networking/Layer 1/Layer 1 MOC|Layer 1 Networking]]
+
+## Related Fundamentals
+- [[Networking/Fundamentals/LAN Architecture|LAN Architecture]]

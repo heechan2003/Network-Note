@@ -47,8 +47,7 @@ core network.
 - Handles requests from multiple workstations at the same time
 - Runs applications that send and retrieve data for clients
 - Virtual-server clustering can provide redundancy
-- Examples include mail (SMTP), file-transfer (FTP), authentication and
-  authorization (RADIUS), and web (HTTP/HTTPS) servers
+- Examples include mail (SMTP), file-transfer (FTP), authentication and authorization (RADIUS), and web (HTTP/HTTPS) servers
 
 | Access Technology   | Description                                                       |
 | ------------------- | ----------------------------------------------------------------- |
@@ -58,7 +57,7 @@ core network.
 | Wireless            | WiFi, 4g/5g                                                       |
 | Enterprise networks | Mix of wired (Ethernet) and wireless                              |
 ## Internet Layered Architecture
- ![[Attachments/Networking/Internet Architecture/Exported image 20260724140640-0.png|Screenshot 20250803 at 9.11.17 PM.png]]
+![[Attachments/Networking/Internet Architecture/Exported image 20260724140640-0.png|Screenshot 20250803 at 9.11.17 PM.png]]
 
 | Layer       | Function                                                                                                                          |
 | ----------- | --------------------------------------------------------------------------------------------------------------------------------- |
@@ -72,7 +71,6 @@ core network.
 ![[Attachments/Networking/Internet Architecture/Exported image 20260724140642-1.png|7 layer Protocol Stack Client Server Communication...]]
 
 **7 Layers**
-
 1. Physical Layer
 2. Data Link Layer
 3. Network Layer
@@ -85,18 +83,18 @@ core network.
 - Defines the network functions that occur at each layer
 - Facilitates an understanding of how information travels throughout a network
  
-## TCP/IP
+### TCP/IP
 ![[Attachments/Networking/Internet Architecture/Exported image 20260724140644-2.png|Web server File server Application Transport Port ...]]
 
 ### Encapsulation / Decapsulation
 ![[Attachments/Networking/Internet Architecture/Exported image 20260724140650-3.png|PC1 SRV1 5 Data Application 5 4 Decapsulate L4 hea...]]
 
-### PDU (Protocol Data Unit)
-| PDU                | Layer       |
-| ------------------ | ----------- |
-| Segment / Datagram | Layer 4 PDU |
-| Packet             | Layer 3 PDU |
-| Frame              | Layer 2 PDU |
+
+| PDU (Protocol Data Unit) | Layer       |
+| ------------------------ | ----------- |
+| Segment / Datagram       | Layer 4 PDU |
+| Packet                   | Layer 3 PDU |
+| Frame                    | Layer 2 PDU |
 
 ## RIR (Regional Internet Registries)
 Distributed ip addresses to different regions

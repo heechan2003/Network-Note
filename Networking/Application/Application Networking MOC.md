@@ -17,7 +17,7 @@ status: reviewed
 - [[Networking/Application/SMTP and PGP|SMTP and PGP]]
 
 ## Network operations
-- [[Networking/Application/Network Time Protocol (NTP)|Network Time Protocol]]
+- [[Networking/Application/Clock Synchronization|Clock Synchronization]]
 - [[Networking/Application/Simple Network Management Protocol (SNMP)|Simple Network Management Protocol]]
 - [[Networking/Application/Syslog|Syslog]]
 

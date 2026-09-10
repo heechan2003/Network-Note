@@ -7,46 +7,15 @@ status: reviewed
 # NAT (Cisco IOS)
 ## Verification
 ```text
-# show ip nat translations
-# show ip nat statistics
+# show ip nat [nvi] translations
+# show ip nat [nvi] statistics
 ```
 
 ## Translation Removal
 ```text
 # clear ip nat translation *
 ```
-
-The clear command removes removable translation entries; active or static
-entries can behave differently by platform and configuration.
-
-## Static NAT
-```text
-(config)# ip nat inside source static <inside-local-address> <inside-global-address>
-```
-
-This command creates a static one-to-one inside-source translation.
-
-## Dynamic NAT
-```text
-(config)# ip nat pool <pool-name> <start-address> <end-address> prefix-length <prefix-length>
-```
-
-This command creates an address pool for dynamic NAT.
-
-```text
-(config)# ip nat inside source list <acl-name-or-number> pool <pool-name> [overload]
-```
-
-Without `overload`, matching inside-local addresses use addresses from the
-pool. With `overload`, multiple translations can share global addresses by
-using transport-layer identifiers where applicable.
-
-## PAT
-```text
-(config)# ip nat inside source list <acl-name-or-number> interface <interface-name> overload
-```
-
-This form overloads the address assigned to the named interface.
+removes removable translation entries
 
 ## Interface Roles
 ```text
@@ -54,4 +23,41 @@ This form overloads the address assigned to the named interface.
 (config-if)# ip nat outside
 ```
 
-These commands identify NAT inside and outside interfaces.
+## Static NAT
+```text
+(config)# ip nat inside source static <inside-local-address> <inside-global-address>
+(config)# ip nat outside source static <outside-global-address> <outside-local-address>
+```
+static one-to-one inside-source translation
+
+### Port Forwarding (static PAT)
+```text
+(config)# ip nat inside source static {tcp | udp} <inside-local-address> <local-port> <inside-global-address> <global-port> [extendable]
+(config)# ip nat inside source static {tcp | udp} <inside-local-address> <local-port> interface <interface-name> <global-port>
+```
+maps one protocol/port on the global address to an inside host, so a single public address can expose several internal servers
+- `interface` : uses the address on that interface as the inside-global address
+- `extendable` : lets several static entries share one inside-global address (different ports to different hosts, or dual-ISP redundancy)
+
+## Dynamic NAT
+```text
+(config)# ip nat pool <pool-name> <start-address> <end-address> prefix-length <prefix-length>
+```
+creates an address pool for dynamic NAT
+
+```text
+(config)# ip nat {inside | outside} source list <acl-name-or-number> {pool <pool-name> | interface <interface-name>} [overload]
+```
+
+`list acl`: Source addresses eligible for NAT
+no `overload`: matching inside-local addresses use addresses from the pool
+- one-to-one temporary
+`pool overload`: PAT, Multiple inside hosts share pool address using ports
+`interface overload`: PAT using IP address configured on the interface
+
+## NAT Virtual Interface
+```
+(config-if-range)# ip nat enable
+(config)# ip nat source static <local-ip> <global-ip>
+(config)# ip nat source list <acl-name-or-number> {pool <pool-name> | interface <interface-name>} [overload]
+```

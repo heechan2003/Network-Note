@@ -38,9 +38,45 @@ Defined boundary, a doorway between a device's internal OS and the external worl
 | Frame flooding  | Flood broadcasts and unknown unicasts to eligible ports in the VLAN, except the ingress port; multicast handling depends on snooping and configuration |
 | Frame Filtering | Switch decides not to forward the frame                                                                                                                |
 | Frame Switching | Standard, Switch finds dest MAC address and forwards                                                                                                   |
+
+## Switch Form Factors
+| Form factor         | Description                                                                                                 | Control-plane redundancy                       |
+| ------------------- | ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| Fixed-configuration | Set port count in one non-expandable unit; typical access layer (Catalyst 9200, 9300)                       | Only by adding a second unit and stacking      |
+| Stackable           | Fixed switch with dedicated stack ports joining several units into one logical switch (StackWise)           | Stack elects an active and a standby member    |
+| Modular / chassis   | Chassis populated with line cards, one or two supervisor modules, and redundant power (Catalyst 9400, 9600) | Two supervisors run SSO within the one chassis |
+Modular chassis can hold two supervisors directly
+- StackWise Virtual and VSS extend the same active/standby model across two separate chassis
+
 ## Catalyst 9300
 Modern, stackable Cisco enterprise switch family commonly used at access layer
 
 ### IOS XE
 Network operating system on the switch
 - CLI, Configuration System, Routing/Switching protocols, monitoring and automation
+
+## Switch Stacking
+Combining multiple physical switches to operate as one logical device with a single control and management plane
+- Traditional distribution runs two independent switches causing
+	- STP block redundant uplinks
+	- First hop redundancy protocol is needed for gateway redundancy
+
+### Cisco StackWise
+Access-layer switches (Catalyst 9300) joined by dedicated stack cables (StackWise cable) in a ring
+- One control plane, configuration, management IP for whole stack
+- One member is active (stack master), another is standby
+- backplane ring carries inter-member traffic / EtherChannels span members
+![[Network Switch (Bridge)-img-20260909-160536.png]]
+
+**Cisco StackWise Virtual**
+Two chassis switches (Catalyst 9500/9600) bonded into one logical switch over StackWise Virtual Link (SVL): built from standard high-speed ports
+- Successor of legacy Catalyst 6500 Virtual Switching System (VSS): uses Virtual Switch Link (VSL)
+- Dual-active detection (DAD) link detects SVL failure, both peer assumes active role
+
+### Stateful Switchover (SSO) / Non-Stop-Forwarding (NSF)
+SSO/NSF is a layer that sits underneath stacking and chassis virtualization
+- SSO: Control-plane Redundancy Mode
+	- Two control plane instances: One active, One Hot standby
+- NSF: Keeps data plane forwarding from existing FIB while control plane re-converges after an SSO switchover
+
+
