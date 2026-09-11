@@ -55,6 +55,17 @@ no `overload`: matching inside-local addresses use addresses from the pool
 `pool overload`: PAT, Multiple inside hosts share pool address using ports
 `interface overload`: PAT using IP address configured on the interface
 
+## Timers
+```text
+(config)# ip nat translation timeout <seconds>
+```
+overrides the per-protocol defaults below for simple (non-PAT) dynamic entries
+
+Default idle timeouts (IOS XE):
+- Simple dynamic entry (no overload): 24 hours
+- PAT TCP entry: 7440 seconds
+- PAT UDP entry: 300 seconds
+
 ## NAT Virtual Interface
 ```
 (config-if-range)# ip nat enable

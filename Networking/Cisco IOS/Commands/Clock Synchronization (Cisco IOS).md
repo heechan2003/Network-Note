@@ -4,8 +4,9 @@ domain: networking
 status: reviewed
 ---
 
-# NTP (Cisco IOS)
-## Verification
+# Clock Synchronization (Cisco IOS)
+## NTP
+### Verification
 ```text
 # show clock
 # show clock detail
@@ -18,20 +19,20 @@ status: reviewed
 `clock`: software clock
 `claendar`: hardware clock
 
-## Manual Time
+### Manual Time
 ```text
 # clock set <hh:mm:ss> <day> <month> <year>
 # calendar set <hh:mm:ss> <day> <month> <year>
 ```
 calendar commands apply only to devices with a hardware calendar
 
-## Hardware Calendar
+### Hardware Calendar
 ```text
 # clock update-calendar
 # clock read-calendar
 ```
 
-## Associations
+### Associations
 ```text
 (config)# clock timezone <zone-name> <hours-offset> [<minutes-offset>]
 (config)# ntp source <interface-name>
@@ -50,7 +51,7 @@ calendar commands apply only to devices with a hardware calendar
 - Default configured stratum is 8
 `multicast/broadcast`: associate multiple devices
 
-## Authentication
+### Authentication
 ```text
 (config)# ntp authenticate
 (config)# ntp authentication-key <key-number> md5 <key>
@@ -61,7 +62,7 @@ legacy symmetric-key NTP authentication
 
 ![[Attachments/Networking/NTP (Cisco IOS)/Exported image 20260724103157-0.png|R3configntp authenticate R3configntp authenticatio...]]
 
-## NTP Access Control
+### NTP Access Control
 ```text
 (config)# ntp access-group {peer | serve | serve-only | query-only} <acl> [kod]
 (config-if)# ntp disable
@@ -79,3 +80,39 @@ first match applies / `peer` > `serve` > `serve-only` > `query-only`
 - `kod`: send a kiss-of-death packet to a denied client so it backs off its polling
 
 `ntp disable`: stop an interface from processing incoming NTP packets, restricting NTP to chosen interfaces
+
+## PTP
+### Verification
+```text
+# show ptp clock
+# show ptp parent
+# show ptp port
+# show ptp foreign-master-record
+# show ptp time-property
+```
+
+### Clock Mode
+```text
+(config)# ptp mode {boundary {delay-req | pdelay-req} | ordinary {delay-req | pdelay-req} | e2etransparent | p2ptransparent} [domain <domain-number>]
+```
+`delay-req`: boundary/ordinary clock measures path delay using the delay-request/delay-response mechanism
+`pdelay-req`: boundary/ordinary clock measures path delay using the peer delay-request mechanism (pairs with p2p transparent clocks)
+`domain`: PTP clock domain number, must match between clock members exchanging sync (0-127, default 0)
+
+### Best Master Clock Selection
+```text
+(config)# ptp priority1 <value>
+(config)# ptp priority2 <value>
+```
+
+### Interface / Port Configuration
+```text
+(config-if)# ptp enable
+(config-if)# ptp announce {interval <log-mean-interval> | timeout <count>}
+(config-if)# ptp sync interval <log-mean-interval>
+(config-if)# ptp delay-req interval <log-mean-interval>
+(config-if)# ptp transport ipv4 udp
+```
+`ptp enable`: enables PTP processing on the interface
+`announce`/`sync`/`delay-req interval`: tune message rates; smaller (more negative) log-mean-interval sends more frequently
+`announce timeout`: number of missed Announce messages before declaring the master lost

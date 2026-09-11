@@ -34,7 +34,7 @@ status: reviewed
 - [[Networking/Cisco IOS/Commands/DNS (Cisco IOS)|DNS commands]]
 - [[Networking/Cisco IOS/Commands/FTP (Cisco IOS)|FTP commands]]
 - [[Networking/Cisco IOS/Commands/Logging (Cisco IOS)|Logging commands]]
-- [[Networking/Cisco IOS/Commands/NTP (Cisco IOS)|NTP commands]]
+- [[Networking/Cisco IOS/Commands/Clock Synchronization (Cisco IOS)|NTP commands]]
 - [[Networking/Cisco IOS/Commands/SNMP (Cisco IOS)|SNMP commands]]
 
 ## Voice

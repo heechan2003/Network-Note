@@ -19,11 +19,8 @@ Designated by IANA (Internet Assigned Numbers Authority)
 |Ephemeral / private / dynamic|49152 - 65535|
  
 ## Session Multiplexing
-Transport-layer ports let an endpoint direct traffic to the appropriate local
-application. Network flows are commonly distinguished by protocol plus source
-and destination IP addresses and ports. This is different from application
-protocols such as HTTP/2 or QUIC multiplexing several streams within one
-transport connection.
+Transport-layer ports let an endpoint direct traffic to the appropriate local application
+- Network flows: commonly distinguished by protocol plus source and destination IP addresses and ports / different from application protocols such as HTTP/2 or QUIC multiplexing several streams within one transport connection
 
 ![[Attachments/Networking/Transport-Layer Port Numbers/Exported image 20260724103811-0.png|TCPSrc 50000 Dst 80 TCPSrc 55000 Dst 80 SRV1 PC1 T...]]  
 

@@ -13,9 +13,7 @@ sources:
 Shortest Path First algorithm (SPF) / Dijkstra's algorithm
 
 ## Link State Routing
-Each router builds link-state database (LSDB) from flooded LSAs and calculates
-shortest paths. Routers in the same area converge on the same area-scoped
-topology information
+Each router builds link-state database (LSDB) from flooded LSAs and calculates shortest paths. Routers in the same area converge on the same area-scoped topology information
 - Uses more resources (CPU)
 - Link state protocols tend to be faster in reacting to changes than distance vector routing
 - Originating router refreshes LSA every 30 minutes / LSRefreshTime = 30 min
@@ -40,6 +38,7 @@ topology information
 ## OSPF Network Types
 Neighbors need compatible network types and Hello parameters to form the
 intended adjacency
+- OSPF uses own protocol (protocol ID 89) / not TCP or UDP
 ![[Attachments/Networking/Open Shortest Path First (OSPF)/Exported image 20260724103414-6.png|Broadcast Pointtopoint Default on Ethernet, FDDI i...]]
 
 | Router Role                    | Description                                                                                                          |
@@ -228,7 +227,6 @@ SPF using OSPF cost on LSDB / Used in order to determine the best path
 - Equal-cost load balancing
 
 ## OSPF Message Type
-OSPF uses own protocol (protocol ID 89) / not TCP or UDP
 ![[Open Shortest Path First (OSPF)-img-20260827-232450.png]]
 ![[Attachments/Networking/Open Shortest Path First (OSPF)/Exported image 20260724103408-2.png|Type Name Purpose 1 Hello Neighbor discovery and m...]]
 

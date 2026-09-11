@@ -79,12 +79,14 @@ Synchronizes by exchanging timestamped messages and storing time message is sent
 ### PTP Clock Types
 ![[Clock Synchronization-img-20260909-200625.png]]
 
-| Types                   | Function                                                                                                                                                                                      |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Grandmaster Clock (GMC) | Primary source of time connected to reliable time source (GPS, atomic clock)                                                                                                                  |
-| Ordinary Clock (OC)     | Runs PTP on only one of its interfaces<br>Can be slave or master                                                                                                                              |
-| Boundary Clock (BC)     | Runs PTP on two or more interfaces<br>Can synchronize one network segment with another<br>Upstream interface connected to GMC as slave Downstream interface connects to other clock as master |
-| Transparent Clock (TC)  | Forward PTP messages and can't be source clock<br>Forward only within a VLAN                                                                                                                  |
+| Types                                   | Function                                                                                                                                                                                                                         |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Grandmaster Clock (GMC)                 | Primary source of time connected to reliable time source (GPS, atomic clock)                                                                                                                                                     |
+| Ordinary Clock (OC)                     | Runs PTP on only one of its interfaces<br>Can be slave or master                                                                                                                                                                 |
+| Boundary Clock (BC)                     | Runs PTP on two or more interfaces<br>Can synchronize one network segment with another<br>Upstream interface connected to GMC as slave Downstream interface connects to other clock as master                                    |
+| End-to-End Transparent Clock (E2E TC)   | Only tracks how long it held the message (residence time), not how long the cable took Master and slave still ping each other directly (Delay_Req/Delay_Resp) straight through every switch to measure the wire delay themselves |
+| Peer-to-Peer Transparent Clock (P2P TC) | Tracks how long it held the message, and pings its own immediate neighbor to measure that one cable's delay (Pdelay_Req/Pdelay_Resp)<br>Master and slave never ping each other directly                                          |
+
 ### Best Master Clock Algorithm (BMCA)
 Compares announce messages to decide master clock
 - Priority1: value from 0 - 255

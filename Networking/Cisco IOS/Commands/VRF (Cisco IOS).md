@@ -58,3 +58,4 @@ Inter-VRF or global-to-VRF route leaking requires additional explicit configurat
 ```
 
 Apply the VRF first, then configure the addresses
+- Binding interface to VRF removes IPv4/IPv6 addresses of the interface

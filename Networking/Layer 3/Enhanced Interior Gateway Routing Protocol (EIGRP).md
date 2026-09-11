@@ -15,7 +15,7 @@ An advanced distance-vector interior gateway protocol
 ## Packets
 EIGRP uses Reliable Transport Protocol (RTP) to deliver packets between neighbors
 - Reliable (packets are acknowledged) and ordered
-- Multicast address 224.0.0.10
+- IP Protocol 88 / Multicast address 224.0.0.10
 
 | Packets | Function                                                                                                        |
 | ------- | --------------------------------------------------------------------------------------------------------------- |

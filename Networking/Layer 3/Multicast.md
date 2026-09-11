@@ -131,10 +131,12 @@ Central router that acts as a meeting point for sources and receivers
 **Auto-RP (Cisco Proprietary)**
 - Candidate RP: Router that announces itself as RP / Sends RP Announcement on 224.0.1.39
 - Mapping Agent: Listens RP Announcement from RP Candidates and makes lists of possible RPs, elects RPs and informs the network with RP Mapping on 224.0.1.40
+![[Multicast-img-20260911-220156.png]]
 
 **Bootstrap (BSR) (PIMv2 Standard)**
 - Candidate BSR: router that collects information from all available RPs in network, advertises throughout the network (similar to mapping agent)
 - Candidate RP: Routers advertising themselves to become RP
+![[Multicast-img-20260911-220304.png]]
 
 **PIM Designated Router**
 Router that will forward PIM Join message from receiver to RP
@@ -145,14 +147,17 @@ Shared tree rooted at the RP, written (\*, G)
 - Wildcard \* means any source sending to group G
 - Receivers join the RPT toward the RP before any source is known
 ![[Multicast-img-20260908-175751.png]]
-1. Video server forwards multicast packet to R1
-2. R1 encapsulates first multicast packet in PIM Register message to RP
-	- RP receives the message if there is at least one receiver
-	- RP sends PIM Register Stop message to R1 if there are none
-		- R1 starts suppression timer (default 60 seconds)n and then sends another packet called PIM Register Null
-3. Host connected to R6 wants to receive multicast traffic / Sends IGMP membership report for multicast group
-4. R6 checks unicast routing table to find RP, sends PIM Join toward R4 on path
-5. R4 checks unicast routing table to find RP, sends PIM Join toward RP
+1. Video server forwards multicast packet to R1 / R5 is the RP
+2. R1 encapsulates the multicast packets in unicast PIM Register messages to the RP
+	- RP de-encapsulates and forwards them down the shared tree to receivers
+	- RP also sends an (S, G) PIM Join toward the source to build an SPT to it
+3. Once native (S, G) traffic reaches the RP, it sends a PIM Register-Stop to R1
+	- RP now has the flow natively, so the encapsulated copy is redundant
+	- RP also sends Register-Stop immediately if it has no receivers for the group
+	- R1 stops encapsulating and starts a register-suppression timer (default 60 seconds); just before it expires R1 sends a Null-Register (header only, no data) to check whether the RP still wants registers
+4. Host connected to R6 wants to receive multicast traffic / Sends IGMP membership report for multicast group
+5. R6 checks unicast routing table to find RP, sends PIM Join toward R4 on path
+6. R4 checks unicast routing table to find RP, sends PIM Join toward RP (R5)
 
 **Shortest Path Tree (SPT)**
 Source tree rooted at the source itself, written (S, G)
@@ -169,6 +174,7 @@ Source tree rooted at the source itself, written (S, G)
 PIM-SM restricted to source tress / Only builds SPTs toward sources, No RPs
 - Requires IGMPv3
 - Receiver can receive the group from a specified source / From IGMPv3
+- Reserved Multicast Address Range: 232.0.0.0/8
 ![[Multicast-img-20260909-214048.png]]
 
 ### Bidirectional PIM
@@ -177,7 +183,7 @@ Never build SPT (S, G) entry, only allow (\*, G) for shared tree
 - Traffic can flow up and down the shared tree
 - Does not use PIM Register/Stop mechanism: No way for RP to tell source to stop sending traffic
 - Designated Forwarder: Only router on segment allowed to send multicast traffic towards RP
-	- Election: Lowest metric to RP -> Highest IP address
+	- Election: Lowest unicast routing metric to RP -> Highest IP address
 	- Replaces RPF check as loop prevention
 
 ### PIM Assert

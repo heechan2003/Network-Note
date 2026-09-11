@@ -59,8 +59,8 @@ last_verified: 2026-08-25
 (config-router-af-interface)# no passive-interface
 ```
 
-The instance name is locally significant; neighboring routers must use a
-compatible autonomous-system number and address family.
+neighboring routers must use a compatible autonomous-system number and address family
+- `instance name`: locally significant, uses Wide metric (64-bit calculation)
 
 ## Metric Inputs
 ```text
@@ -157,8 +157,3 @@ All neighbors on a link must use compatible authentication settings and keys
 - MD5 uses the configured key chain
 - HMAC-SHA-256 uses the password supplied in command
 - optional accept/expire lifetime configuration for keys
-
-See [[Networking/Layer 3/Enhanced Interior Gateway Routing Protocol (EIGRP)|EIGRP]],
-[[Networking/Cisco IOS/Commands/IP Prefix Lists (Cisco IOS)|IP prefix-list commands]],
-[[Networking/Cisco IOS/Commands/Route Maps (Cisco IOS)|route-map commands]], and
-[[Networking/Cisco IOS/Commands/Routing (Cisco IOS)|routing commands]].

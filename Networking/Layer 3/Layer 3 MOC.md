@@ -31,7 +31,7 @@ status: reviewed
 - [[Networking/Cisco IOS/Commands/BGP (Cisco IOS)|BGP commands]]
 - [[Networking/Cisco IOS/Commands/DHCP (Cisco IOS)|DHCP commands]]
 - [[Networking/Cisco IOS/Commands/EIGRP (Cisco IOS)|EIGRP commands]]
-- [[Networking/Cisco IOS/Commands/HSRP (Cisco IOS)|HSRP commands]]
+- [[Networking/Cisco IOS/Commands/First Hop Redundancy Protocols (Cisco IOS)|First Hop Redundancy Protocols commands]]
 - [[Networking/Cisco IOS/Commands/IPv6 (Cisco IOS)|IPv6 commands]]
 - [[Networking/Cisco IOS/Commands/NAT (Cisco IOS)|NAT commands]]
 - [[Networking/Cisco IOS/Commands/OSPF (Cisco IOS)|OSPF commands]]
