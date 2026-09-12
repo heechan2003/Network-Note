@@ -13,18 +13,14 @@ sources:
 
 # Transmission Control Protocol (TCP)
 ## TCP Segment Header
-![[Attachments/Networking/Transmission Control Protocol (TCP)/Exported image 20260724103751-0.png|Offsets Octet 0 1 2 3 Octet Bit 7 6 543210 7 6 5 4...]]  
-
+![[Attachments/Networking/Transmission Control Protocol (TCP)/Exported image 20260724103751-0.png|Offsets Octet 0 1 2 3 Octet Bit 7 6 543210 7 6 5 4...]] 
 ## TCP Connection Management
 ### TCP Connection Establish (Three-way)
-![[Attachments/Networking/Transmission Control Protocol (TCP)/Exported image 20260724103753-1.png|Screenshot 20250804 at 6.39.19 PM.png]]  
-
+![[Attachments/Networking/Transmission Control Protocol (TCP)/Exported image 20260724103753-1.png|Screenshot 20250804 at 6.39.19 PM.png]] 
 ### TCP Connection Termination (Four-way)
-![[Attachments/Networking/Transmission Control Protocol (TCP)/Exported image 20260724103754-2.png|FIN flag ACK flag FIN flag ACK flag PC1 SRV1]]  
-
+![[Attachments/Networking/Transmission Control Protocol (TCP)/Exported image 20260724103754-2.png|FIN flag ACK flag FIN flag ACK flag PC1 SRV1]] 
 ### TCP Sequencing / Acknowledgement
-![[Attachments/Networking/Transmission Control Protocol (TCP)/Exported image 20260724103756-3.png|Seq 10 this is the 3way handshakes SYN this is the...]]  
-
+![[Attachments/Networking/Transmission Control Protocol (TCP)/Exported image 20260724103756-3.png|Seq 10 this is the 3way handshakes SYN this is the...]] 
 ## RDT (Reliable Data Transfer) Protocol
 Theoretical model used to build reliable transport protocol  
 Stop-and-wait: simple data flow control method where sender transmits a data and waits for ACK
@@ -36,70 +32,68 @@ Stop-and-wait: simple data flow control method where sender transmits a data and
 |RDT3.0|Handles Errors + Loss (introduces timers + retransmission)|
  
 **RDT2.0**
-
-![[Attachments/Networking/Transmission Control Protocol (TCP)/Exported image 20260724103758-4.png|Screenshot 20250804 at 5.24.57 PM.png]]  
-
+![[Attachments/Networking/Transmission Control Protocol (TCP)/Exported image 20260724103758-4.png|Screenshot 20250804 at 5.24.57 PM.png]] 
 **RDT3.0 Pipelining / Sliding Windows**
 - Go-Back-N
     - Cumulative ACKS: Receiver indicates it has received all packets up to specific number
     - One single timer
     - Sender retransmits all unACKed packets after timeout
+![[Attachments/Networking/Transmission Control Protocol (TCP)/Exported image 20260724103800-5.png|Screenshot 20250804 at 5.41.40 PM.png]]
 
-![[Attachments/Networking/Transmission Control Protocol (TCP)/Exported image 20260724103800-5.png|Screenshot 20250804 at 5.41.40 PM.png]]  
 - Selective Repeat
     - Individual ACKs: Individually acknowledges all correctly received packets
     - Receiver buffers out-of-order packets
     - Multiple timers
-
-![[Attachments/Networking/Transmission Control Protocol (TCP)/Exported image 20260724103805-6.png|Screenshot 20250804 at 5.47.33 PM.png]]  
-
+![[Attachments/Networking/Transmission Control Protocol (TCP)/Exported image 20260724103805-6.png|Screenshot 20250804 at 5.47.33 PM.png]] 
 ## TCP Reliability
-TCP views data as a byte stream (Sequence of bytes, typically each byte is an 8 bit quantity. Continuous stream of bytes not discrete packets or messages)
-- ISN (Initial Sequence Number): Client and server picks a starting point for sequence numbers. Randomly chose to improve security and ambiguity
-- Piggybacking: Both sides transmit / receive, sends response, request with ACKs on either side
- 
+TCP views data as a byte stream (Sequence of bytes, typically each byte is an 8 bit quantity / Continuous stream of bytes not discrete packets or messages)
+- ISN (Initial Sequence Number): Client and server picks a starting point for sequence numbers / Randomly chose to improve security and ambiguity
+- Piggybacking: Both sides transmit (receive, sends response and request) with ACKs on either side
+
 ## TCP Flow Control
-Mechanism that allows receiver to manage the data flow from the sender to prevent data overflow
- 
-**RWND field (TCP header)**: Receive Window, Free buffer space is mentioned in rwnd
-- Sender limits unACKed data \<= rwnd
-- Stop sending if rwnd = 0
- 
+Receiver-driven mechanism that prevents the sender from overrunning the receiver's buffer
+- RWND (Receive Window): TCP header field advertising the receiver's free buffer space
+- Sender limits unACKed data to \<= RWND
+- Sender stops sending when RWND = 0
+
 ## TCP Congestion Control
-Manages at which rate data is sent over a network
-- **Congestion:** Increases loss rate, increases unnecessary retransmissions
-- **CWND state variable:** A sender-side congestion limit; it is not a field in
-  the TCP header
-- **RWND**
-- **SendBase:** The oldest unACKed byte (lowest sequence number still pending)
-- **NextSeqNum:** The sequence number of the next new byte the sender can transmit
-    - Window = minimum(CWND, RWND)
-    - Sender can send data as long as NextSeqNum \< SendBase + Window
- 
-**Control Phase**
+Sender-driven mechanism that manages the rate at which data enters the network, independent of flow control
+- Congestion increases loss and causes unnecessary retransmissions
 
-1. Slow start begins with an implementation-selected initial congestion window.
-   RFC 6928 permits an upper bound of
-   `min(10 × MSS, max(2 × MSS, 14,600 bytes))`; a sender may use less.
-2. On each ACK: CWND += 1MSS -\> exponential growth / 1, 2, 4, 8
+### State Variables
+|Variable|Definition|
+|---|---|
+|CWND|Sender-side congestion limit; a state variable, not a TCP header field|
+|RWND|Receiver-advertised free buffer space (TCP header field)|
+|SendBase|Oldest unACKed byte (lowest sequence number still pending)|
+|NextSeqNum|Sequence number of the next new byte the sender can transmit|
+
+**Effective Window**
+- `Window = minimum(CWND, RWND)`
+- Sender can transmit while `NextSeqNum < SendBase + Window`
+
+### Congestion Collapse
+[[Quality of Service (QoS)#Tail Drop|Tail Drop]] discards newly arriving packets once a FIFO queue is full
+
+**TCP Global Synchronization**
+Tail drop causes every TCP sender sharing the link to shrink its window at the same time; all senders then increase their windows together, regenerating the same congestion and repeating the cycle
+![[Attachments/Networking/Quality of Service (QoS)/Exported image 20260724140734-2.png|Network Global TCP window Network Global TCP windo...]]
+
+### Slow Start
+1. Sender begins with an implementation-selected initial congestion window. RFC 6928 permits an upper bound of `min(10 × MSS, max(2 × MSS, 14,600 bytes))`; a sender may use less
+2. On each ACK: `cwnd` += 1 MSS -> exponential growth per RTT (1, 2, 4, 8, ...)
 3. Slow start ends when `cwnd` reaches `ssthresh` (the slow-start threshold)
- 
-**AIMD (Additive Increase, Multiplicative Decrease)**
 
-1. During congestion avoidance, classic TCP increases `cwnd` by roughly one
-   MSS per round trip
-2. On the first retransmission timeout for a loss, RFC 5681 sets `ssthresh` to
-   no more than `max(FlightSize / 2, 2 × SMSS)` and resets `cwnd` to one
-   full-sized segment
-3. Fast retransmit/recovery behavior after duplicate ACKs depends on the
-   congestion-control and recovery algorithm
+### Congestion Avoidance (AIMD)
+Additive Increase, Multiplicative Decrease
+1. Once past `ssthresh`, classic TCP increases `cwnd` by roughly one MSS per round trip (additive increase)
+2. On the first retransmission timeout for a loss, RFC 5681 sets `ssthresh` to no more than `max(FlightSize / 2, 2 × SMSS)` and resets `cwnd` to one full-sized segment (multiplicative decrease)
+3. Fast retransmit/recovery behavior after duplicate ACKs depends on the congestion-control and recovery algorithm
 
-![[Attachments/Networking/Transmission Control Protocol (TCP)/Exported image 20260724103808-7.png|Screenshot 20250820 at 4.41.34 PM.png]]  
-
-## TCP Variants
+### Loss-Based Variants
 |TCP Variant or Mechanism|Behavior|
 |---|---|
-|TCP Tahoe|CWND = 1 on timeout or 3 dup ACKS|
-|TCP Reno|CWND = 1 on timeout, CWND = CWND/2 on 3 dup ACKS|
-|TCP newReno|Improved Recovery|
-|SACK|A TCP option and loss-recovery mechanism that reports noncontiguous received data; it is not a separate congestion-control algorithm by itself|
+|TCP Tahoe|CWND = 1 on timeout or on 3 duplicate ACKs|
+|TCP Reno|CWND = 1 on timeout; CWND = CWND / 2 on 3 duplicate ACKs (fast recovery)|
+|TCP NewReno|Improved fast recovery for multiple losses within one window|
+|SACK|TCP option and loss-recovery mechanism reporting noncontiguous received data; not a separate congestion-control algorithm by itself|

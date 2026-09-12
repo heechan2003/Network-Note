@@ -27,6 +27,9 @@ Command references omit the device name and use these compact markers:
 |`(config-subif)#`|Router subinterface configuration|
 |`(config-access-map)#`|VLAN access-map configuration|
 |`(config-route-map)#`|Route-map configuration|
+|`(config-cmap)#`|Class-map configuration|
+|`(config-pmap)#`|Policy-map configuration|
+|`(config-pmap-c)#`|Policy-map class configuration|
 |`(config-std-nacl)#`|Standard named ACL configuration|
 |`(config-ext-nacl)#`|Extended named ACL configuration|
 |`(dhcp-config)#`|DHCP pool configuration|
@@ -78,6 +81,9 @@ Syntax symbols describe what can be entered and are not typed literally:
 - [[Networking/Cisco IOS/Commands/Route Maps (Cisco IOS)|Route Maps]]
 - [[Networking/Cisco IOS/Commands/Routing (Cisco IOS)|Routing]]
 - [[Networking/Cisco IOS/Commands/VRF (Cisco IOS)|VRF]]
+
+### Operations
+- [[Networking/Cisco IOS/Commands/QoS (Cisco IOS)|QoS]]
 
 ### Application and Management Services
 - [[Networking/Cisco IOS/Commands/DNS (Cisco IOS)|DNS]]

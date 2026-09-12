@@ -14,3 +14,6 @@ status: reviewed
 ## Related Management Protocols
 - [[Networking/Application/Simple Network Management Protocol (SNMP)|Simple Network Management Protocol]]
 - [[Networking/Application/Syslog|Syslog]]
+
+## Related Cisco IOS Commands
+- [[Networking/Cisco IOS/Commands/QoS (Cisco IOS)|QoS commands]]
