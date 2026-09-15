@@ -95,10 +95,11 @@ The SVI becoming operational also depends on platform and VLAN/port state.
 
 ## Router-on-a-Stick
 ```text
+(config)# interface <interface-name>.<sub-interface>
 (config-subif)# encapsulation dot1Q <vlan-id> [native]
 ```
 
-This applies 802.1Q tagging to a routed subinterface. At most one subinterface
-on the physical interface should be configured as native.
+Applies 802.1Q tagging to a routed subinterface
+- At most one subinterface on the physical interface should be configured as native
 
 ![[Attachments/Networking/VLAN (Cisco IOS)/Exported image 20260724103134-0.png|interface GigabitEthernet00 ip address 192.168.1.6...]]

@@ -26,9 +26,17 @@ Source NAT can map one address to another address or a pool
 |inside global|ip address of the inside host / from outside host perspective|
 |outside local|ip address of the outside host / from local network perspective|
 |outside global|ip address of the outside host / from outside network perspective|
- 
+### Order of operations
+**Inside to Outside**
+![[Network Address Translation (NAT)-img-20260914-212919.png]]
+routing lookup happens first (on the real destination), then the source is translated on egress
+
+**Outside to Inside**
+![[Network Address Translation (NAT)-img-20260914-212954.png]]
+translation happens first (destination rewritten from inside-global to inside-local), then the routing lookup is made on the now-translated address
+
 ### Static NAT
-Statically configuring one-to-one mappings of private IP addresses to public IP addresses
+Statically configuring one-to-one mappings of inside local IP addresses to inside global IP addresses
 - Permanent
 ![[Attachments/Networking/Network Address Translation (NAT)/Exported image 20260724103513-2.png|Src Dst Src Dst 192.168.0.167 8.8.8.8 100.0.0.1 8....]] 
 ### Dynamic NAT
@@ -52,6 +60,8 @@ Translates IP address and port number
 ## NAT Virtual Interface
 NAT behaves symmetrically without difference between inside or outside interface
 - Determines NAT direction from routing context and configured NAT rules
+- Removes classic direction-dependent ordering
+
 
 ![[Network Address Translation (NAT)-img-20260910-215939.png]]
 ### Procedure

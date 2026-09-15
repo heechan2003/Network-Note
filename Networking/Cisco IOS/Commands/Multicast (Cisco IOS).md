@@ -22,6 +22,8 @@ sources:
 ```
 
 `show ip mroute` displays multicast forwarding state
+- `J` Join SPT: Router that will switch from shared tree to SPT once source traffic shows up
+- `T` SPT-bit set: Router that received multicast traffic for source on the incoming interface of (S, G) entry
 Verify the RPF interface and next hop against the unicast route towards the multicast source
 
 ## IPv4 Multicast Routing
@@ -54,6 +56,12 @@ SSM receivers join a specific `(S,G)` channel and do not use an RP
 (config)# ip pim bidir-enable
 (config)# ip pim rp-address <rp-address> [<access-list>] bidir
 ```
+
+### Neighbor Filtering
+```text
+(config-if)# ip pim neighbor-filter <access-list>
+```
+ACL-based restriction on which routers may become PIM neighbors on the interface
 
 ## IGMP Membership
 ```text

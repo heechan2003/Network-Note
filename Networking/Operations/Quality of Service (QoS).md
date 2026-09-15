@@ -105,6 +105,8 @@ Organizes network traffic into network classes (Categories)
 - NBAR (Network-Based Application Recognition): Payload Inspection / Cisco application classification using protocol inspection and other attributes
 
 ## QoS Marking
+Process of changing bits in packet/frame header to label its priority
+
 ### PCP (Priority Code Point) / CoS (Class of Service)
 The three-bit PCP field in an 802.1Q tag carries a Layer 2 traffic-class marking
 - dot1q header only available on trunk links and access links with a voice VLAN
@@ -142,6 +144,11 @@ marking or reclassify/remark the traffic
 
 ![[Attachments/Networking/Quality of Service (QoS)/Exported image 20260724140753-12.png|Trust Boundary EF EF CoS5 CoS5 PC1 PH1 SW1 R1 R2 P...]]
 IP Phone marking (Trusted) not changed, PC marking (Not Trusted) changed
+
+### Table Map
+Converts one marking field into another value by value (e.g. CoS value into a DSCP value)
+- Translates markings across a domain boundary (e.g. L2 CoS domain to L3 DSCP domain) at a trust boundary
+- Devices already have a default mapping between fields / table-map overrides this default
 
 ## Shaping / Policing
 ### Committed Information Rate (CIR)

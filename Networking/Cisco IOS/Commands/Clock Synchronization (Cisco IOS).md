@@ -14,10 +14,13 @@ status: reviewed
 # show ntp associations
 # show ntp status
 ```
-
-`show clock`: leading asterisk indicates that the time is not authoritative
 `clock`: software clock
-`claendar`: hardware clock
+`calendar`: hardware clock
+`show ntp associations`
+- \* sys.peer: synced NTP server
+- \# selected: backup server that passed the selection algorithm
+- + candidate: still in pool, contributing to combining calculation but not primary
+- ~ configured: not a ranking at all, flag meaning association was manually configured (peer/server)
 
 ### Manual Time
 ```text
@@ -43,7 +46,7 @@ calendar commands apply only to devices with a hardware calendar
 (config-if)# ntp broadcast [client]
 ```
 
-`ntp source`: selects the source interface for NTP packets
+`ntp source`: pins the source interface for egress NTP packets / typically loopback address for stable identity for NTP relationship
 `ntp server`: configures a client/server association
 `ntp peer` configures a symmetric active association
 `ntp master` makes the device serve its local clock as a reference

@@ -46,7 +46,17 @@ Passive Profiles all traffic on interface: provides visibility into what applica
 (config-pmap-c)# set cos <cos-value>
 ```
 
-## Trust Boundaries
+### Table Maps
+```text
+(config)# table-map <table-map-name>
+(config-tablemap)# map from <from-value> to <to-value>
+(config-tablemap)# default {<default-value> | copy}
+(config-pmap-c)# set <to-field> {<mark-value> | table <table-map-name>}
+```
+- `default <default-value>`: every from-value with no entry -> given one default value
+- `default copy`: passes values with no entry through unchanged
+
+### Trust Boundaries
 ```text
 (config)# mls qos
 (config-if)# mls qos trust {cos | dscp | ip-precedence}
@@ -76,15 +86,17 @@ Adds strict-priority scheduling to a class within the same `policy-map`
 
 ## Policing
 ```text
-(config-pmap-c)# police <cir> [<bc> [<be>]] [conform-action <action> [exceed-action <action> [violate-action <action>]]]
+(config-pmap-c)# police <cir> [<bc> [<be>]]
+(config-pmac-c-police) {conform-action | exceed-action | violate-action} <action>
 ```
-Default actions: `conform-action transmit`, `exceed-action drop`. Never buffers — conforming traffic is sent, non-conforming traffic is dropped or remarked immediately.
+Default actions: `conform-action transmit`, `exceed-action drop`
 
 **Two-Rate Policer**
 ```text
-(config-pmap-c)# police cir <cir> [bc <bc>] pir <pir> [be <be>] [conform-action <action> exceed-action <action> violate-action <action>]
+(config-pmap-c)# police cir <cir> [bc <bc>] pir <pir> [be <be>]
 ```
-Adds a peak information rate (PIR) above CIR, giving a third color: conform (<= CIR), exceed (> CIR, <= PIR), violate (> PIR)
+Adds peak information rate (PIR) above CIR
+- giving a third color: conform (<= CIR), exceed (> CIR, <= PIR), violate (> PIR)
 
 ## Shaping
 ```text

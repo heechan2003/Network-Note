@@ -59,3 +59,10 @@ Inter-VRF or global-to-VRF route leaking requires additional explicit configurat
 
 Apply the VRF first, then configure the addresses
 - Binding interface to VRF removes IPv4/IPv6 addresses of the interface
+
+## OSPF (VRF-Lite CE)
+```text
+(config-router)# capability vrf-lite
+```
+Suppresses MPLS VPN PE-specific OSPF checks
+- VRF-Lite CE processes routes as an ordinary OSPF speaker instead of expecting PE-side MPLS L3VPN semantics

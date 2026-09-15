@@ -17,7 +17,7 @@ status: reviewed
 
 **Flags**
 ```text
-P: bundled
+P: bundled member
 R: Layer 3
 S: Layer 2
 U: in use

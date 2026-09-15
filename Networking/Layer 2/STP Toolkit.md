@@ -7,20 +7,17 @@ status: reviewed
 # STP Toolkit (STP Optional Features)
 ## PortFast
 Allows an edge-facing port to move immediately to forwarding, skipping the
-classic listening and learning delay.
+classic listening and learning delay
 * Switch never generate a topology change notification
-- It is not enabled on every access port by default unless a global default is
-  configured
-- Configure it only on ports known to face end stations; trunk PortFast is
-  appropriate only for host-facing trunks such as some hypervisor links
+- It is not enabled on every access port by default unless a global default is  configured
+- Configure it only on ports known to face end stations; trunk PortFast is  appropriate only for host-facing trunks such as some hypervisor links
 - A PortFast port still participates in STP and sends BPDUs
-- Receiving a BPDU does not by itself safely "turn off" PortFast on all Cisco
-  platforms; pair PortFast with BPDU Guard to enforce the edge-port assumption
- 
+
 ## BPDU Guard
 Places a protected PortFast port in the err-disabled state when it receives a BPDU
 - Global default: protect ports while they are operational PortFast edge
 - Interface: BPDU Guard unconditionally
+
 ### Problem
 ![[Attachments/Networking/STP Toolkit/Exported image 20260724103722-0.png|SW1 BPDU SW2 GO1 GO2 D D SW1config interface g01 B...]]
 - Without BPDU Guard, a PortFast port receiving a BPDU can influence the
@@ -72,6 +69,7 @@ Customer's LAN connected to Service Provider's LAN (SW6 as the Root Bridge)
 ## Unidirectional Link
 Link where data transmission only occurs in one direction
 
+### Problem
 ![[Attachments/Networking/STP Toolkit/Exported image 20260724103732-5.png|SW1 SW2]]
 - Damaged cables
 - Faulty connectors or transceivers (e.g. SFP modules)

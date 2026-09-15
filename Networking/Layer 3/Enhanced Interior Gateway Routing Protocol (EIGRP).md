@@ -91,10 +91,12 @@ Values to scale numbers in metric calculation
 
 ### Load Balancing
 EIGRP normally load shares across equal-cost successor paths
-- `variance`: Share traffic between successors and feasible successors in a proportional way
 - allows eligible feasible successors with a metric less than or equal to the successor feasible distance multiplied by the variance value to also be installed
-- `Feasible Succesor FD ≤ Successor FD * variance`
+
+**variance**
+Share traffic between successors and feasible successors in a proportional way
 - A route must first meet the feasibility condition
+- `Feasible Succesor FD ≤ Successor FD * variance`
 - `variance 1` retains equal-cost load balancing
 - The number of installed paths is limited by `maximum-paths`
 

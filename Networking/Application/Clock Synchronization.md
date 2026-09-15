@@ -29,6 +29,7 @@ Automatic syncing time over a network
 - Synchronizes clocks to UTC-based time; NTP does not distribute a local time
   zone
 - UDP port 123
+- Convergence takes minutes / NTP gradually slews clock rate instead of jumping instantly, multiple polls needed to get a stable offset
 - Accuracy depends on clock quality, network asymmetry, delay variation, implementation, and source selection; LAN/WAN figures are not guarantees
 
 ### NTP Modes
@@ -45,7 +46,6 @@ Distance of an NTP server from the original reference clock
 - Reference Clock: Atomic clock or GPS clock / stratum 0 within the NTP hierarchy
 - NTP servers directly connected to reference clock: stratum 1, primary servers
 - Strata 1 through 15 represent synchronized servers at increasing distance;  stratum 16 means unsynchronized
-
 ![[Attachments/Networking/Network Time Protocol (NTP)/Exported image 20260724140547-0.png|Reference clocks stratum 0 Stratum 1 NTP servers o...]]
 
 ### NTPv4

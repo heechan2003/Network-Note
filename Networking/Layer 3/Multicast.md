@@ -52,10 +52,11 @@ Protocol that helps router to figure out interfaces to forward multicast traffic
 
 ### IGMP Version 1
 
-| Features          | Function                                                                                                                                                  |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Membership Report | Sent by Hosts / multicast-enabled router receives and starts forwarding requested multicast traffic on interface where it received IGMP membership report |
-| Membership Query  | Sent by routers to 224.0.0.1 / Hosts that receive respond with membership report, refreshes expiry timer                                                  |
+| Features           | Function                                                                                                                                                  |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Membership Report  | Sent by Hosts / multicast-enabled router receives and starts forwarding requested multicast traffic on interface where it received IGMP membership report |
+| Membership Query   | Sent by routers to 224.0.0.1 / Hosts that receive respond with membership report, refreshes expiry timer                                                  |
+| Report Suppression | Host hears another host's report for the same group and suppresses its own / Only one report per group reaches the router                                 |
 ### IGMP Version 2
 
 | Features                          | Function                                                                                                                                        |
@@ -68,6 +69,12 @@ Protocol that helps router to figure out interfaces to forward multicast traffic
 **Source Filtering**
 Join multicast groups only from specified source addresses
 ![[Multicast-img-20260908-163121.png]]
+
+**No Report Suppression**
+Drops the Report Suppression feature from IGMPv1, IGMPv2 / every host always sends its own report instead of suppressing it when hearing another host's report for the same group
+- Report suppression hid per-host membership state
+- worked poorly on bridged/switched LANs
+- prevented routers or IGMP-snooping switches from tracking which specific hosts belong to a group
 
 ### IGMP Snooping
 Constrain Multicast traffic / Listening IGMP traffic between Routers and Hosts
@@ -139,8 +146,12 @@ Central router that acts as a meeting point for sources and receivers
 ![[Multicast-img-20260911-220304.png]]
 
 **PIM Designated Router**
-Router that will forward PIM Join message from receiver to RP
-- PIM Hello messages are used to elect a DR for each multi-access network
+Router that will forward PIM Join message from Receiver/Source to RP
+- Election: Higher DR priority (default 1) > Higher IP address
+- PIM Hello messages are used to elect one DR for each multi-access network
+- Receiver: Converts IGMP reports into PIM (\*, G) Joins upstream
+- Source: DR encapsulates local source traffic to PIM Register message to RP
+- Router-to-Router Joins never go through DR: Picked by RPF neighbor from unicast instead
 
 **Rendezvous Point Tree (RPT)**
 Shared tree rooted at the RP, written (\*, G)
