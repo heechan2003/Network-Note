@@ -117,7 +117,6 @@ eBGP peers are directly connected by default
 (config-router)# address-family ipv4 unicast
 (config-router-af)# neighbor <neighbor-address> next-hop-self
 ```
-
 - `next-hop-self` commonly applied toward internal peers when they cannot reach the original external next hop
 
 ## Route Policy

@@ -193,6 +193,7 @@ BGP compares candidate paths for the same prefix in order
 - Path must first be valid and have a reachable next hop
 - The first difference selects the best path
 - if tied, BGP continues to the next rule
+- By default, only the selected best path is advertised to normal peers, after outbound policy is applied
 
 | Priority | Selection rule                      | Preferred value         |
 | -------- | ----------------------------------- | ----------------------- |

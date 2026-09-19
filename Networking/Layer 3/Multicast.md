@@ -213,9 +213,10 @@ Connects RPs so sources in one PIM-SM domain can be learned by receivers in anot
 - MSDP peers form a TCP session on port 639
 ![[Multicast-img-20260908-231253.png]]
 
-### Source Active (SA)
+### Source-Active (SA)
 Source Active Messages contain S,G information for RPs in PIM-SM domains
 - RP sends SA message describing the source to its MSDP peers
+	- Sent every 60 seconds while source keeps sending
 - Peer RP sends PM Join toward the source
 - Receiving domain builds its own (S, G) tree straight to the source, not through the remote RP
 

@@ -21,7 +21,7 @@ EIGRP uses Reliable Transport Protocol (RTP) to deliver packets between neighbor
 | ------- | --------------------------------------------------------------------------------------------------------------- |
 | Hello   | Used for Neighbor Discovery, Recovery / Includes K-Values (Must match between neighbors) / Multicast or Unicast |
 | Update  | Exchange routing information / Full = Unicast / Partial = Multicast                                             |
-| Query   | Used when EIGRP router lost information and doesn't have backup path                                            |
+| Request | Used when EIGRP router lost information and doesn't have backup path                                            |
 | Reply   | Response to query                                                                                               |
 | ACK     | Acknowledge the receipt of update, query and reply / Unicast                                                    |
 ### Adjacency

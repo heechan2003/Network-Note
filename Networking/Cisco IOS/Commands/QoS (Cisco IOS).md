@@ -18,6 +18,13 @@ sources:
 # show ip nbar protocol-discovery interface <interface-name>
 ```
 
+`show policy-map interface`
+- `Priority: Strict`: class is a strict-priority (LLQ) class rather than `bandwidth`-based (CBWFQ)
+- `Priority Level: 1/2`: which strict-priority queue the class feeds
+- `b/w exceed drops`: drops from the implicit policer capping that class at its configured priority rate
+	- prevents starving other queues / not queue-depth drops
+- Queue depth/limit/drops are reported once per priority level, not per class
+
 ## Classification
 ```text
 (config)# class-map [match-any | match-all] <class-map-name>
@@ -29,7 +36,7 @@ sources:
 (config-cmap)# match input-interface <interface-name>
 ```
 `match-any` matches traffic meeting any one listed criterion
-`match-all` (the default) requires every criterion to match
+`match-all` (default) requires every criterion to match
 
 ### NBAR
 ```text
@@ -41,10 +48,12 @@ Passive Profiles all traffic on interface: provides visibility into what applica
 ```text
 (config)# policy-map <policy-map-name>
 (config-pmap)# class <class-map-name>
+(config-pmap)# class class-default
 (config-pmap-c)# set dscp <dscp-value>
 (config-pmap-c)# set ip precedence <precedence-value>
 (config-pmap-c)# set cos <cos-value>
 ```
+`class-default`: system default class matching of unclassified packets
 
 ### Table Maps
 ```text
@@ -55,6 +64,13 @@ Passive Profiles all traffic on interface: provides visibility into what applica
 ```
 - `default <default-value>`: every from-value with no entry -> given one default value
 - `default copy`: passes values with no entry through unchanged
+
+### QoS Group
+```text
+(config-pmap-c)# set qos-group <value>
+(config-cmap)# match qos-group <value>
+```
+Set on ingress, matched by `match qos-group` on egress (same device)
 
 ### Trust Boundaries
 ```text
@@ -69,20 +85,22 @@ Passive Profiles all traffic on interface: provides visibility into what applica
 `mls qos cos override` ignores any incoming CoS and always applies the interface's default CoS
 
 ## Queuing
+Catalyst 9000: Queueing/Scheduling only applied in egress direction
 ```text
 (config-pmap-c)# bandwidth {<kbps> | percent <percent> | remaining percent <percent>}
 (config-pmap-c)# queue-limit <number-of-packets>
 ```
 CBWFQ: guarantees the class a share of interface bandwidth during congestion
-`queue-limit` sets the class's queue depth before tail drop applies
+- `queue-limit` sets the class's queue depth before tail drop applies
 
 ### LLQ (Priority Queuing)
 ```text
-(config-pmap-c)# priority {<kbps> | percent <percent>} [<burst-bytes>]
+(config-pmap-c)# priority level {1 | 2} {<kbps> | percent <percent>} [<burst-bytes>]
 ```
 Adds strict-priority scheduling to a class within the same `policy-map`
 - Traffic in priority class is serviced first ahead of `bandwidth`-based classes
 - single `policy-map` can mix one or more `priority` classes with multiple `bandwidth` (CBWFQ) classes
+- `level 1` serviced before `level 2`
 
 ## Policing
 ```text
@@ -99,9 +117,21 @@ Adds peak information rate (PIR) above CIR
 - giving a third color: conform (<= CIR), exceed (> CIR, <= PIR), violate (> PIR)
 
 ## Shaping
+Catalyst 9000: Only applied in egress direction
 ```text
-(config-pmap-c)# shape average <cir> [<bc> [<be>]]
+(config-pmap-c)# shape [average | peak] <cir> [<bc> [<be>]]
 ```
+`average`: sends Bc in each Tc
+- long-term rate equals configured rate CIR
+`peak`: sends Bc plus Be in each Tc
+- resulting rate is rate (CIR) multiplied by (1 + Be/Bc) above configured value
+
+### Hierarchical Policy
+```text
+(config-pmap-c)# service-policy <child-policy-map-name>
+```
+Nests a child policy-map (queuing/LLQ) inside a parent class (usually a `shape` class-default)
+- Child policy is configured and evaluated first, then referenced inside the parent class via `service-policy`
 
 ## Policy Application
 ```text

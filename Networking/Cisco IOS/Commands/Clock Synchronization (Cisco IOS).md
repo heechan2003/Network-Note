@@ -21,6 +21,13 @@ status: reviewed
 - \# selected: backup server that passed the selection algorithm
 - + candidate: still in pool, contributing to combining calculation but not primary
 - ~ configured: not a ranking at all, flag meaning association was manually configured (peer/server)
+- `when`: seconds since the last response from that peer
+- `offset`: time difference between local clock and that peer / milliseconds
+- `delay`: round-trip network delay to that peer / milliseconds
+- `reach`: octal 8-bit poll history
+	- 377: last 8 polls all answered
+	- lower: some unanswered
+	- 0: none answered
 
 ### Manual Time
 ```text

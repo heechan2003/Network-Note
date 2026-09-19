@@ -57,9 +57,16 @@ on the feature that applies the route map.
 ```
 
 ### Next-Hop Selection
+If all listed next hops are down, PBR falls through to normal destination-based routing
 ```text
 (config-route-map)# set ip next-hop <next-hop-address> [<next-hop-address>] ...
+(config-route-map)# set ip default next-hop <next-hop-address> [<next-hop-address>] ...
+(config-route-map)# set ip next-hop verify-availability <next-hop-address> <sequence-number> track <object-number>
 ```
+- `default next-hop` uses normal routing table entry first, policy next hop only when no explicit route exists
+- `verify-availability` skips a next hop whose tracked object reports down
+	- avoid forwarding toward an unusable path
+	- Multiple entries are tried in ascending `sequence-number` order
 
 ### Transit Traffic
 ```text

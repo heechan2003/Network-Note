@@ -91,9 +91,16 @@ Give preference to high priority queues
 Weighted, round-robin schedular while guaranteeing each queue a certain percentage of the interface's bandwidth during congestion
 ![[Quality of Service (QoS)-img-20260912-215353.png]]
 
-### Low Latency Queueing (LLQ)
+**Low Latency Queueing (LLQ)**
 Designates one (or more) queues as strict priority queues: forwarded immediately and all other queues have to wait
 ![[Quality of Service (QoS)-img-20260912-215347.png]]
+- Two priority levels exist: level 1 serviced before level 2
+
+### Scheduler Order
+1. Priority level 1 queue, until empty
+2. Priority level 2 queue, until empty
+3. Bandwidth-guaranteed (CBWFQ) queues, until their minimums are met
+4. Remaining bandwidth split among queues by excess weight (default 1)
 
 ### Tail Drop
 Newly arriving packets are dropped when a FIFO queue is full
@@ -103,6 +110,7 @@ Newly arriving packets are dropped when a FIFO queue is full
 Organizes network traffic into network classes (Categories)
 - ACL (Access Control List): Header Inspection / Layer 2, 3, 4
 - NBAR (Network-Based Application Recognition): Payload Inspection / Cisco application classification using protocol inspection and other attributes
+- A packet matching multiple classes in a policy-map only gets the first matching class's actions; order narrower classes before broader ones
 
 ## QoS Marking
 Process of changing bits in packet/frame header to label its priority
@@ -150,6 +158,11 @@ Converts one marking field into another value by value (e.g. CoS value into a DS
 - Translates markings across a domain boundary (e.g. L2 CoS domain to L3 DSCP domain) at a trust boundary
 - Devices already have a default mapping between fields / table-map overrides this default
 
+### QoS Group
+Internal-only marking carried in the device's packet structure
+- not in any header / never leaves the device
+- Used when the original marking would not be visible on egress (e.g. after encapsulation)
+
 ## Shaping / Policing
 ### Committed Information Rate (CIR)
 ![[Quality of Service (QoS)-img-20260913-000453.png]]
@@ -157,8 +170,11 @@ Long-term average bitrate a shaper / policer enforces
 - measured in bits per second
 - `CIR (64000bps) = Bc (8000b) / Tc (0.125s)`
 	- Bc (Committed Burst): bits permitted to send within each interval
+		- IOS usually has them in bytes (multiply bits by 8 for calculation)
 	- Tc (Time Interval): interval length in seconds, 125 ms (0.125s) by default on Cisco platforms
-	- Be (Excess Burst Size): Extra Burst allowance in bits / Built from unused capacity that accumulated while traffic was running below CIR
+		- 1000ms = 1s
+		- Be (Excess Burst Size): Extra Burst allowance in bits / Built from unused capacity that accumulated while traffic was running below CIR
+- `PIR (128000bps) = (Bc (8000b) + Be (8000b)) / Tc (0.125s)`
 - Token bucket: tokens accumulate at the CIR rate up to Bc per Tc / a packet can be sent only while tokens are available
 
 ### Policing
@@ -200,6 +216,11 @@ Shaping buffers traffic once tokens run out and releases it at CIR to smooth the
 - Smaller Bc = smaller Tc = Smoother Output: less jitter, more scheduling overhead
 - When source has been idle, allows larger burst in one interval (Bc + Be)
 - Voice/video is typically kept in an LLQ class nested inside the shaper to bypass this queue
+
+**Hierarchical QoS**
+ Child policy nested inside a shaper's class (parent policy) handles queuing/scheduling within the shaped rate
+- Child policy's `bandwidth percent` is calculated from the parent's shaped rate
+- Parent policy is the one attached to the interface
 
 ## Congestion Avoidance
 Drops packets before the queue fills

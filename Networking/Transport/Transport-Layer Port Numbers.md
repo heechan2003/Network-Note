@@ -25,25 +25,26 @@ Transport-layer ports let an endpoint direct traffic to the appropriate local ap
 ![[Attachments/Networking/Transport-Layer Port Numbers/Exported image 20260724103811-0.png|TCPSrc 50000 Dst 80 TCPSrc 55000 Dst 80 SRV1 PC1 T...]]  
 
 ## Common Ports
-|Service|Transport and Port|
-|---|---|
-|FTP (File Transfer) Data / FTP Control|tcp/20, tcp/21|
-|SSH (Secure shell)|tcp/22|
-|Telnet|tcp/23|
-|SMTP(Simple Mail Transfer)|tcp/25|
-|DNS|tcp,udp/53|
-|DHCP Server|udp/67|
-|DHCP Client|udp/68|
-|TFTP|udp/69|
-|HTTP|tcp/80|
-|HTTPS, including HTTP/3|tcp/443, udp/443|
-|POP3|tcp/110|
-|SNMP requests/responses; notifications|udp/161; udp/162|
-|IMAP4(Internet Message Access)|tcp/143|
-|NetBIOS Name Service (nbname)|tcp,udp/137|
-|NetBIOS Datagram Service|udp/138|
-|NetBIOS Session Services (nbsession)|tcp/139|
-|SMB directly over TCP|tcp/445|
-|LDAP(Lightweight Directory Access)|tcp/389|
-|RDP (Remote Desktop Protocol)|tcp/3389|
-|RTP (Real-time Transport Protocol)|Usually uses dynamically negotiated UDP ports; RTP has no single fixed port range|
+| Service                                | Transport and Port                                                                |
+| -------------------------------------- | --------------------------------------------------------------------------------- |
+| FTP (File Transfer) Data / FTP Control | tcp/20, tcp/21                                                                    |
+| SSH (Secure shell)                     | tcp/22                                                                            |
+| Telnet                                 | tcp/23                                                                            |
+| SMTP(Simple Mail Transfer)             | tcp/25                                                                            |
+| DNS                                    | tcp,udp/53                                                                        |
+| DHCP Server                            | udp/67                                                                            |
+| DHCP Client                            | udp/68                                                                            |
+| TFTP                                   | udp/69                                                                            |
+| HTTP                                   | tcp/80                                                                            |
+| HTTPS, including HTTP/3                | tcp/443, udp/443                                                                  |
+| POP3                                   | tcp/110                                                                           |
+| SNMP requests/responses; notifications | udp/161; udp/162                                                                  |
+| IMAP4(Internet Message Access)         | tcp/143                                                                           |
+| NetBIOS Name Service (nbname)          | tcp,udp/137                                                                       |
+| NetBIOS Datagram Service               | udp/138                                                                           |
+| NetBIOS Session Services (nbsession)   | tcp/139                                                                           |
+| BGP Adjacency                          | tcp/179                                                                           |
+| SMB directly over TCP                  | tcp/445                                                                           |
+| LDAP(Lightweight Directory Access)     | tcp/389                                                                           |
+| RDP (Remote Desktop Protocol)          | tcp/3389                                                                          |
+| RTP (Real-time Transport Protocol)     | Usually uses dynamically negotiated UDP ports; RTP has no single fixed port range |

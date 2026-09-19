@@ -13,7 +13,7 @@ sources:
 Shortest Path First algorithm (SPF) / Dijkstra's algorithm
 
 ## Link State Routing
-Each router builds link-state database (LSDB) from flooded LSAs and calculates shortest paths. Routers in the same area converge on the same area-scoped topology information
+Each router builds link-state database (LSDB) from flooded LSAs and calculates shortest paths / Routers in the same area converge on the same area-scoped topology information
 - Uses more resources (CPU)
 - Link state protocols tend to be faster in reacting to changes than distance vector routing
 - Originating router refreshes LSA every 30 minutes / LSRefreshTime = 30 min

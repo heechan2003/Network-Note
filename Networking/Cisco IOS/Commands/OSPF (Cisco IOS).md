@@ -32,15 +32,9 @@ Process selection and clear
 ## Protocol Settings
 ```text
 (config-router)# router-id <router-id>
-```
-Router-ID
-
-```text
 (config-router)# network <address> <wildcard-mask> area <area-id>
+(config-router)# auto-cost reference-bandwidth <megabits-per-second>
 ```
-The command selects matching local interfaces, enables OSPF on them, and
-assigns them to the specified area. It does not advertise an arbitrary prefix
-that is absent from an enabled interface.
 
 ```text
 (config-router)# passive-interface <interface-id>
@@ -51,14 +45,9 @@ For OSPF and EIGRP, a passive interface does not form neighbors or send routing 
 - connected prefix is advertised through other OSPF adjacency
 
 ```text
-(config-router)# auto-cost reference-bandwidth <megabits-per-second>
-```
-Reference Bandwidth
-
-```text
 (config-router)# neighbor <neighbor-address>
 ```
-Static neighbor configuration is used with OSPF network types that do not support dynamic neighbor discovery, such as non-broadcast NBMA
+Static neighbor configuration is used with OSPF network types that do not support dynamic neighbor discovery such as non-broadcast NBMA
 
 ## Areas and Border Routers
 An area ID can be written as a decimal number or in dotted-decimal format
@@ -81,7 +70,7 @@ An area ID can be written as a decimal number or in dotted-decimal format
 `no-summary`: configures totally NSSA area
 `nssa default-information-originate`: Generate a Type 7 default route in a standard NSSA ABR
 
-### Interarea Summarization
+### Summarization
 ```text
 (config-router)# area <area-id> range <network> <mask>
 ```

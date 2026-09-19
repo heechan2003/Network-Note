@@ -38,15 +38,15 @@ The header carries addressing, hop-limit, protocol, fragmentation, and other con
  
 ## Historical IPv4 Classes
 Classful addressing is obsolete for modern routing
-- CIDR prefixes express network size
+- CIDR(Classful) prefixes express network size (network/host boundary)
 
-|Class|First-Octet Range|Leading Bits|Address Range|Classful Prefix|
-|---|---|---|---|---|
-|Class A|0 - 127|0XXXXXXX|0.0.0.0 - 127.255.255.255|/ 8|
-|Class B|128 - 191|10XXXXXX|128.0.0.0 - 191.255.255.255|/16|
-|Class C|192 - 223|110XXXXX|192.0.0.0 - 223.255.255.255|/24|
-|Class D (Multicast)|224 - 239|1110XXXX|224.0.0.0 - 239.255.255.255||
-|Class E (Experimental)|240 - 255|1111XXXX|240.0.0.0 - 255.255.255.255||
+| Class                  | First-Octet Range | Leading Bits | Address Range               | Classful Prefix |
+| ---------------------- | ----------------- | ------------ | --------------------------- | --------------- |
+| Class A                | 0 - 127           | 0XXXXXXX     | 0.0.0.0 - 127.255.255.255   | /8              |
+| Class B                | 128 - 191         | 10XXXXXX     | 128.0.0.0 - 191.255.255.255 | /16             |
+| Class C                | 192 - 223         | 110XXXXX     | 192.0.0.0 - 223.255.255.255 | /24             |
+| Class D (Multicast)    | 224 - 239         | 1110XXXX     | 224.0.0.0 - 239.255.255.255 |                 |
+| Class E (Experimental) | 240 - 255         | 1111XXXX     | 240.0.0.0 - 255.255.255.255 |                 |
  
 ## Fragmentation Process
 - An IPv4 router can fragment a packet that exceeds the outgoing interface MTU only when the DF flag is clear
