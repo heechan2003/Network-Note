@@ -10,10 +10,8 @@ aliases:
 Firewalls enforce traffic policy at network, host, workload, or application
 boundaries. They are one control in a layered design, not a complete perimeter.
 - Interconnect networks with different trust
-- Can reduce exposed services, limit paths, log decisions, and mitigate some
-  denial-of-service traffic
-- Cannot by itself prevent every DoS attack, endpoint compromise, authorized
-  misuse, application flaw, or traffic hidden inside allowed encrypted flows
+- Can reduce exposed services, limit paths, log decisions, and mitigate some denial-of-service traffic
+- Cannot by itself prevent every DoS attack, endpoint compromise, authorized misuse, application flaw, or traffic hidden inside allowed encrypted flows
 
 ![[Attachments/Cybersecurity/Firewalls/Exported image 20260724141330-0.png|firewall isolates organizations internal net from ...]]
 

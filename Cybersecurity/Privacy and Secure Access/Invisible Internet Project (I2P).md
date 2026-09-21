@@ -13,12 +13,9 @@ sources:
 # Invisible Internet Project (I2P)
 I2P is a decentralized, message-oriented anonymity overlay designed primarily
 for services and communication within I2P.
-- Participants run I2P routers, but only selected routers act as floodfill
-  network-database peers
-- I2P is not designed around a default public exit role like Tor. Separately
-  operated outproxies can provide clearnet access and have their own trust risks
-- Current routers can use SSU2 over UDP and NTCP2 over TCP; describing I2P as
-  UDP-only is outdated
+- Participants run I2P routers, but only selected routers act as floodfill network-database peers
+- I2P is not designed around a default public exit role like Tor. Separately operated outproxies can provide clearnet access and have their own trust risks
+- Current routers can use SSU2 over UDP and NTCP2 over TCP; describing I2P as UDP-only is outdated
 - A new router needs time to learn peers and build useful tunnels
  
 ## Operation

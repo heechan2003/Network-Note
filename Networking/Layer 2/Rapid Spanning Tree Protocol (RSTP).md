@@ -13,28 +13,21 @@ Same purpose as STP, elects root bridge, root ports, blocks specific ports with 
 
 ## RSTP Port State
 ![[Attachments/Networking/Rapid Spanning Tree Protocol (RSTP)/Exported image 20260724103715-1.png|Frame STP Port State SendReceive forwarding MAC ad...]]
-- Discarding: The port does not forward user traffic or learn MAC addresses.
-  This state covers disabled ports and ports excluded from the active topology.
+- Discarding: The port does not forward user traffic or learn MAC addresses. This state covers disabled ports and ports excluded from the active topology.
  
 ## RSTP Port Roles
 Root port, Designated port roles doesn't change  
 Non-designated port role divided into two
-- Alternate port: Provides an alternate path toward the root bridge and receives
-  superior information from another bridge
-- Backup port: Provides a backup path to the same shared segment and receives
-  superior information from another port on the same bridge; this role is rare
-  on modern point-to-point switched links
+- Alternate port: Provides an alternate path toward the root bridge and receives superior information from another bridge
+- Backup port: Provides a backup path to the same shared segment and receives superior information from another port on the same bridge; this role is rare on modern point-to-point switched links
 
 ![[Attachments/Networking/Rapid Spanning Tree Protocol (RSTP)/Exported image 20260724103717-2.png|SW1 Pri 32769 Mac a.a.a R Pri 32769 R D Pri 32769 ...]]
-- On two ports from the same bridge attached to one shared segment, the lower
-  port ID breaks the tie for designated-port selection
+- On two ports from the same bridge attached to one shared segment, the lower port ID breaks the tie for designated-port selection
  
 ## BPDU
 ![[Rapid Spanning Tree Protocol (RSTP)-img-20260801-102209.png]]
 - BPDU flags different
-- Classic 802.1D STP: The root originates configuration information; downstream
-  designated bridges generate updated configuration BPDUs based on the
-  superior information they received
+- Classic 802.1D STP: The root originates configuration information; downstream designated bridges generate updated configuration BPDUs based on the superior information they received
 - STP BPDU protocol version identifier: 0
 - Rapid STP: ALL switches originate and send their own BPDUs from their designated port every 2 seconds
 	- BPDU works as keep-alives, if switch misses 3 BPDUs assumes neighbor has failed

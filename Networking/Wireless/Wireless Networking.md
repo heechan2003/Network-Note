@@ -25,10 +25,8 @@ Characteristics
  
 ## Radio Frequency
 Measured in Megahertz or Gigahertz (1 billion cycles per second)
-- Channels are frequency allocations defined by IEEE channelization and local
-  regulatory rules
-- Higher-frequency bands often offer more spectrum and wider channels, but
-  frequency alone does not guarantee capacity or performance
+- Channels are frequency allocations defined by IEEE channelization and local regulatory rules
+- Higher-frequency bands often offer more spectrum and wider channels, but frequency alone does not guarantee capacity or performance
  
 ### Amplitude
 Maximum strength of the electric and magnetic fields
@@ -56,10 +54,8 @@ Amount of frequencies in use, also measured in Hertz
 ### Channels
 Devices configure to transmit and receive traffic on one (or more) of the channels
 - AP chooses a channel from 802.11 spectrum divided channels
-- With 20-MHz operation, channels 1, 6, and 11 form a common non-overlapping
-  2.4-GHz plan in many regulatory domains
-- Available 5-GHz channels, transmit power, DFS requirements, and usable
-  channel count depend on regulatory domain and channel width
+- With 20-MHz operation, channels 1, 6, and 11 form a common non-overlapping 2.4-GHz plan in many regulatory domains
+- Available 5-GHz channels, transmit power, DFS requirements, and usable channel count depend on regulatory domain and channel width
  
 ## Signal Coverage Issue
 |Propagation Behavior|Effect|
@@ -98,8 +94,7 @@ Groups of wireless network devices, fundamental building block of WiFi network
 directly without an AP.
  
 **BSS (Basic Service Set)**: Infrastructure Mode service set, clients connect to each other via an AP
-- **BSSID:** Identifies one BSS and is commonly derived from an AP radio MAC;
-  one physical AP can advertise several BSSIDs
+- **BSSID:** Identifies one BSS and is commonly derived from an AP radio MAC; one physical AP can advertise several BSSIDs
 - BSA (Basic Service Area): Physical area around an AP where its signal is usable
 
 ![[Attachments/Networking/Wireless Networking/Exported image 20260724103626-6.png|BSS X SSID Jeremys WiFi BSSID aaaa.aa12.3456]]  
@@ -108,11 +103,8 @@ directly without an AP.
 a distribution system and presented as one logical service.
 - Same SSID
 - Different BSSID, Channel
-- Roaming: A client reassociates from one AP/BSS to another; interruption and
-  authentication time depend on client behavior and fast-roaming support
-- Design coverage using the application's required RSSI, SNR, data rates,
-  capacity, and roaming behavior, validated by a site survey. Percentage
-  overlap alone is only a rough planning rule.
+- Roaming: A client reassociates from one AP/BSS to another; interruption and authentication time depend on client behavior and fast-roaming support
+- Design coverage using the application's required RSSI, SNR, data rates, capacity, and roaming behavior, validated by a site survey. Percentage overlap alone is only a rough planning rule.
 
 ![[Attachments/Networking/Wireless Networking/Exported image 20260724103632-7.png|ESS SSID Jeremys WiFi BSSID aaaa.aa56.7890 BSS2 . ...]]  
 
@@ -128,8 +120,7 @@ The logical system that interconnects BSSs; it is commonly Ethernet but need not
 be physically wired in every architecture.
 - Typically forming ESS
 - WLAN-to-VLAN mapping depends on the controller and switching architecture
-- Multiple WLANs can map to separate VLANs, and one WLAN can use dynamic
-  policy-based segmentation
+- Multiple WLANs can map to separate VLANs, and one WLAN can use dynamic policy-based segmentation
 - Each BSS has a BSSID; one WLAN/SSID can be advertised by many BSSs
 
 ![[Attachments/Networking/Wireless Networking/Exported image 20260724103634-8.png|DS SSID Jeremys WiFi BSSID aaaa.aa12.3456 VLAN 10 ...]]  
@@ -140,10 +131,8 @@ When a wireless device joins a WiFi network, it must associate with an AP
 **States**
 - Not Authenticated, Not associated
 - Authenticated, Not associated
-- Authenticated and associated: The station has completed basic 802.11
-  association, but protected networks can require additional key establishment
-  or access control before ordinary data is allowed
- ![[Attachments/Networking/Wireless Networking/Exported image 20260724103638-9.png|Screenshot 20250805 at 6.32.00 PM.png]] ![[Attachments/Networking/Wireless Networking/Exported image 20260724103640-10.png|probe request probe response authentication reques...]]  
+- Authenticated and associated: The station has completed basic 802.11 association, but protected networks can require additional key establishment or access control before ordinary data is allowed
+ ![[Attachments/Networking/Wireless Networking/Exported image 20260724103638-9.png|Screenshot 20250805 at 6.32.00 PM.png]] ![[Attachments/Networking/Wireless Networking/Exported image 20260724103640-10.png|probe request probe response authentication reques...]]
 
 ### **Message Types**
 |Frame Type|Purpose|
@@ -185,8 +174,7 @@ Self contained systems that doesn't rely on a WLC (Wireless LAN controller)
 - IP address for remote management should be configured
 - RF parameters manually configured (transmit power, channel, etc
 - Security, QoS Configured individually
-- VLAN reach depends on the switching and tunneling design; autonomous APs do
-  not inherently require every VLAN to span the entire network
+- VLAN reach depends on the switching and tunneling design; autonomous APs do not inherently require every VLAN to span the entire network
 - Used in small networks
 
 ![[Attachments/Networking/Wireless Networking/Exported image 20260724103646-13.png|Trunk VLAN10 wlan10 VLAN20 wlan 20 VLAN99 manageme...]]  
@@ -201,11 +189,8 @@ Functions of an AP split between AP and WLC
 - CAPWAP (Control and Provisioning of Wireless Access Points): Protocol to communicate between lightweight AP and WLC / Two tunnels created to/from WLC's management interface
     - Control tunnel (UDP 5246): Configures and manages APs; protected by DTLS
     - Data tunnel (UDP 5247): Carries centrally switched wireless frames
-        - Data DTLS encryption is optional/configurable on supported platforms;
-          control-channel DTLS does not imply that all client data is encrypted
-- AP switch-port mode depends on architecture. Centrally switched APs often use
-  access ports, while local switching, multiple management networks, or other
-  designs can require a trunk.
+        - Data DTLS encryption is optional/configurable on supported platforms; control-channel DTLS does not imply that all client data is encrypted
+- AP switch-port mode depends on architecture. Centrally switched APs often use access ports, while local switching, multiple management networks, or other designs can require a trunk.
 
 ![[Attachments/Networking/Wireless Networking/Exported image 20260724103651-14.png|CAPWAP tunnels CAPWAP tunnels CAPWAP tunnels CAPWA...]]  
 
@@ -233,11 +218,8 @@ Between autonomous AP and split-MAC architecture / Autonomous APs centrally mana
 - Easy Upgrade Process: Controller Image auto deployed to access points
 - Can be in the same subnet as an AP or reached through routing and discovery
 - Uses certificates and DTLS to authenticate and protect CAPWAP control
-- Band Select can influence dual-band clients toward 5 GHz by selectively
-  delaying or suppressing some 2.4-GHz responses; the client still chooses
-- Cisco's Embedded Wireless Controller on AP is now a legacy product with a
-  published end-of-life notice; verify the supported Catalyst 9800 deployment
-  model for a new design
+- Band Select can influence dual-band clients toward 5 GHz by selectively delaying or suppressing some 2.4-GHz responses; the client still chooses
+- Cisco's Embedded Wireless Controller on AP is now a legacy product with a published end-of-life notice; verify the supported Catalyst 9800 deployment model for a new design
 - Security/QoS Management
 
 ### Dynamic RF Feature

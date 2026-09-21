@@ -17,8 +17,7 @@ sources:
 RDS automated backups combine a daily storage snapshot with transaction logs
 uploaded throughout the day.
 - RDS typically uploads transaction logs every five minutes
-- Point-in-time recovery is available within the configured retention window,
-  up to the latest restorable time
+- Point-in-time recovery is available within the configured retention window, up to the latest restorable time
 - DB instance retention can be 0–35 days; Multi-AZ DB clusters use 1–35 days
 
 Manual snapshots are initiated by the user.
@@ -34,8 +33,7 @@ time and must account for snapshot storage and configuration preservation.
 ### MySQL RDS Database or Aurora MySQL Cluster from S3
 - Create a backup of an on-premises database (Percona XtraBackup for Aurora)
 - Store it in Amazon S3
-- Restore the supported backup format into a new RDS for MySQL DB instance or
-  Aurora MySQL cluster; exact tools, formats, and version compatibility differ
+- Restore the supported backup format into a new RDS for MySQL DB instance or Aurora MySQL cluster; exact tools, formats, and version compatibility differ
 
 ## Security
 Encryption at rest: Supported database services can use AWS KMS keys, but
@@ -48,8 +46,7 @@ IAM database authentication: Supported RDS and Aurora engines can exchange IAM
 credentials for a short-lived authentication token. It is not a universal
 authentication mode for every AWS database.
 - Security groups control network access to RDS and Aurora resources
-- Supported database and audit logs can be exported to CloudWatch Logs when
-  explicitly configured
+- Supported database and audit logs can be exported to CloudWatch Logs when explicitly configured
 
 ## Amazon RDS Proxy
 Amazon RDS Proxy is a fully managed proxy for supported RDS and Aurora engines.
@@ -69,31 +66,26 @@ Elasticsearch-derived service formerly named Amazon Elasticsearch Service.
 - Offers provisioned domains and OpenSearch Serverless collections
 - Supports the OpenSearch query DSL as well as SQL and PPL interfaces
 - Deployments
-    - Multi-AZ designs improve availability; exact topology depends on the
-      deployment mode
+    - Multi-AZ designs improve availability; exact topology depends on the deployment mode
     - OpenSearch Dashboards is the current visualization interface
     - Provisioned-domain storage choices and Serverless storage behavior differ
 
 ### Amazon Neptune
 Fully managed graph database.
 - A common use case is traversing relationships such as a social network
-- A production cluster can distribute storage across three Availability Zones
-  and use replicas for read scaling and failover
+- A production cluster can distribute storage across three Availability Zones and use replicas for read scaling and failover
 
 ### Amazon DocumentDB
 Managed JSON document database with MongoDB API compatibility.
 - Used to store, query, and index document data
 - Uses cluster concepts similar to Aurora
-- MongoDB compatibility is version- and feature-specific; it is not the
-  MongoDB server and behavior can differ
+- MongoDB compatibility is version- and feature-specific; it is not the MongoDB server and behavior can differ
 - Supports highly available storage replicated across three Availability Zones
 
 ### Amazon Timestream for LiveAnalytics
 Managed, serverless time-series database.
 - Automatically scales within service quotas
-- Existing customers can continue using it, but it closed to new customers on
-  June 20, 2025. AWS recommends Amazon Timestream for InfluxDB as an
-  alternative for new customers
+- Existing customers can continue using it, but it closed to new customers on June 20, 2025. AWS recommends Amazon Timestream for InfluxDB as an alternative for new customers
 
 ### Amazon Keyspaces
 A managed Apache Cassandra-compatible database service.

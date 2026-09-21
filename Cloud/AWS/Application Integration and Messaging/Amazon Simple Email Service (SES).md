@@ -12,10 +12,8 @@ sources:
 
 # Amazon Simple Email Service (SES)
 Managed service for sending email through an API or SMTP interface.
-- Supports outbound sending and inbound email processing in Regions where the
-  respective endpoints are available
-- Sender identities, sandbox status, quotas, DKIM configuration, suppression
-  lists, and receiving resources are Region-specific
+- Supports outbound sending and inbound email processing in Regions where the respective endpoints are available
+- Sender identities, sandbox status, quotas, DKIM configuration, suppression lists, and receiving resources are Region-specific
 
 ## Pinpoint
 Amazon Pinpoint's engagement features are no longer available to new customers,

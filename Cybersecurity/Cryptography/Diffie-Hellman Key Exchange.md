@@ -13,13 +13,9 @@ sources:
 Diffie-Hellman (DH) is a key-agreement family. Each peer combines its private
 value with the other peer's public value to calculate the same shared secret
 over an insecure channel.
-- The raw shared secret should be processed by an appropriate key-derivation
-  function and protocol transcript before use as symmetric keying material
-- Basic DH does not authenticate either peer and is vulnerable to an active
-  person-in-the-middle attack; authenticate the exchange with signatures,
-  certificates, pre-shared keys, or an authenticated protocol
-- Ephemeral DH (DHE/ECDHE) can provide forward secrecy when private ephemeral
-  values are generated securely and erased
+- The raw shared secret should be processed by an appropriate key-derivation function and protocol transcript before use as symmetric keying material
+- Basic DH does not authenticate either peer and is vulnerable to an active person-in-the-middle attack; authenticate the exchange with signatures, certificates, pre-shared keys, or an authenticated protocol
+- Ephemeral DH (DHE/ECDHE) can provide forward secrecy when private ephemeral values are generated securely and erased
  ![[Attachments/Cybersecurity/Diffie-Hellman Key Exchange/Exported image 20260724141020-0.png|DiffieHellman Key Exchange Alice Bob Alice and Bob...]]
 ![[Attachments/Cybersecurity/Diffie-Hellman Key Exchange/Exported image 20260724141023-1.png|DiffieHellman Key Exchange MiTM If Eve can Tamper ...]]
 

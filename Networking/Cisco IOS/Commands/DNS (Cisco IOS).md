@@ -13,8 +13,7 @@ status: reviewed
 
 ## Name Resolution
 - `(config)# ip host <hostname> <ip-address>`: configure a static hostname-to-address mapping
-- `(config)# ip name-server <server-address>`: configure a recursive DNS server for
-  device lookups
+- `(config)# ip name-server <server-address>`: configure a recursive DNS server for device lookups
 - `(config)# ip domain name <domain-name>`: configure the device's domain name
 
 On classic IOS workflows, the hostname and domain name form the default RSA key

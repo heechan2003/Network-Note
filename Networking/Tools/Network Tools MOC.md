@@ -12,7 +12,7 @@ status: reviewed
 
 ## Connectivity and path
 - [[Networking/Tools/ping|ping]]
-- [[Networking/Tools/traceroute and tracert|traceroute and tracert]]
+- [[traceroute]]
 
 ## Name resolution
 - [[Networking/Tools/nslookup|nslookup]]

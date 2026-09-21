@@ -14,6 +14,5 @@ availability and policing behavior vary by switch model and IOS/IOS XE release.
 ```
 
 The action options are:
-- `errdisable`: shut down the interface and generate a syslog message when the
-  powered device exceeds the allowed power
+- `errdisable`: shut down the interface and generate a syslog message when the powered device exceeds the allowed power
 - `log`: generate a syslog message without shutting down the interface

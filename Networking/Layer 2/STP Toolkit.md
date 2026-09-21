@@ -20,8 +20,7 @@ Places a protected PortFast port in the err-disabled state when it receives a BP
 
 ### Problem
 ![[Attachments/Networking/STP Toolkit/Exported image 20260724103722-0.png|SW1 BPDU SW2 GO1 GO2 D D SW1config interface g01 B...]]
-- Without BPDU Guard, a PortFast port receiving a BPDU can influence the
-  topology and create a transient or persistent loop risk
+- Without BPDU Guard, a PortFast port receiving a BPDU can influence the topology and create a transient or persistent loop risk
 - If SW2 has lower bridge priority, SW2 becomes root bridge / affects STP Topology
  
 ### ErrDisable
@@ -61,10 +60,8 @@ Customer's LAN connected to Service Provider's LAN (SW6 as the Root Bridge)
 ![[Attachments/Networking/STP Toolkit/Exported image 20260724103730-4.png|Service Provider Customer SW1 SW2 SW4 SW6 R D R D ...]]
 
 ### Root Guard Solution
-- Root Guard blocks data for the affected VLAN or instance while superior BPDUs
-  continue
-- Recovery is automatic after superior BPDUs stop; the downstream bridge's
-  numeric priority can be raised if it must remain less preferred
+- Root Guard blocks data for the affected VLAN or instance while superior BPDUs continue
+- Recovery is automatic after superior BPDUs stop; the downstream bridge's numeric priority can be raised if it must remain less preferred
 
 ## Unidirectional Link
 Link where data transmission only occurs in one direction
@@ -75,8 +72,7 @@ Link where data transmission only occurs in one direction
 - Faulty connectors or transceivers (e.g. SFP modules)
 - Common with Fiber-optic cables
     - Fiber-optic cables typically use two separate fibers
-    - A transmitter, receiver, or fiber failure can create a unidirectional
-      condition
+    - A transmitter, receiver, or fiber failure can create a unidirectional condition
 
  ![[Attachments/Networking/STP Toolkit/Exported image 20260724103733-6.png|SW1 SW2 D R 1 G01 D D D Unidirectional link! R GO1...]]
 In classic STP, designated bridges transmit configuration BPDUs derived from

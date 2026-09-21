@@ -38,10 +38,8 @@ Common `Type` values in the output:
 - `(config)# boot system <file-path>`: configure the IOS image used to boot
 
 ## Credentials
-- `(config)# ip ftp username <username>`: configure the username used when connecting to an
-  FTP server
-- `(config)# ip ftp password <password>`: configure the password used when connecting to
-  an FTP server
+- `(config)# ip ftp username <username>`: configure the username used when connecting to an FTP server
+- `(config)# ip ftp password <password>`: configure the password used when connecting to an FTP server
 
 FTP and TFTP do not protect file contents or credentials in transit. Prefer a
 supported authenticated and encrypted transfer method such as SCP for

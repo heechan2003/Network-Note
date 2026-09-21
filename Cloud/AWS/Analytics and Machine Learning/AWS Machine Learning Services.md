@@ -24,9 +24,7 @@ Lex: conversational voice and text interfaces.
 Connect: cloud contact center; it integrates AI capabilities but is not itself
 only an ML service.
 Comprehend: natural-language processing.
-- Comprehend Medical is HIPAA eligible when used under the applicable AWS
-  Business Associate Addendum and configured appropriately; that does not make
-  a workload automatically compliant.
+- Comprehend Medical is HIPAA eligible when used under the applicable AWS Business Associate Addendum and configured appropriately; that does not make a workload automatically compliant.
 
 SageMaker AI: managed tools for building, training, tuning, and deploying
 machine-learning models; broader Amazon SageMaker also provides a unified data,

@@ -16,16 +16,11 @@ sources:
 
 # Amazon Relational Database Service (RDS)
 Managed relational database service.
-- Relational databases use defined schemas and constraints, although their
-  flexibility depends on the engine and data types
-- AWS manages common infrastructure, provisioning, backup, and maintenance
-  tasks
+- Relational databases use defined schemas and constraints, although their flexibility depends on the engine and data types
+- AWS manages common infrastructure, provisioning, backup, and maintenance tasks
 - Standard RDS DB instances do not provide shell or SSH access
-- Supported engines are Db2, MySQL, PostgreSQL, MariaDB, Oracle, Microsoft SQL
-  Server, and Amazon Aurora
-- RDS Custom provides OS and database customization for supported Oracle and
-  SQL Server configurations; the customer assumes additional management
-  responsibilities
+- Supported engines are Db2, MySQL, PostgreSQL, MariaDB, Oracle, Microsoft SQL Server, and Amazon Aurora
+- RDS Custom provides OS and database customization for supported Oracle and SQL Server configurations; the customer assumes additional management responsibilities
 
 ## RDS Database Ports
 These are common defaults and can be configured where the engine permits:
@@ -43,8 +38,7 @@ These are common defaults and can be configured where the engine permits:
 - Multi-AZ deployments for high availability and failover
 - Maintenance windows for upgrades
 - Scaling
-- Managed storage and backups; implementation and supported storage types vary
-  by engine and deployment
+- Managed storage and backups; implementation and supported storage types vary by engine and deployment
 - RDS Event subscription: Infrastructure events ONLY
 
 ## Storage Auto Scaling
@@ -83,26 +77,20 @@ backup, and other applicable resources.
 ## Multi-AZ
 ### Multi-AZ DB Instance Deployment
 - Uses synchronous replication to one standby in another Availability Zone
-- RDS retains one endpoint and changes its underlying network mapping during
-  automatic failover; applications still need sensible DNS caching, connection
-  timeouts, and retry behavior
-- The standby cannot serve read traffic, so this deployment is for high
-  availability rather than read scaling
+- RDS retains one endpoint and changes its underlying network mapping during automatic failover; applications still need sensible DNS caching, connection timeouts, and retry behavior
+- The standby cannot serve read traffic, so this deployment is for high availability rather than read scaling
 
 ![[Attachments/Cloud/Amazon Relational Database Service (RDS)/Exported image 20260724102203-4.png|Application writes reads One DNS name automatic fa...]]
 
 ### Multi-AZ DB Cluster Deployment
-- For supported MySQL and PostgreSQL versions, a Multi-AZ DB cluster has one
-  writer and two readable instances in three Availability Zones
-- It uses semisynchronous engine-native replication and provides both failover
-  targets and additional read capacity
+- For supported MySQL and PostgreSQL versions, a Multi-AZ DB cluster has one writer and two readable instances in three Availability Zones
+- It uses semisynchronous engine-native replication and provides both failover targets and additional read capacity
 - It is a distinct deployment type from an Aurora cluster
 
 ### Single-AZ to Multi-AZ DB Instance Conversion
 - RDS takes a snapshot of the primary volumes
 - It creates standby volumes from the snapshot
 - It then establishes synchronous replication
-- The conversion is designed to avoid downtime, but can affect I/O latency and
-  workload performance, especially while storage initializes
+- The conversion is designed to avoid downtime, but can affect I/O latency and workload performance, especially while storage initializes
 
 ![[Attachments/Cloud/Amazon Relational Database Service (RDS)/Exported image 20260724102205-5.png|RDS DB Standby DB instance M S SYNC Replication sn...]]

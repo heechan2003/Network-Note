@@ -42,10 +42,6 @@ before using them as an audit or accounting source.
 ## Traffic Mirroring
 Copies filtered inbound and outbound packets from a supported source network
 interface and encapsulates them in VXLAN for analysis.
-- Targets can be another network interface, a Network Load Balancer, or a
-  Gateway Load Balancer endpoint
-- Captures packet content for deeper visibility, subject to filters, packet
-  size, source support, routing, and the fact that inbound traffic dropped
-  before the mirror point is not mirrored
-- Mirrored packets can arrive out of order and mirroring should be monitored
-  for drops
+- Targets can be another network interface, a Network Load Balancer, or a Gateway Load Balancer endpoint
+- Captures packet content for deeper visibility, subject to filters, packet size, source support, routing, and the fact that inbound traffic dropped before the mirror point is not mirrored
+- Mirrored packets can arrive out of order and mirroring should be monitored for drops

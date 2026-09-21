@@ -22,10 +22,8 @@ sources:
 A family of managed platforms for big-data frameworks such as Apache Spark,
 Hive, Hadoop, and Trino. Deployment options include EMR on EC2, EMR on EKS, and
 EMR Serverless.
-- Common uses include large-scale data processing, analytics, machine learning,
-  and web indexing.
-- Storage can include S3, HDFS on EC2 instance store or EBS, and service- or
-  framework-specific storage.
+- Common uses include large-scale data processing, analytics, machine learning, and web indexing.
+- Storage can include S3, HDFS on EC2 instance store or EBS, and service- or framework-specific storage.
 
 ### Node Types
 Primary: manages cluster coordination and job distribution.
@@ -52,20 +50,16 @@ Crawlers: Automatic schema discovery and population, scans data sources and popu
 ETL jobs: transformations using supported Spark, Ray, or Python shell runtimes.
 Glue runtime versions have support and end-of-life dates, so jobs should use a
 currently supported version.
-- Job bookmarks track already processed data for supported sources and
-  transformations; behavior depends on the job and source.
+- Job bookmarks track already processed data for supported sources and transformations; behavior depends on the job and source.
 
 DataBrew: Visual data preparation without coding
 
 ## Lake Formation
 AWS Lake Formation centralizes permissions and governance for data lakes and
 AWS Glue Data Catalog resources.
-- Data remains in storage such as S3; Lake Formation coordinates permissions,
-  registration, and integrated-service access rather than replacing storage.
-- Supports database-, table-, column-, row-, and cell-level controls where the
-  consuming service supports them.
-- Supports cross-account and cross-Region sharing through Data Catalog resource
-  links and AWS Resource Access Manager integrations.
+- Data remains in storage such as S3; Lake Formation coordinates permissions, registration, and integrated-service access rather than replacing storage.
+- Supports database-, table-, column-, row-, and cell-level controls where the consuming service supports them.
+- Supports cross-account and cross-Region sharing through Data Catalog resource links and AWS Resource Access Manager integrations.
 - Supports tag- and attribute-based approaches for scalable access control.
 
 ![[Attachments/Cloud/AWS Analytics Services/Exported image 20260724101848-3.png|Data Sources Athena Source Crawlers Amazon S3 ETL ...]]
@@ -83,9 +77,7 @@ January 27, 2026. Use Managed Service for Apache Flink for current designs.
 
 ## Amazon MSK (Managed Streaming for Apache Kafka)
 A fully managed service that makes it easy to build and run applications that use Apache Kafka to process streaming data
-- Provides provisioned and serverless cluster options, broker and storage
-  scaling, encryption, monitoring, and compatibility with supported Apache
-  Kafka APIs.
+- Provides provisioned and serverless cluster options, broker and storage scaling, encryption, monitoring, and compatibility with supported Apache Kafka APIs.
 
 ![[Attachments/Cloud/AWS Analytics Services/Exported image 20260724101851-5.png|MSK Cluster EMR Kinesis S3 Broker 2 replication lo...]]
 
@@ -93,5 +85,4 @@ A fully managed service that makes it easy to build and run applications that us
 A service for subscribing to and providing third-party data products through
 AWS.
 - Providers publish supported data products.
-- Subscribers discover, subscribe to, and consume products subject to their
-  agreements and entitlement.
+- Subscribers discover, subscribe to, and consume products subject to their agreements and entitlement.

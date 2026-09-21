@@ -13,10 +13,8 @@ sources:
 Amazon Athena is a serverless interactive analytics service. Athena SQL queries
 data in S3 using Trino-compatible SQL, and federated connectors can query
 supported external sources. Athena also supports serverless Apache Spark.
-- Define or discover table metadata, commonly in the AWS Glue Data Catalog, and
-  query the underlying data without loading it into an Athena database.
-- SQL can be billed by data scanned or through provisioned-capacity options.
-  Spark has its own capacity-based pricing.
+- Define or discover table metadata, commonly in the AWS Glue Data Catalog, and query the underlying data without loading it into an Athena database.
+- SQL can be billed by data scanned or through provisioned-capacity options. Spark has its own capacity-based pricing.
 
 ![[Attachments/Cloud/Amazon Athena/Exported image 20260724101837-0.png|load data S3 Bucket Query Analyze Amazon Athena Re...]]
 

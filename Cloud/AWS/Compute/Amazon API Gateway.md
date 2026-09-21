@@ -36,18 +36,14 @@ types.
 ### REST API
 Feature-rich API type with request/response transformation, API keys and usage
 plans, caching, validation, and private API endpoints.
-- API keys identify usage-plan clients but are not an authentication mechanism;
-  use IAM, JWT/OIDC/Cognito, Lambda authorizers, or another appropriate
-  authentication control
+- API keys identify usage-plan clients but are not an authentication mechanism; use IAM, JWT/OIDC/Cognito, Lambda authorizers, or another appropriate authentication control
 
 ### HTTP API
 Lower-cost, lower-latency API type for common HTTP proxy and serverless use
 cases.
 - Public Endpoints only
-- Supports routing, CORS, JWT/OIDC authorizers, Lambda authorizers, mutual TLS,
-  private integrations through VPC links, custom domains, and other features
-- Does not have every REST API feature, such as REST API caching, API keys, and
-  usage plans; compare current feature tables before choosing
+- Supports routing, CORS, JWT/OIDC authorizers, Lambda authorizers, mutual TLS, private integrations through VPC links, custom domains, and other features
+- Does not have every REST API feature, such as REST API caching, API keys, and usage plans; compare current feature tables before choosing
 
 ### WebSocket API
 Maintains bidirectional WebSocket connections and routes messages to
@@ -90,6 +86,4 @@ Get identities for users so they obtain temporary AWS credentials
 
 ### Lambda Authorizers (Custom)
 #### Custom authorization logic
-- API Gateway passes configured identity/request data to a Lambda authorizer,
-  which returns an authorization result. Prefer native JWT authorizers when
-  they meet the requirement to reduce latency and custom security code
+- API Gateway passes configured identity/request data to a Lambda authorizer, which returns an authorization result. Prefer native JWT authorizers when they meet the requirement to reduce latency and custom security code

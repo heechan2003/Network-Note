@@ -21,8 +21,7 @@ status: reviewed
 - `(config)# cdp holdtime <seconds>`: configure the CDP hold time
 - `(config)# lldp run`: enable LLDP globally; it is disabled by default on many platforms
 - `(config)# lldp timer <seconds>`
-- `(config)# lldp holdtime <seconds>`: set how long a receiving neighbor retains the
-  information
+- `(config)# lldp holdtime <seconds>`: set how long a receiving neighbor retains the information
 - `(config)# lldp reinit <seconds>`: set the delay before LLDP initializes
 - `(config)# no lldp tlv-select management-address`: suppress the management-address TLV
 

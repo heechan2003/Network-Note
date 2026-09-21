@@ -32,13 +32,9 @@ than assuming renewal will always succeed.
 **Imported and exportable certificates**
 
 ![[Attachments/Cloud/AWS Certificate Manager (ACM)/Exported image 20260724102625-1.png|ACM ACM Events Daily Certificate Expiry Lambda Rul...]]
-- Certificates generated elsewhere can be imported, but ACM does not renew
-  imported certificates.
-- Public ACM certificates created with export enabled can be exported with
-  their private key. Certificates created before June 17, 2025 cannot be made
-  exportable; request a new exportable certificate instead.
-- Exported certificates renew in ACM, but customers must securely deploy each
-  renewed certificate to external infrastructure.
+- Certificates generated elsewhere can be imported, but ACM does not renew imported certificates.
+- Public ACM certificates created with export enabled can be exported with their private key. Certificates created before June 17, 2025 cannot be made exportable; request a new exportable certificate instead.
+- Exported certificates renew in ACM, but customers must securely deploy each renewed certificate to external infrastructure.
 
 ### Private Certificates
 Private certificates require AWS Private CA or another private CA. Private CA

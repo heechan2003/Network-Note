@@ -12,15 +12,10 @@ sources:
 # AWS Backup
 AWS Backup is a managed service for centralizing and automating data protection
 across supported AWS services and on-premises workloads.
-- Resource assignments can select explicit resources, resource types, or
-  matching tags. Tag-based assignments automatically include resources that
-  meet the configured conditions.
+- Resource assignments can select explicit resources, resource types, or matching tags. Tag-based assignments automatically include resources that meet the configured conditions.
 - Backup plans can schedule backups and copies across Regions or accounts.
-- Cross-account copies can improve isolation only when the destination account,
-  vault access, encryption keys, AWS Organizations configuration, and
-  permissions are designed accordingly.
-- Continuous backup, cross-Region or cross-account copy, cold storage, and
-  restore features vary by resource type and Region.
+- Cross-account copies can improve isolation only when the destination account, vault access, encryption keys, AWS Organizations configuration, and permissions are designed accordingly.
+- Continuous backup, cross-Region or cross-account copy, cold storage, and restore features vary by resource type and Region.
 
 ![[Attachments/Cloud/AWS Backup/Exported image 20260724102401-0.png|Assign AWS Resources K 7 EC2 EBS S3 N Create Backu...]]
 
@@ -47,8 +42,7 @@ policy, encryption configuration, notifications, and optional lock.
 ### AWS Backup Vault Lock
 Vault Lock enforces write-once, read-many (WORM) retention:
 - **Governance mode:** sufficiently privileged users can remove the lock.
-- **Compliance mode:** after its grace period, no customer, account owner, or
-  AWS can alter or remove the lock while protected recovery points remain.
+- **Compliance mode:** after its grace period, no customer, account owner, or AWS can alter or remove the lock while protected recovery points remain.
 
 Because immutable retention can create unrecoverable configuration mistakes
 and ongoing storage charges, test retention settings before the compliance

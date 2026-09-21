@@ -14,9 +14,7 @@ aliases:
 - Scale out: Add EC2 instances
 - Scale in: Remove EC2 instances
     - Maintain balance between AZs
-    - The selected termination policy considers Availability Zone balance,
-      launch template/configuration, billing granularity, and other criteria;
-      it is not simply “always terminate the oldest template”
+    - The selected termination policy considers Availability Zone balance, launch template/configuration, billing granularity, and other criteria; it is not simply “always terminate the oldest template”
 - Minimum and Maximum running EC2 instances
 - Automatically register new instances to load balancer
 - Re-create an EC2 instance in case a previous one is terminated
@@ -48,10 +46,7 @@ use instance warmup behavior differently.
 ## Scaling Policies
 ### Dynamic Scaling
 - Target Tracking Scaling: on specific metric e.g. (Average ASG CPU around 40%)
-- Simple scaling makes one adjustment per alarm and waits for cooldown; step
-  scaling chooses an adjustment based on breach magnitude. Target tracking is
-  usually simpler, but “performance” depends on metric quality, warmup, and
-  workload behavior
+- Simple scaling makes one adjustment per alarm and waits for cooldown; step scaling chooses an adjustment based on breach magnitude. Target tracking is usually simpler, but “performance” depends on metric quality, warmup, and workload behavior
 
 ### Scheduled Scaling
 Anticipate scaling based on known usage pattern

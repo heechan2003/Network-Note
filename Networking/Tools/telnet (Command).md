@@ -25,6 +25,4 @@ telnet example.com 80
 ```
  
 ## Notes:
-- Telnet sends session data, including credentials, without transport
-  encryption. Use SSH for remote administration; use Telnet only for controlled
-  legacy access or basic plaintext TCP testing.
+- Telnet sends session data, including credentials, without transport encryption. Use SSH for remote administration; use Telnet only for controlled legacy access or basic plaintext TCP testing.

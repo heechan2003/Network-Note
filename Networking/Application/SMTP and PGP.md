@@ -16,18 +16,14 @@ sources:
 OpenPGP is a message-format standard for encryption and digital signatures,
 commonly used with email and files. End-to-end security depends on correct key
 validation, endpoint security, and metadata handling.
-- OpenPGP keys can be validated through a web of trust, direct verification,
-  organizational policy, or another trust model
+- OpenPGP keys can be validated through a web of trust, direct verification, organizational policy, or another trust model
 
 ![[Attachments/Networking/SMTP and PGP/Exported image 20260724140631-0.png|KA KAHm Ks m H. KA . Ks. m Internet Ks K B. KBKs K...]]  
 
 ### PGP Software
-- Creates or imports public/private key material; modern OpenPGP supports
-  algorithms including Ed25519 signatures and X25519 encryption as well as
-  compatible RSA keys
+- Creates or imports public/private key material; modern OpenPGP supports algorithms including Ed25519 signatures and X25519 encryption as well as compatible RSA keys
 - Private key password protected
-- Digital signatures hash the signed data and use the signer's private key.
-  MD5 is obsolete and is not a current OpenPGP recommendation.
+- Digital signatures hash the signed data and use the signer's private key. MD5 is obsolete and is not a current OpenPGP recommendation.
  
 ### Operation
 1. Alice hashes the message and creates a digital signature with her private

@@ -64,9 +64,7 @@ Split secret into shares, a threshold number of shares required to reconstruct s
 Electronic document used to prove validity of public key
 - aka Digital Certificate or Identity Certificate
 - X.509 is the dominant certificate format for Internet PKI
-- A certificate revocation list (CRL) identifies certificates revoked by a
-  particular issuer and scope; it is not a global list of every revoked
-  certificate
+- A certificate revocation list (CRL) identifies certificates revoked by a particular issuer and scope; it is not a global list of every revoked certificate
  
 **Key Ingredients**
 - information about key
@@ -76,21 +74,16 @@ Electronic document used to prove validity of public key
 ### Lifecycle
 - **Enrollment:** Request cert
 - **Issuance:** Validate identity of entity, issue cert
-- **Validation:** Build and validate a path to a trust anchor and check names,
-  time validity, constraints, key usage, algorithms, and revocation policy
-- **Revocation:** Invalidate a certificate before its scheduled expiry when
-  policy and relying-party mechanisms support it
+- **Validation:** Build and validate a path to a trust anchor and check names, time validity, constraints, key usage, algorithms, and revocation policy
+- **Revocation:** Invalidate a certificate before its scheduled expiry when policy and relying-party mechanisms support it
 - **Expiration:** Stop accepting the certificate after its `notAfter` time
-- **Renewal/reissuance:** Obtain a new certificate and, where appropriate, a
-  new key before expiry
+- **Renewal/reissuance:** Obtain a new certificate and, where appropriate, a new key before expiry
  
 ### Certification Store
 A trust store contains trust anchors and policy. It can be managed by an
 operating system, browser, application, administrator, or user.
 - Removing trust is distinct from revoking an end-entity certificate
-- Pinning associates an expected public key or certificate with a service.
-  Application-managed pinning can reduce some CA risks but creates rotation and
-  outage risks; browser HTTP Public Key Pinning (HPKP) is obsolete
+- Pinning associates an expected public key or certificate with a service. Application-managed pinning can reduce some CA risks but creates rotation and outage risks; browser HTTP Public Key Pinning (HPKP) is obsolete
  
 ## Public Key Infrastructure
 A PKI is the collection of roles, policies, processes, hardware, and software
@@ -102,8 +95,7 @@ keys.
 **Key Points of PKI Security**
 - Identity proofing and authorization follow documented policy
 - CA and RA systems, signing keys, logs, and issuance workflows are protected
-- Algorithms, key sizes, certificate profiles, and validation behavior remain
-  current
+- Algorithms, key sizes, certificate profiles, and validation behavior remain current
 
 ![[Attachments/Cybersecurity/Public-Key Cryptography/Exported image 20260724141117-3.png|KCA K X CAs private key Invalid certificate Certif...]]
 
@@ -119,12 +111,10 @@ approval.
 ### CA (Certification Authority)
 Binds a public key to a subject or other asserted identifiers by signing a
 certificate under a certificate policy.
-- Hierarchical structures commonly use an offline or tightly controlled root CA
-  above one or more subordinate issuing CAs
+- Hierarchical structures commonly use an offline or tightly controlled root CA above one or more subordinate issuing CAs
 
 ![[Attachments/Cybersecurity/Public-Key Cryptography/Exported image 20260724141121-5.png|KA Digital Alices public key signature encrypt K A...]]
-- A relying party accepts that binding only after successful path validation
-  and application-specific identity checks
+- A relying party accepts that binding only after successful path validation and application-specific identity checks
  
 **CA Authority Hierarchy**  
 Root CA (Level 1), Subordinate CAs (Level 2+)
@@ -144,12 +134,9 @@ responders or CRLs; a separate Validation Authority is not mandatory.
 Digital signatures provide origin authentication and integrity for signed data
 when the public key is trusted and the scheme verifies. They do not provide
 confidentiality.
-- Signing is not “encrypting with the private key”; modern signature schemes
-  hash and encode data according to scheme-specific mathematics
-- A valid signature proves use of the private key, not automatically the human
-  operator's intent
-- Non-repudiation conclusions also depend on identity proofing, key custody,
-  compromise handling, timestamps, policy, and legal context
+- Signing is not “encrypting with the private key”; modern signature schemes hash and encode data according to scheme-specific mathematics
+- A valid signature proves use of the private key, not automatically the human operator's intent
+- Non-repudiation conclusions also depend on identity proofing, key custody, compromise handling, timestamps, policy, and legal context
  ![[Attachments/Cybersecurity/Public-Key Cryptography/Exported image 20260724141129-8.png|Bobs message, m Bobs private B key m,KBm Dear Alic...]]
 
 Bob signs the message with a standardized signature algorithm and his private

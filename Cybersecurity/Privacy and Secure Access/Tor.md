@@ -10,11 +10,8 @@ sources:
 # Tor
 Tor is a distributed overlay designed to anonymize low-latency TCP-based
 applications.
-- It reduces what any one relay normally learns, but does not guarantee
-  anonymity against endpoint compromise, application identification, global
-  traffic correlation, malicious downloads, or user mistakes
-- End-to-end TLS is still needed to protect traffic between an exit and an
-  ordinary Internet destination
+- It reduces what any one relay normally learns, but does not guarantee anonymity against endpoint compromise, application identification, global traffic correlation, malicious downloads, or user mistakes
+- End-to-end TLS is still needed to protect traffic between an exit and an ordinary Internet destination
  
 ## Components
 ![[Attachments/Cybersecurity/Tor/Exported image 20260724140936-0.png|Unencrypted Link Tor Network Encrypted Link Client...]]
@@ -37,14 +34,10 @@ diagram.
 ![[Attachments/Cybersecurity/Tor/Exported image 20260724140938-1.png|2 1 509 bytes CircID CMD DATA 2 1 2 6 2 1 498 Circ...]]
 
 ## Operation
-- Circuits are built incrementally hop by hop. Tor creates and reuses circuits
-  according to purpose and isolation rules; a “new circuit about every ten
-  minutes” is a simplified client behavior, not a guarantee that all existing
-  circuits are immediately rotated
+- Circuits are built incrementally hop by hop. Tor creates and reuses circuits according to purpose and isolation rules; a “new circuit about every ten minutes” is a simplified client behavior, not a guarantee that all existing circuits are immediately rotated
 - Onion-like encryption
     - Separate symmetric relay keys are established for each circuit hop
-    - Relay messages are carried in Tor cells; the exact framing is
-      specification-version-dependent
+    - Relay messages are carried in Tor cells; the exact framing is specification-version-dependent
 
 ![[Attachments/Cybersecurity/Tor/Exported image 20260724140939-2.png|Alice Bob C2 M OR2 M M C2 C3 C3 OR1 OR3 C1 C2 C3 P...]]
 

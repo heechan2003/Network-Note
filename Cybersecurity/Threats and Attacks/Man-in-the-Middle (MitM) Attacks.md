@@ -15,14 +15,10 @@ controlled.
 
 ## ARP Spoofing and Poisoning
 - Compromises Confidentiality and Integrity
-- Mitigations can include DAI with valid bindings, static mappings for suitable
-  infrastructure, segmentation, endpoint detection, and authenticated
-  encryption. Port-security MAC limits alone do not validate IP-to-MAC claims.
+- Mitigations can include DAI with valid bindings, static mappings for suitable infrastructure, segmentation, endpoint detection, and authenticated encryption. Port-security MAC limits alone do not validate IP-to-MAC claims.
 - Host sends ARP request, asks for MAC address of another device
 - Target sends an ARP reply, informing the requester of its MAC address
-- The attacker sends forged ARP claims. Whether a host updates its cache
-  depends on its neighbor-cache state and operating-system policy; the forged
-  reply does not simply have to arrive last
+- The attacker sends forged ARP claims. Whether a host updates its cache depends on its neighbor-cache state and operating-system policy; the forged reply does not simply have to arrive last
 - PC1's traffic to SRV1 is forwarded to Attacker
 - Attacker can also modify the traffic before forwarding to SRV1
 

@@ -7,6 +7,7 @@ status: reviewed
 # Network Operations
 ## Telemetry and Analysis
 - [[Networking/Operations/NetFlow|NetFlow]]
+- [[Networking/Operations/Switch Port Analyzer (SPAN)|Switch Port Analyzer (SPAN)]]
 
 ## Traffic Engineering
 - [[Networking/Operations/Quality of Service (QoS)|Quality of Service]]
@@ -17,3 +18,4 @@ status: reviewed
 
 ## Related Cisco IOS Commands
 - [[Networking/Cisco IOS/Commands/QoS (Cisco IOS)|QoS commands]]
+- [[Networking/Cisco IOS/Commands/SPAN (Cisco IOS)|SPAN commands]]

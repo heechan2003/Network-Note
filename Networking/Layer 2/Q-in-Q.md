@@ -46,10 +46,7 @@ restrictions vary by Cisco platform.
 ### MTU Issue
 Each 802.1Q tag adds 4 bytes. Adding an outer service tag to an already tagged
 customer frame therefore increases its size by another 4 bytes.
-- Every device along the provider path must accept the resulting frame size. A
-  maximum-size 1518-byte untagged Ethernet frame becomes 1522 bytes with one
-  tag and 1526 bytes with two tags, counting the FCS; platform MTU accounting
-  may use different conventions.
+- Every device along the provider path must accept the resulting frame size. A maximum-size 1518-byte untagged Ethernet frame becomes 1522 bytes with one tag and 1526 bytes with two tags, counting the FCS; platform MTU accounting may use different conventions.
  
 ### Native VLAN issue
 Cisco recommends tagging native VLAN traffic in Q-in-Q design  

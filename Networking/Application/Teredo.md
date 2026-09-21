@@ -8,7 +8,7 @@ status: reviewed
 Legacy transition technology that tunnels IPv6 over UDP/IPv4 for a host behind
 some kinds of NAT.
 - Port: UDP 3544
- ![[Attachments/Networking/Teredo/Exported image 20260724140541-0.jpeg|chalk_0902img3.jpg]]  
+ ![[Attachments/Networking/Teredo/Exported image 20260724140541-0.jpeg|chalk_0902img3.jpg]]
 
 ## Tunnel
 Teredo encapsulates IPv6 packets inside UDP/IPv4. Native IPv6 or an

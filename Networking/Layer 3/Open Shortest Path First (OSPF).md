@@ -167,8 +167,7 @@ Flooded within the area
 | 0x4  | AS scope, used for LSAs flooded within OSPFv3 routing domain |
 ## OSPF Areas
 Set of routers that share the same LSDB
-- An area's topology should be contiguous; virtual links are a limited
-  exception used to repair backbone connectivity
+- An area's topology should be contiguous; virtual links are a limited exception used to repair backbone connectivity
 - Every non-backbone area needs logical connectivity to Area 0 through an ABR
 - OSPF interfaces in the same area must be in the same area
 - SPF algorithm takes less time to calculate / LSDB takes less memory
@@ -220,10 +219,8 @@ O > O IA > N1/E1 > N2/E2
 SPF using OSPF cost on LSDB / Used in order to determine the best path
 `Interface Cost = Reference Bandwidth / Interface Bandwidth`
 - The common default reference bandwidth is 100 Mb/s
-- Integer costs below 1 become 1, so the default cannot distinguish many modern
-  high-speed links
-- Configure the same appropriate reference bandwidth throughout the OSPF
-  domain
+- Integer costs below 1 become 1, so the default cannot distinguish many modern high-speed links
+- Configure the same appropriate reference bandwidth throughout the OSPF domain
 - Equal-cost load balancing
 
 ## OSPF Message Type
@@ -249,8 +246,7 @@ Routers send periodic Hello packets to discover and maintain neighbors.
 - Network masks must match on broadcast and NBMA links, differs for point-to-point and virtual links
 - Area capability flags and authentication must be compatible
 - An IP MTU mismatch commonly prevents database exchange from reaching Full
-- Network-type and timer combinations must be compatible; an apparent
-  neighbor can still fail to form the intended adjacency when types differ
+- Network-type and timer combinations must be compatible; an apparent neighbor can still fail to form the intended adjacency when types differ
 
 ![[Attachments/Networking/Open Shortest Path First (OSPF)/Exported image 20260724103406-1.png|Connection between R1,R2 comes up or OSPF is activ...]]
 ### Down State

@@ -13,30 +13,22 @@ sources:
 # IPsec Site-to-Site VPNs
 A site-to-site IPsec VPN applies IP-layer security policy between gateways or
 hosts, often to connect networks across an untrusted provider.
-- In tunnel mode, the original IP packet is protected inside ESP or AH and a
-  new outer IP header addresses the security gateways
-- ESP commonly provides confidentiality, integrity, data-origin
-  authentication, and anti-replay protection according to the negotiated SA
-- Basic policy-based site-to-site configurations commonly protect selected
-  unicast traffic. Multicast, broadcast-like discovery, and dynamic routing
-  depend on the VPN interface/overlay and platform; they are not universally
-  forbidden by IPsec
+- In tunnel mode, the original IP packet is protected inside ESP or AH and a new outer IP header addresses the security gateways
+- ESP commonly provides confidentiality, integrity, data-origin authentication, and anti-replay protection according to the negotiated SA
+- Basic policy-based site-to-site configurations commonly protect selected unicast traffic. Multicast, broadcast-like discovery, and dynamic routing depend on the VPN interface/overlay and platform; they are not universally forbidden by IPsec
  
 ## SA (Security Association)
 An SA is a one-way set of security parameters used to process protected
 traffic. Bidirectional communication normally uses at least two IPsec SAs.
-- Endpoints maintain algorithms, keys, sequence state, lifetimes, selectors,
-  and related parameters
-- Calling IPsec “connection-oriented” is misleading: IP remains connectionless,
-  while the implementation maintains SA state
+- Endpoints maintain algorithms, keys, sequence state, lifetimes, selectors, and related parameters
+- Calling IPsec “connection-oriented” is misleading: IP remains connectionless, while the implementation maintains SA state
 
 ![[Attachments/Cybersecurity/IPsec Site-to-Site VPNs/Exported image 20260724140908-0.png|headquarters Internet branch office 200.168.1.100 ...]]
 
 ### SAD (Security Association Database)
 Each endpoint stores active SA state in its SAD.
 - Outbound processing selects an SA according to security policy
-- Inbound processing uses the SPI together with destination/protocol context to
-  find the SA and validate/process the packet
+- Inbound processing uses the SPI together with destination/protocol context to find the SA and validate/process the packet
  
 **SAD Entry Parameters**
 - Sequence number counter
@@ -48,10 +40,8 @@ Each endpoint stores active SA state in its SAD.
 ### IKEv2: Internet Key Exchange / RFC 7296
 IKEv2 authenticates peers and negotiates an IKE SA plus Child SAs for IPsec,
 avoiding manual per-SA keying.
-- It negotiates algorithms and traffic selectors and derives keys from an
-  authenticated Diffie-Hellman exchange and other inputs
-- IKEv2 and TLS have different state machines and security models; similarity
-  is limited to both being authenticated key-establishment protocols
+- It negotiates algorithms and traffic selectors and derives keys from an authenticated Diffie-Hellman exchange and other inputs
+- IKEv2 and TLS have different state machines and security models; similarity is limited to both being authenticated key-establishment protocols
  
 ## IPsec Formats
 Set of formats to implement security
@@ -103,11 +93,8 @@ algorithm. The outer IP header is not covered by ESP integrity protection.
 **GRE (Generic Routing Encapsulation) over IPsec**
 The original packet is encapsulated by GRE, then the resulting GRE packet is
 protected by IPsec.
-- GRE can carry multicast and multiple network-layer protocols, enabling
-  routing adjacencies on platforms/designs that otherwise use a policy-based
-  IPsec tunnel
-- Route-based IPsec interfaces can make GRE unnecessary; select the overlay
-  based on platform and requirements
+- GRE can carry multicast and multiple network-layer protocols, enabling routing adjacencies on platforms/designs that otherwise use a policy-based IPsec tunnel
+- Route-based IPsec interfaces can make GRE unnecessary; select the overlay based on platform and requirements
  
 ## SPD (Security Policy Database)
 The SPD uses traffic selectors and policy to decide whether traffic is

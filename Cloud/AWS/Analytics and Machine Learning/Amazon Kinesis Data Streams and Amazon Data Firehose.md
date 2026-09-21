@@ -18,16 +18,10 @@ sources:
 # Amazon Kinesis Data Streams and Amazon Data Firehose
 Kinesis Data Streams is a durable, real-time data-streaming service for
 producers and custom consumers.
-- Provisioned mode scales by shards. A shard currently supports 1 MB/s and
-  1,000 records/s for writes and 2 MB/s for shared-throughput reads; enhanced
-  fan-out gives registered consumers dedicated read throughput.
-- On-demand modes manage capacity automatically, while still exposing shards
-  and per-shard limits.
-- Default retention is 24 hours and can be increased to 365 days. Individual
-  records cannot be deleted before expiry, though the entire stream can be
-  deleted.
-- Consumers must handle retries and duplicate processing according to their
-  delivery design.
+- Provisioned mode scales by shards. A shard currently supports 1 MB/s and 1,000 records/s for writes and 2 MB/s for shared-throughput reads; enhanced fan-out gives registered consumers dedicated read throughput.
+- On-demand modes manage capacity automatically, while still exposing shards and per-shard limits.
+- Default retention is 24 hours and can be increased to 365 days. Individual records cannot be deleted before expiry, though the entire stream can be deleted.
+- Consumers must handle retries and duplicate processing according to their delivery design.
 
 ![[Attachments/Cloud/Amazon Kinesis Data Streams and Amazon Data Firehose/Exported image 20260724102132-1.png|Realtime data Consumers Application Click Streams ...]]
 
@@ -35,8 +29,7 @@ producers and custom consumers.
 Amazon Data Firehose is a fully managed delivery service that buffers,
 optionally transforms, and delivers streaming data to supported destinations.
 It was formerly named Amazon Kinesis Data Firehose.
-- It scales delivery capacity automatically within service quotas and does not
-  expose shards for customers to manage.
+- It scales delivery capacity automatically within service quotas and does not expose shards for customers to manage.
 
 ![[Attachments/Cloud/Amazon Kinesis Data Streams and Amazon Data Firehose/Exported image 20260724102133-2.png|Amazon Data Firehose 3rdparty Partner Destinations...]]
 

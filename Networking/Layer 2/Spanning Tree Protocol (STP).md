@@ -61,8 +61,7 @@ design and interoperability decision, not a fixed network-size rule.
 ![[Attachments/Networking/Spanning Tree Protocol (STP)/Exported image 20260724103704-3.png|Bridge Priority Extended System ID VLAN ID 2 1 409...]]
 - Bridge Priority can only be changed in units of 4096
     - Default: 32768
-- STP-enabled switches process BPDUs on participating interfaces; the default
-  hello time is 2 seconds
+- STP-enabled switches process BPDUs on participating interfaces; the default hello time is 2 seconds
 - Switch receiving HelloBPDU on an interface knows that interface is connected to another switch
 
 **Port ID**

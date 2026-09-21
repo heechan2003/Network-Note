@@ -148,8 +148,7 @@ eBGP peers are directly connected by default
 ```
 
 - `new-format` displays standard communities as `ASN:value`
-- `set community` tags matched routes; `additive` preserves communities already
-  attached to the route instead of replacing them
+- `set community` tags matched routes; `additive` preserves communities already attached to the route instead of replacing them
 - A community list matches tags for use by a route map
 - `send-community` enables community propagation to that neighbor
 
@@ -208,9 +207,7 @@ Entries are processed in order and end with an implicit deny
 (config-router-af)# maximum-paths <path-count>
 (config-router-af)# maximum-paths ibgp <path-count>
 ```
-- `maximum-paths` does not replace best-path selection; it permits eligible
-  equal paths to be installed for multipath forwarding. Supported path counts
-  are platform and software dependent
+- `maximum-paths` does not replace best-path selection; it permits eligible equal paths to be installed for multipath forwarding. Supported path counts are platform and software dependent
 
 ### Route-Map Attribute Changes
 Route maps can set weight, local preference, MED, AS-path prepending, and communities for more selective policy

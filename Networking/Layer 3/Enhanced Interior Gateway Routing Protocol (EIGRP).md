@@ -42,8 +42,8 @@ Per-destination topology information
 | Successor                               | Route with the lowest metric to the destination (the best route)                                 |
 | Feasible Successor                      | Alternate routes whose reported distance is lower than the current successor's feasible distance |
 
-### DUAL
-Diffusing Update Algorithm (DUAL) is EIGRP's loop-free path-selection and convergence algorithm
+### Diffusing Update Algorithm (DUAL)
+EIGRP's loop-free path-selection and convergence algorithm
 - Selects the successor and feasible successors using the feasibility condition
 - If the successor fails and a feasible successor exists, DUAL installs it immediately without querying neighbors
 - If none exists, coordinates queries and replies through affected part of the network

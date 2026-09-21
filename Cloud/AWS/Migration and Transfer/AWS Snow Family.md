@@ -31,5 +31,4 @@ network reliability, location, security requirements, and migration deadline.
 Supported Snowball Edge configurations can process data locally where it is
 generated, including in disconnected environments. Available compute and
 storage features depend on the device type and configuration.
-- Do not design a new deployment around ordering Snow Family hardware unless
-  AWS has confirmed that the account is an eligible existing customer.
+- Do not design a new deployment around ordering Snow Family hardware unless AWS has confirmed that the account is an eligible existing customer.

@@ -32,28 +32,18 @@ when explaining or updating notes for the user; it is not user-facing content an
 must not be copied into the vault wholesale.
 
 - Read `../references/README.md` first. It explains how the pieces fit together.
-- `scope/*-exam-topics.pdf` define exam scope (ENCOR 350-401 v1.2 and
-  ENARSI 300-410 v1.1 are separate exams; do not blend them). `scope/*-course-overview.pdf`
-  and the v1.1-to-v1.2 release notes indicate teaching depth and what changed.
-- `private/ocg/` holds the user's purchased Official Cert Guides. Use them for
-  explanation, but do not quote them at length, paste their text into notes, or
-  commit them anywhere.
-- `source-registry.yaml` indexes every reference plus Cisco docs and RFCs, each
-  with an `authority` level and an `accessed` date. Cite sources by registry key
-  (for example `encor_ocg_2e`), not by file path.
-- Consult these when adding or revising substantive material, and record primary
-  supporting URLs in a note's `sources` property when verifying facts.
+- `scope/*-exam-topics.pdf` define exam scope (ENCOR 350-401 v1.2 and ENARSI 300-410 v1.1 are separate exams; do not blend them). `scope/*-course-overview.pdf` and the v1.1-to-v1.2 release notes indicate teaching depth and what changed.
+- `private/ocg/` holds the user's purchased Official Cert Guides. Use them for explanation, but do not quote them at length, paste their text into notes, or commit them anywhere.
+- `source-registry.yaml` indexes every reference plus Cisco docs and RFCs, each with an `authority` level and an `accessed` date. Cite sources by registry key (for example `encor_ocg_2e`), not by file path.
+- Consult these when adding or revising substantive material, and record primary supporting URLs in a note's `sources` property when verifying facts.
 
 ## Filenames and Headings
 
-- Use readable, vault-wide unique filenames with official product, command, and
-  protocol casing.
-- Add a qualifier when a basename would otherwise be ambiguous, for example
-  `Routing (AWS VPC).md` or `SSH (Cisco IOS).md`.
+- Use readable, vault-wide unique filenames with official product, command, and protocol casing.
+- Add a qualifier when a basename would otherwise be ambiguous, for example `Routing (AWS VPC).md` or `SSH (Cisco IOS).md`.
 - Avoid generic filenames such as `Overview.md`.
 - Preserve useful previous names as aliases.
-- Give every note exactly one meaningful H1 corresponding to its canonical
-  subject.
+- Give every note exactly one meaningful H1 corresponding to its canonical subject.
 - Organize subsections with H2 and H3 headings without heading-level jumps.
 
 ## Note Properties
@@ -71,8 +61,7 @@ status: draft
 Allowed values:
 
 - `type`: `concept`, `reference`, `procedure`, `command`, `moc`, or `lab`
-- `domain`: `networking`, `cloud`, `cybersecurity`, `linux`, `automation`, or
-  `foundations`
+- `domain`: `networking`, `cloud`, `cybersecurity`, `linux`, `automation`, or `foundations`
 - `status`: `draft`, `reviewed`, `verified`, or `deprecated`
 
 Optional properties:
@@ -85,62 +74,34 @@ Status meanings:
 
 - `draft`: actively written or edited and not yet fully reviewed
 - `reviewed`: structure and clarity have been reviewed
-- `verified`: substantive facts have been checked against current primary
-  sources
+- `verified`: substantive facts have been checked against current primary sources
 - `deprecated`: retained historical material that identifies its replacement
 
 ## Content Layout
 
 - Keep commands, output, and explanatory prose distinct.
-- Table spacing is discretionary: do not automatically add blank lines above or
-  below Markdown tables. A table may directly follow a heading. After ordinary
-  prose, retain a leading blank line only when correct Obsidian parsing is more
-  important than compact source formatting. Keep top-level bullet lists directly
-  after their introducing line without a blank line.
-- Use typed code fences such as `bash`, `powershell`, `python`, `json`, `yaml`,
-  `console`, or `text`.
+- Table spacing is discretionary: do not automatically add blank lines above or below Markdown tables. A table may directly follow a heading. After ordinary prose, retain a leading blank line only when correct Obsidian parsing is more important than compact source formatting. Keep top-level bullet lists directly after their introducing line without a blank line.
+- Write each bullet or numbered list item's full text on a single source line, however long. Do not wrap a list item's text onto a following indented line: this vault renders single newlines as visible line breaks, so a wrapped item displays as disconnected fragments instead of one continuous line.
+- Use typed code fences such as `bash`, `powershell`, `python`, `json`, `yaml`, `console`, or `text`.
 - Preserve exact command spelling and significant whitespace.
-- Give every Markdown table a concise, non-empty header row with semantic
-  column names inferred from its content; do not use blank or generic headers.
-- Scope time-sensitive syntax, limits, and behavior to the relevant version,
-  platform, or verification date.
+- Give every Markdown table a concise, non-empty header row with semantic column names inferred from its content; do not use blank or generic headers.
+- Scope time-sensitive syntax, limits, and behavior to the relevant version, platform, or verification date.
 - Put primary supporting URLs in `sources` when verifying factual material.
 
 ### Cisco IOS Command Formatting
 
-- Keep H2 and H3 headings concise and concept-based, such as
-  `## Verification`, `## Static Routes`, or `### Interface Assignment`. Do not
-  use IOS modes, long task sentences, or individual commands as headings.
-- Group commands under the same heading only when they belong to the same
-  concept. Use an H3 when a concept has meaningful subdivisions.
-- Prefix every displayed command or configuration line, including inline
-  command definitions, with a compact IOS prompt marker that omits the device
-  name: `>` for user EXEC, `#` for privileged EXEC, `(config)#` for global
-  configuration, and the appropriate parenthesized marker for a submode.
-- In abstract syntax, write fixed keywords and fixed numeric values literally.
-  Enclose each required user-supplied value in angle brackets using a concise
-  kebab-case name, such as `<vlan-id>` or `<interface-name>`.
-- Use `[element]` for an optional element and `[<value>]` for an optional
-  user-supplied value. Use `{a | b}` for one required choice, `[a | b]` for one
-  optional choice, and `[x {a | b}]` for an optional group containing a
-  required internal choice. Append `...` only when the preceding element can
-  repeat.
-- Treat `< >`, `[ ]`, `{ }`, `|`, and `...` as metasyntax that the reader does
-  not type. Put numeric ranges, defaults, and platform-dependent constraints in
-  explanatory prose rather than overloading the placeholder.
-- Use actual values rather than metavariables in concrete examples and literal
-  transcripts.
-- Show CLI transitions by changing the marker on the following command. Do not
-  add separate **Mode:**, **Starting mode:**, or **Enters:** annotations.
-- Treat compact markers as context annotations rather than literal prompts.
-  Keep abstract prompt-marked syntax in `text` fences; use `console` only for
-  literal device prompts, command output, or interactive transcripts.
+- Keep H2 and H3 headings concise and concept-based, such as `## Verification`, `## Static Routes`, or `### Interface Assignment`. Do not use IOS modes, long task sentences, or individual commands as headings.
+- Group commands under the same heading only when they belong to the same concept. Use an H3 when a concept has meaningful subdivisions.
+- Prefix every displayed command or configuration line, including inline command definitions, with a compact IOS prompt marker that omits the device name: `>` for user EXEC, `#` for privileged EXEC, `(config)#` for global configuration, and the appropriate parenthesized marker for a submode.
+- In abstract syntax, write fixed keywords and fixed numeric values literally. Enclose each required user-supplied value in angle brackets using a concise kebab-case name, such as `<vlan-id>` or `<interface-name>`.
+- Use `[element]` for an optional element and `[<value>]` for an optional user-supplied value. Use `{a | b}` for one required choice, `[a | b]` for one optional choice, and `[x {a | b}]` for an optional group containing a required internal choice. Append `...` only when the preceding element can repeat.
+- Treat `< >`, `[ ]`, `{ }`, `|`, and `...` as metasyntax that the reader does not type. Put numeric ranges, defaults, and platform-dependent constraints in explanatory prose rather than overloading the placeholder.
+- Use actual values rather than metavariables in concrete examples and literal transcripts.
+- Show CLI transitions by changing the marker on the following command. Do not add separate **Mode:**, **Starting mode:**, or **Enters:** annotations.
+- Treat compact markers as context annotations rather than literal prompts. Keep abstract prompt-marked syntax in `text` fences; use `console` only for literal device prompts, command output, or interactive transcripts.
 - Do not use `//` or an IOS `!` comment solely as a Markdown section label.
-- Never nest a fenced code block directly under a list marker. Use inline code
-  for short keywords in a list, or place a multi-line command block at the top
-  level.
-- Keep explanatory prose outside command fences. Retain `!` only when it is
-  part of literal IOS configuration or captured output.
+- Never nest a fenced code block directly under a list marker. Use inline code for short keywords in a list, or place a multi-line command block at the top level.
+- Keep explanatory prose outside command fences. Retain `!` only when it is part of literal IOS configuration or captured output.
 
 ## Links and Attachments
 
@@ -167,9 +128,6 @@ multiple notes.
 ## Maps of Content
 
 - Set MOC notes to `type: moc`.
-- Link each MOC to its immediate child MOCs and notes with path-qualified
-  wikilinks.
-- Keep MOCs navigational and concise; substantive explanations belong in
-  dedicated notes.
-- Add cross-domain links only when they represent a useful conceptual
-  relationship.
+- Link each MOC to its immediate child MOCs and notes with path-qualified wikilinks.
+- Keep MOCs navigational and concise; substantive explanations belong in dedicated notes.
+- Add cross-domain links only when they represent a useful conceptual relationship.

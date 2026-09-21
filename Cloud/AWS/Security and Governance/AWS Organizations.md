@@ -13,10 +13,8 @@ sources:
 
 # AWS Organizations
 AWS Organizations centrally groups and governs AWS accounts in a hierarchy.
-- It is a global service with one management account and optional delegated
-  administrators.
-- Consolidated billing combines member-account charges under the management
-  account.
+- It is a global service with one management account and optional delegated administrators.
+- Consolidated billing combines member-account charges under the management account.
 
 ## Hierarchy
 ![[Attachments/Cloud/AWS Organizations/Exported image 20260724102424-0.png|Root Organizational Unit OU Management Account 40 ...]]
@@ -41,23 +39,18 @@ The individual AWS accounts belonging to the organization
 ![[Attachments/Cloud/AWS Organizations/Exported image 20260724102426-1.png|FullAWSAccess OU Root Management Account Can do an...]]
 
 Principal-centric guardrails attached to the root, OUs, or accounts.
-- SCPs limit the maximum available permissions for principals, including the
-  root user, in member accounts.
+- SCPs limit the maximum available permissions for principals, including the root user, in member accounts.
 - SCPs do not grant permissions and do not apply to the management account.
-- Resource control policies (RCPs) are a separate resource-centric
-  organization guardrail.
+- Resource control policies (RCPs) are a separate resource-centric organization guardrail.
 
 ## Resource Access Manager (RAM)
 AWS Resource Access Manager is a separate service that integrates with
 Organizations to share supported resources, such as subnets and transit
 gateways, with accounts or OUs.
-- Ownership, billing, and supported actions remain resource-specific; sharing
-  does not transfer ownership.
+- Ownership, billing, and supported actions remain resource-specific; sharing does not transfer ownership.
 
 ## Tag Policies
 Tag policies standardize tag keys, values, and capitalization and can report
 compliance.
-- Enforcement applies only to supported resource types and configured
-  operations.
-- Basic tag-policy enforcement does not prevent creation of an entirely
-  untagged resource. Use additional controls when mandatory tags are required.
+- Enforcement applies only to supported resource types and configured operations.
+- Basic tag-policy enforcement does not prevent creation of an entirely untagged resource. Use additional controls when mandatory tags are required.

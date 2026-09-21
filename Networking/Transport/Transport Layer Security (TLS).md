@@ -14,10 +14,8 @@ sources:
 TLS protects application data in transit by providing confidentiality,
 integrity, and peer authentication. It normally runs above a reliable transport
 such as TCP; QUIC integrates TLS 1.3 with its transport handshake.
-- TLS does not provide availability and does not make an application secure by
-  itself
-- Authentication is commonly server-only, although applications can also use
-  client certificates
+- TLS does not provide availability and does not make an application secure by itself
+- Authentication is commonly server-only, although applications can also use client certificates
 
 ## SSL and Legacy TLS
 SSL 2.0 and SSL 3.0 are obsolete and must not be used. TLS 1.0 and TLS 1.1 are
@@ -25,8 +23,7 @@ also deprecated. Modern deployments should use TLS 1.2 or TLS 1.3 with suitable
 algorithms and certificate validation.
 - Confidentiality: symmetric authenticated encryption
 - Integrity: authenticated encryption detects modification
-- Authentication: certificates and public-key cryptography commonly
-  authenticate the server
+- Authentication: certificates and public-key cryptography commonly authenticate the server
 
 ![[Attachments/Networking/Transport Layer Security (TLS)/Exported image 20260724103816-0.png|SSL SSL Change Handshake Cipher Spec SSL Alert HTT...]]  
 
@@ -34,8 +31,7 @@ algorithms and certificate validation.
 The diagrams below illustrate a historical TLS 1.2 handshake using RSA key
 transport and separate encryption/MAC keys. This is not the TLS 1.3 handshake
 and should not be used as a current deployment recommendation.
-- Negotiates protocol parameters, authenticates peers as configured, and
-  establishes shared traffic keys
+- Negotiates protocol parameters, authenticates peers as configured, and establishes shared traffic keys
 - Overview
 
 ![[Attachments/Networking/Transport Layer Security (TLS)/Exported image 20260724103817-1.png|You are screen sharing Stop Share Client Hello Ver...]]  
@@ -76,9 +72,7 @@ the peer derived the same secret and that the transcript was not modified.
 TLS 1.2 supports modern AEAD cipher suites such as AES-GCM, but it also permits
 legacy suites. Secure configuration must disable obsolete algorithms and key
 exchanges.
-- The exact handshake depends on the selected cipher suite; ephemeral
-  Diffie-Hellman suites provide forward secrecy, unlike static RSA key
-  transport
+- The exact handshake depends on the selected cipher suite; ephemeral Diffie-Hellman suites provide forward secrecy, unlike static RSA key transport
 
 ## TLS 1.3
 TLS 1.3 removes static RSA key exchange, CBC suites, and many legacy algorithms.
@@ -86,7 +80,6 @@ Its cipher suites use AEAD; signatures and key exchange are negotiated
 separately.
 - Version negotiation remains and uses the `supported_versions` extension
 - A full handshake normally completes in one round trip
-- Resumed sessions may send 0-RTT early data, but that data is replayable and
-  must be limited to operations safe under replay
+- Resumed sessions may send 0-RTT early data, but that data is replayable and must be limited to operations safe under replay
 
 ![[Attachments/Networking/Transport Layer Security (TLS)/Exported image 20260724103836-9.png|Plaintext Plaintext Plaintext Key Encryption Kev1 ...]]

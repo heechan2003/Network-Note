@@ -28,8 +28,7 @@ resources within its documented quotas and capacity behavior.
 ![[Attachments/Cloud/Amazon DynamoDB/Exported image 20260724102238-0.png|Primary Key Attributes Partition Key Sort Key User...]]
 - TTL: Marks items for asynchronous deletion after an expiry timestamp
     - Reduce stored data by keeping only current items, adhere to regulatory obligations, web session handling
-    - Expired items can remain visible and billable until the background
-      process deletes them, typically within a few days
+    - Expired items can remain visible and billable until the background process deletes them, typically within a few days
 - Maximum item size is 400 KB, including attribute names and values
 
 ### Partition Key
@@ -86,8 +85,7 @@ Returns the latest successful write from the Region where the read occurs.
 Managed, DynamoDB-compatible in-memory cache.
 - Applications use the DAX client endpoint in front of the table
 - Can reduce read latency from milliseconds to microseconds for cache hits
-- Cached reads are eventually consistent; strongly consistent reads pass
-  through to DynamoDB
+- Cached reads are eventually consistent; strongly consistent reads pass through to DynamoDB
 
 ![[Attachments/Cloud/Amazon DynamoDB/Exported image 20260724102239-1.png|Application DAX Cluster CACHE CACHE CACHE ... Node...]]
 
@@ -95,21 +93,15 @@ Managed, DynamoDB-compatible in-memory cache.
 Captures a near-real-time, ordered record of item-level creates, updates, and
 deletes when enabled.
 - Records remain available for up to 24 hours
-- Can invoke AWS Lambda through an event source mapping; Lambda processing is
-  at least once, so consumers should be idempotent
+- Can invoke AWS Lambda through an event source mapping; Lambda processing is at least once, so consumers should be idempotent
 
 ![[Attachments/Cloud/Amazon DynamoDB/Exported image 20260724102241-2.png|Processing Layer messaging, notifications Amazon S...]]
 
 ## DynamoDB Global Tables
 Replicates a DynamoDB table across multiple Regions.
-- Replicas are multi-active: applications can read and write in participating
-  Regions
-- Multi-Region eventual consistency (MREC) is the default and replicates
-  asynchronously
-- Multi-Region strong consistency (MRSC) synchronously replicates writes and
-  supports strongly consistent reads across its required three-Region
-  topology, subject to feature and Region restrictions
-- DynamoDB manages replication. MREC uses Streams internally and enables them
-  automatically; MRSC does not require Streams for replication
+- Replicas are multi-active: applications can read and write in participating Regions
+- Multi-Region eventual consistency (MREC) is the default and replicates asynchronously
+- Multi-Region strong consistency (MRSC) synchronously replicates writes and supports strongly consistent reads across its required three-Region topology, subject to feature and Region restrictions
+- DynamoDB manages replication. MREC uses Streams internally and enables them automatically; MRSC does not require Streams for replication
 
 ![[Attachments/Cloud/Amazon DynamoDB/Exported image 20260724102242-3.png|GLOBAL TABLE Table Table USEAST1 APSOUTHEAST2 twow...]]

@@ -90,7 +90,7 @@ Catalyst 9000: Queueing/Scheduling only applied in egress direction
 (config-pmap-c)# bandwidth {<kbps> | percent <percent> | remaining percent <percent>}
 (config-pmap-c)# queue-limit <number-of-packets>
 ```
-CBWFQ: guarantees the class a share of interface bandwidth during congestion
+CBWFQ: guarantees the class a minimum share of interface bandwidth during congestion
 - `queue-limit` sets the class's queue depth before tail drop applies
 
 ### LLQ (Priority Queuing)
@@ -101,6 +101,8 @@ Adds strict-priority scheduling to a class within the same `policy-map`
 - Traffic in priority class is serviced first ahead of `bandwidth`-based classes
 - single `policy-map` can mix one or more `priority` classes with multiple `bandwidth` (CBWFQ) classes
 - `level 1` serviced before `level 2`
+- `<kbps>` | `percent <percent>`: conditional policer, not a guarantee
+	- A priority class may send above its configured rate whenever interface bandwidth is not congested
 
 ## Policing
 ```text

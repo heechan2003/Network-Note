@@ -16,11 +16,8 @@ sources:
 DNS is a distributed naming database. It stores many kinds of records,
 including address mappings (A/AAAA), aliases (CNAME), mail-routing data (MX),
 service metadata, and delegation information.
-- Traditional DNS uses both UDP and TCP port 53. UDP is common for ordinary
-  queries; TCP is required for operations such as zone transfer and is also
-  used when responses are large or transport policy requires it.
-- A domain is a subtree of the DNS namespace. Labels such as `.com` do not
-  reliably identify an organization's type or physical location.
+- Traditional DNS uses both UDP and TCP port 53. UDP is common for ordinary queries; TCP is required for operations such as zone transfer and is also used when responses are large or transport policy requires it.
+- A domain is a subtree of the DNS namespace. Labels such as `.com` do not reliably identify an organization's type or physical location.
  
 ## DNS Hierarchy
 ![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140455-0.png|Root NS Generic 1 Countries TLDs Top Level Domains...]]
@@ -61,8 +58,7 @@ indicates the root, for example `www.example.com.`.
 **Relative Name**  
 A domain name that does not end in a dot. A resolver or zone-file parser can
 append a configured origin or search suffix, depending on context.
-- For example, with origin `example.com.`, the relative name `www` can be
-  expanded to `www.example.com.`
+- For example, with origin `example.com.`, the relative name `www` can be expanded to `www.example.com.`
  
 ### Delegation
 Allows organization to assign control of a subdomain to another organization
@@ -84,8 +80,7 @@ Answers authoritatively for data in one or more zones. Whether the incoming
 query requests recursion is separate from whether the server is authoritative.
  
 **Recursive Name Server:** Name server willing to handle recursive queries
-- Recursive servers commonly cache answers, but recursion and caching are
-  distinct functions
+- Recursive servers commonly cache answers, but recursion and caching are distinct functions
  
 ### Zone Transfer
 ![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140504-5.png|primary zone transfer carAndory name server ne DNS...]]
@@ -107,8 +102,7 @@ Integrated with Microsoft's Active Directory
  
 ## Name Resolver
 Client side of DNS resolution.
-- A stub resolver may be an operating-system library or service; a host can
-  also run a local caching or validating resolver
+- A stub resolver may be an operating-system library or service; a host can also run a local caching or validating resolver
 - Resolver APIs keep applications from having to construct DNS wire messages
  
 ### Operation
@@ -166,8 +160,7 @@ address.
  
 ## DNS Messages
 DNS Queries and Responses
-- Usually UDP for ordinary queries, with TCP available and required in several
-  cases
+- Usually UDP for ordinary queries, with TCP available and required in several cases
 - Both Message types shares common format
  
 ### Format
@@ -189,10 +182,8 @@ Answer, Authority and Additional
 ## DNS caching
 TLD (Top level domain) servers are usually cached in local servers
 - Local database of address mappings that improves name resolution performance
-- Cached records count down their TTL and normally become unusable when it
-  expires; explicitly configured stale-answer behavior is an exception
-- Cached data can be out of date until its TTL expires, so record changes
-  should account for existing caches
+- Cached records count down their TTL and normally become unusable when it expires; explicitly configured stale-answer behavior is an exception
+- Cached data can be out of date until its TTL expires, so record changes should account for existing caches
  
 ## Resource Records
 ### Resource Record Sets / RRSet
@@ -229,9 +220,7 @@ Pointer Record, Functional opposite of A/AAAA record. Maps IP address back to do
 ### CNAME Record
 Type of DNS record that maps an alias domain name to canonical (true) domain name (e.g. [www.google.com](http://www.google.com) (name) to google.com (value))
 - Singletons, if domain name has CNAME attached may not have other record types
-- Except for limited protocol-required records such as DNSSEC data, a CNAME
-  owner must not also have other record types. When another type is requested,
-  DNS processing returns the CNAME and follows its target.
+- Except for limited protocol-required records such as DNSSEC data, a CNAME owner must not also have other record types. When another type is requested, DNS processing returns the CNAME and follows its target.
 
 ![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140520-13.png|Presentation format ownername TTL IN CNAME domainn...]]  
 
@@ -250,9 +239,7 @@ SRV-smart client looks up SRV records for destination before falling back to A o
 ### TXT Record
 Associate free-format text with a domain name
 - Each DNS `<character-string>` can contain up to 255 octets
-- A TXT record can contain multiple character-strings. Whether an application
-  concatenates them is defined by that application's protocol, not by generic
-  DNS semantics alone.
+- A TXT record can contain multiple character-strings. Whether an application concatenates them is defined by that application's protocol, not by generic DNS semantics alone.
 
 ![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140528-16.png|Presentation format ownername TTL IN TXT string st...]]  
 
@@ -281,9 +268,7 @@ Serial Number drives zone replication mechanism
 **Retry and Expiration**  
 If a refresh query fails
 - Waits retry interval tries again
-- If refreshes fail for the duration of the expire interval, a secondary stops
-  serving the expired zone; resulting client behavior can include trying other
-  authoritative servers or receiving `SERVFAIL`
+- If refreshes fail for the duration of the expire interval, a secondary stops serving the expired zone; resulting client behavior can include trying other authoritative servers or receiving `SERVFAIL`
 
 ### NS Record
 Domain (name) to hostname of authoritative name server for this domain (value)  
@@ -292,8 +277,7 @@ name servers for a child zone.
 - Stitches namespace together
 - Domain names of the root name servers provided as NS records
 - Parent zone sends a recursive name server a referral (NS record)
-- Glue address records: A/AAAA records supplied by the parent when needed to
-  reach an in-bailiwick delegated name server
+- Glue address records: A/AAAA records supplied by the parent when needed to reach an in-bailiwick delegated name server
 
 ![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140532-18.png|Presentation format ownername TTL IN NS name serve...]]  
 
@@ -309,8 +293,6 @@ a delegation.
 Uses digital signatures and a chain of trust so validating resolvers can check
 the origin and integrity of signed DNS RRsets, including authenticated denial
 of existence.
-- Zone data is signed with a zone private key; signing need not occur on the
-  authoritative server that answers the query
+- Zone data is signed with a zone private key; signing need not occur on the authoritative server that answers the query
 - A validating resolver verifies signatures through DNSKEY and DS records
-- DNSSEC helps detect forged signed data but does not provide confidentiality,
-  availability, or protection for unsigned zones
+- DNSSEC helps detect forged signed data but does not provide confidentiality, availability, or protection for unsigned zones

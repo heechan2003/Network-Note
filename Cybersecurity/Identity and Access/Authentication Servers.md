@@ -22,8 +22,7 @@ protocol. A Key Distribution Center (KDC) exposes an Authentication Service
 (AS) and Ticket-Granting Service (TGS).
 - The AS authenticates a client and issues a Ticket-Granting Ticket (TGT)
 - The client presents the TGT to the TGS to obtain service tickets
-- Core Kerberos V5 ticket protection uses symmetric cryptography, but PKINIT
-  adds public-key cryptography for initial authentication
+- Core Kerberos V5 ticket protection uses symmetric cryptography, but PKINIT adds public-key cryptography for initial authentication
 - Kerberos V4 is obsolete; current deployments use Kerberos V5
  
 ### Kerberos Realms
@@ -54,11 +53,8 @@ RADIUS is an IETF protocol commonly used for network-access AAA. RADIUS/UDP
 normally uses UDP 1812 for authentication/authorization and UDP 1813 for
 accounting.
 - Authentication and authorization attributes commonly share one exchange
-- Classic RADIUS protects selected password attributes but does not encrypt the
-  whole packet; its legacy shared-secret construction does not provide modern
-  transport security
-- Use a protected management network or a secured transport such as
-  RADIUS/TLS where supported, with current TLS configuration
+- Classic RADIUS protects selected password attributes but does not encrypt the whole packet; its legacy shared-secret construction does not provide modern transport security
+- Use a protected management network or a secured transport such as RADIUS/TLS where supported, with current TLS configuration
  
 The network access server acts as a RADIUS client and sends Access-Request
 messages. The server can reply with Access-Accept, Access-Reject, or
@@ -68,6 +64,4 @@ Access-Challenge and associated policy attributes.
 TACACS+ originated at Cisco and is documented in RFC 8907. It normally uses TCP
 port 49.
 - It supports separate authentication, authorization, and accounting exchanges
-- The packet body is obfuscated/encrypted while the header remains visible,
-  but RFC 8907's legacy construction does not provide modern authenticated
-  encryption; protect the transport and shared secrets appropriately
+- The packet body is obfuscated/encrypted while the header remains visible, but RFC 8907's legacy construction does not provide modern authenticated encryption; protect the transport and shared secrets appropriately

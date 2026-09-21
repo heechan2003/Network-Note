@@ -48,7 +48,6 @@ while BNC connectors use a bayonet coupling.
 
 ## DE-9 (Often Called DB-9)
 - Commonly used for legacy RS-232 serial communication
-- Historically used with modems, printers, mice, and network-device console
-  connections
+- Historically used with modems, printers, mice, and network-device console connections
 
 ![[Attachments/Networking/Copper Cabling and Connectors/Exported image 20260724103335-6.png|DB9]]

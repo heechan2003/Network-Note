@@ -29,8 +29,7 @@ AWS reserves the first four and last IPv4 addresses of each subnet CIDR. For
 the example subnet `10.0.0.0/24`:
 - `10.0.0.0`: Network address
 - `10.0.0.1`: VPC router
-- `10.0.0.2`: Reserved for DNS-related use; the VPC DNS server is based on the
-  primary VPC CIDR plus two
+- `10.0.0.2`: Reserved for DNS-related use; the VPC DNS server is based on the primary VPC CIDR plus two
 - `10.0.0.3`: Reserved for future use
 - `10.0.0.255`: Last address, reserved because broadcast is not supported
 
@@ -54,8 +53,7 @@ default VPC is not recreated automatically, though an authorized user can
 create a new one.
 - Has a public default subnet in each Availability Zone
 - Has an internet gateway and DNS support
-- Default subnets normally auto-assign public IPv4 addresses, but internet
-  connectivity still depends on routes and security rules
+- Default subnets normally auto-assign public IPv4 addresses, but internet connectivity still depends on routes and security rules
 
 ## Custom VPC
 Created by the customer.

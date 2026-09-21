@@ -9,8 +9,7 @@ aliases:
 
 # Amazon Elastic Container Service (ECS)
 AWS's native container orchestration service
-- Runs OCI-compatible container workloads using ECS services, standalone tasks,
-  scheduled tasks, and related capacity options
+- Runs OCI-compatible container workloads using ECS services, standalone tasks, scheduled tasks, and related capacity options
 
 ## Architectural Hierarchy
 ![[Attachments/Cloud/Amazon Elastic Container Service (ECS)/Exported image 20260724102009-0.png|EC2 Instance ECS Task ECS Task 80443 EC2 Instance ...]]
@@ -27,8 +26,7 @@ cooperating containers; a task is not synonymous with one container.
 
 ### Service (Manager)
 Handles scaling and longevity
-- Maintains desired task count and can distribute tasks across configured
-  capacity and Availability Zones
+- Maintains desired task count and can distribute tasks across configured capacity and Availability Zones
 - Service automatically terminates crashed task and launches a new one
 - Can register tasks with supported Elastic Load Balancing target groups
 

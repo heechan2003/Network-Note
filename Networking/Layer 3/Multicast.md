@@ -142,6 +142,7 @@ Central router that acts as a meeting point for sources and receivers
 
 **Bootstrap (BSR) (PIMv2 Standard)**
 - Candidate BSR: router that collects information from all available RPs in network, advertises throughout the network (similar to mapping agent)
+	- Election: BSR Priority > BSR IP Address
 - Candidate RP: Routers advertising themselves to become RP
 ![[Multicast-img-20260911-220304.png]]
 

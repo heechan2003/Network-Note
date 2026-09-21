@@ -21,18 +21,15 @@ encryption (AEAD) construction.
 A block cipher is a keyed permutation over fixed-size blocks. A mode of
 operation defines how to protect a message longer than one block.
 - Some modes require padding; stream-like and AEAD modes may not
-- Protocols such as TLS and IPsec define complete cipher suites and nonce/key
-  rules, not a bare block cipher
+- Protocols such as TLS and IPsec define complete cipher suites and nonce/key rules, not a bare block cipher
 
 $C = E_{k} \left(P\right)$
 
 E function that takes k-bit Key and an n-bit plaintext block to produce n-bit Ciphertext block
  
 **Security considerations**
-- Exhaustive search of an ideal \(k\)-bit key space takes up to about \(2^k\)
-  trials, but the algorithm and attack model can lower effective strength
-- For an \(n\)-bit block size, collisions become likely after roughly
-  \(2^{n/2}\) blocks under a key; the consequence depends on the mode
+- Exhaustive search of an ideal \(k\)-bit key space takes up to about \(2^k\) trials, but the algorithm and attack model can lower effective strength
+- For an \(n\)-bit block size, collisions become likely after roughly \(2^{n/2}\) blocks under a key; the consequence depends on the mode
  
 ### CBC (Cipher Block Chaining)
 CBC randomizes repeated plaintext blocks through chaining, provided each
@@ -49,8 +46,7 @@ Encryption: $C_{i} = E_{k} \left(P_{i} \oplus C_{i - 1}\right)$
 
 Decryption: $P_{i} = D_{k} \left(C_{i}\right) \oplus C_{i - 1}$
 IV (Initialization Vector): IV used for the first block which doesn't have previous cipher text
-- Must be unpredictable for ordinary CBC encryption and must not be reused in
-  a way forbidden by the protocol
+- Must be unpredictable for ordinary CBC encryption and must not be reused in a way forbidden by the protocol
 - Does not need to be secret
 - Same as block size
  
@@ -85,10 +81,8 @@ Receiver: Decrypt with Ks, receiver knows c(i - 1), so the message
 - Permutation: 32 bits shuffled to provide diffusion
  
 ### 3DES
-- Block size 64 bits. Three-key TDEA nominally uses 168 key bits, but its
-  effective security strength is lower because of meet-in-the-middle attacks
-- NIST disallows TDEA for applying new cryptographic protection; retain only
-  narrowly permitted legacy processing where policy explicitly allows it
+- Block size 64 bits. Three-key TDEA nominally uses 168 key bits, but its effective security strength is lower because of meet-in-the-middle attacks
+- NIST disallows TDEA for applying new cryptographic protection; retain only narrowly permitted legacy processing where policy explicitly allows it
 
 **Sweet32 Attack**  
 For a 64-bit block cipher, birthday-bound collisions become likely around
@@ -104,17 +98,13 @@ information about repeated plaintext; it is not simply an IV-collision attack.
 **Mechanism**  
 At the very last round, MixColumns stage is skipped
 - SubBytes: Each byte is replaced by another using an S-box, Confusion
-- ShiftRows: Rows of the 4 × 4 state are cyclically shifted, moving bytes
-  across columns
-- MixColumns: Each column is transformed with finite-field matrix
-  multiplication to provide diffusion
+- ShiftRows: Rows of the 4 × 4 state are cyclically shifted, moving bytes across columns
+- MixColumns: Each column is transformed with finite-field matrix multiplication to provide diffusion
 - AddRoundKey: The state is XORed with the subkey for that round: Key Whitening
  
 **Modes**
-- ECB (Electronic Codebook mode): Encrypts each block independently and leaks
-  repeated-block patterns; unsuitable for general message encryption
-- CBC (Cipher Block Chaining mode): XORs each plaintext block with the previous
-  ciphertext block before encryption
+- ECB (Electronic Codebook mode): Encrypts each block independently and leaks repeated-block patterns; unsuitable for general message encryption
+- CBC (Cipher Block Chaining mode): XORs each plaintext block with the previous ciphertext block before encryption
 - CTR (Counter Mode): Using AES to behave like a stream cipher, Feed Counter (instead of plaintext) to block, produces random output, XOR with plaintext
 
 CTR requires a unique counter/nonce for every message under a key and provides
@@ -131,7 +121,6 @@ resource use depend on the algorithm and hardware.
 
 Keystream (S): pseudorandom sequence generated from a secret key and
 nonce/initialization value.
-- A key/nonce pair must never repeat. Keystream reuse reveals the XOR of the
-  plaintexts and can enable forgeries in combined modes
+- A key/nonce pair must never repeat. Keystream reuse reveals the XOR of the plaintexts and can enable forgeries in combined modes
 
 ![[Attachments/Cybersecurity/Symmetric-Key Cryptography/Exported image 20260724141108-8.png|1. C1 P1 S 2. C2 P2 0 S 3. An attacker can XOR the...]]

@@ -19,10 +19,8 @@ rate limits and detection; an offline attack against stolen password verifiers
 can be much faster and depends heavily on the password-hashing scheme and cost.
 
 ## Password Spraying and Credential Stuffing
-- Password spraying tries a small number of common passwords across many
-  accounts to avoid per-account lockouts
-- Credential stuffing reuses username/password pairs exposed by another
-  service
+- Password spraying tries a small number of common passwords across many accounts to avoid per-account lockouts
+- Credential stuffing reuses username/password pairs exposed by another service
 
 Defenses include unique passwords, password managers, breached-password
 screening, slow salted password hashing, rate controls, monitoring, and

@@ -28,8 +28,7 @@ universal CloudWatch rule.
 ### CloudWatch Agent
 The unified CloudWatch agent collects supported operating-system metrics,
 traces, and logs from EC2, on-premises servers, and other hosts.
-- Default EC2 metrics are hypervisor-level and do not include guest metrics
-  such as memory use or disk-space utilization.
+- Default EC2 metrics are hypervisor-level and do not include guest metrics such as memory use or disk-space utilization.
 
 **Logs Agent**
 Legacy agent that sends logs only; use the unified agent for current
@@ -68,10 +67,8 @@ Monitoring states of multiple other alarms
 ## CloudWatch Logs
 CloudWatch Logs stores log events sent by applications, agents, and supported
 AWS service integrations. AWS services do not all log there automatically.
-- Subscriptions can send a near-real-time feed to Kinesis Data Streams, Amazon
-  Data Firehose, or Lambda, and can support delivery to OpenSearch.
-- Export tasks copy historical data to S3. For continuous S3 archival, AWS
-  recommends subscriptions rather than repeated export tasks.
+- Subscriptions can send a near-real-time feed to Kinesis Data Streams, Amazon Data Firehose, or Lambda, and can support delivery to OpenSearch.
+- Export tasks copy historical data to S3. For continuous S3 archival, AWS recommends subscriptions rather than repeated export tasks.
 
 ### CloudWatch Log Sources
 Examples include Lambda execution logs, VPC Flow Logs, and Route 53 query logs
@@ -89,8 +86,7 @@ Provide a near-real-time feed of matching log events for processing and
 analysis.
 - Destinations include Kinesis Data Streams, Amazon Data Firehose, and Lambda.
 - A subscription filter selects events delivered to the destination.
-- Delivery is at least once and duplicate events can occur; retryable failures
-  are retried for a limited period.
+- Delivery is at least once and duplicate events can occur; retryable failures are retried for a limited period.
 
 ![[Attachments/Cloud/Amazon CloudWatch/Exported image 20260724102512-2.png|realtime OpenSearch Service Lambda near logs realt...]]
 
@@ -100,10 +96,8 @@ Scans incoming text logs for specific words and turns them into numerical metric
 ## CloudWatch Synthetics (Canaries)
 Runs configurable canaries using supported runtimes to test endpoints and user
 journeys on a schedule.
-- Canaries can exercise websites and APIs, publish metrics, capture artifacts,
-  and integrate with alarms.
-- Runtime support changes over time; keep canaries on supported runtime
-  versions.
+- Canaries can exercise websites and APIs, publish metrics, capture artifacts, and integrate with alarms.
+- Runtime support changes over time; keep canaries on supported runtime versions.
 
 ## CloudWatch Insights
 Container Insights: metrics and logs for supported container platforms;

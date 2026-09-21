@@ -46,7 +46,5 @@ eliminate all risk.
 ## Bits Of Security
 Security strength is an estimate of the work required for the best known attack
 against a specified cryptographic property and threat model.
-- `k` bits of security means roughly \(2^k\) operations for that attack, not
-  necessarily decrypting a cipher
-- Key size, block size, digest size, algorithm structure, quantum assumptions,
-  and attack goal can produce different security strengths
+- `k` bits of security means roughly \(2^k\) operations for that attack, not necessarily decrypting a cipher
+- Key size, block size, digest size, algorithm structure, quantum assumptions, and attack goal can produce different security strengths

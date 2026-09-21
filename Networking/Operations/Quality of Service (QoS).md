@@ -184,9 +184,9 @@ Drop exceeding traffic to limit bitrate
 
 **Packet Categories**
 Exceed/violate actions are default to drop (often reconfigured to remark)
-- Conforming: Packet falls within traffic contract
-- Exceeding: Packet is using excess burst capability
-- Violating: Packet is out of traffic contract rate
+- Conforming (Green): Packet falls within traffic contract
+- Exceeding (Yellow): Packet is using excess burst capability
+- Violating (Red): Packet is out of traffic contract rate
 
 **Single-Rate, Two-Color**
 One bucket filled at CIR, up to Bc

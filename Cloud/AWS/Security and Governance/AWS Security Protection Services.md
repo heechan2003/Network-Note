@@ -16,8 +16,7 @@ sources:
 # AWS Security Protection Services
 ## WAF (Web Application Firewall)
 Monitors and filters HTTP/HTTPS requests to supported application resources.
-- Web ACLs can allow, block, count, CAPTCHA, or challenge matching Layer 7
-  requests.
+- Web ACLs can allow, block, count, CAPTCHA, or challenge matching Layer 7 requests.
 
 ![[Attachments/Cloud/AWS Security Protection Services/Exported image 20260724102639-0.png|3 useast1 Application Load Balancer Users Global A...]]
 
@@ -46,16 +45,13 @@ capabilities depend on the AWS resource and architecture.
 
 ### Shield Advanced
 - Advanced DDoS Detection
-- Enhanced detection, mitigation, visibility, and cost-protection features for
-  explicitly protected eligible resources
-- Access to the AWS DDoS Response Team under the service's engagement
-  requirements
+- Enhanced detection, mitigation, visibility, and cost-protection features for explicitly protected eligible resources
+- Access to the AWS DDoS Response Team under the service's engagement requirements
 - Subscription and data-transfer-related charges apply
 
 ## Firewall Manager
 Centralized Management of Security Rules across multiple AWS Accounts
-- Uses AWS Organizations and a delegated administrator to apply protection
-  policies across in-scope accounts and resources.
+- Uses AWS Organizations and a delegated administrator to apply protection policies across in-scope accounts and resources.
 
 ### Manages
 - WAF Rules
@@ -68,12 +64,8 @@ Centralized Management of Security Rules across multiple AWS Accounts
 ## GuardDuty
 Regional threat-detection service that analyzes AWS telemetry and threat
 intelligence for suspicious or malicious activity.
-- Foundational sources are an independent stream of CloudTrail management
-  events, VPC flow-log data, and Route 53 Resolver DNS query data. Existing
-  customer trails and flow logs do not need to be enabled for GuardDuty to use
-  these sources.
-- Optional protection plans add data for S3, EKS, runtime, malware, RDS, and
-  Lambda use cases.
+- Foundational sources are an independent stream of CloudTrail management events, VPC flow-log data, and Route 53 Resolver DNS query data. Existing customer trails and flow logs do not need to be enabled for GuardDuty to use these sources.
+- Optional protection plans add data for S3, EKS, runtime, malware, RDS, and Lambda use cases.
 - Findings are detections to investigate, not automatic proof or remediation.
 
 ![[Attachments/Cloud/AWS Security Protection Services/Exported image 20260724102641-1.png|VPC Flow Logs CloudTrail Logs DNS Logs AWS DNS Gua...]]
@@ -85,12 +77,10 @@ continuously assesses supported workloads.
 ![[Attachments/Cloud/AWS Security Protection Services/Exported image 20260724102646-2.png|Lambda SSM Agent Function Amazon O Inspector Amazo...]]
 
 ### Scans
-- EC2: package vulnerabilities and unintended network exposure, using
-  agent-based or eligible agentless scanning
+- EC2: package vulnerabilities and unintended network exposure, using agent-based or eligible agentless scanning
 - ECR: enhanced scanning of eligible container images
 - Lambda: package vulnerabilities, with optional code scanning
-- Code Security: first-party code, dependencies, and infrastructure as code in
-  connected repositories
+- Code Security: first-party code, dependencies, and infrastructure as code in connected repositories
 
 ## Detective
 Amazon Detective supports investigation and visualization of related security
@@ -111,17 +101,14 @@ retention, incident response, or remediation.
 ## AWS Security Hub CSPM
 Aggregates normalized findings and assesses AWS environments against enabled
 security standards and controls.
-- Ingests findings from services such as GuardDuty, Inspector, and Macie and
-  supported third parties.
+- Ingests findings from services such as GuardDuty, Inspector, and Macie and supported third parties.
 - Most posture controls depend on AWS Config recording the relevant resources.
-- It can automate finding updates and EventBridge responses, but findings still
-  require ownership and remediation.
+- It can automate finding updates and EventBridge responses, but findings still require ownership and remediation.
 
 ## Amazon Macie
 Data-security service that inventories S3 and uses managed and custom data
 identifiers to discover sensitive data and generate findings.
-- Macie identifies risk; it does not automatically protect, encrypt, or
-  remediate every object.
+- Macie identifies risk; it does not automatically protect, encrypt, or remediate every object.
 
 ![[Attachments/Cloud/AWS Security Protection Services/Exported image 20260724102647-3.png|analyze notify integrations S3 Buckets Macie Amazo...]]
 

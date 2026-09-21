@@ -10,9 +10,7 @@ build a binding table for other controls. Behavior and defaults are
 platform-specific.
 - On common switches, interfaces are untrusted by default
 - Keep ordinary client-facing ports untrusted
-- Trust only controlled paths on which legitimate server replies must arrive,
-  such as an uplink toward the authorized DHCP server or relay; “uplink” alone
-  is not sufficient reason to trust a port
+- Trust only controlled paths on which legitimate server replies must arrive, such as an uplink toward the authorized DHCP server or relay; “uplink” alone is not sufficient reason to trust a port
 
 ![[Attachments/Cybersecurity/DHCP Snooping/Exported image 20260724141310-0.png|Check OK, Check OK, DHCP message forward as normal...]]
 
@@ -33,8 +31,7 @@ gateway itself.
 ### DHCP Server Messages
 - OFFER
 - ACK
-- NAK: Server indicates that a requested address or network parameters are not
-  valid for the client
+- NAK: Server indicates that a requested address or network parameters are not valid for the client
 
 ### DHCP Client Messages
 - DISCOVER
@@ -47,21 +44,15 @@ Trusted port received DHCP message: Forward it as normal.
 Untrusted port:
 - DHCP server message: discard
 - DHCP client message: perform checks
-  - Platforms can verify consistency among the frame source, DHCP client
-    hardware address, source IP address, VLAN, interface, and existing binding
-  - Exact checks vary for relayed DHCP, non-Ethernet client identifiers,
-    virtualization, and platform configuration
+  - Platforms can verify consistency among the frame source, DHCP client hardware address, source IP address, VLAN, interface, and existing binding
+  - Exact checks vary for relayed DHCP, non-Ethernet client identifiers, virtualization, and platform configuration
 
 ### DHCP Option 82
 DHCP Relay agent information option.
-- Provides circuit/remote identifiers about where a relay or snooping switch
-  received a client message
-- DHCP relay agents or snooping switches can add Option 82 before forwarding a
-  message to a server
-- A snooping switch can insert Option 82 and can reject untrusted client
-  messages that already contain it
-- Insertion and drop defaults vary by platform and release; verify them before
-  enabling snooping in a production relay path
+- Provides circuit/remote identifiers about where a relay or snooping switch received a client message
+- DHCP relay agents or snooping switches can add Option 82 before forwarding a message to a server
+- A snooping switch can insert Option 82 and can reject untrusted client messages that already contain it
+- Insertion and drop defaults vary by platform and release; verify them before enabling snooping in a production relay path
 
 ![[Attachments/Cybersecurity/DHCP Snooping/Exported image 20260724141315-1.png|DISCOVER 82 DISCOVER X G01 PC1 R1 .1 GO2 G00 G00 G...]]
 

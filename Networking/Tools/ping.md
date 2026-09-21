@@ -5,16 +5,13 @@ status: reviewed
 ---
 
 # ping
-ping - test network connectivity and measure response time
- 
+test network connectivity and measure response time
+
 ## Syntax:
 ```text
 ping \<hostname or IP address\>
 ```
  
-## Common Options
-Options are platform specific.
-
 ```text
 Windows:
 /t: send requests until stopped
@@ -27,8 +24,7 @@ Typical Unix-like systems:
 -s <size>: payload size in bytes
 ```
  
-## Notes:
-- `ping` normally sends ICMP Echo Requests and reports Echo Replies
-- A timeout is ambiguous: the destination or an intermediate path might be
-  unavailable, ICMP might be filtered or rate-limited, or the response might
-  simply arrive too late
+## Cisco IOS
+```text
+# ping <destination> [source <source-address-or-interface>] [repeat <count>] [size <bytes>] [timeout <seconds>]
+```

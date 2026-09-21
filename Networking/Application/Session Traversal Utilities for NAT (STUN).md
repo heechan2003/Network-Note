@@ -14,10 +14,8 @@ sources:
 STUN lets an endpoint learn the server-reflexive transport address that a STUN
 server observes and perform connectivity checks. It is commonly used as part of
 ICE for WebRTC and other real-time communications.
-- A NAT can map an internal address/port to an external address/port; STUN
-  Binding responses carry the observed mapping
-- STUN is a tool used by protocols such as ICE, not a complete NAT-traversal
-  solution by itself
+- A NAT can map an internal address/port to an external address/port; STUN Binding responses carry the observed mapping
+- STUN is a tool used by protocols such as ICE, not a complete NAT-traversal solution by itself
  
 Default ports: 3478 for UDP or TCP and 5349 for TLS or DTLS
 Common messages: Binding Request and Binding Success Response
@@ -26,6 +24,4 @@ Common messages: Binding Request and Binding Success Response
 STUN-derived mappings are not always reusable. With endpoint-dependent
 ("symmetric") NAT mapping, the external mapping can change for each
 destination, so direct peer connectivity may fail.
-- TURN allocates a relayed transport address on a server when a direct path is
-  unavailable. Relaying adds bandwidth cost and latency and improves
-  reachability, but cannot guarantee success through every firewall or outage.
+- TURN allocates a relayed transport address on a server when a direct path is unavailable. Relaying adds bandwidth cost and latency and improves reachability, but cannot guarantee success through every firewall or outage.

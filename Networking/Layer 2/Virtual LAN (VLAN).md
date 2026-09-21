@@ -11,8 +11,7 @@ aliases:
 Group of devices in the same broadcast domain, separated logically instead of physically
 - Cisco Proprietary Trunking Protocol = ISL (Inter-Switch Link)
 ![[Attachments/Networking/Virtual LAN (VLAN)/Exported image 20260724103557-0.png|Local Area Networks A group of devices in the same...]]
-- A Layer 3 router or multilayer switch is required for communication between
-  VLANs
+- A Layer 3 router or multilayer switch is required for communication between VLANs
 - Configured on switches on a per-interface basis
  
 ## IEEE 802.1Q (dot1q)
@@ -35,8 +34,7 @@ Industry Standard Trunking Protocol
 | VID (VLAN Id)                      | VLAN ID. Identifies the VLAN the frame belongs to                                                         |
  
 **native VLAN**
-- Different from the default access VLAN. VLAN 1 is the Cisco default VLAN;
-  VLANs 1002–1005, 4095 are legacy default/reserved VLANs on many Catalyst platforms.
+- Different from the default access VLAN. VLAN 1 is the Cisco default VLAN; VLANs 1002–1005, 4095 are legacy default/reserved VLANs on many Catalyst platforms.
 - VLAN 1 by default as native VLAN on all trunk ports
 - VLAN 0 priority tagged-traffic with no VLAN membership
 - Switch doesn't add 802.1Q tag to frames in native VLAN

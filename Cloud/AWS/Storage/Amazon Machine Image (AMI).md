@@ -13,11 +13,8 @@ sources:
 An AMI is a Region-specific template used to launch EC2 instances. It includes
 launch permissions, block-device mappings, and the information needed for the
 root volume.
-- A custom AMI can package an operating system, applications, configuration,
-  and monitoring software to make launches repeatable and faster.
-- Copy an AMI to another Region before launching it there. AMIs can also be
-  shared with specific accounts, subject to permissions on their backing
-  snapshots and KMS keys.
+- A custom AMI can package an operating system, applications, configuration, and monitoring software to make launches repeatable and faster.
+- Copy an AMI to another Region before launching it there. AMIs can also be shared with specific accounts, subject to permissions on their backing snapshots and KMS keys.
 
 ## EC2 Instance Launch Options
 - AWS-owned or other trusted public AMIs
@@ -26,10 +23,8 @@ root volume.
 
 ## AMI Process
 - Start an EC2 instance and customize
-- Create the AMI; for an EBS-backed instance, EC2 reboots the instance by
-  default so snapshots are taken while data is at rest.
-- The no-reboot option avoids downtime but can produce crash-consistent rather
-  than application-consistent snapshots unless the workload is quiesced first.
+- Create the AMI; for an EBS-backed instance, EC2 reboots the instance by default so snapshots are taken while data is at rest.
+- The no-reboot option avoids downtime but can produce crash-consistent rather than application-consistent snapshots unless the workload is quiesced first.
 - AMI creation produces snapshots for the included EBS volumes.
 - Launch instances from the new AMI.
 

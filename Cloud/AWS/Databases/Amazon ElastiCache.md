@@ -15,14 +15,12 @@ sources:
 Managed in-memory caches using Valkey, Redis OSS, or Memcached.
 - In-memory caching provides high throughput and low latency
 - Can reduce load on databases for read-intensive workloads
-- An external session cache can help application instances remain stateless,
-  but using ElastiCache does not by itself make an application stateless
+- An external session cache can help application instances remain stateless, but using ElastiCache does not by itself make an application stateless
 
 ## DB Cache
 With a cache-aside pattern, an application checks ElastiCache first. On a cache
 miss it reads the database and stores an appropriate value in the cache.
-- Use expiry and invalidation strategies appropriate to the application's
-  consistency requirements
+- Use expiry and invalidation strategies appropriate to the application's consistency requirements
 
 ![[Attachments/Cloud/Amazon ElastiCache/Exported image 20260724102226-0.png|Amazon ElastiCache Cache hit Cache miss applicatio...]]
 
@@ -41,11 +39,9 @@ All the read data is cached, data can become stale in cache
 ![[Attachments/Cloud/Amazon ElastiCache/Exported image 20260724102229-2.png|Replication R R]]
 - Replication groups can use multiple Availability Zones and automatic failover
 - Read replicas can scale reads and act as failover targets
-- Snapshots support backup and restore, but a cache should not be treated as
-  the only durable system of record
+- Snapshots support backup and restore, but a cache should not be treated as the only durable system of record
 - Both engines support sets
-- Sorted sets keep unique members ordered by score, with a deterministic
-  tie-break order for equal scores
+- Sorted sets keep unique members ordered by score, with a deterministic tie-break order for equal scores
 ![[Attachments/Cloud/Amazon ElastiCache/Exported image 20260724102230-3.png|ElastiCache for Redis 8 1 8 ER 2 ElastiCache 8 for...]]
 
 ## Memcached
@@ -53,19 +49,14 @@ All the read data is cached, data can become stale in cache
 - Multi-node partitioning of data
 - Node-based Memcached has no replication-based automatic failover
 - It is non-persistent and a node loss can lose cached data
-- Snapshot and restore are supported for Serverless Memcached, not node-based
-  Memcached
+- Snapshot and restore are supported for Serverless Memcached, not node-based Memcached
 - Multi-threaded architecture
 
 ## Cache Security
 - IAM controls ElastiCache management APIs for all engines
-- Data-plane IAM authentication is available for Valkey 7.2+ and Redis OSS
-  7.0+ and requires TLS
-- Valkey and Redis OSS can also use AUTH tokens or role-based access control
-  (RBAC)
-- Security groups restrict network paths; enable supported at-rest encryption
-  and TLS as required
-- Memcached 1.6.12+ supports TLS in eligible VPC deployments, but does not use
-  Valkey/Redis AUTH or RBAC
+- Data-plane IAM authentication is available for Valkey 7.2+ and Redis OSS 7.0+ and requires TLS
+- Valkey and Redis OSS can also use AUTH tokens or role-based access control (RBAC)
+- Security groups restrict network paths; enable supported at-rest encryption and TLS as required
+- Memcached 1.6.12+ supports TLS in eligible VPC deployments, but does not use Valkey/Redis AUTH or RBAC
 
 ![[Attachments/Cloud/Amazon ElastiCache/Exported image 20260724102235-5.png|EC2 Security group EC2 Client SSL encryption Redis...]]

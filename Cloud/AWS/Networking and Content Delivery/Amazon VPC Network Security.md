@@ -28,16 +28,13 @@ security groups, host firewall, application listener, and return path.
 Stateful allow-list firewall associated with supported elastic network
 interfaces and resources.
 - Often described as resource-level rather than subnet-level
-- Return traffic for a tracked allowed flow is permitted without a matching
-  rule in the reverse direction, subject to connection-tracking behavior
+- Return traffic for a tracked allowed flow is permitted without a matching rule in the reverse direction, subject to connection-tracking behavior
 
 ### Allow Rules Only
 A security-group rule cannot explicitly deny traffic.
 - Can only allow traffic and implicitly deny everything else
-- A newly created non-default security group starts with no inbound rule and an
-  allow-all outbound rule
-- The VPC's default security group instead allows inbound traffic from
-  resources assigned to that same group and allows all outbound traffic
+- A newly created non-default security group starts with no inbound rule and an allow-all outbound rule
+- The VPC's default security group instead allows inbound traffic from resources assigned to that same group and allows all outbound traffic
 
 ### Reference
 Instead of a CIDR, a rule can reference another security group in supported
@@ -49,11 +46,9 @@ with the referenced group; it does not copy rules from that group.
 ## NACL (Network ACLs)
 Stateless allow-and-deny filter associated with one or more subnets.
 - Subnet level firewall
-- Stateless: Return traffic needs an explicit matching rule in the other
-  direction, including applicable ephemeral ports
+- Stateless: Return traffic needs an explicit matching rule in the other direction, including applicable ephemeral ports
 - Supports Allow and Deny
-- Rules are evaluated by ascending rule number and the first match wins; the
-  final `*` rule denies unmatched traffic
+- Rules are evaluated by ascending rule number and the first match wins; the final `*` rule denies unmatched traffic
 
 ### Default
 The default network ACL has numbered allow-all inbound and outbound rules,
@@ -67,8 +62,6 @@ added.
 Managed network firewall and intrusion-detection/prevention service for routed
 VPC traffic.
 - Stateless and stateful rule engines
-- Suricata-compatible stateful rules for deep inspection and intrusion
-  detection/prevention
+- Suricata-compatible stateful rules for deep inspection and intrusion detection/prevention
 - Domain-list filtering for supported traffic
-- Requires deliberate symmetric routing through firewall endpoints; merely
-  creating a firewall does not place it in the traffic path
+- Requires deliberate symmetric routing through firewall endpoints; merely creating a firewall does not place it in the traffic path

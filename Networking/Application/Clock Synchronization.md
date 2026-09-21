@@ -26,8 +26,7 @@ Dedicated low-power chip with own crystal and a battery
 
 ## Network Time Protocol (NTP)
 Automatic syncing time over a network
-- Synchronizes clocks to UTC-based time; NTP does not distribute a local time
-  zone
+- Synchronizes clocks to UTC-based time; NTP does not distribute a local time zone
 - UDP port 123
 - Convergence takes minutes / NTP gradually slews clock rate instead of jumping instantly, multiple polls needed to get a stable offset
 - Accuracy depends on clock quality, network asymmetry, delay variation, implementation, and source selection; LAN/WAN figures are not guarantees

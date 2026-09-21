@@ -83,7 +83,9 @@ Syntax symbols describe what can be entered and are not typed literally:
 - [[Networking/Cisco IOS/Commands/VRF (Cisco IOS)|VRF]]
 
 ### Operations
+- [[Networking/Cisco IOS/Commands/Debugging (Cisco IOS)|Debugging]]
 - [[Networking/Cisco IOS/Commands/QoS (Cisco IOS)|QoS]]
+- [[Networking/Cisco IOS/Commands/SPAN (Cisco IOS)|SPAN]]
 
 ### Application and Management Services
 - [[Networking/Cisco IOS/Commands/DNS (Cisco IOS)|DNS]]
@@ -91,4 +93,4 @@ Syntax symbols describe what can be entered and are not typed literally:
 - [[Networking/Cisco IOS/Commands/Logging (Cisco IOS)|Logging]]
 - [[Networking/Cisco IOS/Commands/Clock Synchronization (Cisco IOS)|NTP]]
 - [[Networking/Cisco IOS/Commands/SNMP (Cisco IOS)|SNMP]]
-- [[Networking/Cisco IOS/Commands/SSH (Cisco IOS)|SSH]]
+- [[Networking/Cisco IOS/Commands/Remote Access Lines (Cisco IOS)|Remote Access Lines]]

@@ -54,17 +54,14 @@ Dynamically negotiates the creation/maintenance of the EtherChannel
 
 ### LACP (Link Aggregation Control Protocol)
 Dynamically negotiates creation and maintenance of the link aggregation.
-- Industry-standard protocol specified by IEEE 802.1AX (formerly IEEE
-  802.3ad)
-- Cisco platforms commonly support up to eight selected member links in one
-  EtherChannel and may keep additional LACP links in standby; exact limits
-  vary by platform (16 compatible ports)
+- Industry-standard protocol specified by IEEE 802.1AX (formerly IEEE 802.3ad)
+- Cisco platforms commonly support up to eight selected member links in one  EtherChannel and may keep additional LACP links in standby; exact limits vary by platform (16 compatible ports)
 
 **LACPDU**
 LACP expects every link on one EtherChannel to connect to same logical remote device identified by partner system ID (system priority + MAC address)
 * If one member shows different partner system ID, that link is reaching another switch or another logical LACP system
 * system ID also used to select controlling system
-* controlling system use port priorities and port numbers to select active ports for the channel
+* controlling system use port priorities and port numbers to select active ports for the channel / Lower port priority preferred (default 32768)
 
 **Intervals**
 - Normal: one LACPDU every 30 seconds, timeout after 90 seconds
@@ -75,6 +72,5 @@ Uses no negotiation protocol. Both ends must be configured consistently, so a
 miswiring or configuration mismatch can create forwarding problems that LACP
 would otherwise detect.
  ![[Attachments/Networking/Link Aggregation and EtherChannel/Exported image 20260724103736-0.png|ASW1 Po1 DSW1 GO0 GOO GO1 GO1 GO2 GO2 G03 GO3 .1 ....]]
-- For a routed EtherChannel, configure the IP address on the port-channel
-  interface. A Layer 2 EtherChannel instead carries access or trunk VLANs.
+- For a routed EtherChannel, configure the IP address on the port-channel interface. A Layer 2 EtherChannel instead carries access or trunk VLANs.
 - up to 8 compatible ports

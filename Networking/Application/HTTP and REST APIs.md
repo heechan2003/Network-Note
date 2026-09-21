@@ -18,10 +18,8 @@ HTTP is a family of stateless, application-level request/response protocols used
 by the Web and many APIs.
 - HTTP/1.1 and HTTP/2 normally run over TCP; HTTP/3 runs over QUIC/UDP
 - Default ports are 80 for `http` and 443 for `https`
-- Stateless means each request can be understood independently; applications
-  can still maintain state in resources, databases, cookies, or tokens
-- HTTP/1.1 uses a textual start line and fields, while HTTP/2 and HTTP/3 use
-  binary framing
+- Stateless means each request can be understood independently; applications can still maintain state in resources, databases, cookies, or tokens
+- HTTP/1.1 uses a textual start line and fields, while HTTP/2 and HTTP/3 use binary framing
 - Cookies: data stored on client to maintain state
 - PLT (page load time): depends on content, protocols, bandwidth, RTT(Round trip time)
 - HTTPS uses TLS. SSL is obsolete.
@@ -55,9 +53,7 @@ Six constraints in total
  
 ### REST:Client-Server
 Client uses API calls to access the resources on the server
-- A uniform interface and client/server separation allow implementations to
-  evolve independently while preserving the agreed representation and
-  protocol contract; incompatible API changes still require coordination
+- A uniform interface and client/server separation allow implementations to evolve independently while preserving the agreed representation and protocol contract; incompatible API changes still require coordination
 
 ![[Attachments/Networking/HTTP and REST APIs/Exported image 20260724103852-1.png|Verb GET REST Server URI A URI A Variables REST Cl...]]  
 
@@ -107,8 +103,7 @@ Sends username/password in every request encoded in Base64
 Uses a bearer token in an HTTP authorization field. Possession authorizes the
 request according to the token's scope; a bearer token does not by itself prove
 the presenter's identity.
-- The client obtains a token through an authorization flow; the exact flow may
-  authenticate a user, a client, both, or neither
+- The client obtains a token through an authorization flow; the exact flow may authenticate a user, a client, both, or neither
 - Client includes the token in the HTTP authorization header
 - Attacker can steal token to gain access / token expires to mitigate this
  
@@ -119,8 +114,7 @@ project or application and may not authenticate an end user.
 - Lifetime and rotation behavior are provider defined
 - Sent in
     - HTTP authorization header
-    - URL query parameters are possible but discouraged because URLs are
-      commonly logged and leaked through history or referrers
+    - URL query parameters are possible but discouraged because URLs are commonly logged and leaked through history or referrers
 - Easier to implement than tokens
 - Good for tracking API usage / often used by cloud services and third-party APIs
 - Recommended to rotate regularly for security
@@ -128,11 +122,9 @@ project or application and may not authenticate an end user.
 ### OAuth 2.0
 OAuth 2.0 is an authorization framework for granting a client limited access to
 protected resources.
-- Security depends on the selected flow and deployment; current deployments
-  should follow the OAuth security best-current-practice guidance and use TLS
+- Security depends on the selected flow and deployment; current deployments should follow the OAuth security best-current-practice guidance and use TLS
 - Examples
-    - Sign-in experiences use OpenID Connect or another authentication layer on
-      top of OAuth; OAuth alone is not a login protocol
+    - Sign-in experiences use OpenID Connect or another authentication layer on top of OAuth; OAuth alone is not a login protocol
     - Connecting apps to social media accounts
     - Calendar integration
 - Used widely in web applications

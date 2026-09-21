@@ -14,11 +14,8 @@ sources:
 # AWS CloudTrail
 AWS CloudTrail records supported account and resource activity as events for
 auditing, governance, operations, and security investigations.
-- CloudTrail event history is available by default and contains the previous 90
-  days of management events in each Region.
-- Event coverage depends on the AWS service, event type, and logging
-  configuration; CloudTrail does not promise to record every internal action or
-  every API call.
+- CloudTrail event history is available by default and contains the previous 90 days of management events in each Region.
+- Event coverage depends on the AWS service, event type, and logging configuration; CloudTrail does not promise to record every internal action or every API call.
 - Create a trail for ongoing delivery to S3 and optional CloudWatch Logs.
 
 ![[Attachments/Cloud/AWS CloudTrail/Exported image 20260724102514-0.png|User DeleteTable API Call Log API call event alert...]]
@@ -38,11 +35,9 @@ Control-plane operations that configure or manage AWS resources.
 High-volume resource-level operations.
 - Disabled by default
 - Examples include S3 object operations and Lambda `Invoke` calls.
-- Configure selectors on a trail to capture the required resources while
-  controlling volume and cost.
+- Configure selectors on a trail to capture the required resources while controlling volume and cost.
 
 ### Insights Events
 CloudTrail Insights identifies unusual rates of supported write-management API
 calls or API error responses relative to a baseline.
-- Insights must be enabled on a trail or eligible event data store and incurs
-  charges. A finding is an anomaly indicator, not proof of compromise.
+- Insights must be enabled on a trail or eligible event data store and incurs charges. A finding is an anomaly indicator, not proof of compromise.

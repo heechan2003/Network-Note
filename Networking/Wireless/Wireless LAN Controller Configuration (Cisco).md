@@ -78,8 +78,7 @@ unsynchronized router clock as authoritative time.
 - **Service Port:** Dedicated Management port / used for out-of-band management / Must connect to switch access port as it only supports one VLAN
 - **Distribution System Port**: Standard network ports that connect to DS, used for data traffic / Usually connect to switch trunk ports / can form a LAG
 - **Console Port:** Standard console port RJ45, USB
-- **Redundancy Port:** Connects to another compatible WLC to form a
-  high-availability pair
+- **Redundancy Port:** Connects to another compatible WLC to form a high-availability pair
  
 **Interfaces:** WLC Logical Interfaces
 - **Management Interface**: Management traffic such as Telnet, SSH, HTTP, HTTPS, RADIUS authentication, NTP, Syslog etc / CAPWAP tunnels are formed
@@ -112,10 +111,8 @@ unsynchronized router clock as authoritative time.
 // Layer 2 Security
 
 ![[Attachments/Networking/Wireless LAN Controller Configuration (Cisco)/Exported image 20260724103246-13.png|WLANs Edit Internal Back Apply General Security Qo...]]
-- The screenshot shows legacy WPA/WPA2 PSK configuration. Prefer WPA3 or an
-  appropriate WPA2/WPA3 transition mode when client support permits.
-- WPA2 PSKs are 8–63 ASCII characters or exactly 64 hexadecimal characters;
-  use a high-entropy secret rather than merely satisfying the minimum length.
+- The screenshot shows legacy WPA/WPA2 PSK configuration. Prefer WPA3 or an appropriate WPA2/WPA3 transition mode when client support permits.
+- WPA2 PSKs are 8–63 ASCII characters or exactly 64 hexadecimal characters; use a high-entropy secret rather than merely satisfying the minimum length.
 
 // QoS
 

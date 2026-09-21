@@ -13,12 +13,8 @@ sources:
 # AWS CloudHSM
 AWS CloudHSM provides dedicated, single-tenant hardware security modules for
 generating, storing, and using cryptographic keys.
-- AWS manages the HSM appliances and service infrastructure; the customer
-  manages HSM users, credentials, keys, applications, availability design, and
-  backups.
-- Applications use CloudHSM client libraries and supported cryptographic
-  interfaces. CloudHSM is lower-level and more operationally involved than
-  AWS KMS.
+- AWS manages the HSM appliances and service infrastructure; the customer manages HSM users, credentials, keys, applications, availability design, and backups.
+- Applications use CloudHSM client libraries and supported cryptographic interfaces. CloudHSM is lower-level and more operationally involved than AWS KMS.
 
 ![[Attachments/Cloud/AWS CloudHSM/Exported image 20260724102634-0.png|AWS manages the Hardware SSL Connection User manag...]]
 

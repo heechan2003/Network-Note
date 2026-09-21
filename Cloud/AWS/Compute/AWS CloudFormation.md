@@ -16,10 +16,8 @@ CloudFormation, and stack deletion policies can intentionally retain data.
 
 ## CloudFormation - Service Role
 An IAM role that CloudFormation assumes to perform stack operations.
-- A user with permission to operate the stack can indirectly cause actions
-  allowed by the service role even without direct permissions on each resource
-- Restrict stack operations and `iam:PassRole`, and apply least privilege to the
-  service role
+- A user with permission to operate the stack can indirectly cause actions allowed by the service role even without direct permissions on each resource
+- Restrict stack operations and `iam:PassRole`, and apply least privilege to the service role
  ![[Attachments/Cloud/AWS CloudFormation/Exported image 20260724102019-0.png|x Permissions cloudformation User iamPassRole Temp...]]
 
 ## CDK (Cloud Development Kit)

@@ -38,14 +38,12 @@ Inter-node communication
 
 ## Storage
 Instance Store
-- High-performance ephemeral storage available on supported EC2 instance types;
-  data is lost when the instance store is stopped, hibernated, or terminated
+- High-performance ephemeral storage available on supported EC2 instance types; data is lost when the instance store is stopped, hibernated, or terminated
 
 ## Orchestration
 AWS Batch: Large-scale batch jobs
 - Automatically provisions compute
-- Supports multi-node parallel jobs on supported compute environments; verify
-  current instance and networking constraints
+- Supports multi-node parallel jobs on supported compute environments; verify current instance and networking constraints
 
 ## ParallelCluster
 Open-source tool for deploying HPC clusters on AWS

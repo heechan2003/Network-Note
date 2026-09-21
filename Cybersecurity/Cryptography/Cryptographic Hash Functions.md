@@ -22,23 +22,19 @@ itself.
 Computationally difficult to produce m and m' such that H(m) = H(m')  
 Find two files with same hash
 - Measured by the amount of work that would be needed to find a collision for hash function with high probability
-- For an ideal \(L\)-bit hash, generic collision search takes about
-  \(2^{L/2}\) work because of the birthday bound
+- For an ideal \(L\)-bit hash, generic collision search takes about \(2^{L/2}\) work because of the birthday bound
  
 ### Preimage Resistance (Irreversibility)
 Given random hash_value, computationally infeasible to find an x so that H(x) = hash_value  
 Given the hash, find the file
 - Measured by amount of work needed to have high probability of finding a preimage
-- For an ideal \(L\)-bit hash, generic preimage search takes about \(2^L\)
-  work; weaknesses in a specific function can reduce this
+- For an ideal \(L\)-bit hash, generic preimage search takes about \(2^L\) work; weaknesses in a specific function can reduce this
  
 ### Second Preimage Resistance
 Computationally infeasible to find a second input that has the same hash value as any other specified input  
 Given a file, find another file with the same hash
-- Given input \(x\), it should be computationally infeasible to find a
-  different \(x'\) such that \(H(x)=H(x')\)
-- Security depends on the function, digest length, and message structure; the
-  generic bound is not a guarantee for every construction
+- Given input \(x\), it should be computationally infeasible to find a different \(x'\) such that \(H(x)=H(x')\)
+- Security depends on the function, digest length, and message structure; the generic bound is not a guarantee for every construction
  
 ### Pseudorandom-Looking Output and Avalanche
 A well-designed cryptographic hash has output that appears uniformly
@@ -55,8 +51,7 @@ SHA-2 or SHA-3 family algorithm as required by the protocol and policy.
 ## MAC (Message Authentication Code)
 A MAC uses a shared secret key to authenticate a message and detect
 modification.
-- Successful verification shows that an entity with the shared key generated
-  the tag; it does not distinguish which key holder
+- Successful verification shows that an entity with the shared key generated the tag; it does not distinguish which key holder
 - A MAC does not provide public verifiability or non-repudiation
  ![[Attachments/Cybersecurity/Cryptographic Hash Functions/Exported image 20260724141037-2.png|63vb2a ... KEY KEY de71f2 ... de71f2 ...]]
 
@@ -113,8 +108,7 @@ sequentially.
 Allows a set of values to be committed by one root hash. A membership proof
 reveals the sibling hashes along the path from a leaf to the root. A signature
 on the root can authenticate the commitment when its signing key is trusted.
-- To reveal value \(v_i\), provide \(v_i\) and the sibling hashes needed to
-  recompute the root
+- To reveal value \(v_i\), provide \(v_i\) and the sibling hashes needed to recompute the root
 
 ![[Attachments/Cybersecurity/Cryptographic Hash Functions/Exported image 20260724141044-6.png|MT Verify data integrity h18 118 Thash Red circles...]]
 

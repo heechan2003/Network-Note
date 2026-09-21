@@ -21,16 +21,10 @@ sources:
 ## AWS Database Migration Service (DMS)
 AWS DMS migrates data among supported relational databases, data warehouses,
 NoSQL databases, and other data stores.
-- A task can perform a one-time full load, replicate ongoing changes with
-  change data capture (CDC), or combine both.
-- A supported source can generally remain online during migration, but CDC
-  prerequisites, source impact, endpoint limitations, validation, and final
-  cutover still require planning.
-- DMS Standard runs replication software on a provisioned replication
-  instance. DMS Serverless automatically provisions and scales replication
-  capacity within configured limits.
-- Multi-AZ improves replication-resource availability. It does not eliminate
-  application cutover or guarantee zero downtime.
+- A task can perform a one-time full load, replicate ongoing changes with change data capture (CDC), or combine both.
+- A supported source can generally remain online during migration, but CDC prerequisites, source impact, endpoint limitations, validation, and final cutover still require planning.
+- DMS Standard runs replication software on a provisioned replication instance. DMS Serverless automatically provisions and scales replication capacity within configured limits.
+- Multi-AZ improves replication-resource availability. It does not eliminate application cutover or guarantee zero downtime.
 
 ![[Attachments/Cloud/AWS Migration Services/Exported image 20260724102408-0.png|Source DB EC2 instance Running DMS Target DB]]
 
@@ -39,21 +33,16 @@ DMS Schema Conversion assesses and converts supported database schemas and
 code objects for a different target engine. It converts schema, not data; DMS
 data migration moves the records.
 - AWS recommends DMS Schema Conversion for new work.
-- The downloadable AWS Schema Conversion Tool (AWS SCT) is the legacy
-  alternative.
-- Not every object can be converted automatically. Review the assessment and
-  manually address action items before applying the result.
+- The downloadable AWS Schema Conversion Tool (AWS SCT) is the legacy alternative.
+- Not every object can be converted automatically. Review the assessment and manually address action items before applying the result.
 
 ![[Attachments/Cloud/AWS Migration Services/Exported image 20260724102410-1.png|Oracle MySQL Source DB DMS SCT Target DB different...]]
 
 ## AWS Transform MGN
 AWS Application Migration Service was renamed **AWS Transform MGN**. MGN is an
 automated rehost service for physical, virtual, and cloud servers.
-- It continuously replicates source-server disks into a staging area in the
-  customer's AWS account.
-- Tests and cutover launch converted EC2 instances. Application validation,
-  dependency handling, traffic switching, and final cutover remain part of the
-  migration plan.
+- It continuously replicates source-server disks into a staging area in the customer's AWS account.
+- Tests and cutover launch converted EC2 instances. Application validation, dependency handling, traffic switching, and final cutover remain part of the migration plan.
 - It is the successor to CloudEndure Migration.
 
 ![[Attachments/Cloud/AWS Migration Services/Exported image 20260724102411-2.png|Corporate Data Center Any cloud aws AWS Cloud Appl...]]
@@ -61,8 +50,7 @@ automated rehost service for physical, virtual, and cloud servers.
 ## AWS Application Discovery Service
 Application Discovery Service collects configuration, utilization, process,
 and dependency information for migration assessment.
-- It closed to new customers on November 7, 2025. Existing customers can finish
-  ongoing projects.
+- It closed to new customers on November 7, 2025. Existing customers can finish ongoing projects.
 - AWS recommends AWS Transform for new discovery and assessment projects.
 
 ## AWS Migration Hub

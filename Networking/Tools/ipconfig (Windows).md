@@ -25,7 +25,4 @@ ipconfig
 ```
  
 ## Notes:
-- A Windows host can self-assign an IPv4 link-local (APIPA) address in the
-  usable `169.254.1.0` through `169.254.254.255` range when no DHCP lease is
-  available. This indicates link-local autoconfiguration, not proof of one
-  specific DHCP-server fault.
+- A Windows host can self-assign an IPv4 link-local (APIPA) address in the usable `169.254.1.0` through `169.254.254.255` range when no DHCP lease is available. This indicates link-local autoconfiguration, not proof of one specific DHCP-server fault.

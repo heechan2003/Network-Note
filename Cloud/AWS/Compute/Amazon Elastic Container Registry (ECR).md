@@ -13,6 +13,4 @@ Managed registry for OCI-compatible container images and related artifacts.
 - Private and Public Repositories to store images
 
 ![[Attachments/Cloud/Amazon Elastic Container Registry (ECR)/Exported image 20260724102051-0.png|ECR Repository Docker Docker Image A Image B pull ...]]
-- Access is controlled with IAM and repository policies; image scanning,
-  encryption, lifecycle rules, replication, and immutability require deliberate
-  configuration
+- Access is controlled with IAM and repository policies; image scanning, encryption, lifecycle rules, replication, and immutability require deliberate configuration

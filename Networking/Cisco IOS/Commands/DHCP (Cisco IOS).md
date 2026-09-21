@@ -9,12 +9,10 @@ status: reviewed
 - `# show ip dhcp binding`: show leases allocated by the local IOS DHCP server
 
 ## Excluded Addresses
-- `(config)# ip dhcp excluded-address <start-address> [<end-address>]`: exclude an
-  address range from allocation
+- `(config)# ip dhcp excluded-address <start-address> [<end-address>]`: exclude an address range from allocation
 
 ## Address Pools
-- `(config)# ip dhcp pool <pool-name>`: create a DHCP pool and enter DHCP pool
-  configuration mode
+- `(config)# ip dhcp pool <pool-name>`: create a DHCP pool and enter DHCP pool configuration mode
 - `(dhcp-config)# network <network-address> <subnet-mask>`: specify the subnet assigned to clients
 - `(dhcp-config)# dns-server <server-address>`: specify a DNS server for clients
 - `(dhcp-config)# domain-name <domain-name>`: specify the network domain name
@@ -24,8 +22,7 @@ status: reviewed
 ![[Attachments/Networking/DHCP (Cisco IOS)/Exported image 20260724103202-0.png|R1configip dhcp excludedaddress 192.168.1.1 192.16...]]
 
 ## Relay
-- `(config-if)# ip helper-address <server-address>`: relay selected UDP broadcasts,
-  including DHCP/BOOTP, to the configured destination
+- `(config-if)# ip helper-address <server-address>`: relay selected UDP broadcasts, including DHCP/BOOTP, to the configured destination
 
 `ip helper-address` does not by itself mean "DHCP option 82." IOS helper
 forwarding includes several UDP services by default unless the forwarded

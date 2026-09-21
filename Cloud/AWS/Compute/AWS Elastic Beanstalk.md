@@ -11,10 +11,8 @@ aliases:
 Managed application deployment service that orchestrates underlying AWS
 resources while leaving the customer control over application code and many
 environment settings.
-- Can handle capacity provisioning, load balancing, scaling, deployment, and
-  health monitoring for supported platforms
-- The customer remains responsible for application security, supported
-  platform versions, data, configuration, and underlying-resource choices
+- Can handle capacity provisioning, load balancing, scaling, deployment, and health monitoring for supported platforms
+- The customer remains responsible for application security, supported platform versions, data, configuration, and underlying-resource choices
 
 ## Components
 Application: Collection of Elastic Beanstalk components (environments, versions, configs)

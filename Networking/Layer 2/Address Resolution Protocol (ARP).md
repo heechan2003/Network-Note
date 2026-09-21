@@ -36,9 +36,7 @@ sender's own IPv4-to-MAC mapping. RFC 5227 specifies ARP Announcements as
 broadcast ARP requests with the sender and target IP fields set to the address
 being announced.
 - Commonly sent to the broadcast MAC address
-- Can update neighboring ARP caches and switch MAC-address tables after a
-  failover or address move
-- Can also assist with IPv4 address-conflict detection; acceptance and cache
-  update behavior vary by implementation and security policy
+- Can update neighboring ARP caches and switch MAC-address tables after a failover or address move
+- Can also assist with IPv4 address-conflict detection; acceptance and cache update behavior vary by implementation and security policy
 
 ![[Attachments/Networking/Address Resolution Protocol (ARP)/Exported image 20260724140628-2.png|PC1 .10 ARP Reply Src IP 192.168.1.11 PC2 Dst IP 1...]]

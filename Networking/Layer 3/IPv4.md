@@ -49,8 +49,10 @@ Classful addressing is obsolete for modern routing
 | Class E (Experimental) | 240 - 255         | 1111XXXX     | 240.0.0.0 - 255.255.255.255 |                 |
  
 ## Fragmentation Process
-- An IPv4 router can fragment a packet that exceeds the outgoing interface MTU only when the DF flag is clear
-- MTU is link dependent; 1500 bytes is a common Ethernet IP MTU, not a universal value
+![[Attachments/Networking/IPv4/Exported image 20260724103429-0.png|Screenshot 20250805 at 5.09.26 PM.png]]
+- IPv4 router can fragment a packet that exceeds the outgoing interface MTU only when the DF flag is clear
+- MTU is link dependent / 1500 bytes is a common Ethernet IP MTU, not a universal value
 - Fields used: ID, Fragment Offset, MF (More fragments flag 0 or 1)
-- Path MTU Discovery: The sender sets DF; an IPv4 router that cannot forward the packet returns ICMP Destination Unreachable, Fragmentation Needed
- ![[Attachments/Networking/IPv4/Exported image 20260724103429-0.png|Screenshot 20250805 at 5.09.26 PM.png]]
+- Path MTU Discovery
+	- The sender sets DF
+	- IPv4 router that cannot forward the packet drops it and returns an error to the sender

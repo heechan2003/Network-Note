@@ -19,7 +19,6 @@ Require both above commands to enable dhcp snooping
 
 ## Interface Controls
 - `(config-if)# ip dhcp snooping trust`: configure the port as trusted
-- `(config-if)# ip dhcp snooping limit rate <packets-per-second>`: limit incoming DHCP
-  messages on the interface
+- `(config-if)# ip dhcp snooping limit rate <packets-per-second>`: limit incoming DHCP messages on the interface
 
 limit crossed: interface becomes err-disabled

@@ -18,8 +18,7 @@ sources:
 AWS Site-to-Site VPN creates IPsec tunnels between a customer gateway device and
 a supported AWS-side target such as a virtual private gateway or transit
 gateway.
-- Internet-based VPNs are generally quicker to provision than a physical
-  circuit
+- Internet-based VPNs are generally quicker to provision than a physical circuit
 - Each connection has two tunnels; configure and monitor both for redundancy
 
 ![[Attachments/Cloud/AWS Hybrid Networking/Exported image 20260724102819-0.png|Route Table Route Propagation enabled VPC Private ...]]
@@ -37,18 +36,12 @@ are other target options and support additional topologies.
 Provides a dedicated network connection from a customer network to a Direct
 Connect location. Virtual interfaces then provide access to private VPC
 resources, public AWS endpoints, or transit gateways.
-- A network provider or colocation cross-connect is required to reach the
-  Direct Connect location
-- A private virtual interface can use a virtual private gateway or Direct
-  Connect gateway; a transit virtual interface uses a Direct Connect gateway
-  with Transit Gateway
-- Direct Connect can provide more consistent performance, but does not promise
-  congestion-free service and a single connection is not resilient
-- Hosted connections currently range from 50 Mbps through 25 Gbps, depending
-  on the partner
+- A network provider or colocation cross-connect is required to reach the Direct Connect location
+- A private virtual interface can use a virtual private gateway or Direct Connect gateway; a transit virtual interface uses a Direct Connect gateway with Transit Gateway
+- Direct Connect can provide more consistent performance, but does not promise congestion-free service and a single connection is not resilient
+- Hosted connections currently range from 50 Mbps through 25 Gbps, depending on the partner
 - Dedicated port speeds are 1, 10, 100, and 400 Gbps
-- Traffic is not encrypted by Direct Connect by default. Use application-layer
-  encryption, IPsec over Direct Connect, or supported MACsec where required
+- Traffic is not encrypted by Direct Connect by default. Use application-layer encryption, IPsec over Direct Connect, or supported MACsec where required
 
 ![[Attachments/Cloud/AWS Hybrid Networking/Exported image 20260724102821-1.png|Region useast1 VPC Corporate data center Private S...]]
 
@@ -62,16 +55,11 @@ prefix restrictions.
 
 ## Direct Connect + Site-to-Site VPN
 ![[Attachments/Cloud/AWS Hybrid Networking/Exported image 20260724102829-3.png|Region useast1 VPC Availability Zone useast1a Corp...]]
-- Use independently located Direct Connect connections and/or Site-to-Site VPN
-  according to the required resiliency model; one VPN alone does not make a
-  single Direct Connect location resilient
+- Use independently located Direct Connect connections and/or Site-to-Site VPN according to the required resiliency model; one VPN alone does not make a single Direct Connect location resilient
 
 ## Bastion Host
 Hardened jump host used as a controlled entry point to private resources.
-- If internet-facing, restrict source addresses, authentication, privileges,
-  patching, logging, and lateral access
+- If internet-facing, restrict source addresses, authentication, privileges, patching, logging, and lateral access
 - It can proxy SSH or other administrative connections
-- Systems Manager Session Manager is often preferable for managed instances
-  because it can avoid inbound ports, public exposure, bastion maintenance, and
-  SSH-key distribution
+- Systems Manager Session Manager is often preferable for managed instances because it can avoid inbound ports, public exposure, bastion maintenance, and SSH-key distribution
  ![[Attachments/Cloud/AWS Hybrid Networking/Exported image 20260724102831-4.png|Users SSH VPC Co Public Subnet Security Group Bast...]]

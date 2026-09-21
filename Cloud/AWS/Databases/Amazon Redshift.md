@@ -13,11 +13,8 @@ sources:
 # Amazon Redshift
 Managed data warehouse service available through provisioned clusters and
 Redshift Serverless.
-- Its SQL interface has PostgreSQL origins and compatibility, but Redshift is
-  not a general-purpose PostgreSQL database and differs in features and
-  behavior
-- Designed primarily for online analytical processing (OLAP), analytics, and
-  data warehousing rather than transactional OLTP workloads
+- Its SQL interface has PostgreSQL origins and compatibility, but Redshift is not a general-purpose PostgreSQL database and differs in features and behavior
+- Designed primarily for online analytical processing (OLAP), analytics, and data warehousing rather than transactional OLTP workloads
 
 ## Architecture
 ### Columnar storage
@@ -37,20 +34,15 @@ Compute node: Performs query work and returns intermediate results
 
 ### Redshift RA3 Nodes
 Older node classes tie compute capacity more closely to local storage capacity.
-- RA3 uses Redshift Managed Storage so compute and managed storage can scale
-  more independently
-- Frequently accessed data can be cached on local SSD while managed data is
-  stored durably in Amazon S3-backed storage
+- RA3 uses Redshift Managed Storage so compute and managed storage can scale more independently
+- Frequently accessed data can be cached on local SSD while managed data is stored durably in Amazon S3-backed storage
 
 ## Redshift Federated Query
 Queries supported live relational databases through external schemas and can
 join that data with Redshift and S3 data.
-- Current supported operational sources include RDS and Aurora PostgreSQL and
-  MySQL-compatible databases, subject to version and Region requirements
-- Redshift pushes eligible predicates to the remote database and retrieves
-  result rows; it does not use arbitrary Lambda data-source connectors
-- Federated queries are read-only against the external source and do not
-  automatically store their results in S3
+- Current supported operational sources include RDS and Aurora PostgreSQL and MySQL-compatible databases, subject to version and Region requirements
+- Redshift pushes eligible predicates to the remote database and retrieves result rows; it does not use arbitrary Lambda data-source connectors
+- Federated queries are read-only against the external source and do not automatically store their results in S3
 
 ![[Attachments/Cloud/Amazon Redshift/Exported image 20260724102249-1.png|Amazon Athena S3 Bucket Lambda Data Source ElastiC...]]
 

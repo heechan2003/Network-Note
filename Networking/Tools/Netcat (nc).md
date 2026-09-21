@@ -42,5 +42,4 @@ nc -n 192.168.1.10 22
 ## Notes:
 - Netcat can act as a client or server, making it extremely versatile
 - Useful for authorized service testing and simple data transfers
-- `-z` performs zero-I/O connection probing; use it only on systems you are
-  authorized to test
+- `-z` performs zero-I/O connection probing; use it only on systems you are authorized to test

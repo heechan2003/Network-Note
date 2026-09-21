@@ -13,11 +13,9 @@ Determines end-to-end path via routing algorithms and protocols, building the fo
 ## Dynamic Routing
 ![[Attachments/Networking/Routing Fundamentals/Exported image 20260724103352-0.png|ADVERTISEMENT You can reach 192.168.4.024 via me. ...]]
 - Advertise routes to other routers
-- Exchange routes with peers or neighbors; only some routing protocols form an
-  explicit adjacency state
+- Exchange routes with peers or neighbors; only some routing protocols form an explicit adjacency state
 - Router removes invalid routes
-- The router selects the best eligible route according to protocol rules and
-  local policy, then installs it in the routing table
+- The router selects the best eligible route according to protocol rules and local policy, then installs it in the routing table
 - Route to /32: host route
 - Route to network/netmask: network route
  
@@ -41,14 +39,12 @@ eligible paths with equal routing preference and metric.
 ### AD (Administrative Distance)
 On Cisco IOS, administrative distance selects between otherwise competing
 routes learned from different sources.
-- Lower AD is preferred. It is a local vendor-defined preference, not an
-  objective security or trustworthiness rating.
+- Lower AD is preferred. It is a local vendor-defined preference, not an objective security or trustworthiness rating.
  ![[Attachments/Networking/Routing Fundamentals/Exported image 20260724103356-2.png|Route protocoltype AD Route protocoltype AD Direct...]]
 
 ## Loopback Interface
 Virtual Interface in the router
-- Normally remains up while configured and not administratively shut, making it
-  less dependent on any one physical link
+- Normally remains up while configured and not administratively shut, making it less dependent on any one physical link
 - Provides consistent IP address that can be used to reach/identify the router
 
 ## Floating Static Route

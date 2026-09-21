@@ -71,7 +71,6 @@ interfaces. Depending on the module and host port, they can support copper,
 multimode fiber, single-mode fiber, or direct-attach cabling at specific speeds
 and reaches.
 - Hot-swappable when the host platform supports online insertion and removal
-- The module, fiber type, wavelength, connector, and link at both ends must be
-  compatible
+- The module, fiber type, wavelength, connector, and link at both ends must be compatible
 
 ![[Attachments/Networking/Ethernet Cabling/Exported image 20260724103319-4.png|SFP vs RJ45 Differences lightoptics 11937 SC SFP M...]]

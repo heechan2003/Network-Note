@@ -16,20 +16,15 @@ security.
 
 ## Encryption and Shared-Key Protocol
 - Sender and receiver share one of up to four configured secret keys
-- The secret portion is commonly 40 or 104 bits; a 24-bit IV creates nominal
-  64- or 128-bit RC4 keying input
-- A passphrase UI is vendor-specific and does not imply a standard
-  password-based derivation
-- Open-system authentication authenticates no client identity; WEP shared-key
-  authentication is also insecure
+- The secret portion is commonly 40 or 104 bits; a 24-bit IV creates nominal 64- or 128-bit RC4 keying input
+- A passphrase UI is vendor-specific and does not imply a standard password-based derivation
+- Open-system authentication authenticates no client identity; WEP shared-key authentication is also insecure
 
 ![[Attachments/Cybersecurity/Wired Equivalent Privacy (WEP)/Exported image 20260724141423-1.png|WEP Encryption 1 IV KeyID WEP Shared Key 40 or 104...]]
 ![[Attachments/Cybersecurity/Wired Equivalent Privacy (WEP)/Exported image 20260724141425-2.png|Encrypted IV KeyID Data ICV Payload]]
 - Sender calculates Integrity Check Value over data / uses CRC-32
-- The sender combines a 24-bit IV with the selected 40- or 104-bit shared key
-  as RC4 keying material
-- The transmitted IV/KeyID field is four octets: a 24-bit IV plus control bits,
-  including a 2-bit Key ID
+- The sender combines a 24-bit IV with the selected 40- or 104-bit shared key as RC4 keying material
+- The transmitted IV/KeyID field is four octets: a 24-bit IV plus control bits, including a 2-bit Key ID
 - Data in frame + ICV encrypted with RC4, keystream are XORed with bytes of data & ICV
 - IV & KeyID appended to encrypted data
 

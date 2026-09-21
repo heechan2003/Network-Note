@@ -22,8 +22,7 @@ Rotation can run on a schedule as often as every four hours. Whether rotation
 is disruption-free depends on the target, rotation strategy, connection
 handling, and application behavior.
 - Some service-managed secrets support managed rotation.
-- Secrets Manager provides Lambda rotation templates for supported RDS and
-  Aurora engines, DocumentDB, Redshift, and other services.
+- Secrets Manager provides Lambda rotation templates for supported RDS and Aurora engines, DocumentDB, Redshift, and other services.
 
 For other targets, implement and secure a custom Lambda rotation function.
 Monitor rotation failures and never log secret values.
@@ -32,9 +31,7 @@ Monitor rotation failures and never log secret values.
 Replicate a primary secret to selected Regions for multi-Region applications or
 disaster recovery.
 - Rotation occurs on the primary and new values propagate to replicas.
-- Replicas contain the same secret value; they do not automatically rewrite
-  endpoints for Regional databases or services.
-- A replica can be promoted to a standalone secret, after which it no longer
-  receives updates from the former primary.
+- Replicas contain the same secret value; they do not automatically rewrite endpoints for Regional databases or services.
+- A replica can be promoted to a standalone secret, after which it no longer receives updates from the former primary.
 
 ![[Attachments/Cloud/AWS Secrets Manager/Exported image 20260724102620-0.png|M M useast1 Primary uswest2 Secondary Secrets repl...]]

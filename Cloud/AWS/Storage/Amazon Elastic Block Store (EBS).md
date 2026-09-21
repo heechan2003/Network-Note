@@ -15,39 +15,29 @@ sources:
 
 # Amazon Elastic Block Store (EBS)
 Amazon EBS provides durable, network-attached block volumes for EC2 instances.
-- EBS volumes are created in an Availability Zone and can be attached to
-  compatible instances in that same Availability Zone.
-- A volume normally attaches to one instance. Supported `io1` and `io2` volumes
-  can use Multi-Attach with multiple Nitro-based instances in the same
-  Availability Zone.
-- Capacity and, for some volume types, performance are provisioned and billed
-  independently of the instance.
+- EBS volumes are created in an Availability Zone and can be attached to compatible instances in that same Availability Zone.
+- A volume normally attaches to one instance. Supported `io1` and `io2` volumes can use Multi-Attach with multiple Nitro-based instances in the same Availability Zone.
+- Capacity and, for some volume types, performance are provisioned and billed independently of the instance.
 
 ![[Attachments/Cloud/Amazon Elastic Block Store (EBS)/Exported image 20260724102657-0.png|USEAST1A USEAST1B TT EBS EBS EBS EBS EBS 10 GB 100...]]
 
 ## Delete on Termination
 Controls EBS behavior when EC2 instance terminates
-- The root volume is deleted by default and data volumes are retained by
-  default, but `DeleteOnTermination` is configurable for each block-device
-  mapping.
+- The root volume is deleted by default and data volumes are retained by default, but `DeleteOnTermination` is configurable for each block-device mapping.
 
 ## EBS Snapshot
 ![[Attachments/Cloud/Amazon Elastic Block Store (EBS)/Exported image 20260724102658-1.png|USEAST1A USEAST1B EBS Snapshot 4 EBS snapshot rest...]]
 
 Backup of EBS volume at a point in time
 - A snapshot can be taken while the volume remains attached and in use.
-- For application-consistent snapshots, pause writes or otherwise quiesce the
-  application and file system; AWS recommends stopping an instance before
-  snapshotting its root volume.
-- Snapshots can create volumes in other Availability Zones, and snapshot copies
-  can be made in other Regions.
+- For application-consistent snapshots, pause writes or otherwise quiesce the application and file system; AWS recommends stopping an instance before snapshotting its root volume.
+- Snapshots can create volumes in other Availability Zones, and snapshot copies can be made in other Regions.
 
 ### EBS Snapshot Archive
 Archive infrequently accessed snapshots as full snapshots for up to 75% lower
 snapshot storage cost.
 - The minimum archive period is 90 days.
-- A restore can take up to 72 hours before the snapshot can be used from the
-  standard tier.
+- A restore can take up to 72 hours before the snapshot can be used from the standard tier.
 
 ### EBS Recycle Bin
 Set retention rules for deleted snapshots to help recover from accidental
@@ -75,13 +65,9 @@ Delete older snapshots
 
 `io2` Block Express/`io1` (SSD): provisioned-IOPS volumes for sustained,
 I/O-intensive workloads.
-- `io2` supports 4 GiB–64 TiB and up to 256,000 IOPS on supported Nitro
-  instances; `io1` supports 4 GiB–16 TiB and up to 64,000 IOPS.
+- `io2` supports 4 GiB–64 TiB and up to 256,000 IOPS on supported Nitro instances; `io1` supports 4 GiB–16 TiB and up to 64,000 IOPS.
 - Both can be boot volumes.
-- **Multi-Attach:** supported `io1`/`io2` volumes can attach to as many as 16
-  Nitro-based instances in one Availability Zone. The application and file
-  system must coordinate concurrent writes; Multi-Attach alone does not provide
-  a clustered file system or high availability.
+- **Multi-Attach:** supported `io1`/`io2` volumes can attach to as many as 16 Nitro-based instances in one Availability Zone. The application and file system must coordinate concurrent writes; Multi-Attach alone does not provide a clustered file system or high availability.
 
 ![[Attachments/Cloud/Amazon Elastic Block Store (EBS)/Exported image 20260724102700-2.png|Availability Zone 1 io2 volume with MultiAttach]]
 
@@ -103,7 +89,6 @@ and data in transit between an instance and its attached EBS storage.
 - Create EBS snapshot of unencrypted volume
 - Copy the snapshot and enable encryption, optionally choosing another KMS key.
 - Create a new encrypted EBS volume from the encrypted snapshot.
-- Replace or attach the new volume after applying the workload's consistency
-  and shutdown requirements.
+- Replace or attach the new volume after applying the workload's consistency and shutdown requirements.
 
 An existing unencrypted EBS volume cannot be encrypted in place.

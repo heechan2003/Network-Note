@@ -29,14 +29,12 @@ PDs receive DC power from the PSE. A switch or injector may receive AC or DC
 input; the PSE function does not imply that the same unit always converts AC.
 - A device connects to a PoE-capable port
 - The PSE performs detection before applying normal operating power
-- Classification and optional data-link negotiation determine the allocated
-  power, subject to the PSE's power budget
+- Classification and optional data-link negotiation determine the allocated power, subject to the PSE's power budget
  
 ## PoE Power Classification Override
 Power Policing configured to prevent a PD from taking too much power
 - Ignore the device's class and use a manually configured limit
-- Depending on platform and policy, shut down or err-disable the port and
-  generate a syslog message when the device exceeds the limit
+- Depending on platform and policy, shut down or err-disable the port and generate a syslog message when the device exceeds the limit
  
 ## Cisco IOS PoE Modes
 Exact keywords and behavior vary by switch family and software release.

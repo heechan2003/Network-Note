@@ -23,11 +23,8 @@ All tasks involved in forwarding user data/traffic from one interface to another
 Functions that learn topology and reachability, run control protocols, and
 program forwarding state.
 - Examples include routing protocols, ARP/ND processing, and spanning tree
-- General-purpose CPUs normally run control protocols, while forwarding ASICs
-  apply the programmed result at line rate
-- Exact-match Layer 2 MAC tables are commonly implemented with CAM or hash
-  tables. TCAM supports ternary matches and is commonly used for ACLs and
-  prefix/policy lookups; implementation varies by platform.
+- General-purpose CPUs normally run control protocols, while forwarding ASICs apply the programmed result at line rate
+- Exact-match Layer 2 MAC tables are commonly implemented with CAM or hash tables. TCAM supports ternary matches and is commonly used for ACLs and prefix/policy lookups; implementation varies by platform.
  
 ### Management Plane
 Performs Overhead work / Consists of protocols that are used to manage devices
@@ -46,15 +43,13 @@ control-plane functions.
 - Calculating routes
 - Interact programmatically with the network devices using API (Application Programming Interface)
 - Centralized management point
-- Disaggregation: Separates control-plane and data-plane functions to the
-  extent defined by the architecture
+- Disaggregation: Separates control-plane and data-plane functions to the extent defined by the architecture
  
 ## SBI (Southbound Interface)
 Used for communication between the controller and the network devices it controls gathering information of
 - Devices in the network, topology, available interfaces in each devices, configurations
 - Consists of communication protocol and API (facilitate data exchanges between programs)
-- Examples include OpenFlow, NETCONF/YANG, RESTCONF, gNMI, P4Runtime, and
-  vendor-specific APIs; support depends on the controller and device
+- Examples include OpenFlow, NETCONF/YANG, RESTCONF, gNMI, P4Runtime, and vendor-specific APIs; support depends on the controller and device
  
 ## NBI (Northbound Interface)
 Allows users to interact with the controller, access the data it gathers
@@ -65,8 +60,7 @@ Cisco SDN solution for automating campus LANs
 ![[Attachments/Networking/Software-Defined Networking (SDN)/Exported image 20260724140825-2.png|Script App Direct via DNAC GUI REST API DNA Center...]]
 - ACI (Application Centric Infrastructure): SDN solution for automating data center networks
 - SD-WAN: SDN solution for automating WANs
-- Cisco Catalyst Center (formerly Cisco DNA Center): Management and automation
-  platform for SD-Access
+- Cisco Catalyst Center (formerly Cisco DNA Center): Management and automation platform for SD-Access
  
 ### Switches
 |Node Type|Role|
@@ -119,8 +113,7 @@ depend on the Catalyst Center release.
 - SDN controller in SD-Access
 - Network manager in a traditional network (non SD-Access)
 - Southbound management supports protocols such as NETCONF and RESTCONF
-- Intent workflows translate higher-level network and policy inputs into
-  validated device configurations, subject to platform and feature support
+- Intent workflows translate higher-level network and policy inputs into validated device configurations, subject to platform and feature support
     - Solutions to cumbersome ACLs / thousands of entries
  
 **Differences with Traditional Network Management**

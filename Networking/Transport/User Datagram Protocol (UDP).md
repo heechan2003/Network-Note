@@ -18,10 +18,8 @@ Connectionless transport protocol
 ## UDP Headers
 The UDP header is 8 bytes: four 16-bit fields for source port, destination
 port, length, and checksum.
-- The checksum can be zero (disabled) in IPv4, although applications should
-  enable it
-- The checksum is required by default in IPv6; narrowly scoped zero-checksum
-  exceptions exist for specific tunnel protocols
+- The checksum can be zero (disabled) in IPv4, although applications should enable it
+- The checksum is required by default in IPv6; narrowly scoped zero-checksum exceptions exist for specific tunnel protocols
 
 ![[Attachments/Networking/User Datagram Protocol (UDP)/Exported image 20260724103748-0.png|Screenshot 20250804 at 5.11.07 PM.png]]  
 

@@ -13,8 +13,7 @@ sources:
 
 # Amazon Simple Notification Service (SNS)
 Managed push-based publish/subscribe messaging service.
-- A publisher sends a message once to a topic, and SNS attempts asynchronous
-  delivery to each matching subscription
+- A publisher sends a message once to a topic, and SNS attempts asynchronous delivery to each matching subscription
 
 ## SNS Standard
 High throughput, best-effort ordering, and delivery semantics that depend on
@@ -24,10 +23,8 @@ where the protocol is at least once.
 ## SNS FIFO
 Provides message-group ordering and deduplication.
 - Supports Amazon SQS FIFO and standard queue subscriptions
-- FIFO ordering and deduplication are preserved when delivered to an SQS FIFO
-  queue; an SQS standard subscriber remains best-effort and at least once
-- Direct email, SMS, mobile-push, and HTTP/S subscriptions are not supported
-  for FIFO topics
+- FIFO ordering and deduplication are preserved when delivered to an SQS FIFO queue; an SQS standard subscriber remains best-effort and at least once
+- Direct email, SMS, mobile-push, and HTTP/S subscriptions are not supported for FIFO topics
 
 ## SNS Common Subscribers
 HTTP/HTTPS Endpoints (Webhooks)
@@ -42,9 +39,7 @@ Mobile Push / SMS / Email
 
 Publish once to SNS and deliver a copy to each subscribed SQS queue.
 - Delivery is asynchronous and can be retried
-- Durable services reduce loss risk, but a claim of “no loss” requires correct
-  queue policies, retry behavior, dead-letter queues, monitoring, and
-  application-level processing guarantees
+- Durable services reduce loss risk, but a claim of “no loss” requires correct queue policies, retry behavior, dead-letter queues, monitoring, and application-level processing guarantees
 - SQS allows for data persistence, delayed processing and retries of work
 - The SQS queue access policy must allow the SNS topic to send messages
 - Scalable with more SQS queues over time
@@ -54,12 +49,9 @@ Publish once to SNS and deliver a copy to each subscribed SQS queue.
 
 JSON policy that controls which publications a subscription receives. Filters
 can inspect message attributes or, when configured, the message body.
-- Without a filter policy, the subscription receives every message that SNS
-  successfully delivers
+- Without a filter policy, the subscription receives every message that SNS successfully delivers
 
 ## Security
 - Server-side encryption can protect stored message content with AWS KMS
-- IAM and SNS resource policies control management, publishing, and
-  subscription access
-- Use least-privilege conditions such as a specific source ARN when allowing
-  another AWS service to publish
+- IAM and SNS resource policies control management, publishing, and subscription access
+- Use least-privilege conditions such as a specific source ARN when allowing another AWS service to publish

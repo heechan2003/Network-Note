@@ -9,8 +9,7 @@ status: reviewed
 - `> enable`: enter privileged EXEC mode from user EXEC mode
 
 ## Password Protection
-- `(config)# service password-encryption`: apply reversible Type 7 obfuscation to
-  supported plaintext passwords
+- `(config)# service password-encryption`: apply reversible Type 7 obfuscation to supported plaintext passwords
 - `(config)# enable password <password>`: legacy fallback; avoid for new configurations
 - `(config)# enable secret <secret>`: configure a hashed privileged-EXEC secret
 

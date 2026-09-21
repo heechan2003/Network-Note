@@ -20,5 +20,4 @@ optical link budget.
 ## Singlemode Fiber
 - Uses a smaller core and a single propagation mode
 - Commonly uses laser-based transceivers
-- Supports short, long, and very-long reaches depending on the optic; 100 km
-  is not an inherent limit or guarantee
+- Supports short, long, and very-long reaches depending on the optic; 100 km is not an inherent limit or guarantee

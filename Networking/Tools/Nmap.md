@@ -45,8 +45,6 @@ nmap -sV example.com
 ```
  
 ## Notes:
-- Scan only systems for which you have explicit authorization; probes can
-  trigger controls or disrupt fragile devices
-- SYN scanning, OS detection, and some other features require raw-packet
-  privileges (commonly root/administrator)
+- Scan only systems for which you have explicit authorization; probes can trigger controls or disrupt fragile devices
+- SYN scanning, OS detection, and some other features require raw-packet privileges (commonly root/administrator)
 - Powerful when paired with scripts

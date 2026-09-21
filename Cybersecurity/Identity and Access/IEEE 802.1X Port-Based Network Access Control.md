@@ -15,11 +15,8 @@ sources:
 IEEE 802.1X controls access through IEEE 802 LAN ports. It uses EAP over LAN
 (EAPOL) between a peer and an authenticator and can support authorization,
 key-management, and MACsec or Wi-Fi security integration.
-- A supplicant authenticates through the switch or AP controlling its logical
-  port; physical proximity alone is neither the identity nor the security
-  boundary
-- Posture assessment or remediation can be integrated by a product, but it is
-  not the definition of 802.1X
+- A supplicant authenticates through the switch or AP controlling its logical port; physical proximity alone is neither the identity nor the security boundary
+- Posture assessment or remediation can be integrated by a product, but it is not the definition of 802.1X
  
 ## Entities
 3-party communication
@@ -30,16 +27,13 @@ key-management, and MACsec or Wi-Fi security integration.
 The peer seeking network access, commonly implemented by supplicant software on
 an endpoint.
 - Uses EAP
-- Ordinary controlled-port traffic is restricted until authorization, although
-  deployments can provide limited pre-authentication or remediation access
+- Ordinary controlled-port traffic is restricted until authorization, although deployments can provide limited pre-authentication or remediation access
  
 ### Authenticator
 Device that provides access to the network (AP/Switch)
 - Acts as a relay between supplicant and AS
-- The uncontrolled port carries authentication/key-management traffic needed
-  to establish access; the controlled port carries authorized data
-- In a common pass-through design, the authenticator is also a RADIUS client
-  with a protected shared secret or secured RADIUS transport to the backend
+- The uncontrolled port carries authentication/key-management traffic needed to establish access; the controlled port carries authorized data
+- In a common pass-through design, the authenticator is also a RADIUS client with a protected shared secret or secured RADIUS transport to the backend
  
 ### Authentication Server (AS)
 The EAP server verifies the selected EAP method and returns success, failure,
@@ -97,10 +91,8 @@ Clients provide a username and password to authenticate, mutual authentication i
 
 ### EAP-FAST (EAP Flexible Authentication via Secure Tunneling)
 - Developed by Cisco
-- Uses a Protected Access Credential (PAC) or certificate-based provisioning to
-  establish a protected tunnel between peer and EAP server
-- Security depends on PAC provisioning, server validation, inner method, and
-  current TLS/platform support
+- Uses a Protected Access Credential (PAC) or certificate-based provisioning to establish a protected tunnel between peer and EAP server
+- Security depends on PAC provisioning, server validation, inner method, and current TLS/platform support
 
 ![[Attachments/Cybersecurity/IEEE 802.1X Port-Based Network Access Control/Exported image 20260724141256-4.png|1. PAC provisioning 2. Encrypted TLS Tunnel 3. Aut...]]
 
@@ -108,9 +100,7 @@ Clients provide a username and password to authenticate, mutual authentication i
 PEAP establishes a TLS tunnel to the EAP server and carries an inner
 authentication method.
 - The client must validate the server certificate and expected server name
-- PEAP-MSCHAPv2 remains common but relies on password-based MSCHAPv2 and is
-  vulnerable when clients accept rogue-server certificates; prefer a
-  phishing-resistant certificate-based method where feasible
+- PEAP-MSCHAPv2 remains common but relies on password-based MSCHAPv2 and is vulnerable when clients accept rogue-server certificates; prefer a phishing-resistant certificate-based method where feasible
 
 ![[Attachments/Cybersecurity/IEEE 802.1X Port-Based Network Access Control/Exported image 20260724141257-5.png|1. Digital certificate 2. Encrypted TLS Tunnel 3. ...]]
 
@@ -129,10 +119,7 @@ authentication method.
 ### EAP-TLS (EAP Transport Layer Security)
 EAP-TLS uses client and server certificates for mutual authentication and
 exports keying material. EAP-TLS with TLS 1.3 is specified by RFC 9190.
-- Correct certificate issuance, private-key protection, server-name
-  validation, revocation handling, and authorization policy are essential
-- It is generally phishing-resistant when correctly configured, but no EAP
-  method is automatically secure under misissued certificates or weak endpoint
-  controls
+- Correct certificate issuance, private-key protection, server-name validation, revocation handling, and authorization policy are essential
+- It is generally phishing-resistant when correctly configured, but no EAP method is automatically secure under misissued certificates or weak endpoint controls
 
 ![[Attachments/Cybersecurity/IEEE 802.1X Port-Based Network Access Control/Exported image 20260724141302-8.png|1. Digital Certificates 2. Encrypted TLS Tunnel 00...]]

@@ -53,5 +53,4 @@ Trap and Inform notifications on UDP 162.
 
 ![[Attachments/Networking/Simple Network Management Protocol (SNMP)/Exported image 20260724140612-3.png|Message Class Description Messages Messages sent b...]]
 - GetNext, GetBulk requests to discover more possible variables
-- A Trap is an unacknowledged notification; an Inform request is acknowledged
-  with a response
+- A Trap is an unacknowledged notification; an Inform request is acknowledged with a response

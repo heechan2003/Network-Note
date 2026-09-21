@@ -109,7 +109,6 @@ Useful Analytic queries to run regularly
 - High Fan-In: Many sources hitting a single destination (DDoS, Brute Force)
 - Low-and-slow exfiltration: Small but consistent outbound byte volumes over long periods
 - Protocol Anomalies: Unexpected Protocol/Port Combinations (SSH on 443, DNS on 80)
-- Internal-only hosts making external connections: Systems whose policy says
-  they should not access the Internet
+- Internal-only hosts making external connections: Systems whose policy says they should not access the Internet
 - Traffic to known-bad ASNs or IP ranges: requires threat intelligence enrichment
 - After-hours traffic: Flows outside of business hours from user workstations

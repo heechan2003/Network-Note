@@ -26,12 +26,9 @@ Configured S3 buckets are accessible using the NFS and SMB protocol
 ## Volume Gateway
 Volume Gateway presents iSCSI block volumes and stores cloud-backed data in
 AWS.
-- Point-in-time backups are stored as Amazon EBS snapshots and can be restored
-  as gateway or EBS volumes.
-- Cached volumes keep the primary data in AWS and cache recently accessed data
-  locally.
-- Stored volumes keep the primary data on premises and asynchronously back it
-  up to AWS as EBS snapshots.
+- Point-in-time backups are stored as Amazon EBS snapshots and can be restored as gateway or EBS volumes.
+- Cached volumes keep the primary data in AWS and cache recently accessed data locally.
+- Stored volumes keep the primary data on premises and asynchronously back it up to AWS as EBS snapshots.
 
 ![[Attachments/Cloud/AWS Storage Gateway/Exported image 20260724102540-2.png|Corporate aws AWS Cloud Data Center Region iSCSI H...]]
 
@@ -39,7 +36,6 @@ AWS.
 Tape Gateway provides a cloud-backed virtual tape library (VTL) to existing
 tape backup applications.
 - The media changer and virtual tape drives are exposed as iSCSI devices.
-- Virtual tapes can be archived to S3 Glacier Flexible Retrieval or S3 Glacier
-  Deep Archive, removing the need to operate physical tape infrastructure.
+- Virtual tapes can be archived to S3 Glacier Flexible Retrieval or S3 Glacier Deep Archive, removing the need to operate physical tape infrastructure.
 
 ![[Attachments/Cloud/AWS Storage Gateway/Exported image 20260724102546-3.png|Corporate aws AWS Cloud Data Center Region Media i...]]
