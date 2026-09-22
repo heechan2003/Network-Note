@@ -12,5 +12,5 @@ status: reviewed
 
 ## Virtual Private Networks
 - [[Cybersecurity/Privacy and Secure Access/Remote Access VPNs|Remote Access VPNs]]
-- [[Cybersecurity/Privacy and Secure Access/IPsec Site-to-Site VPNs|IPsec Site-to-Site VPNs]]
+- [[Cybersecurity/Privacy and Secure Access/IPsec|IPsec]]
 - [[Cybersecurity/Privacy and Secure Access/WireGuard|WireGuard]]

@@ -49,6 +49,7 @@ Syntax symbols describe what can be entered and are not typed literally:
 | `...`          | Preceding element can repeat                   |
 ## Command references
 ### Device and Interface Fundamentals
+- [[Networking/Cisco IOS/Commands/AAA (Cisco IOS)|AAA]]
 - [[Networking/Cisco IOS/Commands/Configuration (Cisco IOS)|Configuration]]
 - [[Networking/Cisco IOS/Commands/Enable (Cisco IOS)|Enable]]
 - [[Networking/Cisco IOS/Commands/Interfaces (Cisco IOS)|Interfaces]]
@@ -84,6 +85,8 @@ Syntax symbols describe what can be entered and are not typed literally:
 
 ### Operations
 - [[Networking/Cisco IOS/Commands/Debugging (Cisco IOS)|Debugging]]
+- [[Networking/Cisco IOS/Commands/IP SLA (Cisco IOS)|IP SLA]]
+- [[Networking/Cisco IOS/Commands/NetFlow (Cisco IOS)|NetFlow]]
 - [[Networking/Cisco IOS/Commands/QoS (Cisco IOS)|QoS]]
 - [[Networking/Cisco IOS/Commands/SPAN (Cisco IOS)|SPAN]]
 

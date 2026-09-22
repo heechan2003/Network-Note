@@ -10,14 +10,15 @@ aliases:
 # Network Switch (Bridge)
 Link layer device, stores, filters and forwards frames
 - Self Learning: learns which MAC addresses are reachable via ports / Switch table is filled
-- Forwarding logic
-    - Learn Sender's MAC & PORT
-    - Lookup dest MAC in table
-        - If found, forward to specific port
-        - Not found, flood all except host sending frame to switch
 - Cisco Console Port: USB or RJ45
     - Parity: None
     - Default Speed: 9600 bits per sec
+
+**Forwarding logic**
+- Learn Sender's MAC & PORT
+- Lookup dest MAC in table
+	- If found, forward to specific port
+	- Not found, flood all except host sending frame to switch
 
 |Frame Type|Switch Behavior|
 |---|---|
@@ -27,10 +28,10 @@ Link layer device, stores, filters and forwards frames
 ## Network Interface
 Defined boundary, a doorway between a device's internal OS and the external world of cables and radio waves
 
-|Component|Description|
-|---|---|
-|Hardware|NIC (Network Interface Card)|
-|Logical component|The interface has a MAC address for local-link delivery and one or more network-layer addresses such as IPv4 or IPv6. IP configuration is not inherently derived from the MAC address.|
+| Component         | Description                                                                                                                                                                              |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hardware          | NIC (Network Interface Card)                                                                                                                                                             |
+| Logical component | The interface has a MAC address for local-link delivery and one or more network-layer addresses such as IPv4 or IPv6<br>IP configuration is not inherently derived from the MAC address. |
  
 ## Switch Functions
 | Switch Function | Description                                                                                                                                            |

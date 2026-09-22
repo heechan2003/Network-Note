@@ -13,7 +13,7 @@ sources:
 # Virtual Routing and Forwarding (VRF)
 Used to divide a single router into multiple virtual routers
 - Similar to how VLANs are used to divide a single switch (LAN) into multiple virtual switches (VLANs)
-- Used by MPLS Layer 3 VPNs / VRF-Lite provides separation without MPLS
+- Used by [[Networking/Layer 3/Multiprotocol Label Switching (MPLS)|MPLS]] Layer 3 VPNs / VRF-Lite provides separation without MPLS
 - Allows one device to carry traffic from multiple customers
     - Each traffic is isolated
     - IP address overlap without issue

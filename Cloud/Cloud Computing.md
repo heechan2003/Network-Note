@@ -18,7 +18,6 @@ necessarily mean traffic traverses the public Internet.
 | Rapid Elasticity       | Capabilities can scale out and in quickly and can appear effectively unlimited to the consumer |
 | Measured Service       | Usage is metered and reported; pricing is often usage-based but need not map one-to-one to every meter |
 ## Service Models
-![[Attachments/Cloud/Cloud Computing/Exported image 20260724103110-0.png|SaaS PaaS laaS Hosted applicationsapps Development...]]
 ![[Attachments/Cloud/Cloud Computing/Exported image 20260724103112-1.png|OnPremises Infrastructure Platform Software as a S...]]
 
 | Model                              | Definition                                            | Customers                                                                      | Example               |

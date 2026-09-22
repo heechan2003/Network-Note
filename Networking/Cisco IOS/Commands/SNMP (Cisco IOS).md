@@ -9,24 +9,26 @@ status: reviewed
 ```text
 (config)# snmp-server community <community-string> {ro | rw} [<access-list>]
 ```
-
-`ro` permits read operations; `rw` can also permit SET operations. Community
-strings are cleartext-equivalent shared secrets, so restrict them with an ACL
-and prefer SNMPv3 authentication and privacy where supported.
+`ro` permits read operations
+`rw` can also permit SET operations
 
 ## Notification Hosts
 ```text
 (config)# snmp-server host <manager-address> version 2c <community-string>
 ```
 
-SNMPv3 host syntax uses a configured SNMPv3 username and security level rather
-than an SNMPv2c community string.
-
 ## Notifications
 ```text
 (config)# snmp-server enable traps [<notification-type>]
 ```
 
-Available notification types, such as link-state or configuration
-notifications, vary by platform and release. Configure only the required
-notifications and verify the destination and source interface.
+## SNMPv3
+```text
+(config)# snmp-server group <group-name> v3 {noauth | auth | priv} [read <view>] [write <view>]
+(config)# snmp-server user <username> <group-name> v3 auth {md5 | sha} <auth-password> priv {des | aes 128 | aes 256} <priv-password>
+(config)# snmp-server host <manager-address> version 3 {noauth | auth | priv} <username>
+```
+`noauth`: no authentication, no encryption
+`auth`: authentication only, no encryption
+`priv`: authentication and encryption (most secure)
+- security level configured on the group must match or exceed the level used by its members' `snmp-server user` and the `snmp-server host` notification

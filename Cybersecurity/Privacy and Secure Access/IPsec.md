@@ -3,6 +3,8 @@ type: concept
 domain: cybersecurity
 status: reviewed
 aliases:
+  - IPSec
+  - IPsec Site-to-Site VPNs
   - IPSec (Site-to-Site)
 sources:
   - https://www.rfc-editor.org/rfc/rfc4301
@@ -10,7 +12,7 @@ sources:
   - https://www.rfc-editor.org/rfc/rfc7296
 ---
 
-# IPsec Site-to-Site VPNs
+# IPsec
 A site-to-site IPsec VPN applies IP-layer security policy between gateways or
 hosts, often to connect networks across an untrusted provider.
 - In tunnel mode, the original IP packet is protected inside ESP or AH and a new outer IP header addresses the security gateways
@@ -23,7 +25,7 @@ traffic. Bidirectional communication normally uses at least two IPsec SAs.
 - Endpoints maintain algorithms, keys, sequence state, lifetimes, selectors, and related parameters
 - Calling IPsec “connection-oriented” is misleading: IP remains connectionless, while the implementation maintains SA state
 
-![[Attachments/Cybersecurity/IPsec Site-to-Site VPNs/Exported image 20260724140908-0.png|headquarters Internet branch office 200.168.1.100 ...]]
+![[Attachments/Cybersecurity/IPsec/Exported image 20260724140908-0.png|headquarters Internet branch office 200.168.1.100 ...]]
 
 ### SAD (Security Association Database)
 Each endpoint stores active SA state in its SAD.
@@ -56,7 +58,7 @@ confidentiality. AH also authenticates immutable IP-header fields and is
 incompatible with ordinary NAT changes, so ESP is much more common.
  
 ## Operation Mode
-![[Attachments/Cybersecurity/IPsec Site-to-Site VPNs/Exported image 20260724140910-1.png|Formats Transport mode Transport mode with AH with...]]
+![[Attachments/Cybersecurity/IPsec/Exported image 20260724140910-1.png|Formats Transport mode Transport mode with AH with...]]
 
 ### Transport Mode
 Protects IP payload received from layers above (Higher layer TCP, UDP, ICMP..)
@@ -67,7 +69,7 @@ The complete original IP packet is encapsulated as the protected inner packet.
 - New IP header added by Firewall/Routers
 - End hosts or security gateways can be IPsec endpoints
 
-![[Attachments/Cybersecurity/IPsec Site-to-Site VPNs/Exported image 20260724140912-2.png|encrypted, cant be read VPN IP Header Header Route...]] ![[Attachments/Cybersecurity/IPsec Site-to-Site VPNs/Exported image 20260724140913-3.png|enchilada authenticated encrypted new IP ESP origi...]]
+![[Attachments/Cybersecurity/IPsec/Exported image 20260724140912-2.png|encrypted, cant be read VPN IP Header Header Route...]] ![[Attachments/Cybersecurity/IPsec/Exported image 20260724140913-3.png|enchilada authenticated encrypted new IP ESP origi...]]
 
 **Example ESP tunnel-mode outbound processing**
 
@@ -91,21 +93,11 @@ ESP authentication data is produced by the negotiated integrity or AEAD
 algorithm. The outer IP header is not covered by ESP integrity protection.
  
 **GRE (Generic Routing Encapsulation) over IPsec**
-The original packet is encapsulated by GRE, then the resulting GRE packet is
-protected by IPsec.
-- GRE can carry multicast and multiple network-layer protocols, enabling routing adjacencies on platforms/designs that otherwise use a policy-based IPsec tunnel
-- Route-based IPsec interfaces can make GRE unnecessary; select the overlay based on platform and requirements
+See [[Networking/Virtualization/Generic Routing Encapsulation (GRE)|Generic Routing Encapsulation (GRE)]].
  
 ## SPD (Security Policy Database)
 The SPD uses traffic selectors and policy to decide whether traffic is
 discarded, bypasses IPsec, or is protected. A matching policy identifies the
 required processing and SA negotiation/lookup; selectors can include addresses,
-protocol, and ports. ![[Attachments/Cybersecurity/IPsec Site-to-Site VPNs/Exported image 20260724140918-4.png|IPSec Outbound Processing Outbound IP packet e.g.,...]]
-![[Attachments/Cybersecurity/IPsec Site-to-Site VPNs/Exported image 20260724140920-5.png|IPSec Inbound Processing Deliver packet to higher ...]]
-
-## DMVPN (Dynamic Multipoint VPN)
-DMVPN is a Cisco architecture combining multipoint GRE, NHRP, dynamic routing,
-and IPsec so spokes can discover and create direct protected paths.
-- Configuration Simplicity of hub-and-spoke, Efficiency of direct spoke-to-spoke communication
-
-![[Attachments/Cybersecurity/IPsec Site-to-Site VPNs/Exported image 20260724140921-6.png|2 The hub router gives each router 1 Configure IPs...]]
+protocol, and ports. ![[Attachments/Cybersecurity/IPsec/Exported image 20260724140918-4.png|IPSec Outbound Processing Outbound IP packet e.g.,...]]
+![[Attachments/Cybersecurity/IPsec/Exported image 20260724140920-5.png|IPSec Inbound Processing Deliver packet to higher ...]]
