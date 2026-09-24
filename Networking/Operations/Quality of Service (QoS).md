@@ -126,13 +126,14 @@ The three-bit PCP field in an 802.1Q tag carries a Layer 2 traffic-class marking
 
 **IP Precedence / 3 bits**
 
-| IP Precedence Value | Traffic Class                                              |
-| ------------------- | ---------------------------------------------------------- |
-| 6, 7                | network control traffic (ie. OSPF message between routers) |
-| 5                   | voice                                                      |
-| 4                   | video                                                      |
-| 3                   | voice signalling                                           |
-| 0                   | best effort                                                |
+| IP Precedence Value | Traffic Class                                                           |
+| ------------------- | ----------------------------------------------------------------------- |
+| 6, 7                | network control traffic (ie. OSPF message between routers)              |
+| 5                   | voice                                                                   |
+| 4                   | video                                                                   |
+| 3                   | voice signalling                                                        |
+| 1                   | scavenger: less-than-best-effort, served only after every other traffic |
+| 0                   | best effort                                                             |
 
 **DSCP (Differentiated Services CodePoint) / 6 bits**
 

@@ -32,7 +32,7 @@ last_verified: 2026-09-01
 `i` beside status: Learned through iBGP
 `r`: RIB failure; best in BGP but not in routing table
 `m`: eligible multi-path
-`next hop` is `0.0.0.0`: Network originated on this router
+`next hop` is `0.0.0.0`, `AS_PATH Local`: Network originated on this router
 
 **`Path` Origin Codes**
 - `i`: originated with a BGP network statement

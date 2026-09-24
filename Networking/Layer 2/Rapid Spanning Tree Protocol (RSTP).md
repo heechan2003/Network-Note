@@ -24,14 +24,12 @@ Non-designated port role divided into two
 ![[Attachments/Networking/Rapid Spanning Tree Protocol (RSTP)/Exported image 20260724103717-2.png|SW1 Pri 32769 Mac a.a.a R Pri 32769 R D Pri 32769 ...]]
 - On two ports from the same bridge attached to one shared segment, the lower port ID breaks the tie for designated-port selection
  
-## BPDU
+## RSTP BPDU
 ![[Rapid Spanning Tree Protocol (RSTP)-img-20260801-102209.png]]
-- BPDU flags different
 - Classic 802.1D STP: The root originates configuration information; downstream designated bridges generate updated configuration BPDUs based on the superior information they received
-- STP BPDU protocol version identifier: 0
+- BPDU Protocol version identifier: STP = 0 / RSTP = 2
 - Rapid STP: ALL switches originate and send their own BPDUs from their designated port every 2 seconds
 	- BPDU works as keep-alives, if switch misses 3 BPDUs assumes neighbor has failed
-- RSTP BPDU protocol version identifier: 2
  
 ## Link Types
 |Link Type|Description|
@@ -56,8 +54,9 @@ SW1-SW2 point-to-point link comes up
 7. SW1-SW2 can move rapidly to forwarding
 
 ### Synchronization
-Each link negotiates locally. Switch ensures other non-edge ports are currently safe before accepting new root path
-Ports considered safe
+Each link negotiates locally / Switch ensures other non-edge ports are currently safe before accepting new root path
+
+**Ports considered safe**
 - Ports in discarding
 - Alternate Ports
 - Backup Ports

@@ -30,6 +30,7 @@ Command references omit the device name and use these compact markers:
 |`(config-cmap)#`|Class-map configuration|
 |`(config-pmap)#`|Policy-map configuration|
 |`(config-pmap-c)#`|Policy-map class configuration|
+|`(config-cp)#`|Control-plane configuration|
 |`(config-std-nacl)#`|Standard named ACL configuration|
 |`(config-ext-nacl)#`|Extended named ACL configuration|
 |`(dhcp-config)#`|DHCP pool configuration|
@@ -71,6 +72,7 @@ Syntax symbols describe what can be entered and are not typed literally:
 ### Layer 3
 - [[Networking/Cisco IOS/Commands/ACL (Cisco IOS)|ACL]]
 - [[Networking/Cisco IOS/Commands/BGP (Cisco IOS)|BGP]]
+- [[Networking/Cisco IOS/Commands/CoPP (Cisco IOS)|CoPP]]
 - [[Networking/Cisco IOS/Commands/DHCP (Cisco IOS)|DHCP]]
 - [[Networking/Cisco IOS/Commands/EIGRP (Cisco IOS)|EIGRP]]
 - [[Networking/Cisco IOS/Commands/First Hop Redundancy Protocols (Cisco IOS)|First Hop Redundancy Protocols]]

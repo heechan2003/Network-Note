@@ -8,6 +8,8 @@ sources:
 ---
 
 # QoS (Cisco IOS)
+MQC (Modular QoS CLI): Cisco's class-map / policy-map / service-policy framework used to classify traffic and apply per-class actions
+
 ## Verification
 ```text
 # show class-map [<class-map-name>]
