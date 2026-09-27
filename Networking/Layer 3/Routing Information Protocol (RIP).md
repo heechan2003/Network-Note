@@ -10,6 +10,7 @@ aliases:
 # Routing Information Protocol (RIP)
 Uses hop count as its metric, one router = one hop / maximum hop count is 15
 - Distance Vector IGP
+![[Routing Information Protocol (RIP)-img-20260927-170820.png]]
 
 ## Messages
 Request: To ask RIP-enabled neighbor routers to send their routing table  

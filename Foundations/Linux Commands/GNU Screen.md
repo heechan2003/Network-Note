@@ -1,6 +1,6 @@
 ---
 type: command
-domain: linux
+domain: foundations
 status: reviewed
 aliases:
   - screen

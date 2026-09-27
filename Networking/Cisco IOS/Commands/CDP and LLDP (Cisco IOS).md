@@ -5,6 +5,8 @@ status: reviewed
 ---
 
 # CDP and LLDP (Cisco IOS)
+Cisco IOS commands for [[Networking/Layer 2/Layer 2 Discovery Protocols|CDP and LLDP]].
+
 ## Status
 - `# sh cdp`: display device CDP information
 - `# sh cdp traffic`: display CDP packet counters

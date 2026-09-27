@@ -9,6 +9,8 @@ aliases:
 ---
 
 # First Hop Redundancy Protocols (Cisco IOS)
+Cisco IOS commands for [[Networking/Layer 3/First Hop Redundancy Protocols|first hop redundancy protocols]].
+
 ## HSRP
 ### Verification
 ```text

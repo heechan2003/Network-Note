@@ -10,6 +10,8 @@ One source to many destination (group of receivers)
 - Unicast (One stream per destination) is not scalable
 - Broadcast: Everyone in the domain receives the traffic, Routers don't forward broadcast
 
+Cisco IOS commands: [[Networking/Cisco IOS/Commands/Multicast (Cisco IOS)|Multicast (Cisco IOS)]]
+
 ## Multicast IP Address
 Multicast IP address represent group of receives
 - IPv4 Class D range: First octet 1110 / Range 224.0.0.0 - 239.255.255.255
@@ -19,18 +21,18 @@ Multicast IP address represent group of receives
 224.0.0.0 - 224.0.0.255: Reserved by IANA to use for network protocols
 - link-local multicast: Not forwarded by routers between subnets
 
-| IPv4        | IPv6    | Usage                             |
-| ----------- | ------- | --------------------------------- |
-| 224.0.0.1   | FF02::1 | All hosts / IGMP general queries  |
-| 224.0.0.2   | FF02::2 | All routers / Also used by HSRPv1 |
-| 224.0.0.5   | FF02::5 | OSPF AllSPF Routers               |
-| 224.0.0.6   | FF02::6 | DR Routers                        |
-| 224.0.0.9   |         | RIPv2 Routers                     |
-| 224.0.0.10  | FF02::A | EIGRP Routers                     |
-| 224.0.0.13  | FF02::D | All PIM Routers                   |
-| 224.0.0.22  |         | IGMPv3-capable Routers            |
-| 224.0.0.18  |         | VRRP                              |
-| 224.0.0.102 |         | HSRPv2                            |
+| IPv4        | IPv6     | Usage                             |
+| ----------- | -------- | --------------------------------- |
+| 224.0.0.1   | FF02::1  | All hosts / IGMP general queries  |
+| 224.0.0.2   | FF02::2  | All routers / Also used by HSRPv1 |
+| 224.0.0.5   | FF02::5  | OSPF AllSPF Routers               |
+| 224.0.0.6   | FF02::6  | DR Routers                        |
+| 224.0.0.9   |          | RIPv2 Routers                     |
+| 224.0.0.10  | FF02::A  | EIGRP Routers                     |
+| 224.0.0.13  | FF02::D  | All PIM Routers                   |
+| 224.0.0.22  |          | IGMPv3-capable Routers            |
+| 224.0.0.18  | FF02::12 | VRRPv3                            |
+| 224.0.0.102 | FF02::66 | HSRPv2                            |
 
 ### IP to MAC Mapping
 **IPv4**
@@ -160,7 +162,7 @@ Shared tree rooted at the RP, written (\*, G)
 - Receivers join the RPT toward the RP before any source is known
 ![[Multicast-img-20260908-175751.png]]
 1. Video server forwards multicast packet to R1 / R5 is the RP
-2. R1 encapsulates the multicast packets in unicast PIM Register messages to the RP
+2. R1 encapsulates the multicast packets in unicast PIM Register messages to RP
 	- RP de-encapsulates and forwards them down the shared tree to receivers
 	- RP also sends an (S, G) PIM Join toward the source to build an SPT to it
 3. Once native (S, G) traffic reaches the RP, it sends a PIM Register-Stop to R1

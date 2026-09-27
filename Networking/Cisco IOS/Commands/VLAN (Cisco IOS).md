@@ -5,6 +5,8 @@ status: reviewed
 ---
 
 # VLAN (Cisco IOS)
+Cisco IOS commands for [[Networking/Layer 2/Virtual LAN (VLAN)|VLANs]], [[Networking/Layer 2/Dynamic Trunking Protocol (DTP)|trunk negotiation]], [[Networking/Application/IP Phones and Voice VLANs|voice VLANs]], and [[Networking/Layer 2/VLAN Trunking Protocol (VTP)|VTP]].
+
 ## Verification
 ```text
 # show vlan brief

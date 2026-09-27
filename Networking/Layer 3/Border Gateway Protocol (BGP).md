@@ -17,6 +17,8 @@ Routing between Networks/ISPs
 - Exchange routing information between AS and give administrators control over how internet traffic enters and leaves their network
 ![[Attachments/Networking/Border Gateway Protocol (BGP)/Border Gateway Protocol (BGP)-img-20260831-143815.png]]
 
+Cisco IOS commands: [[Networking/Cisco IOS/Commands/BGP (Cisco IOS)|BGP (Cisco IOS)]]
+
 ## BGP Neighbor
 BGP neighbor is a logical TCP peer, not necessarily a directly connected router
 - iBGP can operate across intermediate routers when IP reachability exists
@@ -80,7 +82,7 @@ AS3 wants to reach a prefix in AS1:
 2. R2 advertises the prefix to R4 through iBGP. By iBGP default, R2 preserves R1 as
    the next hop, so R4 must have a route to R1
 3. If R4 cannot reach R1, `next-hop-self` makes R2 the next hop in the advertisement to R4. R4 then sends traffic to R2, which forwards it to R1
-	- R4 uses [[Routing Fundamentals#Recursive Resolution|Recursive Resolution]] to reach the advertised next hop through R3
+	- R4 uses [[Networking/Layer 3/Routing Fundamentals#Recursive Resolution|Recursive Resolution]] to reach the advertised next hop through R3
 4. R4 advertises the prefix to R5 through eBGP and normally changes the next
    hop to R4. R5 therefore sends traffic to R4
 
@@ -278,7 +280,7 @@ Provider edge routers use MP-BGP VPNv4 or VPNv6 routes to carry customer reachab
 - A VPN label identifies the correct VPN forwarding context at the remote PE
 
 ## BGP Design
-[[Network Topologies#Redundant Internet Connections|Topologies]]
+These designs apply the [[Networking/Fundamentals/Network Topologies#Redundant Internet Connections|redundant Internet connection topologies]] to BGP
 
 | Design           | Connectivity                    | Purpose                              |
 | ---------------- | ------------------------------- | ------------------------------------ |

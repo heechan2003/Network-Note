@@ -19,8 +19,3 @@ status: reviewed
 ## Related Management Protocols
 - [[Networking/Application/Simple Network Management Protocol (SNMP)|Simple Network Management Protocol]]
 - [[Networking/Application/Syslog|Syslog]]
-
-## Related Cisco IOS Commands
-- [[Networking/Cisco IOS/Commands/IP SLA (Cisco IOS)|IP SLA commands]]
-- [[Networking/Cisco IOS/Commands/QoS (Cisco IOS)|QoS commands]]
-- [[Networking/Cisco IOS/Commands/SPAN (Cisco IOS)|SPAN commands]]

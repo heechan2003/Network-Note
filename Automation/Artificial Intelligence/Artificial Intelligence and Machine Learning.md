@@ -8,9 +8,6 @@ aliases:
   - AI-ML
 sources:
   - https://csrc.nist.gov/pubs/ai/100/2/e2025/final
-  - https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center-assurance/3-1-x/b_cisco_catalyst_assurance_3_1_x_ug/b_cisco_catalyst_assurance_3_1_x_ug_chapter_010.html
-  - https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/2-3-7/user_guide/b_cisco_catalyst_center_user_guide_237/endpoint-analytics-1-0.html
-  - https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/technical-reference/ai-enhanced-rrm-dg.html
 ---
 
 # Artificial Intelligence and Machine Learning
@@ -113,20 +110,6 @@ Deep learning is a subset of machine learning based on neural networks with mult
     - Models can be difficult to interpret
  
 ## Cisco Catalyst Center
-Cisco Catalyst Center includes optional analytics, endpoint-classification, troubleshooting, and radio-management capabilities. Availability and licensing depend on the Catalyst Center and network-device releases in use.
- 
-### AI Network Analytics
-Uses cloud-based machine learning and machine reasoning with network event data to build deployment-specific baselines, identify anomalies, and provide trends and troubleshooting insights.
-- Insights and recommendation for optimizing network performance
- 
-### Machine Reasoning Engine
-Runs knowledge-base workflows that support root-cause analysis and guided troubleshooting when network issues arise.
-- Can recommend corrective actions or guide an operator through supported workflows
- 
-### AI Endpoint Analysis
-Uses network telemetry and other configured data sources to profile endpoints by attributes such as endpoint type, operating system, hardware model, and manufacturer.
-- Trust Analytics can identify selected anomalous behavior when the required telemetry and integrations are configured
- 
-### AI-Enhanced Radio Resource Management
-Provides centralized radio-resource-management functions through compatible Catalyst Center and Catalyst 9800 deployments.
-- Its control center exposes radio trends and actions intended to balance load, reduce interference, and improve coverage across access points.
+Catalyst Center applies these techniques to network operations through AI Network Analytics and the Machine Reasoning Engine. See [[Networking/Operations/Cisco Catalyst Center|Cisco Catalyst Center]].
+
+

@@ -18,7 +18,9 @@ including address mappings (A/AAAA), aliases (CNAME), mail-routing data (MX),
 service metadata, and delegation information.
 - Traditional DNS uses both UDP and TCP port 53. UDP is common for ordinary queries; TCP is required for operations such as zone transfer and is also used when responses are large or transport policy requires it.
 - A domain is a subtree of the DNS namespace. Labels such as `.com` do not reliably identify an organization's type or physical location.
- 
+
+Cisco IOS commands: [[Networking/Cisco IOS/Commands/DNS (Cisco IOS)|DNS (Cisco IOS)]]
+
 ## DNS Hierarchy
 ![[Attachments/Networking/Domain Name System (DNS)/Exported image 20260724140455-0.png|Root NS Generic 1 Countries TLDs Top Level Domains...]]
 

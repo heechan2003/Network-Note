@@ -73,7 +73,7 @@ Sender-driven mechanism that manages the rate at which data enters the network, 
 - Sender can transmit while `NextSeqNum < SendBase + Window`
 
 ### Congestion Collapse
-[[Quality of Service (QoS)#Tail Drop|Tail Drop]] discards newly arriving packets once a FIFO queue is full
+[[Networking/Operations/Quality of Service (QoS)#Tail Drop|Tail Drop]] discards newly arriving packets once a queue is full
 
 **TCP Global Synchronization**
 Tail drop causes every TCP sender sharing the link to shrink its window at the same time; all senders then increase their windows together, regenerating the same congestion and repeating the cycle

@@ -15,8 +15,8 @@ controlled.
 
 ## ARP Spoofing and Poisoning
 - Compromises Confidentiality and Integrity
-- Mitigations can include DAI with valid bindings, static mappings for suitable infrastructure, segmentation, endpoint detection, and authenticated encryption. Port-security MAC limits alone do not validate IP-to-MAC claims.
-- Host sends ARP request, asks for MAC address of another device
+- Mitigations can include [[Cybersecurity/Defensive Controls/Dynamic ARP Inspection (DAI)|DAI]] with valid [[Cybersecurity/Defensive Controls/DHCP Snooping|DHCP snooping]] bindings, static mappings for suitable infrastructure, segmentation, endpoint detection, and authenticated encryption. Port-security MAC limits alone do not validate IP-to-MAC claims.
+- Host sends [[Networking/Layer 2/Address Resolution Protocol (ARP)|ARP]] request, asks for MAC address of another device
 - Target sends an ARP reply, informing the requester of its MAC address
 - The attacker sends forged ARP claims. Whether a host updates its cache depends on its neighbor-cache state and operating-system policy; the forged reply does not simply have to arrive last
 - PC1's traffic to SRV1 is forwarded to Attacker
@@ -33,8 +33,3 @@ correctly deployed for the relevant data, constrain different parts of this
 risk.
 
 ![[Attachments/Cybersecurity/Man-in-the-Middle (MitM) Attacks/Exported image 20260724141157-1.png|Step 2 Forward the traffic to the malicious server...]]
-
-## Related Notes
-- [[Networking/Layer 2/Address Resolution Protocol (ARP)|Address Resolution Protocol (ARP)]]
-- [[Cybersecurity/Defensive Controls/Dynamic ARP Inspection (DAI)|Dynamic ARP Inspection (DAI)]]
-- [[Cybersecurity/Defensive Controls/DHCP Snooping|DHCP Snooping]]

@@ -5,6 +5,8 @@ status: reviewed
 ---
 
 # DHCP Snooping (Cisco IOS)
+Cisco IOS commands for [[Cybersecurity/Defensive Controls/DHCP Snooping|DHCP snooping]].
+
 ## Verification
 ```text
 # sh ip dhcp snooping binding

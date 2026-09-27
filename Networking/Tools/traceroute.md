@@ -13,7 +13,7 @@ aliases:
 
 ## Operation
 Uses TTL field in IP packet header / decreased by 1 per router forward
-- Each IP packet is Probe: ICMP / UDP / TCP depending on Operating System
+- Each IP packet is Probe: [[Networking/Layer 3/Internet Control Message Protocol (ICMP)|ICMP]] / UDP / TCP depending on Operating System
 ![[traceroute-img-20260921-170004.png]]
 ![[traceroute-img-20260921-170453.png]]
 1. H1 sends trace to S1: First IP Packet to R1 with TTL of 1
@@ -47,3 +47,16 @@ Unix options vary by implementation
 # traceroute <destination> [source <source-address-or-interface>] [probe <count>] [timeout <seconds>] [ttl <minimum> <maximum>]
 ```
 IOS `traceroute` sends UDP probes with increasing TTL by default, similar to Unix-like `traceroute`
+
+### Response Codes
+IOS prints the ICMP Destination Unreachable code it received
+- Symbol tells you who gave up and how far the packet got
+
+| Symbol | ICMP Type/Code | Sender                 | Meaning                                                                                        |
+| ------ | -------------- | ---------------------- | ---------------------------------------------------------------------------------------------- |
+| `!N`   | 3/0            | Router on the path     | Router has no route to the destination network                                                 |
+| `!H`   | 3/1            | Last-hop router        | Destination subnet reached but host did not answer / from failed ARP/ND or a host that is down |
+| `!A`   | 3/13           | Any router or firewall | An ACL or other policy refused the packet                                                      |
+| `!P`   | 3/2            | Destination host       | Packet arrived and host refused the transport protocol                                         |
+| `*`    | -              | -                      | No reply arrived before timeout                                                                |
+

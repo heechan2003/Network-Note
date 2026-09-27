@@ -8,7 +8,6 @@ stable top-level areas are:
 - `Networking`
 - `Cloud`
 - `Cybersecurity`
-- `Linux`
 - `Automation`
 - `Foundations`
 - `Attachments`
@@ -61,7 +60,7 @@ status: draft
 Allowed values:
 
 - `type`: `concept`, `reference`, `procedure`, `command`, `moc`, or `lab`
-- `domain`: `networking`, `cloud`, `cybersecurity`, `linux`, `automation`, or `foundations`
+- `domain`: `networking`, `cloud`, `cybersecurity`, `automation`, or `foundations`
 - `status`: `draft`, `reviewed`, `verified`, or `deprecated`
 
 Optional properties:
@@ -115,6 +114,33 @@ Use path-qualified Obsidian wikilinks for internal notes and embeds:
 Use normal Markdown links for external sources. Do not introduce basename-only
 internal links.
 
+### Link Relationships
+
+A note-to-note link must represent a strong, stated relationship. Allowed
+relationships:
+
+- Configures or implements: a command note and the concept it configures.
+- Depends on: a prerequisite the reader needs, or a mechanism the note relies on.
+- Attacks or mitigates: an attack and the protocol it abuses or the control that counters it.
+- Replaces: a successor and its predecessor.
+- Compares: siblings in the same family whose differences the note explains.
+
+Rules:
+
+- Place each link inline, in the sentence or section that explains the relationship. Do not add bare `Related Notes` or `See also` lists.
+- Link a target once per note, at its first meaningful mention. Additional links to the same note are allowed only when they point to different headings.
+- Prefer a heading anchor when the relationship concerns one section of the target, for example `[[Networking/Cisco IOS/Commands/STP (Cisco IOS)#MST|MST commands]]`.
+- Do not link upward to a broad parent topic or a MOC only for navigation; MOCs own hierarchy.
+- Do not link terms that are merely mentioned in passing.
+
+### Concept and Command Pairs
+
+A concept note and its command note must link to each other:
+
+- The concept note ends its introduction, before the first H2, with a line such as `Cisco IOS commands: [[Networking/Cisco IOS/Commands/OSPF (Cisco IOS)|OSPF (Cisco IOS)]]`.
+- The command note begins directly under its H1 with a line such as `Cisco IOS commands for [[Networking/Layer 3/Open Shortest Path First (OSPF)|OSPF]].`
+- When one command note covers several concepts, link each concept from the command note, and link each concept to the matching command heading.
+
 Store note-owned assets under:
 
 ```text
@@ -129,5 +155,7 @@ multiple notes.
 
 - Set MOC notes to `type: moc`.
 - Link each MOC to its immediate child MOCs and notes with path-qualified wikilinks.
+- List a note in its owning MOC. List it in a second MOC only when it plays a genuine role in that MOC's subject. Do not list sibling MOCs; the parent MOC links them.
+- List Cisco IOS command notes only in `Cisco IOS Commands MOC`. Readers reach them from concept notes through concept-command pair links.
 - Keep MOCs navigational and concise; substantive explanations belong in dedicated notes.
 - Add cross-domain links only when they represent a useful conceptual relationship.

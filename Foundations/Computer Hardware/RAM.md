@@ -15,7 +15,7 @@ Volatile (content lost when power removed) working storage for data and instruct
 ## Stack
 A region of memory used to managed active function calls
 - Each function call gets a stack frame, which can store local variables, arguments, saved registers and the return address
-- [[CPU#Registers | Stack Pointer]]: CPU register that stores address of current active end of stack
+- [[Foundations/Computer Hardware/CPU#Registers|Stack Pointer]]: CPU register that stores address of current active end of stack
 
 ## Memory
 ### Parity Memory

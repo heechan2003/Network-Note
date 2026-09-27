@@ -5,6 +5,8 @@ status: reviewed
 ---
 
 # DHCP (Cisco IOS)
+Cisco IOS commands for [[Networking/Layer 3/Dynamic Host Configuration Protocol (DHCP)|DHCP]] servers, relays, and clients.
+
 ## Bindings
 - `# show ip dhcp binding`: show leases allocated by the local IOS DHCP server
 

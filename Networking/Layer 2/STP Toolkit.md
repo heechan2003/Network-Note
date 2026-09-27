@@ -5,6 +5,10 @@ status: reviewed
 ---
 
 # STP Toolkit (STP Optional Features)
+Optional features that protect or speed up [[Networking/Layer 2/Spanning Tree Protocol (STP)|STP]] at the edge and on uplinks
+
+Cisco IOS commands: [[Networking/Cisco IOS/Commands/STP (Cisco IOS)#PortFast|STP toolkit (Cisco IOS)]]
+
 ## PortFast
 Allows an edge-facing port to move immediately to forwarding, skipping the
 classic listening and learning delay
@@ -27,7 +31,7 @@ Places a protected PortFast port in the err-disabled state when it receives a BP
 Cisco switch feature that disables a port under certain conditions (BPDU guard violation)
 
 ![[Attachments/Networking/STP Toolkit/Exported image 20260724103726-1.png|SW1 SW2 D R D Wall jack D R IN BPDU Bobs switch Bo...]]
-- ErrDisable Recovery: Re-enables err-disabled ports after certain period of time (300 seconds default). Recovery disabled by default.
+- [[Networking/Cisco IOS/Commands/Errdisable Recovery (Cisco IOS)|ErrDisable Recovery]]: Re-enables err-disabled ports after certain period of time (300 seconds default). Recovery disabled by default.
  
 ## BPDU Filter
 Suppresses BPDU transmission and/or reception according to how it is applied

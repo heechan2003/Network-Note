@@ -5,6 +5,8 @@ status: reviewed
 ---
 
 # Clock Synchronization (Cisco IOS)
+Cisco IOS commands for [[Networking/Application/Clock Synchronization|clock synchronization]].
+
 ## NTP
 ### Verification
 ```text
@@ -17,9 +19,10 @@ status: reviewed
 `clock`: software clock
 `calendar`: hardware clock
 `show ntp associations`
-- \* sys.peer: synced NTP server
-- \# selected: backup server that passed the selection algorithm
-- + candidate: still in pool, contributing to combining calculation but not primary
+- \* primary(synced): synchronized sys.peer NTP server
+- \# primary(unsynced): backup server that passed the selection algorithm
+- + selected: still in pool, contributing to combining calculation but not primary
+- `-`candidate: considered / passed over by selection process
 - ~ configured: not a ranking at all, flag meaning association was manually configured (peer/server)
 - `when`: seconds since the last response from that peer
 - `offset`: time difference between local clock and that peer / milliseconds
@@ -52,7 +55,6 @@ calendar commands apply only to devices with a hardware calendar
 (config-if)# ntp multicast [client] <multicast-address> [version 4]
 (config-if)# ntp broadcast [client]
 ```
-
 `ntp source`: pins the source interface for egress NTP packets / typically loopback address for stable identity for NTP relationship
 `ntp server`: configures a client/server association
 `ntp peer` configures a symmetric active association
@@ -69,7 +71,6 @@ calendar commands apply only to devices with a hardware calendar
 (config)# ntp server <server-address> key <key-number>
 ```
 legacy symmetric-key NTP authentication
-
 ![[Attachments/Networking/NTP (Cisco IOS)/Exported image 20260724103157-0.png|R3configntp authenticate R3configntp authenticatio...]]
 
 ### NTP Access Control
@@ -77,19 +78,7 @@ legacy symmetric-key NTP authentication
 (config)# ntp access-group {peer | serve | serve-only | query-only} <acl> [kod]
 (config-if)# ntp disable
 ```
-Filters NTP by source address using a standard or extended ACL
-- all access is allowed without `ntp access-group` present / Implicit deny once configured
-
-`ntp access-group`
-Processing order when several are configured:
-first match applies / `peer` > `serve` > `serve-only` > `query-only`
-- `peer`: allow time requests and control queries, and allow this device to synchronize to matching servers
-- `serve`: allow time requests and control queries, but not synchronization to those sources
-- `serve-only`: allow time requests only
-- `query-only`: allow control queries only
-- `kod`: send a kiss-of-death packet to a denied client so it backs off its polling
-
-`ntp disable`: stop an interface from processing incoming NTP packets, restricting NTP to chosen interfaces
+ `ntp disable`: stop an interface from processing incoming NTP packets, restricting NTP to chosen interfaces
 
 ## PTP
 ### Verification
@@ -101,8 +90,9 @@ first match applies / `peer` > `serve` > `serve-only` > `query-only`
 # show ptp time-property
 ```
 
-### Clock Mode
+### Clock Configuration
 ```text
+(config)# ptp domain <value>
 (config)# ptp mode {boundary {delay-req | pdelay-req} | ordinary {delay-req | pdelay-req} | e2etransparent | p2ptransparent} [domain <domain-number>]
 ```
 `delay-req`: boundary/ordinary clock measures path delay using the delay-request/delay-response mechanism

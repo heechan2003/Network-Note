@@ -35,6 +35,8 @@ Group can watch a tracked object (Interface) and react if it goes down
 - Preemption must be enabled
 ![[First Hop Redundancy Protocols-img-20260911-150336.png]]
 
+Cisco IOS commands: [[Networking/Cisco IOS/Commands/First Hop Redundancy Protocols (Cisco IOS)|First Hop Redundancy Protocols (Cisco IOS)]]
+
 ## HSRP (Hot Standby Router Protocol)
 ![[Attachments/Networking/First Hop Redundancy Protocols/Exported image 20260724103424-2.png|PC4 R2 .253 SW2 SW4 DG .253 .2 .252 DG STANDBY ACT...]]
 Cisco proprietary first-hop redundancy protocol
@@ -66,7 +68,7 @@ Multicast Address
 Virtual Mac address (X = HSRP group numbers)
 - v1 = 0000.0c07.acXX (group num: 0 - 255)
 - v2 = 0000.0c9f.fXXX (group num: 0 - 4095)
-- v2 IPv6 = 0005.73a0.0fXX (group num: 0 - 255)
+- v2 IPv6 = 0005.73a0.0XXX (group num: 0 - 4095)
 
 ## VRRP (Virtual Router Redundancy Protocol)
 ![[Attachments/Networking/First Hop Redundancy Protocols/Exported image 20260724103426-3.png|PC4 R2 .253 SW2 SW4 DG .253 .2 .252 DG BACKUP MAST...]]
@@ -77,8 +79,8 @@ IETF-standard first-hop redundancy protocol
 
 ### VRRP Address
 IP Protocol Number: 112 (no port)
-Multicast IPv4 Address: 224.0.0.18
-Multicast IPv6 Address: FF02::12
+Multicast IPv4 Address: 224.0.0.18 (VRRPv2)
+Multicast IPv6 Address: FF02::12 (VRRPv3)
 Virtual MAC address: (X = VRID in hexadecimal 1 - 255 / 0 reserved by RFC)
 - IPv4: 0000.5e00.01XX
 - IPv6: 0000.5e00.02XX

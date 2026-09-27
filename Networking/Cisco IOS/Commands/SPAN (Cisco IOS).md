@@ -5,6 +5,7 @@ status: draft
 ---
 
 # SPAN (Cisco IOS)
+Cisco IOS commands for [[Networking/Operations/Switch Port Analyzer (SPAN)|SPAN]].
 
 ## Verification
 ```text
@@ -41,6 +42,8 @@ Source Switch: Copies matched traffic into the RSPAN VLAN
 Destination Switch: copies traffic arriving on RSPAN VLAN to a local destination port
 
 ## ERSPAN
+newly configured ERSPAN session is in `shutdown` state by default
+- `no shutdown` in ERSPAN session required
 ```text
 (config)# monitor session <session-number> type erspan-source
 (config-mon-erspan-src)# source interface <interface-id> [rx | tx | both]

@@ -76,7 +76,9 @@ Syntax symbols describe what can be entered and are not typed literally:
 - [[Networking/Cisco IOS/Commands/DHCP (Cisco IOS)|DHCP]]
 - [[Networking/Cisco IOS/Commands/EIGRP (Cisco IOS)|EIGRP]]
 - [[Networking/Cisco IOS/Commands/First Hop Redundancy Protocols (Cisco IOS)|First Hop Redundancy Protocols]]
+- [[Networking/Cisco IOS/Commands/GRE (Cisco IOS)|GRE]]
 - [[Networking/Cisco IOS/Commands/IP Prefix Lists (Cisco IOS)|IP Prefix Lists]]
+- [[Networking/Cisco IOS/Commands/IPsec (Cisco IOS)|IPsec]]
 - [[Networking/Cisco IOS/Commands/IPv6 (Cisco IOS)|IPv6]]
 - [[Networking/Cisco IOS/Commands/Multicast (Cisco IOS)|Multicast]]
 - [[Networking/Cisco IOS/Commands/NAT (Cisco IOS)|NAT]]
@@ -84,6 +86,7 @@ Syntax symbols describe what can be entered and are not typed literally:
 - [[Networking/Cisco IOS/Commands/Route Maps (Cisco IOS)|Route Maps]]
 - [[Networking/Cisco IOS/Commands/Routing (Cisco IOS)|Routing]]
 - [[Networking/Cisco IOS/Commands/VRF (Cisco IOS)|VRF]]
+- [[Networking/Cisco IOS/Commands/Zone-Based Policy Firewall (Cisco IOS)|Zone-Based Policy Firewall]]
 
 ### Operations
 - [[Networking/Cisco IOS/Commands/Debugging (Cisco IOS)|Debugging]]

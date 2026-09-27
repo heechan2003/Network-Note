@@ -7,6 +7,7 @@ sources:
 ---
 
 # NetFlow (Cisco IOS)
+Cisco IOS commands for [[Networking/Operations/NetFlow|NetFlow]].
 Flexible NetFlow (FNF) config is built from three independent components then applied to an interface
 
 ## Verification
@@ -21,6 +22,8 @@ Flexible NetFlow (FNF) config is built from three independent components then ap
 `show flow interface`: confirms which flow monitor and direction are applied to an interface
 
 ## Flow Record
+Flow Monitor must not be in use to apply Flow Records
+- `no ip flow monitor` to remove monitor from interfaces
 ```text
 (config)# flow record <record-name>
 (config-flow-record)# match {ipv4 | ipv6} {source | destination} address

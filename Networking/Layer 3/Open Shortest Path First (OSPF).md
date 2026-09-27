@@ -12,6 +12,8 @@ sources:
 # Open Shortest Path First (OSPF)
 Shortest Path First algorithm (SPF) / Dijkstra's algorithm
 
+Cisco IOS commands: [[Networking/Cisco IOS/Commands/OSPF (Cisco IOS)|OSPF (Cisco IOS)]]
+
 ## Link State Routing
 Each router builds link-state database (LSDB) from flooded LSAs and calculates shortest paths / Routers in the same area converge on the same area-scoped topology information
 - Uses more resources (CPU)
@@ -172,16 +174,17 @@ Set of routers that share the same LSDB
 - OSPF interfaces in the same area must be in the same area
 - SPF algorithm takes less time to calculate / LSDB takes less memory
  ![[Attachments/Networking/Open Shortest Path First (OSPF)/Exported image 20260724103412-5.png|Area 0 Backbone 9 7 Area 1 Area 2 Area 3]]
-**Backbone (Area 0):** Area that all other areas must connect to  
-**Backbone routers:** Routers with at least one interface in Area 0
-**Internal Routers:** All interfaces in the same area
-**Area Border Routers (ABRs):** Routers attached to the backbone and one or more
+OSPF Domain: Set of routers running an OSPF process / spanning all areas
+Backbone (Area 0): Area that all other areas must connect to  
+Backbone routers: Routers with at least one interface in Area 0
+Internal Routers: All interfaces in the same area
+Area Border Routers (ABRs): Routers attached to the backbone and one or more
 other areas
 - There is no protocol maximum of two areas per ABR
 - Separate LSDB for each area
-**Autonomous System Boundary Router (ASBRs):** OSPF router that redistributes routes from outside that OSPF routing domain into OSPF
-**Intra-area route:** Route to a destination inside the same OSPF area  
-**Interarea route:** Route to a destination in a different OSPF area
+Autonomous System Boundary Router (ASBRs): OSPF router that redistributes routes from outside that OSPF routing domain into OSPF
+Intra-area route: Route to a destination inside the same OSPF area  
+Interarea route: Route to a destination in a different OSPF area
 
 ### Stub Areas
 ![[Open Shortest Path First (OSPF)-img-20260828-234951.png]]

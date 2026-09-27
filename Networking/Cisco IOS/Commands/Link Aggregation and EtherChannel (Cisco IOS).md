@@ -5,6 +5,8 @@ status: reviewed
 ---
 
 # Link Aggregation and EtherChannel (Cisco IOS)
+Cisco IOS commands for [[Networking/Layer 2/Link Aggregation and EtherChannel|link aggregation and EtherChannel]].
+
 ## Verification
 ```text
 # show etherchannel load-balance
@@ -21,11 +23,11 @@ P: bundled member
 R: Layer 3
 S: Layer 2
 U: in use
-M: ogical Port-Channel not in use because minimum-links requirement not met
+M: logical Port-Channel not in use because minimum-links requirement not met
 D: down
 s: suspended
 l: stand-alone/not-bundled
-u: unsuitable
+u: unsuitable for bundling
 H: LACP hot standby: ready to replace active member but not forwarding in the bundle
 ```
 

@@ -5,9 +5,12 @@ status: draft
 sources:
   - https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-apply.html
   - https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/qos/b_1718_qos_9300_cg/configuring_qos.html
+  - https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-conavd-oview-0.html
+  - https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-scheduling.html
 ---
 
 # QoS (Cisco IOS)
+Cisco IOS commands for [[Networking/Operations/Quality of Service (QoS)|QoS]].
 MQC (Modular QoS CLI): Cisco's class-map / policy-map / service-policy framework used to classify traffic and apply per-class actions
 
 ## Verification
@@ -93,7 +96,8 @@ Catalyst 9000: Queueing/Scheduling only applied in egress direction
 (config-pmap-c)# queue-limit <number-of-packets>
 ```
 CBWFQ: guarantees the class a minimum share of interface bandwidth during congestion
-- `queue-limit` sets the class's queue depth before tail drop applies
+- `queue-limit` sets how much the class may buffer before the queue is considered full and tail drop applies
+- `pak_priority` packets are enqueued even when the queue is full, so the limit is not absolute
 
 ### LLQ (Priority Queuing)
 ```text
@@ -105,6 +109,16 @@ Adds strict-priority scheduling to a class within the same `policy-map`
 - `level 1` serviced before `level 2`
 - `<kbps>` | `percent <percent>`: conditional policer, not a guarantee
 	- A priority class may send above its configured rate whenever interface bandwidth is not congested
+
+## Congestion Avoidance
+```text
+(config-pmap-c)# random-detect
+(config-pmap-c)# random-detect {dscp-based | prec-based}
+(config-pmap-c)# random-detect dscp <dscp-value> <min-threshold> <max-threshold> [<mark-probability-denominator>]
+(config-pmap-c)# random-detect precedence <precedence-value> <min-threshold> <max-threshold> [<mark-probability-denominator>]
+```
+- `dscp-based` or `prec-based` selects the field WRED reads when calculating drop probability
+- Per-value forms set that marking's own thresholds / lower-priority markings are dropped earlier than higher ones
 
 ## Policing
 ```text

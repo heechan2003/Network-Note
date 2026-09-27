@@ -8,7 +8,10 @@ aliases:
 ---
 
 # Network Address Translation (NAT)
-![[Attachments/Networking/Network Address Translation (NAT)/Exported image 20260724103510-0.png|Screenshot 20250805 at 7.27.12 PM.png]][[Subnetting#Private and Loopback Prefixes|Private IPv4 Ranges]]
+![[Attachments/Networking/Network Address Translation (NAT)/Exported image 20260724103510-0.png|Screenshot 20250805 at 7.27.12 PM.png]]
+NAT commonly translates [[Networking/Layer 3/Subnetting#Private and Loopback Prefixes|private IPv4 ranges]] to public addresses
+
+Cisco IOS commands: [[Networking/Cisco IOS/Commands/NAT (Cisco IOS)|NAT (Cisco IOS)]]
 
 ## Source NAT
 ![[Attachments/Networking/Network Address Translation (NAT)/Exported image 20260724103512-1.png|R1 translates 192.168.0.167 to 203.0.113.1 Src Dst...]]

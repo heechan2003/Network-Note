@@ -15,13 +15,6 @@
       }
     },
     {
-      "query": "[domain:linux]",
-      "color": {
-        "a": 1,
-        "rgb": 14725458
-      }
-    },
-    {
       "query": "[domain:cybersecurity]",
       "color": {
         "a": 1,
@@ -60,6 +53,6 @@
   "repelStrength": 10,
   "linkStrength": 1,
   "linkDistance": 250,
-  "scale": 1.8028293093457997,
+  "scale": 0.28110571340326906,
   "close": true
 }

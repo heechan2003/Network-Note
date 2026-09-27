@@ -1,5 +1,5 @@
 ---
-type: concept
+type: moc
 domain: automation
 status: draft
 ---

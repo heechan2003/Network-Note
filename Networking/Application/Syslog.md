@@ -7,7 +7,9 @@ status: reviewed
 # Syslog
 Syslog is a family of standards and implementations for event-message logging
 - Messages displayed in CLI / saved in device's RAM / Sent to external Syslog server
- 
+
+Cisco IOS commands: [[Networking/Cisco IOS/Commands/Logging (Cisco IOS)|Logging (Cisco IOS)]]
+
 ## Message Format
 ![[Attachments/Networking/Syslog/Exported image 20260724140615-0.png|Seq time stamp facilityseverity MNEMONIC descripti...]]![[Attachments/Networking/Syslog/Exported image 20260724140616-1.png|Feb 11 030255.304 LINK3UPDOWN Interface GigabitEth...]]
 - seq, time stamp might not be displayed

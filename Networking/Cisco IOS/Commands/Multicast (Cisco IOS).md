@@ -9,6 +9,7 @@ sources:
 ---
 
 # Multicast (Cisco IOS)
+Cisco IOS commands for [[Networking/Layer 3/Multicast|multicast]] routing, PIM, and IGMP.
 
 ## Verification
 ```text

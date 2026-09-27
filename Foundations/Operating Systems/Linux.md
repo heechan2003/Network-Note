@@ -1,6 +1,6 @@
 ---
 type: concept
-domain: linux
+domain: foundations
 status: reviewed
 ---
 

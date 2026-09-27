@@ -12,7 +12,9 @@ aliases:
 VoIP (Voice over IP) enabling phone calls over IP network
 - Connected to a switch like any other end host
 - On a common Cisco voice-VLAN access-port design, the phone tags its voice traffic while forwarding untagged traffic from the attached PC
- 
+
+Cisco IOS commands: [[Networking/Cisco IOS/Commands/VLAN (Cisco IOS)#Voice VLAN|Voice VLAN (Cisco IOS)]]
+
 ## Internal Three-Port Switch
 Allows PC and IP phone to share a single switch port, traffic from the PC passes through the IP phone to the switch
 

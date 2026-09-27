@@ -12,15 +12,17 @@ sources:
 # Spanning Tree Protocol (STP)
 Spanning Tree Protocol prevents Layer 2 forwarding loops by creating a loop-free active topology and placing redundant paths in a non-forwarding state
 - interface remains operational for STP control traffic.
- 
+
+Cisco IOS commands: [[Networking/Cisco IOS/Commands/STP (Cisco IOS)|STP (Cisco IOS)]]
+
 ## Versions
 **IEEE**
 
 | IEEE Protocol                 | Description                                                                                                               |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | STP (originally IEEE 802.1D)  | Original spanning-tree operation, generally one common instance                                                           |
-| RSTP (originally IEEE 802.1w) | Rapid convergence while retaining a single common instance                                                                |
-| MSTP (originally IEEE 802.1s) | Maps multiple VLANs to independently calculated RSTP instances, allowing topology engineering and reducing instance count |
+| [[Networking/Layer 2/Rapid Spanning Tree Protocol (RSTP)\|RSTP]] (originally IEEE 802.1w) | Rapid convergence while retaining a single common instance                                                                |
+| [[Networking/Layer 2/Multiple Spanning Tree (MST)\|MSTP]] (originally IEEE 802.1s) | Maps multiple VLANs to independently calculated RSTP instances, allowing topology engineering and reducing instance count |
  
 **Cisco**
 
@@ -28,9 +30,6 @@ Spanning Tree Protocol prevents Layer 2 forwarding loops by creating a loop-free
 | ----------------------------------- | ----------------------------------------------------------- |
 | PVST+ (Per-VLAN Spanning Tree Plus) | Cisco implementation with an 802.1D-style instance per VLAN |
 | Rapid PVST+                         | Cisco implementation with an RSTP-style instance per VLAN   |
-The original amendments have been incorporated into the maintained IEEE
-802.1Q standard. Choice among MSTP, Rapid PVST+, and other implementations is a
-design and interoperability decision, not a fixed network-size rule.
 
 ## STP Port States
 | Port State | Phase        | Behavior                                                                                                |
@@ -48,6 +47,7 @@ design and interoperability decision, not a fixed network-size rule.
 | Root           | Shortest path toward root             |
 | Designated     | Best port on each segment             |
 | Non-Designated | Redundant path through another bridge |
+
 ## STP Timers
 |Timer|Purpose|Default Value|
 |---|---|---|
@@ -56,7 +56,7 @@ design and interoperability decision, not a fixed network-size rule.
 |Max Age|How long stored configuration-BPDU information remains valid without being refreshed; expiration causes STP to reevaluate the topology|20 sec|
  
 ## BPDU (Bridge Protocol Data Unit)
-![[Attachments/Networking/Spanning Tree Protocol (STP)/Exported image 20260724103701-1.png|Frame 999 68 bytes on wire 544 bits, 68 bytes capt...]]  
+![[Attachments/Networking/Spanning Tree Protocol (STP)/Exported image 20260724103701-1.png|Frame 999 68 bytes on wire 544 bits, 68 bytes capt...]]
 ![[Attachments/Networking/Spanning Tree Protocol (STP)/Exported image 20260724103703-2.png|Bridge ID Bridge Priority MAC Address 16 bits 48 b...]]
 ![[Attachments/Networking/Spanning Tree Protocol (STP)/Exported image 20260724103704-3.png|Bridge Priority Extended System ID VLAN ID 2 1 409...]]
 - Bridge Priority can only be changed in units of 4096
@@ -96,10 +96,6 @@ other STP models, old Catalyst default
 | 1 Gbps   |    20,000 |
 | 10 Gbps  |     2,000 |
 MST Default
-
-## STP Load Balancing
-Per-VLAN or multiple-instance implementations can select different active paths
-for different VLANs.
  
 ## STP Process
 1. Switches exchange and compare BPDUs. The switch with lowest bridge ID is elected as the root bridge

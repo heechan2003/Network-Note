@@ -13,7 +13,7 @@ sources:
 # Transport Layer Security (TLS)
 TLS protects application data in transit by providing confidentiality,
 integrity, and peer authentication. It normally runs above a reliable transport
-such as TCP; QUIC integrates TLS 1.3 with its transport handshake.
+such as [[Networking/Transport/Transmission Control Protocol (TCP)|TCP]]; [[Networking/Transport/QUIC|QUIC]] integrates TLS 1.3 with its transport handshake.
 - TLS does not provide availability and does not make an application secure by itself
 - Authentication is commonly server-only, although applications can also use client certificates
 

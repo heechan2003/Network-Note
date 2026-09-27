@@ -5,6 +5,8 @@ status: reviewed
 ---
 
 # ACL (Cisco IOS)
+Cisco IOS commands for [[Cybersecurity/Defensive Controls/Access Control Lists (ACLs)|access control lists]].
+
 ## Verification
 ```text
 # sh access-lists

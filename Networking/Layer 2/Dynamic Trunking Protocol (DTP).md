@@ -14,7 +14,9 @@ whether a link operates as an access link or an 802.1Q trunk.
 - Statically configure access and trunk links when dynamic negotiation is not required
 - Disable DTP with `switchport nonegotiate` where supported, especially toward non-Cisco devices and untrusted endpoints
 - ISL is a legacy Cisco encapsulation and is not supported on many modern platforms; current trunks normally use IEEE 802.1Q
- 
+
+Cisco IOS commands: [[Networking/Cisco IOS/Commands/VLAN (Cisco IOS)#Mode|Switchport Mode (Cisco IOS)]]
+
 ## Dynamic Desirable
 Actively attempts to form a trunk and typically succeeds with a peer in trunk,
 dynamic desirable, or dynamic auto mode. An access/trunk mismatch can cause

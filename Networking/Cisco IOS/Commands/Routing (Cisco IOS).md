@@ -9,6 +9,8 @@ sources:
 ---
 
 # Routing (Cisco IOS)
+Cisco IOS commands for the routing table, static routes, and settings shared by routing protocols; see [[Networking/Layer 3/Routing Fundamentals|Routing Fundamentals]] for the concepts.
+
 ## Routing Table and Protocols
 ```text
 # show ip route
@@ -60,10 +62,8 @@ reinstall learned routes; behavior varies by route source and platform.
 
 ## Protocol Settings
 ### Automatic Summarization
-`auto-summary` is a legacy RIP/EIGRP behavior that summarizes at classful
-boundaries. Availability and defaults vary by protocol and IOS release. RIPv1
-is inherently classful; use RIPv2 or another current routing protocol where
-classless routing is required.
+`auto-summary`: legacy RIP/EIGRP behavior that summarizes at classful
+boundaries
 
 ### Multipath
 ```text

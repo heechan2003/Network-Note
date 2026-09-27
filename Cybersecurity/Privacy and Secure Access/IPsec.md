@@ -13,22 +13,23 @@ sources:
 ---
 
 # IPsec
-A site-to-site IPsec VPN applies IP-layer security policy between gateways or
-hosts, often to connect networks across an untrusted provider.
-- In tunnel mode, the original IP packet is protected inside ESP or AH and a new outer IP header addresses the security gateways
-- ESP commonly provides confidentiality, integrity, data-origin authentication, and anti-replay protection according to the negotiated SA
-- Basic policy-based site-to-site configurations commonly protect selected unicast traffic. Multicast, broadcast-like discovery, and dynamic routing depend on the VPN interface/overlay and platform; they are not universally forbidden by IPsec
- 
+A site-to-site IPsec VPN applies IP-layer security policy between gateways or hosts
+- often to connect networks across an untrusted provider
+- Basic policy-based site-to-site configurations commonly protect selected unicast traffic
+- Multicast, broadcast-like discovery, and dynamic routing depend on the VPN interface/overlay and platform
+![[Attachments/Cybersecurity/IPsec/Exported image 20260724140910-1.png|Formats Transport mode Transport mode with AH with...]]
+
+Cisco IOS commands: [[Networking/Cisco IOS/Commands/IPsec (Cisco IOS)|IPsec (Cisco IOS)]]
+
 ## SA (Security Association)
-An SA is a one-way set of security parameters used to process protected
-traffic. Bidirectional communication normally uses at least two IPsec SAs.
+SA is a one-way set of security parameters used to process protected traffic
+- Bidirectional communication normally uses at least two IPsec SAs
 - Endpoints maintain algorithms, keys, sequence state, lifetimes, selectors, and related parameters
 - Calling IPsec “connection-oriented” is misleading: IP remains connectionless, while the implementation maintains SA state
-
 ![[Attachments/Cybersecurity/IPsec/Exported image 20260724140908-0.png|headquarters Internet branch office 200.168.1.100 ...]]
 
 ### SAD (Security Association Database)
-Each endpoint stores active SA state in its SAD.
+Each endpoint stores active SA state in its SAD
 - Outbound processing selects an SA according to security policy
 - Inbound processing uses the SPI together with destination/protocol context to find the SA and validate/process the packet
  
@@ -38,66 +39,112 @@ Each endpoint stores active SA state in its SAD.
     - AH Information
     - ESP Information
 - Lifetime of the SA
- 
-### IKEv2: Internet Key Exchange / RFC 7296
-IKEv2 authenticates peers and negotiates an IKE SA plus Child SAs for IPsec,
-avoiding manual per-SA keying.
-- It negotiates algorithms and traffic selectors and derives keys from an authenticated Diffie-Hellman exchange and other inputs
-- IKEv2 and TLS have different state machines and security models; similarity is limited to both being authenticated key-establishment protocols
- 
-## IPsec Formats
-Set of formats to implement security
- 
-### ESP (Encapsulating Security Payload) / RFC4303
-Can provide confidentiality plus integrity/data-origin authentication and
-anti-replay. Modern suites commonly use AEAD; exact services depend on the SA.
- 
-### AH (Authentication Header) / RFC4302
-Provides integrity, data-origin authentication, and anti-replay without
-confidentiality. AH also authenticates immutable IP-header fields and is
-incompatible with ordinary NAT changes, so ESP is much more common.
- 
-## Operation Mode
-![[Attachments/Cybersecurity/IPsec/Exported image 20260724140910-1.png|Formats Transport mode Transport mode with AH with...]]
 
-### Transport Mode
-Protects IP payload received from layers above (Higher layer TCP, UDP, ICMP..)
-- IP header not encrypted
+## Internet Key Exchange (IKE)
+Protocol that negotiates SAs between peers
+### IKE Phase 1
+Internet Security Association and Key Management Protocol (ISAKMP) SA
+![[IPsec-img-20260925-211333.png]]
+Secure, authenticated channel between two peers, used to protect further negotiation / Management traffic
+- IKEv1 uses Main Mode (6 messages, 3 round trips) / Aggressive Mode (3 messages, 1 round trip)
+- IKEv2 collapsed into single fixed 4-message exchange
+
+**Steps**
+1. Negotiation: negotiates encryption, authentication, hashing, protocol, DH group, lifetime
+2. DH Key Exchange
+3. Authentication
+
+### IKE Phase 2
+IPSec SA
+![[IPsec-img-20260925-211413.png]]
+Protects user data, Peers negotiate
+- IPSec protocol (AH / ESP)
+- Encapsulation Mode (Transport / Tunnel)
+- Encryption (DES / 3DES / AES)
+- Authentication (MD5 / SHA)
+- Lifetime: expiration
+- Optional parameter
+
+## Encapsulating Security Payload (ESP)
+Provide confidentiality plus integrity/data-origin authentication and anti-replay
+- RFC4303
+- Common choice for IPSec Protocol
+- Modern suites commonly use AEAD / Exact services depend on the SA
+
+**ESP Encapsulation**
+- ESP Trailer
+	- Padding for block ciphers
+	- Next header points to original IP header
+- ESP Header
+	- SPI (Security Parameter Index), ID for SA
+	- Sequence Number to thwart replay attacks
+- ESP Auth: data is produced by the negotiated integrity or AEAD algorithm
+	- Outer IP header not covered by ESP integrity protection
  
-### Tunneling Mode
-The complete original IP packet is encapsulated as the protected inner packet.
+### ESP Transport Mode
+Inserts ESP Header, Trailer, Auth after IP header
+![[IPsec-img-20260925-220049.png]]
+
+### ESP Tunneling Mode
+Complete original IP packet is encapsulated as the protected inner packet
 - New IP header added by Firewall/Routers
 - End hosts or security gateways can be IPsec endpoints
 
-![[Attachments/Cybersecurity/IPsec/Exported image 20260724140912-2.png|encrypted, cant be read VPN IP Header Header Route...]] ![[Attachments/Cybersecurity/IPsec/Exported image 20260724140913-3.png|enchilada authenticated encrypted new IP ESP origi...]]
-
-**Example ESP tunnel-mode outbound processing**
-
-1. Add any required padding, pad length, and next-header value in the ESP
-   trailer.
-2. Encrypt the protected payload and trailer when confidentiality is enabled.
-3. Prepend the ESP header containing the SPI and sequence number.
-4. Generate an integrity tag over the fields specified by the selected
-   algorithm. This can be an AEAD tag and is not necessarily HMAC.
-5. In tunnel mode, prepend a new outer IP header.
+![[Attachments/Cybersecurity/IPsec/Exported image 20260724140913-3.png|enchilada authenticated encrypted new IP ESP origi...]]
+**ESP tunnel-mode outbound processing**
+1. Add any required padding, pad length, and next-header value in the ESP trailer
+2. Encrypt the protected payload and trailer when confidentiality is enabled
+3. Prepend the ESP header containing the SPI and sequence number
+4. Generate an integrity tag over the fields specified by the selected algorithm
+5. Prepend new IP header
  
-ESP Trailer:
-- Padding for block ciphers
-- Next header points to original IP header
+## Authentication Header (AH)
+Provides integrity, data-origin authentication, and anti-replay without confidentiality
+- RFC4302
+- Doesn't offer encryption / AH also authenticates immutable IP-header fields and is incompatible with ordinary NAT changes
 
-ESP Header:
-- SPI (Security Parameter Index), ID for SA
-- Sequence Number to thwart replay attacks
+**AH Header**
+- Next Header: Identifies next protocol
+- Length
+- SPI (Security Parameter Index): 32-bit identifier for flow
+- Sequence: Sequence number protection against replay attacks
+- ICV (Integrity Check Value): Calculated hash of the entire packet for integrity
 
-ESP authentication data is produced by the negotiated integrity or AEAD
-algorithm. The outer IP header is not covered by ESP integrity protection.
- 
-**GRE (Generic Routing Encapsulation) over IPsec**
-See [[Networking/Virtualization/Generic Routing Encapsulation (GRE)|Generic Routing Encapsulation (GRE)]].
- 
+### AH Transport Mode
+Adds AH header after IP header
+![[IPsec-img-20260925-215553.png]]
+
+### AH Tunnel Mode
+New IP header added on top of original IP packet
+- Useful with private IP addresses
+![[IPsec-img-20260925-215602.png]]
+
+## GRE over IPsec
+![[IPsec-img-20260927-180040.png]]
+Original packet encapsulated by [[Networking/Virtualization/Generic Routing Encapsulation (GRE)|GRE]], then resulting GRE packet protected by IPsec
+- Policy-based IPsec SA (crypto map + ACL) only protects unicast traffic its ACL matches
+	- IPSec can't carry a routing protocol's multicast hellos or non-IP payloads
+	- Traffic is routed to GRE tunnel interface and encapsulated for IPSec
+- Config is layered, not merged: GRE tunnel handles encapsulation, and an IPsec profile handles protection
+
+## Virtual Tunnel Interface (VTI)
+Route-based IPsec design where tunnel interface's own encapsulation is IPsec itself
+- Traffic is decided by routing not by a crypto ACL
+	- Whatever the routing table sends into the VTI is automatically protected
+	- Always-up logical interface: VTI stays up independent of traffic unlike a crypto map's SA / Routing protocol can form and hold an adjacency over it
+- Supports dynamic routing protocols and multicast over the tunnel, the same benefit GRE over IPsec provides, without GRE's extra header
+
+**Static VTI (SVTI)**
+Point-to-point / One fixed known peer per tunnel interface
+- Used for Site-to-site VPN between two known endpoints
+
+**Dynamic VTI (DVTI)**
+Virtual-template interface clones a virtual-access interface per incoming peer
+- Many peers not individually known in advance
+- Hub terminating many remote/spoke peers (e.g. FlexVPN, remote-access VPN)
+
 ## SPD (Security Policy Database)
-The SPD uses traffic selectors and policy to decide whether traffic is
-discarded, bypasses IPsec, or is protected. A matching policy identifies the
-required processing and SA negotiation/lookup; selectors can include addresses,
-protocol, and ports. ![[Attachments/Cybersecurity/IPsec/Exported image 20260724140918-4.png|IPSec Outbound Processing Outbound IP packet e.g.,...]]
+SPD uses traffic selectors and policy to decide whether traffic is discarded, bypasses IPsec, or is protected
+- matching policy identifies the required processing and SA negotiation/lookup; selectors can include addresses, protocol, and ports
+![[Attachments/Cybersecurity/IPsec/Exported image 20260724140918-4.png|IPSec Outbound Processing Outbound IP packet e.g.,...]]
 ![[Attachments/Cybersecurity/IPsec/Exported image 20260724140920-5.png|IPSec Inbound Processing Deliver packet to higher ...]]

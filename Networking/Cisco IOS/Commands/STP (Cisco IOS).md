@@ -5,6 +5,8 @@ status: reviewed
 ---
 
 # STP (Cisco IOS)
+Cisco IOS commands for [[Networking/Layer 2/Spanning Tree Protocol (STP)|STP]], [[Networking/Layer 2/Rapid Spanning Tree Protocol (RSTP)|Rapid PVST+]], [[Networking/Layer 2/Multiple Spanning Tree (MST)|MST]], and [[Networking/Layer 2/STP Toolkit|STP toolkit]] features.
+
 ## Verification
 ```text
 # show spanning-tree

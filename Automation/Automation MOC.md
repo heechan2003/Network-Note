@@ -10,3 +10,4 @@ status: reviewed
 
 ## Infrastructure Automation
 - [[Automation/Infrastructure Automation/Infrastructure Automation MOC|Infrastructure Automation]]
+- [[Automation/Ansible/Ansible MOC|Ansible]]

@@ -12,10 +12,13 @@ aliases:
 Copies traffic from one or more source ports, VLANs, or an EtherChannel to a destination port without disrupting the switching of the original traffic
 - analysis by a packet capture, IDS/IPS, or sniffer
 
+Cisco IOS commands: [[Networking/Cisco IOS/Commands/SPAN (Cisco IOS)|SPAN (Cisco IOS)]]
+
 ## Session Components
 ![[Switch Port Analyzer (SPAN)-img-20260921-175902.png]]
 - Source: traffic is copied
 	- ports, VLANs, EtherChannel
+	- Single session's sources must be all ports or all VLANs
 	- Layer 2 frames (CDP, VTP, DTP, BDPUs) are not copied by default 
 - Destination: port that receives the copied traffic
 	- stops participating in normal switching and STP while acting as a SPAN destination

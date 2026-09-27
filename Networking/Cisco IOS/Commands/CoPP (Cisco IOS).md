@@ -5,6 +5,8 @@ status: draft
 ---
 
 # CoPP (Cisco IOS)
+Cisco IOS commands for [[Cybersecurity/Defensive Controls/Control Plane Policing (CoPP)|Control Plane Policing]].
+
 ## Verification
 ```text
 # show policy-map control-plane

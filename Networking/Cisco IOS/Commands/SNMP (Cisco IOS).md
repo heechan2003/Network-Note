@@ -5,6 +5,8 @@ status: reviewed
 ---
 
 # SNMP (Cisco IOS)
+Cisco IOS commands for [[Networking/Application/Simple Network Management Protocol (SNMP)|SNMP]].
+
 ## Community Access
 ```text
 (config)# snmp-server community <community-string> {ro | rw} [<access-list>]

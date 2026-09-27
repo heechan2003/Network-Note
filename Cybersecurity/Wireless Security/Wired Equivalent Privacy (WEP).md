@@ -54,12 +54,8 @@ RC4-encrypted form, exposing keystream material and making security worse.
 ## CKIP (Cisco Key Integrity Protocol)
 CKIP was a proprietary Cisco mitigation for legacy WEP deployments that added
 key permutation/rotation and integrity features. It is obsolete and is not a
-substitute for WPA2 or WPA3.
+substitute for [[Cybersecurity/Wireless Security/Wi-Fi Protected Access (WPA)|WPA2 or WPA3]].
 - Layer 2 Security Mechanism
 
 **Confidentiality (Encryption):** Rotating WEP key
 **Integrity:** MIC
-
-## Related Notes
-- [[Cybersecurity/Wireless Security/Wi-Fi Protected Access (WPA)|Wi-Fi Protected Access (WPA)]]
-- [[Networking/Wireless/Wireless Networking|Wireless networking]]

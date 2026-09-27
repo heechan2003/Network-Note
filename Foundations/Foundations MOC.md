@@ -21,8 +21,15 @@ status: reviewed
 - [[Foundations/Computing Concepts/Data Serialization|Data Serialization]]
 
 ## Operating Systems
-- [[Operating System Fundamentals]]
-- [[Kernel]]
-- [[Process]]
-- [[System Call]]
-- [[Virtual Memory]]
+- [[Foundations/Operating Systems/Operating System Fundamentals|Operating System Fundamentals]]
+- [[Foundations/Operating Systems/Kernel|Kernel]]
+- [[Foundations/Operating Systems/Process|Process]]
+- [[Foundations/Operating Systems/Thread|Thread]]
+- [[Foundations/Operating Systems/Synchronization|Synchronization]]
+- [[Foundations/Operating Systems/System Call|System Call]]
+- [[Foundations/Operating Systems/Virtual Memory|Virtual Memory]]
+
+### Linux
+- [[Foundations/Operating Systems/Linux|Linux]]
+- [[Foundations/Operating Systems/Linux Filesystem Hierarchy|Linux Filesystem Hierarchy]]
+- [[Foundations/Linux Commands/Linux Commands MOC|Linux Commands]]

@@ -24,7 +24,4 @@ can be much faster and depends heavily on the password-hashing scheme and cost.
 
 Defenses include unique passwords, password managers, breached-password
 screening, slow salted password hashing, rate controls, monitoring, and
-phishing-resistant MFA.
-
-## Related Notes
-- [[Cybersecurity/Identity and Access/Multi-Factor Authentication (MFA)|Multi-Factor Authentication (MFA)]]
+phishing-resistant [[Cybersecurity/Identity and Access/Multi-Factor Authentication (MFA)|MFA]].

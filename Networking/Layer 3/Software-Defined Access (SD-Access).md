@@ -10,7 +10,7 @@ aliases:
 
 # Software-Defined Access (SD-Access)
 LAN Architecture / Cisco software defined solution for automating campus LANs
-- Overlay over a routed Underlay: VLXLAN tunnels over IP fabric
+- Overlay over a routed Underlay: VXLAN tunnels over IP fabric
 - Control Plane mapping endpoints to locations
 - Policy decoupled from topology: group identity rather than subnet/VLAN/Address
 - Centralized automation and assurance

@@ -11,7 +11,7 @@ sources:
 ---
 
 # Server Name Indication (SNI)
-The TLS `server_name` extension lets a client identify the hostname it wants
+The [[Networking/Transport/Transport Layer Security (TLS)|TLS]] `server_name` extension lets a client identify the hostname it wants
 before the server selects a certificate and virtual-host configuration. This
 allows multiple HTTPS sites with different certificates to share an IP address.
  

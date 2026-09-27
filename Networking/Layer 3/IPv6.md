@@ -13,6 +13,8 @@ sources:
 IPv6 uses 128-bit addresses written in hexadecimal
 - Native IPv6 or an operator-managed transition mechanism is preferred
 
+Cisco IOS commands: [[Networking/Cisco IOS/Commands/IPv6 (Cisco IOS)|IPv6 (Cisco IOS)]]
+
 ## Header
 The base header is fixed at 40 bytes (320 bits)
 - Optional information is carried in extension headers
@@ -65,7 +67,8 @@ address range FF00::/8 for multicast
 | FF05 (Site-local)         | May be forwarded within the configured site scope   |
 | FF08 (Organization-local) | Wider in scope than site-local (Entire company/org) |
 | FF0E (Global)             | No boundaries, routed over internet                 |
-[[Multicast#Multicast IP Address|Link-Local Groups]]
+
+Well-known link-local group addresses are listed under [[Networking/Layer 3/Multicast#Multicast IP Address|Multicast IP Address]]
 
 **Solicited-Node Multicast Address**  
 Used in NDP (Neighbor Discovery Protocol) / Replacement to IPv4 ARP

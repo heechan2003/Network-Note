@@ -5,6 +5,8 @@ status: reviewed
 ---
 
 # DAI (Cisco IOS)
+Cisco IOS commands for [[Cybersecurity/Defensive Controls/Dynamic ARP Inspection (DAI)|Dynamic ARP Inspection]].
+
 ## Verification
 ```text
 # sh ip arp inspection

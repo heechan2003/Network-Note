@@ -1,6 +1,6 @@
 ---
 type: reference
-domain: linux
+domain: foundations
 status: reviewed
 ---
 

@@ -7,3 +7,4 @@ aliases:
 ---
 
 # Locator ID Separation Protocol (LISP)
+Mapping and encapsulation protocol

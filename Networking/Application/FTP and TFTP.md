@@ -17,6 +17,8 @@ FTP and TFTP are distinct protocols for transferring files over a network.
 
 ![[Attachments/Networking/FTP and TFTP/Exported image 20260724140552-0.png|1. Get the IOS image from Cisco. 2. Put the IOS im...]]  
 
+Cisco IOS commands: [[Networking/Cisco IOS/Commands/FTP (Cisco IOS)|FTP (Cisco IOS)]]
+
 ## Secure Alternatives
 - FTPS: FTP protected by TLS
 - SFTP: SSH File Transfer Protocol; despite the name, it is not FTP

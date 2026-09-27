@@ -11,6 +11,7 @@ aliases:
 An advanced distance-vector interior gateway protocol
 ![[Enhanced Interior Gateway Routing Protocol (EIGRP)-img-20260825-152558.png]]
 
+Cisco IOS commands: [[Networking/Cisco IOS/Commands/EIGRP (Cisco IOS)|EIGRP (Cisco IOS)]]
 
 ## Packets
 EIGRP uses Reliable Transport Protocol (RTP) to deliver packets between neighbors
@@ -67,13 +68,13 @@ Dynamic Values:
 Values to scale numbers in metric calculation
 - must match between routers
 
-|K-Value|Default|
-|---|---|
-|K1 (Bandwidth)|1|
-|K2 (Load)|0|
-|K3 (Delay)|1|
-|K4 (Reliability)|0|
-|K5 (Reliability)|0|
+| K-Value          | Default |
+| ---------------- | ------- |
+| K1 (Bandwidth)   | 1       |
+| K2 (Load)        | 0       |
+| K3 (Delay)       | 1       |
+| K4 (Reliability) | 0       |
+| K5 (Reliability) | 0       |
 ### Calculation
 ![[Enhanced Interior Gateway Routing Protocol (EIGRP)-img-20260825-213452.png]]
 `Metric = [K1*bandwidth(slowest link on path) + ((K2*bandwidth)/(256-load))+K3*delay (sum of delays on path)]`

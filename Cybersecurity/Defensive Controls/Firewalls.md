@@ -7,58 +7,72 @@ aliases:
 ---
 
 # Firewalls
-Firewalls enforce traffic policy at network, host, workload, or application
-boundaries. They are one control in a layered design, not a complete perimeter.
+Firewalls enforce traffic policy at network, host, workload, or application boundaries
+- One control in a layered design, not a complete perimeter
 - Interconnect networks with different trust
 - Can reduce exposed services, limit paths, log decisions, and mitigate some denial-of-service traffic
 - Cannot by itself prevent every DoS attack, endpoint compromise, authorized misuse, application flaw, or traffic hidden inside allowed encrypted flows
-
+- Able to do deep packet inspection (Up to layer 7 and payload)
 ![[Attachments/Cybersecurity/Firewalls/Exported image 20260724141330-0.png|firewall isolates organizations internal net from ...]]
 
-## DMZ (Demilitarized Zone)
-Hosts externally reachable services in a separately controlled network segment.
-Routing advertisements are not what defines a DMZ; firewall and routing policy
-limit paths among the Internet, DMZ, and internal networks.
-
-![[Attachments/Cybersecurity/Firewalls/Exported image 20260724141332-1.png|Internet Private DMZ network Outside Inside router...]]
-
 ## Stateless Packet Filter
-A stateless filter decides independently for each packet using configured
-header fields and interface/direction context.
+Stateless filter decides independently for each packet using configured header fields and interface/direction context
 - Source and destination IP addresses
 - TCP/UDP source and destination ports
 - ICMP message type
 - TCP flag bits (SYN, ACK, FIN)
 
 ## Stateful Packet Filter
-Tracks flow or connection state and permits packets consistent with that state.
-Stateful handling for UDP and ICMP uses protocol-aware or timeout-based state,
-not only TCP handshakes.
+Tracks flow or connection state and permits packets consistent with that state
+- Stateful handling for UDP and ICMP uses protocol-aware or timeout-based state not only TCP handshakes
 - Track TCP SYN and TCP FIN
 - Timeout inactive connections at firewalls
 
 ![[Attachments/Cybersecurity/Firewalls/Exported image 20260724141334-2.png|Stateful Packet Filtering ACL rule action source d...]]
 - ACL augmented to check connection state table before admitting packet for the rule
 
+## Security Zones
+Logical / Physical segment of a network grouped together based on shared trust levels and access control policies
+
+![[Firewalls-img-20260925-222250.png]]
+Interfaces are assigned a relative trust level rather than being individually paired with every other interface
+- Traffic from a higher-trust zone to a lower-trust zone is permitted by default
+- Reverse direction requires an explicit policy
+
+**Inside**
+Trusted internal network, highest trust
+- Internal LAN
+
+**Outside**
+Untrusted network such as the Internet, lowest trust
+- External WAN
+
+**DMZ**
+intermediate trust, hosts services reachable from the outside
+- Routing advertisements are not what defines a DMZ
+- Firewall and routing policy limit paths among the Internet, DMZ, and internal networks
+
+### Zone-Based Policy Firewall (ZBFW)
+![[Firewalls-img-20260925-222744.png]]
+Interfaces are grouped into zones, and policy is applied between zone pairs rather than per interface
+- Cisco IOS commands: [[Networking/Cisco IOS/Commands/Zone-Based Policy Firewall (Cisco IOS)|Zone-Based Policy Firewall (Cisco IOS)]]
+- An interface belongs to exactly one zone at a time
+- Traffic between interfaces in same zone allowed by default
+- Traffic between interfaces in different zones denied by default
+- Traffic to/from the self zone is permitted by default unless a policy is applied to a zone pair involving self
+
 ## Application Gateways
 An application proxy terminates one application connection and creates another,
-allowing protocol-aware policy and content inspection. Authentication is
-optional and application-specific; a gateway need not prompt for credentials.
+allowing protocol-aware policy and content inspection
+- Authentication is optional and application-specific
 
 ![[Attachments/Cybersecurity/Firewalls/Exported image 20260724141335-3.png|hosttogateway telnet session application gateway r...]]
-
 1. Require all Telnet users to connect through the gateway.
-2. For an authorized user, the gateway opens a separate Telnet connection to
-   the destination and relays application data.
-3. Router filter blocks all telnet connections not originating from gateway.
+2. For an authorized user, the gateway opens a separate Telnet connection to the destination and relays application data
+3. Router filter blocks all telnet connections not originating from gateway
 
 ## Host Based
-Software or operating-system control that filters traffic at an individual
-server or endpoint.
+Software or operating-system control that filters traffic at an individual server or endpoint
 - Tailor filtering rules to the host environment
 - Independent of network topology
 - Additional layer of protection
-
-## Related Notes
-- [[Cybersecurity/Defensive Controls/Access Control Lists (ACLs)|Access Control Lists (ACLs)]]
-- [[Cybersecurity/Detection and Analysis/Intrusion Detection Systems (IDS)|Intrusion Detection Systems (IDS)]]

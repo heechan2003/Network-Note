@@ -15,6 +15,7 @@ sources:
 IEEE 802.1X controls access through IEEE 802 LAN ports
 - uses EAP over LAN (EAPOL) between a peer and an authenticator and can support authorization, key-management, and MACsec or Wi-Fi security integration
 - A supplicant authenticates through the switch or AP controlling its logical port; physical proximity alone is neither the identity nor the security boundary
+- MAC Authentication Bypass (MAB): fallback for IEEE 802.1x that authenticates a device by its MAC address instead of EAP / used for endpoints that can't run a supplicant (printers, IP phones, IoT)
  
 ## Entities
 3-party communication

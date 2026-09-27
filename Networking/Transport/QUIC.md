@@ -10,9 +10,9 @@ sources:
 ---
 
 # QUIC
-QUIC is a secure, multiplexed transport protocol over UDP. It evolved from an
+QUIC is a secure, multiplexed transport protocol over [[Networking/Transport/User Datagram Protocol (UDP)|UDP]]. It evolved from an
 earlier Google protocol and was standardized by the IETF. HTTP/3 uses QUIC, but
-QUIC does not universally replace TCP.
+QUIC does not universally replace [[Networking/Transport/Transmission Control Protocol (TCP)|TCP]].
 
 ![[Attachments/Networking/QUIC/Exported image 20260724103839-0.png|What is QUIC protocol, and how to use through Rust...]]  
 
@@ -31,7 +31,7 @@ for the life of a connection.
 - Packet numbers increase within each packet-number space and are not reused. ACK frames report one or more received packet-number ranges; acknowledgment frequency is controlled separately and is not simply "every Nth packet."
  
 ## Handshake
-QUIC integrates transport setup with a TLS 1.3 handshake; it does not perform a
+QUIC integrates transport setup with a [[Networking/Transport/Transport Layer Security (TLS)|TLS]] 1.3 handshake; it does not perform a
 separate TCP handshake.
 - Initial Keys: Derived from Destination Connection ID
 - Handshake keys protect TLS handshake data after the Initial exchange

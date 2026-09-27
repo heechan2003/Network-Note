@@ -19,6 +19,8 @@ An access control list (ACL) is an ordered policy used to permit, deny, or class
 Packet doesn't match any ACE
 - Implicit Deny at the end of all ACLs
 
+Cisco IOS commands: [[Networking/Cisco IOS/Commands/ACL (Cisco IOS)|ACL (Cisco IOS)]]
+
 ## Standard ACLs
 Match traffic based only on the source IP address of the packet
 - Placing a standard ACL near the destination is a rule of thumb because it cannot distinguish destinations, not a protocol requirement

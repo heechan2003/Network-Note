@@ -10,7 +10,9 @@ aliases:
 # Link Aggregation and EtherChannel
 Groups multiple interfaces together to act as a single interface
 - Traffic among the EtherChannel will be load balanced among the physical interfaces in the group
- 
+
+Cisco IOS commands: [[Networking/Cisco IOS/Commands/Link Aggregation and EtherChannel (Cisco IOS)|Link Aggregation and EtherChannel (Cisco IOS)]]
+
 ## Load-Balancing
 Load Balances based on Flows
 - Packets belonging to the same member normally uses same Flow preserving packet order

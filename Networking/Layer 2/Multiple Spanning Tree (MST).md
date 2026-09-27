@@ -5,11 +5,13 @@ status: draft
 ---
 
 # Multiple Spanning Tree (MST)
-Spanning tree variant that allows you to map multiple VLANs to a single STP instance
+[[Networking/Layer 2/Spanning Tree Protocol (STP)|Spanning tree]] variant, built on [[Networking/Layer 2/Rapid Spanning Tree Protocol (RSTP)|RSTP]], that allows you to map multiple VLANs to a single STP instance
 - Many local trees (per-VLAN, per-Instance) MSTI
 - Single common external tree (CIST) CST + IST
 
 ![[Multiple Spanning Tree (MST)-img-20260801-154040.png]]
+
+Cisco IOS commands: [[Networking/Cisco IOS/Commands/STP (Cisco IOS)#MST|MST (Cisco IOS)]]
 
 ## MST Regions
 Switches with same attributes configured

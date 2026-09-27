@@ -11,7 +11,9 @@ sources:
 
 # Dynamic Host Configuration Protocol (DHCP)
 Client-server protocol for dynamically assigning IPv4 addresses and related parameters such as subnet mask, default gateway, and DNS servers
- 
+
+Cisco IOS commands: [[Networking/Cisco IOS/Commands/DHCP (Cisco IOS)|DHCP (Cisco IOS)]]
+
 ## DORA Process
 Initial client broadcasts do not cross routers directly. A DHCP relay agent can forward them to a server on another subnet.
 

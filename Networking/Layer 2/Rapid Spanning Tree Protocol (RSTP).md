@@ -8,8 +8,10 @@ aliases:
 ---
 
 # Rapid Spanning Tree Protocol (RSTP)
-Same purpose as STP, elects root bridge, root ports, blocks specific ports with same rules as STP
+Same purpose as [[Networking/Layer 2/Spanning Tree Protocol (STP)|STP]], elects root bridge, root ports, blocks specific ports with same rules as STP
 - Compatible with STP / RSTP behavior is lost on legacy segment
+
+Cisco IOS commands: [[Networking/Cisco IOS/Commands/STP (Cisco IOS)#Rapid PVST+|Rapid PVST+ (Cisco IOS)]]
 
 ## RSTP Port State
 ![[Attachments/Networking/Rapid Spanning Tree Protocol (RSTP)/Exported image 20260724103715-1.png|Frame STP Port State SendReceive forwarding MAC ad...]]

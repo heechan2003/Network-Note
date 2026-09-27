@@ -8,7 +8,7 @@ status: reviewed
 ## Ethernet and switching
 - [[Networking/Layer 2/Ethernet|Ethernet]]
 - [[Networking/Layer 2/MAC|MAC and media access]]
-- [[Network Switch (Bridge)]]
+- [[Networking/Layer 2/Network Switch (Bridge)|Network Switch (Bridge)]]
 
 ## Address resolution
 - [[Networking/Layer 2/Address Resolution Protocol (ARP)|Address Resolution Protocol]]
@@ -27,19 +27,10 @@ status: reviewed
 - [[Networking/Layer 2/Spanning Tree Protocol (STP)|Spanning Tree Protocol]]
 - [[Networking/Layer 2/Rapid Spanning Tree Protocol (RSTP)|Rapid Spanning Tree Protocol]]
 - [[Networking/Layer 2/STP Toolkit|STP Toolkit]]
-- [[Multiple Spanning Tree (MST)]]
+- [[Networking/Layer 2/Multiple Spanning Tree (MST)|Multiple Spanning Tree]]
 
 ## Wireless link layer
 - [[Networking/Wireless/Wireless Networking|Wireless Networking]]
-
-## Related Cisco IOS
-- [[Networking/Cisco IOS/Commands/CDP and LLDP (Cisco IOS)|CDP and LLDP commands]]
-- [[Networking/Cisco IOS/Commands/Link Aggregation and EtherChannel (Cisco IOS)|Link Aggregation and EtherChannel commands]]
-- [[Networking/Cisco IOS/Commands/STP (Cisco IOS)|STP commands]]
-- [[Networking/Cisco IOS/Commands/VLAN (Cisco IOS)|VLAN commands]]
-
-## Related Physical Layer
-- [[Networking/Layer 1/Layer 1 MOC|Layer 1 Networking]]
 
 ## Related Fundamentals
 - [[Networking/Fundamentals/LAN Architecture|LAN Architecture]]

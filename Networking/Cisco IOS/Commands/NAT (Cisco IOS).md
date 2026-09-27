@@ -5,6 +5,8 @@ status: reviewed
 ---
 
 # NAT (Cisco IOS)
+Cisco IOS commands for [[Networking/Layer 3/Network Address Translation (NAT)|NAT]].
+
 ## Verification
 ```text
 # show ip nat [nvi] translations

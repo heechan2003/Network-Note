@@ -9,6 +9,8 @@ last_verified: 2026-09-01
 ---
 
 # VRF (Cisco IOS)
+Cisco IOS commands for [[Networking/Layer 3/Virtual Routing and Forwarding (VRF)|VRF]].
+
 ## Verification
 ```text
 # show vrf [detail]

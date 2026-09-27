@@ -11,6 +11,8 @@ last_verified: 2026-08-25
 ---
 
 # EIGRP (Cisco IOS)
+Cisco IOS commands for [[Networking/Layer 3/Enhanced Interior Gateway Routing Protocol (EIGRP)|EIGRP]].
+
 ## Verification
 ```text
 # show ip eigrp neighbors [detail]

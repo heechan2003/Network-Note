@@ -5,23 +5,19 @@ status: reviewed
 ---
 
 # Logging (Cisco IOS)
+Cisco IOS commands for local logging and [[Networking/Application/Syslog|syslog]].
 Syntax and supported destinations vary by platform and release.
-
-## Local History
-```
-# show logging
-(config)# logging buffered <bytes>
-```
-`buffered`: reserves bytes of RAM for syslog messages
 
 ## Local Destinations
 ```text
+# show logging
 (config)# logging console [<severity-level>]
 (config)# logging monitor [<severity-level>]
 (config)# logging buffered [<buffer-size>] [<severity-level>]
 ```
 Set the maximum severity sent to the console, terminal monitor, or in-memory buffer
 - Severity `debugging` (7) includes every severity.
+- `<buffer-size>` reserves that many bytes of RAM for the log buffer, read back with `show logging`
 
 ## Remote Syslog
 ```text
@@ -33,15 +29,18 @@ Set the maximum severity sent to the console, terminal monitor, or in-memory buf
 
 ## Timestamps and Sequencing
 ```text
-(config)# service timestamps log [datetime | uptime] [<options>]
+(config)# service timestamps {debug | log} {uptime | datetime [msec] [localtime] [show-timezone] [year]}
 (config)# service sequence-numbers
 ```
 `datetime` uses the system clock
-`uptime` uses time since boot.
+`uptime` uses time since boot
+`localtime` uses the configured time zone instead of UTC
+- Without `localtime`, timestamps are UTC and will not match `show clock` on a device set to a local zone
+- Keep UTC when correlating messages across time zones
 
 ## Configuration Change Notification
 Records who and what configuration they changed
-```
+```text
 # archive
 # show archive log config all
 (config)# archive

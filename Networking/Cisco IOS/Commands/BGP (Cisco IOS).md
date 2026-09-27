@@ -14,6 +14,8 @@ last_verified: 2026-09-01
 ---
 
 # BGP (Cisco IOS)
+Cisco IOS commands for [[Networking/Layer 3/Border Gateway Protocol (BGP)|BGP]].
+
 ## Verification
 ```text
 # show ip bgp [<ipv4-prefix> [<subnet-mask>]]

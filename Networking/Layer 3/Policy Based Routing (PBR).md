@@ -12,6 +12,8 @@ sources:
 # Policy-Based Routing (PBR)
 Policy-based routing applies a traffic policy before normal destination-based forwarding so selected packets can use a different next hop
 
+Cisco IOS commands: [[Networking/Cisco IOS/Commands/Route Maps (Cisco IOS)#Policy-Based Routing|PBR (Cisco IOS)]]
+
 ## Traffic Policy
 A route map defines an ordered policy
 - Match clauses classify packets, commonly with IP ACL

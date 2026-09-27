@@ -5,6 +5,8 @@ status: reviewed
 ---
 
 # FTP (Cisco IOS)
+Cisco IOS commands for file transfer with [[Networking/Application/FTP and TFTP|FTP and TFTP]].
+
 ## Storage
 ```text
 # sh file systems

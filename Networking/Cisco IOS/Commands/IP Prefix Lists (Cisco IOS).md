@@ -11,6 +11,7 @@ last_verified: 2026-08-25
 
 # IP Prefix Lists (Cisco IOS)
 Rule-based list used to permit/deny IP prefixes based on network address and prefix length
+- Used for [[Networking/Layer 3/Border Gateway Protocol (BGP)#Prefix Filtering|BGP prefix filtering]] and in [[Networking/Cisco IOS/Commands/Route Maps (Cisco IOS)#Matching|route-map match clauses]]
 
 ## Verification
 ```text

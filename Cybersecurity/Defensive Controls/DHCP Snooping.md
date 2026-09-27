@@ -5,14 +5,16 @@ status: reviewed
 ---
 
 # DHCP Snooping
-DHCP snooping validates and filters DHCP messages at a Layer 2 switch and can
-build a binding table for other controls. Behavior and defaults are
+DHCP snooping validates and filters [[Networking/Layer 3/Dynamic Host Configuration Protocol (DHCP)|DHCP]] messages at a Layer 2 switch and can
+build a binding table for other controls such as [[Cybersecurity/Defensive Controls/Dynamic ARP Inspection (DAI)|Dynamic ARP Inspection]]. Behavior and defaults are
 platform-specific.
 - On common switches, interfaces are untrusted by default
 - Keep ordinary client-facing ports untrusted
 - Trust only controlled paths on which legitimate server replies must arrive, such as an uplink toward the authorized DHCP server or relay; “uplink” alone is not sufficient reason to trust a port
 
 ![[Attachments/Cybersecurity/DHCP Snooping/Exported image 20260724141310-0.png|Check OK, Check OK, DHCP message forward as normal...]]
+
+Cisco IOS commands: [[Networking/Cisco IOS/Commands/DHCP Snooping (Cisco IOS)|DHCP Snooping (Cisco IOS)]]
 
 ## Attacks
 ### DHCP Starvation
@@ -55,8 +57,3 @@ DHCP Relay agent information option.
 - Insertion and drop defaults vary by platform and release; verify them before enabling snooping in a production relay path
 
 ![[Attachments/Cybersecurity/DHCP Snooping/Exported image 20260724141315-1.png|DISCOVER 82 DISCOVER X G01 PC1 R1 .1 GO2 G00 G00 G...]]
-
-## Related Notes
-- [[Cybersecurity/Defensive Controls/Dynamic ARP Inspection (DAI)|Dynamic ARP Inspection (DAI)]]
-- [[Networking/Layer 3/Dynamic Host Configuration Protocol (DHCP)|Dynamic Host Configuration Protocol (DHCP)]]
-- [[Networking/Cisco IOS/Commands/DHCP Snooping (Cisco IOS)|DHCP snooping commands for Cisco IOS]]

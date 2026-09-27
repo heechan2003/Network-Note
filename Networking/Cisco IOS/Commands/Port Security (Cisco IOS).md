@@ -5,6 +5,8 @@ status: reviewed
 ---
 
 # Port Security (Cisco IOS)
+Cisco IOS commands for [[Cybersecurity/Defensive Controls/Switch Port Security|switch port security]].
+
 ## Verification
 ```text
 # show port-security

@@ -13,6 +13,8 @@ Congestion is not only bandwidth problem
 - Also happens when High-bandwidth LANs funneled through slower or shared links
 - Real-time voice/video can't tolerate retransmission like TCP
 
+Cisco IOS commands: [[Networking/Cisco IOS/Commands/QoS (Cisco IOS)|QoS (Cisco IOS)]]
+
 ## Characteristics
 ### Bandwidth
 Overall capacity of the link, measured in bits per second / capacity of the wire
@@ -103,7 +105,11 @@ Designates one (or more) queues as strict priority queues: forwarded immediately
 4. Remaining bandwidth split among queues by excess weight (default 1)
 
 ### Tail Drop
-Newly arriving packets are dropped when a FIFO queue is full
+Default behavior of a full queue: newly arriving packets are dropped
+- Applies to any queue that fills
+	- Includes per-class CBWFQ queue, not only a single FIFO queue
+- Not marking-aware: packets are dropped whatever their DSCP or CoS
+	- Behavior that WRED replaces
 ![[Attachments/Networking/Quality of Service (QoS)/Exported image 20260724140732-1.png|packet packet packet packet GO2 packet packet pack...]]
 
 ## QoS Classification
@@ -225,7 +231,7 @@ Shaping buffers traffic once tokens run out and releases it at CIR to smooth the
 
 ## Congestion Avoidance
 Drops packets before the queue fills
-- [[Transmission Control Protocol (TCP)#TCP Congestion Control|TCP's congestion control]] reduces the sending window on a few flows at a time avoiding tail drop and [[Transmission Control Protocol (TCP)#Congestion Collapse|TCP Global Synchronization]]
+- [[Networking/Transport/Transmission Control Protocol (TCP)#TCP Congestion Control|TCP's congestion control]] reduces the sending window on a few flows at a time avoiding tail drop and [[Networking/Transport/Transmission Control Protocol (TCP)#Congestion Collapse|TCP Global Synchronization]]
 
 ### Random Early Detection (RED)
 Monitors average queue depth and probabilistically drops packets based on threshold

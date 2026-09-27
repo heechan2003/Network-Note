@@ -16,7 +16,9 @@ database changes within a configured VTP domain. Because an unexpected database 
 **VTP Pruning**
 Enabled for VTP domain, dynamically suppresses flooded, multicast, unknown unicast traffic for VLANs that have no downstream need
 - Downstream switch sends VTP Join message upstream indicating which VLANs it needs / If no answer, the upstream switch prunes the VLANs
- 
+
+Cisco IOS commands: [[Networking/Cisco IOS/Commands/VLAN (Cisco IOS)#VTP|VTP (Cisco IOS)]]
+
 ## Mode
 ### VTP Servers
 VTP server mode / add, modify, delete VLANs

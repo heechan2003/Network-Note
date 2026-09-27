@@ -13,6 +13,8 @@ sources:
 ---
 
 # OSPF (Cisco IOS)
+Cisco IOS commands for [[Networking/Layer 3/Open Shortest Path First (OSPF)|OSPF]].
+
 ## OSPF Verification
 ```text
 # show ip ospf
@@ -28,6 +30,16 @@ sources:
 # clear ip ospf process
 ```
 Process selection and clear
+
+## Debugging: Mismatched Hello Parameters
+```text
+Mismatched hello parameters from <neighbor-address>
+Dead R <received-seconds> C <configured-seconds>, Hello R <received-seconds> C <configured-seconds>
+```
+`R`: value received from the neighbor
+`C`: value configured locally
+- No adjacency forms while a mismatch persists
+- Mismatched OSPF network type is common cause
 
 ## Protocol Settings
 ```text
@@ -72,11 +84,12 @@ An area ID can be written as a decimal number or in dotted-decimal format
 
 ### Summarization
 ```text
-(config-router)# area <area-id> range <network> <mask>
+(config-router)# area <area-id> range <network> <mask> [not-advertise]
 ```
 Configure summarization on the ABR that connects the source area to Area 0
 - The area ID identifies the area containing the component routes
 - ABR advertises the summary as a Type 3 LSA toward other areas
+- `not-advertise`: suppress every type 3 advertisement
 
 ### Interarea Filtering
 ```text

@@ -5,6 +5,8 @@ status: reviewed
 ---
 
 # MAC Address Table (Cisco IOS)
+Cisco IOS commands for the MAC address table that a [[Networking/Layer 2/Network Switch (Bridge)|switch]] builds through self-learning.
+
 ## Verification
 ```text
 # show mac address-table [dynamic vlan <vlan-id>]

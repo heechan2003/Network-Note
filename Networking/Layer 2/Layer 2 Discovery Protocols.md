@@ -11,7 +11,9 @@ aliases:
 Share information with and discover information about neighboring devices
 - host name, IP address, device type, VLAN etc
 - Often considered a security risk
- 
+
+Cisco IOS commands: [[Networking/Cisco IOS/Commands/CDP and LLDP (Cisco IOS)|CDP and LLDP (Cisco IOS)]]
+
 ## CDP (Cisco Discovery Protocol)
 Cisco Proprietary Protocol
 - CDP messages are periodically sent to multicast MAC address 0100.0CCC.CCCC

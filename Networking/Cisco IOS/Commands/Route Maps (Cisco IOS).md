@@ -36,7 +36,8 @@ on the feature that applies the route map.
 (config-route-map)# match route-type {local | internal | external [type-1 | type-2] | level-1 | level-2}
 ```
 
-- IP prefix list matches routes by destination prefix
+- An [[Networking/Cisco IOS/Commands/ACL (Cisco IOS)|ACL]] matches packets or routes that the ACL permits
+- An [[Networking/Cisco IOS/Commands/IP Prefix Lists (Cisco IOS)|IP prefix list]] matches routes by destination prefix
 - `match tag` selects routes carrying an administrative tag
 - `match route-type` selects routes by protocol-specific types such as internal or external
 
@@ -50,6 +51,8 @@ on the feature that applies the route map.
 - `set metric`assigns the metric used by the destination protocol, meaning and exact syntax depend on that protocol
 
 ## Policy-Based Routing
+Route maps implement [[Networking/Layer 3/Policy Based Routing (PBR)|Policy-Based Routing]] when applied to transit or locally generated traffic
+
 ### Verification
 ```text
 # show ip policy
@@ -77,7 +80,3 @@ If all listed next hops are down, PBR falls through to normal destination-based 
 ```text
 (config)# ip local policy route-map <route-map-name>
 ```
-
-See [[Networking/Cisco IOS/Commands/ACL (Cisco IOS)|ACL commands]],
-[[Networking/Cisco IOS/Commands/IP Prefix Lists (Cisco IOS)|IP prefix-list commands]],
-and [[Networking/Layer 3/Policy Based Routing (PBR)|Policy-Based Routing]].

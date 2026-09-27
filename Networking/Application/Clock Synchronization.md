@@ -15,6 +15,8 @@ sources:
 # Clock Synchronization
 Keeping device clocks aligned to a common time reference across a network
 
+Cisco IOS commands: [[Networking/Cisco IOS/Commands/Clock Synchronization (Cisco IOS)|Clock Synchronization (Cisco IOS)]]
+
 ## Clocks
 **Software Clock (System Clock)**
 Counter OS keeps in RAM / Clock that everything uses
@@ -53,6 +55,22 @@ Extension that supports IPv4 and IPv6
 - Time synchronization is more precise and faster
 - Stronger Security: Public key cryptography, x509 certificates
 
+### Access Control
+Restricts which sources can query, be queried by, or synchronize with the device
+- All NTP access is allowed with no restriction configured
+- Access levels are evaluated in order of decreasing trust, first match applies
+- Time Requests: NTP client polls for the current time
+- Control Queries: queries asking NTP status (associations or statistics)
+
+| Access Level | Time Requests | Control Queries | Synchronization            |
+| ------------ | ------------- | --------------- | -------------------------- |
+| peer         | Allowed       | Allowed         | Allowed to that source     |
+| serve        | Allowed       | Allowed         | Not allowed to that source |
+| serve-only   | Allowed       | Not allowed     | Not allowed                |
+| query-only   | Not allowed   | Allowed         | Not allowed                |
+Kiss-of-death (KOD): Denied client can be sent a packet telling it to back off its polling rate rather than being silently ignored
+- NTP processing can also be disabled per interface
+
 ## Precision Time Protocol (PTP)
 Measures and compensates for delays / Accurate up to less than a microsecond, measured in nanoseconds
 - Useful in scenarios where very accurate timing is required
@@ -66,8 +84,10 @@ Synchronizes by exchanging timestamped messages and storing time message is sent
 
 ![[Clock Synchronization-img-20260909-195112.png]]
 1. Master periodically sends sync message at 09:00:00 = T1 value
-	1. If Hardware supports PTP: Only sends one sync message with T1
-	2. If it doesn't: two-step message exchange sending follow-up message including T1 value
+	1. If Hardware supports PTP: One step message exchange
+		- Only sends one sync message with T1
+	2. If it doesn't: Two-step message exchange
+		- Sending follow-up message including T1 value
 2. Slave clock stores time received as T2 value = 09:00:11
 3. Slave sends delay request message after receiving follow-up message / Slave stores time it sent the message as T3 value  = 09:00:12
 4. Master receives it at 09:00:03 and stores it as T4 value and replies immediately with delay response message
@@ -85,7 +105,6 @@ Synchronizes by exchanging timestamped messages and storing time message is sent
 | Boundary Clock (BC)                     | Runs PTP on two or more interfaces<br>Can synchronize one network segment with another<br>Upstream interface connected to GMC as slave Downstream interface connects to other clock as master                                    |
 | End-to-End Transparent Clock (E2E TC)   | Only tracks how long it held the message (residence time), not how long the cable took Master and slave still ping each other directly (Delay_Req/Delay_Resp) straight through every switch to measure the wire delay themselves |
 | Peer-to-Peer Transparent Clock (P2P TC) | Tracks how long it held the message, and pings its own immediate neighbor to measure that one cable's delay (Pdelay_Req/Pdelay_Resp)<br>Master and slave never ping each other directly                                          |
-
 ### Best Master Clock Algorithm (BMCA)
 Compares announce messages to decide master clock
 - Priority1: value from 0 - 255
@@ -98,12 +117,10 @@ Compares announce messages to decide master clock
 ### PTP Messages
 Event Messages
 
-| Event Message | Function                                               |
-| ------------- | ------------------------------------------------------ |
-| Sync          | Sent by master periodically                            |
-| Follow_up     | Sent by master after sync in two-step message exchange |
-| Delay_Req     | Sent by slave to request delay measurement             |
-| Delay_Resp    | Sent by master response to Delay_Req (T4 value)        |
+| Event Message | Function                                   |
+| ------------- | ------------------------------------------ |
+| Sync          | Sent by master periodically                |
+| Delay_Req     | Sent by slave to request delay measurement |
 
 General messages are not time-critical and don't have timestamps
 
@@ -112,3 +129,5 @@ General messages are not time-critical and don't have timestamps
 | Announce        | Sent by GMC containing information about clock (quality, class, accuracy) |
 | Management      | Used to access Management Information Base (MIB) of PTP devices           |
 | Signal          | Used for non-time-critical communication between clocks                   |
+| Follow_up       | Sent by master after sync in two-step message exchange                    |
+| Delay_Resp      | Sent by master response to Delay_Req (T4 value)                           |

@@ -14,7 +14,7 @@ WPA, WPA2, and WPA3 are Wi-Fi Alliance certification generations built on IEEE
 802.11 security mechanisms. Certification requirements and optional suites
 vary by generation and program release.
 - **Personal mode:** WPA/WPA2-Personal commonly uses one shared passphrase (8–63 ASCII characters) from which a 256-bit PSK/PMK is derived, or a raw 64-hex-digit PSK. WPA3-Personal uses SAE instead of the WPA2 PSK exchange.
-- **Enterprise mode:** Uses IEEE 802.1X/EAP, commonly with a RADIUS backend. Security depends on the EAP method and certificate validation.
+- **Enterprise mode:** Uses [[Cybersecurity/Identity and Access/IEEE 802.1X Port-Based Network Access Control|IEEE 802.1X]]/EAP, commonly with a RADIUS backend. Security depends on the EAP method and certificate validation.
 
 ![[Attachments/Cybersecurity/Wi-Fi Protected Access (WPA)/Exported image 20260724141405-0.png|Encryption Authentication WPAPersonal TKIP PSK WPA...]]
 
@@ -32,7 +32,7 @@ Group key shared with all authenticated clients of AP.
 
 ## WPA
 ### TKIP (Temporal Key Integrity Protocol)
-Legacy transition design for WEP-era hardware. TKIP is obsolete and must not be
+Legacy transition design for [[Cybersecurity/Wireless Security/Wired Equivalent Privacy (WEP)|WEP]]-era hardware. TKIP is obsolete and must not be
 used in current deployments.
 
 **Confidentiality:** A key-mixing function and 48-bit sequence counter derive
@@ -99,7 +99,7 @@ not turn a weak password into a strong one or prevent online guessing.
 ![[Attachments/Cybersecurity/Wi-Fi Protected Access (WPA)/Exported image 20260724141419-7.png|Client CONFIRM Phase AP Random a, A, q HashKCK, sA...]]
 
 ### OWE (Opportunistic Wireless Encryption)
-The client and AP perform unauthenticated Diffie-Hellman during association and
+The client and AP perform unauthenticated [[Cybersecurity/Cryptography/Diffie-Hellman Key Exchange|Diffie-Hellman]] during association and
 derive an individual PMK, followed by normal key establishment.
 - Intended to replace unencrypted open WLANs with per-client over-the-air encryption
 - Provides no authentication of the AP or user and is vulnerable to an active person-in-the-middle impersonating the network
@@ -116,9 +116,3 @@ the attack is not simply “receiving multiple GTKs.”
 - Transition-mode and negotiation behavior can expose downgrade or compatibility risks when WPA2 remains available
 - Early SAE implementations and groups had timing/cache side channels and protocol weaknesses that enabled password attacks
 - Current patched implementations, approved groups, hash-to-element SAE, strong passwords, and disabling unnecessary transition mode reduce these risks
-
-## Related Notes
-- [[Cybersecurity/Wireless Security/Wired Equivalent Privacy (WEP)|Wired Equivalent Privacy (WEP)]]
-- [[Networking/Wireless/Wireless Networking|Wireless networking]]
-- [[Cybersecurity/Identity and Access/IEEE 802.1X Port-Based Network Access Control|IEEE 802.1X Port-Based Network Access Control]]
-- [[Cybersecurity/Cryptography/Diffie-Hellman Key Exchange|Diffie-Hellman Key Exchange]]

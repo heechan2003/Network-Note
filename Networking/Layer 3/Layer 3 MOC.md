@@ -10,6 +10,7 @@ status: reviewed
 - [[Networking/Layer 3/IPv4|IPv4]]
 - [[Networking/Layer 3/Subnetting|Subnetting]]
 - [[Networking/Layer 3/IPv6|IPv6]]
+- [[Networking/Layer 3/Internet Control Message Protocol (ICMP)|Internet Control Message Protocol]]
 - [[Networking/Layer 3/Network Address Translation (NAT)|Network Address Translation]]
 
 ## Routing fundamentals
@@ -33,15 +34,3 @@ status: reviewed
 ## Software-Defined Architectures
 - [[Networking/Layer 3/Software-Defined Access (SD-Access)|Software-Defined Access (SD-Access)]]
 - [[Networking/Fundamentals/Software-Defined Networking (SDN)|Software-Defined Networking (SDN)]]
-
-## Related Cisco IOS commands
-- [[Networking/Cisco IOS/Commands/BGP (Cisco IOS)|BGP commands]]
-- [[Networking/Cisco IOS/Commands/DHCP (Cisco IOS)|DHCP commands]]
-- [[Networking/Cisco IOS/Commands/EIGRP (Cisco IOS)|EIGRP commands]]
-- [[Networking/Cisco IOS/Commands/First Hop Redundancy Protocols (Cisco IOS)|First Hop Redundancy Protocols commands]]
-- [[Networking/Cisco IOS/Commands/IPv6 (Cisco IOS)|IPv6 commands]]
-- [[Networking/Cisco IOS/Commands/NAT (Cisco IOS)|NAT commands]]
-- [[Networking/Cisco IOS/Commands/OSPF (Cisco IOS)|OSPF commands]]
-- [[Networking/Cisco IOS/Commands/Route Maps (Cisco IOS)|Route-map and PBR commands]]
-- [[Networking/Cisco IOS/Commands/Routing (Cisco IOS)|Routing commands]]
-- [[Networking/Cisco IOS/Commands/VRF (Cisco IOS)|VRF commands]]
