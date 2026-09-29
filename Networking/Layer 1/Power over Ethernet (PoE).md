@@ -6,6 +6,8 @@ aliases:
   - PoE
 sources:
   - https://www.cisco.com/c/en/us/solutions/collateral/enterprise-networks/nb-06-upoe-plus-it-ot-wp-cte-en.html
+commands:
+  - "[[Networking/Cisco IOS/Commands/Inline Power (Cisco IOS)|Inline Power (Cisco IOS)]]"
 ---
 
 # Power over Ethernet (PoE)
@@ -30,8 +32,6 @@ input; the PSE function does not imply that the same unit always converts AC.
 - A device connects to a PoE-capable port
 - The PSE performs detection before applying normal operating power
 - Classification and optional data-link negotiation determine the allocated power, subject to the PSE's power budget
-
-Cisco IOS commands: [[Networking/Cisco IOS/Commands/Inline Power (Cisco IOS)|Inline Power (Cisco IOS)]]
 
 ## PoE Power Classification Override
 Power Policing configured to prevent a PD from taking too much power

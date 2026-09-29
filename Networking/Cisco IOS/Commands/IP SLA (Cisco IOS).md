@@ -2,10 +2,11 @@
 type: command
 domain: networking
 status: draft
+concepts:
+  - "[[Networking/Operations/IP SLA|IP SLA]]"
 ---
 
 # IP SLA (Cisco IOS)
-Cisco IOS commands for [[Networking/Operations/IP SLA|IP SLA]].
 
 ## Verification
 ```text

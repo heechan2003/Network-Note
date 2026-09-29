@@ -7,14 +7,14 @@ aliases:
   - Simple Network Management Protocol
   - SNMPv2
   - SNMPv3
+commands:
+  - "[[Networking/Cisco IOS/Commands/SNMP (Cisco IOS)|SNMP (Cisco IOS)]]"
 ---
 
 # Simple Network Management Protocol (SNMP)
 Devices monitoring protocol running on application layer
 - SNMPv1 and SNMPv2 uses community string sent in plain text
 - SNMPv3 supports authentication and encryption with 3 security modes
-
-Cisco IOS commands: [[Networking/Cisco IOS/Commands/SNMP (Cisco IOS)|SNMP (Cisco IOS)]]
 
 ## SNMP Components
 ![[Attachments/Networking/Simple Network Management Protocol (SNMP)/Exported image 20260724140609-1.png|NMS SRV1 SNMP Application SNMP Manager SNMP Messag...]] 

@@ -6,10 +6,12 @@ sources:
   - https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irb-bi-fwd-det-0-1.html
   - https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_irg-sup-for-bfd.html
   - https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_ire-rte-auth.html
+concepts:
+  - "[[Networking/Layer 3/Routing Fundamentals|Routing Fundamentals]]"
 ---
 
 # Routing (Cisco IOS)
-Cisco IOS commands for the routing table, static routes, and settings shared by routing protocols; see [[Networking/Layer 3/Routing Fundamentals|Routing Fundamentals]] for the concepts.
+Cisco IOS commands for the routing table, static routes, and settings shared by routing protocols.
 
 ## Routing Table and Protocols
 ```text

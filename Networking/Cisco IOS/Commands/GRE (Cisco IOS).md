@@ -5,10 +5,11 @@ status: draft
 sources:
   - https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-t1.html
   - https://www.cisco.com/c/en/us/support/docs/ip/generic-routing-encapsulation-gre/118361-technote-encapsulation-00.html
+concepts:
+  - "[[Networking/Virtualization/Generic Routing Encapsulation (GRE)|GRE]]"
 ---
 
 # GRE (Cisco IOS)
-Cisco IOS commands for [[Networking/Virtualization/Generic Routing Encapsulation (GRE)|GRE]] tunnels.
 
 ## Verification
 ```text

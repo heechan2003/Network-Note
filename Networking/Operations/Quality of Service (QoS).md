@@ -4,6 +4,8 @@ domain: networking
 status: reviewed
 aliases:
   - QoS
+commands:
+  - "[[Networking/Cisco IOS/Commands/QoS (Cisco IOS)|QoS (Cisco IOS)]]"
 ---
 
 # Quality of Service (QoS)
@@ -12,8 +14,6 @@ Set of tools used by network devices to apply different treatment to different p
 Congestion is not only bandwidth problem
 - Also happens when High-bandwidth LANs funneled through slower or shared links
 - Real-time voice/video can't tolerate retransmission like TCP
-
-Cisco IOS commands: [[Networking/Cisco IOS/Commands/QoS (Cisco IOS)|QoS (Cisco IOS)]]
 
 ## Characteristics
 ### Bandwidth

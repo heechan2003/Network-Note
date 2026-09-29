@@ -10,10 +10,11 @@ sources:
   - https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ip6-route-ospfv3-add-fam-xe.html
   - https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iro-cfg-0.html
   - https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ip6-route-ospfv3-auth-ipsec.html
+concepts:
+  - "[[Networking/Layer 3/Open Shortest Path First (OSPF)|OSPF]]"
 ---
 
 # OSPF (Cisco IOS)
-Cisco IOS commands for [[Networking/Layer 3/Open Shortest Path First (OSPF)|OSPF]].
 
 ## OSPF Verification
 ```text

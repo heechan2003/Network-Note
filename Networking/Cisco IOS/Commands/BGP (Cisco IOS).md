@@ -11,10 +11,11 @@ sources:
   - https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-s1.html
   - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
 last_verified: 2026-09-01
+concepts:
+  - "[[Networking/Layer 3/Border Gateway Protocol (BGP)|BGP]]"
 ---
 
 # BGP (Cisco IOS)
-Cisco IOS commands for [[Networking/Layer 3/Border Gateway Protocol (BGP)|BGP]].
 
 ## Verification
 ```text

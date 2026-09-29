@@ -5,14 +5,14 @@ status: reviewed
 aliases:
   - Dynamic ARP Inspection
   - DAI
+commands:
+  - "[[Networking/Cisco IOS/Commands/DAI (Cisco IOS)|DAI (Cisco IOS)]]"
 ---
 
 # Dynamic ARP Inspection (DAI)
 Filter [[Networking/Layer 2/Address Resolution Protocol (ARP)|ARP]] messages received on untrusted ports.
 - Enabled VLANs generally begin with interfaces untrusted
 - Keep end-host-facing ports untrusted. Trust only controlled infrastructure paths, such as an uplink toward a legitimate router, after validating the topology; a trusted port bypasses normal DAI checks
-
-Cisco IOS commands: [[Networking/Cisco IOS/Commands/DAI (Cisco IOS)|DAI (Cisco IOS)]]
 
 ## Attacks
 ### ARP Poisoning (Man-in-the-Middle)

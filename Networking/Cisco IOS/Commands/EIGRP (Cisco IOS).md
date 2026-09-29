@@ -8,10 +8,11 @@ sources:
   - https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_ire-rte-auth.html
   - https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_eigrp-route-map.html
 last_verified: 2026-08-25
+concepts:
+  - "[[Networking/Layer 3/Enhanced Interior Gateway Routing Protocol (EIGRP)|EIGRP]]"
 ---
 
 # EIGRP (Cisco IOS)
-Cisco IOS commands for [[Networking/Layer 3/Enhanced Interior Gateway Routing Protocol (EIGRP)|EIGRP]].
 
 ## Verification
 ```text

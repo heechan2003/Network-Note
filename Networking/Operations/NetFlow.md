@@ -2,6 +2,8 @@
 type: concept
 domain: networking
 status: reviewed
+commands:
+  - "[[Networking/Cisco IOS/Commands/NetFlow (Cisco IOS)|NetFlow (Cisco IOS)]]"
 ---
 
 # NetFlow
@@ -22,8 +24,6 @@ Fixed unidirectional flow seven-field key:
 replaces this fixed key with user-defined records:
 - any combination of match (key) and collect (non-key) fields, chosen per record rather than fixed by the protocol
 - Jitter / Packet Loss / Transport Event Packet Loss / Round Trip Time
-
-Cisco IOS commands: [[Networking/Cisco IOS/Commands/NetFlow (Cisco IOS)|NetFlow (Cisco IOS)]]
 
 ## Variants
 |Variant|Origin|Characteristics|

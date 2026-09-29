@@ -7,13 +7,13 @@ sources:
   - https://www.rfc-editor.org/rfc/rfc4291
   - https://www.rfc-editor.org/rfc/rfc4861
   - https://www.rfc-editor.org/rfc/rfc6177
+commands:
+  - "[[Networking/Cisco IOS/Commands/IPv6 (Cisco IOS)|IPv6 (Cisco IOS)]]"
 ---
 
 # IPv6
 IPv6 uses 128-bit addresses written in hexadecimal
 - Native IPv6 or an operator-managed transition mechanism is preferred
-
-Cisco IOS commands: [[Networking/Cisco IOS/Commands/IPv6 (Cisco IOS)|IPv6 (Cisco IOS)]]
 
 ## Header
 The base header is fixed at 40 bytes (320 bits)

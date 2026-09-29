@@ -2,10 +2,15 @@
 type: command
 domain: networking
 status: reviewed
+concepts:
+  - "[[Networking/Layer 2/Virtual LAN (VLAN)|VLANs]]"
+  - "[[Networking/Layer 2/Dynamic Trunking Protocol (DTP)|trunk negotiation]]"
+  - "[[Networking/Application/IP Phones and Voice VLANs|voice VLANs]]"
+  - "[[Networking/Layer 2/VLAN Trunking Protocol (VTP)|VTP]]"
 ---
 
 # VLAN (Cisco IOS)
-Cisco IOS commands for [[Networking/Layer 2/Virtual LAN (VLAN)|VLANs]], [[Networking/Layer 2/Dynamic Trunking Protocol (DTP)|trunk negotiation]], [[Networking/Application/IP Phones and Voice VLANs|voice VLANs]], and [[Networking/Layer 2/VLAN Trunking Protocol (VTP)|VTP]].
+Cisco IOS commands for VLANs, trunk negotiation, voice VLANs, and VTP.
 
 ## Verification
 ```text

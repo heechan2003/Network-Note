@@ -6,10 +6,11 @@ sources:
   - https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_mp-multi-vrf-vrf-lite.html
   - https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-17/configuration_guide/rtng/b_1717_rtng_9600_cg/configuring_vrf_lite.html
 last_verified: 2026-09-01
+concepts:
+  - "[[Networking/Layer 3/Virtual Routing and Forwarding (VRF)|VRF]]"
 ---
 
 # VRF (Cisco IOS)
-Cisco IOS commands for [[Networking/Layer 3/Virtual Routing and Forwarding (VRF)|VRF]].
 
 ## Verification
 ```text

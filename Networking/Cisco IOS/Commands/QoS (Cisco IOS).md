@@ -7,10 +7,11 @@ sources:
   - https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/qos/b_1718_qos_9300_cg/configuring_qos.html
   - https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-conavd-oview-0.html
   - https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-scheduling.html
+concepts:
+  - "[[Networking/Operations/Quality of Service (QoS)|QoS]]"
 ---
 
 # QoS (Cisco IOS)
-Cisco IOS commands for [[Networking/Operations/Quality of Service (QoS)|QoS]].
 MQC (Modular QoS CLI): Cisco's class-map / policy-map / service-policy framework used to classify traffic and apply per-class actions
 
 ## Verification

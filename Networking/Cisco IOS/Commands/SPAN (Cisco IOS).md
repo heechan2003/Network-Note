@@ -2,10 +2,11 @@
 type: command
 domain: networking
 status: draft
+concepts:
+  - "[[Networking/Operations/Switch Port Analyzer (SPAN)|SPAN]]"
 ---
 
 # SPAN (Cisco IOS)
-Cisco IOS commands for [[Networking/Operations/Switch Port Analyzer (SPAN)|SPAN]].
 
 ## Verification
 ```text

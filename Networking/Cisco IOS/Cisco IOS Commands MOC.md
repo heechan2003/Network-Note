@@ -36,6 +36,7 @@ Command references omit the device name and use these compact markers:
 |`(dhcp-config)#`|DHCP pool configuration|
 |`(config-keychain)#`|Key-chain configuration|
 |`(config-keychain-key)#`|Key-chain key configuration|
+|`(config-applet)#`|EEM applet configuration|
 ## Syntax Notation
 Syntax symbols describe what can be entered and are not typed literally:
 
@@ -102,3 +103,7 @@ Syntax symbols describe what can be entered and are not typed literally:
 - [[Networking/Cisco IOS/Commands/Clock Synchronization (Cisco IOS)|NTP]]
 - [[Networking/Cisco IOS/Commands/SNMP (Cisco IOS)|SNMP]]
 - [[Networking/Cisco IOS/Commands/Remote Access Lines (Cisco IOS)|Remote Access Lines]]
+
+### Automation and Programmability
+- [[Networking/Cisco IOS/Commands/EEM (Cisco IOS)|EEM]]
+- [[Networking/Cisco IOS/Commands/NETCONF and RESTCONF (Cisco IOS)|NETCONF and RESTCONF]]

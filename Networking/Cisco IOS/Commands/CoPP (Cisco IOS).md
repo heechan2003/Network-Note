@@ -2,10 +2,11 @@
 type: command
 domain: networking
 status: draft
+concepts:
+  - "[[Cybersecurity/Defensive Controls/Control Plane Policing (CoPP)|Control Plane Policing]]"
 ---
 
 # CoPP (Cisco IOS)
-Cisco IOS commands for [[Cybersecurity/Defensive Controls/Control Plane Policing (CoPP)|Control Plane Policing]].
 
 ## Verification
 ```text

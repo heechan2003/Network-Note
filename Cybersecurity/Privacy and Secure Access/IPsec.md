@@ -10,6 +10,8 @@ sources:
   - https://www.rfc-editor.org/rfc/rfc4301
   - https://www.rfc-editor.org/rfc/rfc4303
   - https://www.rfc-editor.org/rfc/rfc7296
+commands:
+  - "[[Networking/Cisco IOS/Commands/IPsec (Cisco IOS)|IPsec (Cisco IOS)]]"
 ---
 
 # IPsec
@@ -18,8 +20,6 @@ A site-to-site IPsec VPN applies IP-layer security policy between gateways or ho
 - Basic policy-based site-to-site configurations commonly protect selected unicast traffic
 - Multicast, broadcast-like discovery, and dynamic routing depend on the VPN interface/overlay and platform
 ![[Attachments/Cybersecurity/IPsec/Exported image 20260724140910-1.png|Formats Transport mode Transport mode with AH with...]]
-
-Cisco IOS commands: [[Networking/Cisco IOS/Commands/IPsec (Cisco IOS)|IPsec (Cisco IOS)]]
 
 ## SA (Security Association)
 SA is a one-way set of security parameters used to process protected traffic

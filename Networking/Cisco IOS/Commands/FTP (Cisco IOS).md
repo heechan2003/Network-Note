@@ -2,10 +2,11 @@
 type: command
 domain: networking
 status: reviewed
+concepts:
+  - "[[Networking/Application/FTP and TFTP|FTP and TFTP]]"
 ---
 
 # FTP (Cisco IOS)
-Cisco IOS commands for file transfer with [[Networking/Application/FTP and TFTP|FTP and TFTP]].
 
 ## Storage
 ```text

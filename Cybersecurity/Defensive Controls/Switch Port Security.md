@@ -4,6 +4,8 @@ domain: cybersecurity
 status: reviewed
 aliases:
   - Port Security
+commands:
+  - "[[Networking/Cisco IOS/Commands/Port Security (Cisco IOS)|Port Security (Cisco IOS)]]"
 ---
 
 # Switch Port Security
@@ -13,8 +15,6 @@ strong endpoint identity: MAC addresses can be copied.
 - The configured violation mode determines what happens when an unauthorized source MAC address appears. On many Catalyst platforms, shutdown is the default mode once port security is enabled.
 
 ![[Attachments/Cybersecurity/Switch Port Security/Exported image 20260724141320-0.png|PC1 Port security only allow source MAC address A....]]
-
-Cisco IOS commands: [[Networking/Cisco IOS/Commands/Port Security (Cisco IOS)|Port Security (Cisco IOS)]]
 
 ## Configuration
 On common Catalyst defaults, the maximum is one secure MAC address and

@@ -5,10 +5,11 @@ status: draft
 sources:
   - https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_ikevpn/command/sec-cr-book.html
   - https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_vpnips/command/sec-cr-book.html
+concepts:
+  - "[[Cybersecurity/Privacy and Secure Access/IPsec|IPsec]]"
 ---
 
 # IPsec (Cisco IOS)
-Cisco IOS commands for [[Cybersecurity/Privacy and Secure Access/IPsec|IPsec]] VPNs.
 
 ## Verification
 ```text

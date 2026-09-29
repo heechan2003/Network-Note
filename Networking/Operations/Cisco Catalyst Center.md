@@ -23,7 +23,7 @@ SDN controller / Management Plane for SD-Access
 ![[Cisco Catalyst Center-img-20260922-172330.png]]
 
 ## Northbound API
-API exposes same functions as GUI over REST with JSON payloads
+API exposes same functions as GUI over [[Automation/Network Programmability/REST API|REST]] with JSON payloads
 - Authentication returns a token for subsequent requests
 - Integrate with ITSM and Monitoring systems, and script provisioning or inventory tasks
 

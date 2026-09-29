@@ -5,6 +5,8 @@ status: reviewed
 aliases:
   - Access Control List
   - ACL
+commands:
+  - "[[Networking/Cisco IOS/Commands/ACL (Cisco IOS)|ACL (Cisco IOS)]]"
 ---
 
 # Access Control Lists (ACLs)
@@ -18,8 +20,6 @@ An access control list (ACL) is an ordered policy used to permit, deny, or class
 ![[Attachments/Cybersecurity/Access Control Lists (ACLs)/Exported image 20260724141355-0.png|ACL 2 Src 10.0.0.1 1 if source IP 192.168.1.024, D...]]
 Packet doesn't match any ACE
 - Implicit Deny at the end of all ACLs
-
-Cisco IOS commands: [[Networking/Cisco IOS/Commands/ACL (Cisco IOS)|ACL (Cisco IOS)]]
 
 ## Standard ACLs
 Match traffic based only on the source IP address of the packet

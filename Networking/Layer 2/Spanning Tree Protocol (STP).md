@@ -7,13 +7,13 @@ aliases:
   - Spanning Tree Protocol
 sources:
   - https://www.cisco.com/c/en/us/tech/lan-switching/spanning-tree-protocol/index.html
+commands:
+  - "[[Networking/Cisco IOS/Commands/STP (Cisco IOS)|STP (Cisco IOS)]]"
 ---
 
 # Spanning Tree Protocol (STP)
 Spanning Tree Protocol prevents Layer 2 forwarding loops by creating a loop-free active topology and placing redundant paths in a non-forwarding state
 - interface remains operational for STP control traffic.
-
-Cisco IOS commands: [[Networking/Cisco IOS/Commands/STP (Cisco IOS)|STP (Cisco IOS)]]
 
 ## Versions
 **IEEE**

@@ -7,6 +7,8 @@ aliases:
   - First Hop Redundancy Protocol
 sources:
   - https://www.rfc-editor.org/rfc/rfc5798
+commands:
+  - "[[Networking/Cisco IOS/Commands/First Hop Redundancy Protocols (Cisco IOS)|First Hop Redundancy Protocols (Cisco IOS)]]"
 ---
 
 # First Hop Redundancy Protocols
@@ -34,8 +36,6 @@ Group can watch a tracked object (Interface) and react if it goes down
 - GLBP: decrement priority or weighting
 - Preemption must be enabled
 ![[First Hop Redundancy Protocols-img-20260911-150336.png]]
-
-Cisco IOS commands: [[Networking/Cisco IOS/Commands/First Hop Redundancy Protocols (Cisco IOS)|First Hop Redundancy Protocols (Cisco IOS)]]
 
 ## HSRP (Hot Standby Router Protocol)
 ![[Attachments/Networking/First Hop Redundancy Protocols/Exported image 20260724103424-2.png|PC4 R2 .253 SW2 SW4 DG .253 .2 .252 DG STANDBY ACT...]]

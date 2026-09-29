@@ -2,10 +2,11 @@
 type: command
 domain: networking
 status: reviewed
+concepts:
+  - "[[Networking/Application/Domain Name System (DNS)|DNS]]"
 ---
 
 # DNS (Cisco IOS)
-Cisco IOS commands for [[Networking/Application/Domain Name System (DNS)|DNS]].
 
 ## Host Cache
 - `# sh hosts`: show cached name-to-address mappings

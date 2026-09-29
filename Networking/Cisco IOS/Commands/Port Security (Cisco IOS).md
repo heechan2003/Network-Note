@@ -2,10 +2,11 @@
 type: command
 domain: networking
 status: reviewed
+concepts:
+  - "[[Cybersecurity/Defensive Controls/Switch Port Security|switch port security]]"
 ---
 
 # Port Security (Cisco IOS)
-Cisco IOS commands for [[Cybersecurity/Defensive Controls/Switch Port Security|switch port security]].
 
 ## Verification
 ```text

@@ -2,10 +2,11 @@
 type: command
 domain: networking
 status: reviewed
+concepts:
+  - "[[Networking/Layer 3/IPv6|IPv6]]"
 ---
 
 # IPv6 (Cisco IOS)
-Cisco IOS commands for [[Networking/Layer 3/IPv6|IPv6]].
 
 ## Forwarding
 - `(config)# ipv6 unicast-routing`: enable IPv6 packet forwarding

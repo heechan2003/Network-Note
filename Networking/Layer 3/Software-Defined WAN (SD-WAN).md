@@ -31,7 +31,7 @@ WAN architecture / centrally defined policy builds and controls encrypted overla
 ### vManage
 ![[Software-Defined WAN (SD-WAN)-img-20260922-173134.png]]
 Management Plane of the architecture / Network Mangement System (NMS) to configure and manage entire SD-WAN solution
-- GUI or REST API to access
+- GUI or [[Automation/Network Programmability/REST API|REST API]] to access
 - Create device configuration and network policies
 - Alerts events or outages
 - Only available as VMs

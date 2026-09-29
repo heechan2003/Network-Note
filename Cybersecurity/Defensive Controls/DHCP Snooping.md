@@ -2,6 +2,8 @@
 type: concept
 domain: cybersecurity
 status: reviewed
+commands:
+  - "[[Networking/Cisco IOS/Commands/DHCP Snooping (Cisco IOS)|DHCP Snooping (Cisco IOS)]]"
 ---
 
 # DHCP Snooping
@@ -13,8 +15,6 @@ platform-specific.
 - Trust only controlled paths on which legitimate server replies must arrive, such as an uplink toward the authorized DHCP server or relay; “uplink” alone is not sufficient reason to trust a port
 
 ![[Attachments/Cybersecurity/DHCP Snooping/Exported image 20260724141310-0.png|Check OK, Check OK, DHCP message forward as normal...]]
-
-Cisco IOS commands: [[Networking/Cisco IOS/Commands/DHCP Snooping (Cisco IOS)|DHCP Snooping (Cisco IOS)]]
 
 ## Attacks
 ### DHCP Starvation

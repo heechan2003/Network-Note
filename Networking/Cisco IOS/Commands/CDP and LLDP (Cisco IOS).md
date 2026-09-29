@@ -2,10 +2,11 @@
 type: command
 domain: networking
 status: reviewed
+concepts:
+  - "[[Networking/Layer 2/Layer 2 Discovery Protocols|CDP and LLDP]]"
 ---
 
 # CDP and LLDP (Cisco IOS)
-Cisco IOS commands for [[Networking/Layer 2/Layer 2 Discovery Protocols|CDP and LLDP]].
 
 ## Status
 - `# sh cdp`: display device CDP information

@@ -2,10 +2,12 @@
 type: command
 domain: networking
 status: reviewed
+concepts:
+  - "[[Networking/Application/Syslog|syslog]]"
 ---
 
 # Logging (Cisco IOS)
-Cisco IOS commands for local logging and [[Networking/Application/Syslog|syslog]].
+Cisco IOS commands for local logging and syslog.
 Syntax and supported destinations vary by platform and release.
 
 ## Local Destinations

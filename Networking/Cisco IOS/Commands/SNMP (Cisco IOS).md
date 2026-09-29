@@ -2,10 +2,11 @@
 type: command
 domain: networking
 status: reviewed
+concepts:
+  - "[[Networking/Application/Simple Network Management Protocol (SNMP)|SNMP]]"
 ---
 
 # SNMP (Cisco IOS)
-Cisco IOS commands for [[Networking/Application/Simple Network Management Protocol (SNMP)|SNMP]].
 
 ## Community Access
 ```text

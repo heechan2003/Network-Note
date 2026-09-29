@@ -9,8 +9,8 @@ status: reviewed
 - [[Networking/Application/Content Distribution Network (CDN)|Content Distribution Network]]
 - [[Networking/Application/Domain Name System (DNS)|Domain Name System]]
 
-## Web and APIs
-- [[Networking/Application/HTTP and REST APIs|HTTP and REST APIs]]
+## Web
+- [[Networking/Application/Hypertext Transfer Protocol (HTTP)|Hypertext Transfer Protocol]]
 
 ## File transfer and messaging
 - [[Networking/Application/FTP and TFTP|FTP and TFTP]]
@@ -20,10 +20,6 @@ status: reviewed
 - [[Networking/Application/Clock Synchronization|Clock Synchronization]]
 - [[Networking/Application/Simple Network Management Protocol (SNMP)|Simple Network Management Protocol]]
 - [[Networking/Application/Syslog|Syslog]]
-
-## NAT traversal and transition
-- [[Networking/Application/Session Traversal Utilities for NAT (STUN)|STUN]]
-- [[Networking/Application/Teredo|Teredo]]
 
 ## Related transport and security protocols
 - [[Networking/Transport/QUIC|QUIC]]

@@ -2,6 +2,8 @@
 type: concept
 domain: networking
 status: draft
+commands:
+  - "[[Networking/Cisco IOS/Commands/Multicast (Cisco IOS)|Multicast (Cisco IOS)]]"
 ---
 
 # Multicast
@@ -9,8 +11,6 @@ One source to many destination (group of receivers)
 - Only supports UDP traffic
 - Unicast (One stream per destination) is not scalable
 - Broadcast: Everyone in the domain receives the traffic, Routers don't forward broadcast
-
-Cisco IOS commands: [[Networking/Cisco IOS/Commands/Multicast (Cisco IOS)|Multicast (Cisco IOS)]]
 
 ## Multicast IP Address
 Multicast IP address represent group of receives

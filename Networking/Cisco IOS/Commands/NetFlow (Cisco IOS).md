@@ -4,10 +4,11 @@ domain: networking
 status: draft
 sources:
   - https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fnetflow/configuration/xe-16-12/fnf-xe-16-12-book.html
+concepts:
+  - "[[Networking/Operations/NetFlow|NetFlow]]"
 ---
 
 # NetFlow (Cisco IOS)
-Cisco IOS commands for [[Networking/Operations/NetFlow|NetFlow]].
 Flexible NetFlow (FNF) config is built from three independent components then applied to an interface
 
 ## Verification

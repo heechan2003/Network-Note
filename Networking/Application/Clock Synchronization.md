@@ -10,12 +10,12 @@ aliases:
   - Precision Time Protocol
 sources:
   - https://www.rfc-editor.org/rfc/rfc5905
+commands:
+  - "[[Networking/Cisco IOS/Commands/Clock Synchronization (Cisco IOS)|Clock Synchronization (Cisco IOS)]]"
 ---
 
 # Clock Synchronization
 Keeping device clocks aligned to a common time reference across a network
-
-Cisco IOS commands: [[Networking/Cisco IOS/Commands/Clock Synchronization (Cisco IOS)|Clock Synchronization (Cisco IOS)]]
 
 ## Clocks
 **Software Clock (System Clock)**

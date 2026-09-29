@@ -7,12 +7,12 @@ aliases:
   - Policy Based Routing
 sources:
   - https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_iri-pbr.html
+commands:
+  - "[[Networking/Cisco IOS/Commands/Route Maps (Cisco IOS)#Policy-Based Routing|PBR (Cisco IOS)]]"
 ---
 
 # Policy-Based Routing (PBR)
 Policy-based routing applies a traffic policy before normal destination-based forwarding so selected packets can use a different next hop
-
-Cisco IOS commands: [[Networking/Cisco IOS/Commands/Route Maps (Cisco IOS)#Policy-Based Routing|PBR (Cisco IOS)]]
 
 ## Traffic Policy
 A route map defines an ordered policy

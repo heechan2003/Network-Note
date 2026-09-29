@@ -8,14 +8,14 @@ aliases:
 sources:
   - https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_mp-multi-vrf-vrf-lite.html
   - https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html
+commands:
+  - "[[Networking/Cisco IOS/Commands/VRF (Cisco IOS)|VRF (Cisco IOS)]]"
 ---
 
 # Virtual Routing and Forwarding (VRF)
 Used to divide a single router into multiple virtual routers
 - Similar to how VLANs are used to divide a single switch (LAN) into multiple virtual switches (VLANs)
 - Used by MPLS Layer 3 VPNs / VRF-Lite provides separation without MPLS
-
-Cisco IOS commands: [[Networking/Cisco IOS/Commands/VRF (Cisco IOS)|VRF (Cisco IOS)]]
 
 ## Operation
 ![[Attachments/Networking/Virtual Routing and Forwarding (VRF)/Exported image 20260724103534-0.png|.10 192.168.1.024 .1 R1 1 192.168.2.024 10 GOO VRF...]]

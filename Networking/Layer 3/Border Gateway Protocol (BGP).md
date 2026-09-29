@@ -10,14 +10,14 @@ sources:
   - https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-external-sp-0.html
   - https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-soft-config.html
   - https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_irg-overview-0.html
+commands:
+  - "[[Networking/Cisco IOS/Commands/BGP (Cisco IOS)|BGP (Cisco IOS)]]"
 ---
 
 # Border Gateway Protocol (BGP)
 Routing between Networks/ISPs
 - Exchange routing information between AS and give administrators control over how internet traffic enters and leaves their network
 ![[Attachments/Networking/Border Gateway Protocol (BGP)/Border Gateway Protocol (BGP)-img-20260831-143815.png]]
-
-Cisco IOS commands: [[Networking/Cisco IOS/Commands/BGP (Cisco IOS)|BGP (Cisco IOS)]]
 
 ## BGP Neighbor
 BGP neighbor is a logical TCP peer, not necessarily a directly connected router

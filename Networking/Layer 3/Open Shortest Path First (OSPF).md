@@ -7,12 +7,12 @@ aliases:
   - Open Shortest Path First
 sources:
   - https://www.rfc-editor.org/rfc/rfc2328
+commands:
+  - "[[Networking/Cisco IOS/Commands/OSPF (Cisco IOS)|OSPF (Cisco IOS)]]"
 ---
 
 # Open Shortest Path First (OSPF)
 Shortest Path First algorithm (SPF) / Dijkstra's algorithm
-
-Cisco IOS commands: [[Networking/Cisco IOS/Commands/OSPF (Cisco IOS)|OSPF (Cisco IOS)]]
 
 ## Link State Routing
 Each router builds link-state database (LSDB) from flooded LSAs and calculates shortest paths / Routers in the same area converge on the same area-scoped topology information

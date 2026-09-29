@@ -2,12 +2,12 @@
 type: reference
 domain: networking
 status: reviewed
+commands:
+  - "[[Networking/Cisco IOS/Commands/STP (Cisco IOS)#PortFast|STP toolkit (Cisco IOS)]]"
 ---
 
 # STP Toolkit (STP Optional Features)
 Optional features that protect or speed up [[Networking/Layer 2/Spanning Tree Protocol (STP)|STP]] at the edge and on uplinks
-
-Cisco IOS commands: [[Networking/Cisco IOS/Commands/STP (Cisco IOS)#PortFast|STP toolkit (Cisco IOS)]]
 
 ## PortFast
 Allows an edge-facing port to move immediately to forwarding, skipping the

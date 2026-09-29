@@ -2,10 +2,11 @@
 type: command
 domain: networking
 status: reviewed
+concepts:
+  - "[[Networking/Layer 2/Link Aggregation and EtherChannel|link aggregation and EtherChannel]]"
 ---
 
 # Link Aggregation and EtherChannel (Cisco IOS)
-Cisco IOS commands for [[Networking/Layer 2/Link Aggregation and EtherChannel|link aggregation and EtherChannel]].
 
 ## Verification
 ```text

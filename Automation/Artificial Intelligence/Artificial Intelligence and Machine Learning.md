@@ -108,8 +108,3 @@ Deep learning is a subset of machine learning based on neural networks with mult
 - Disadvantages:
     - Resource intensive
     - Models can be difficult to interpret
- 
-## Cisco Catalyst Center
-Catalyst Center applies these techniques to network operations through AI Network Analytics and the Machine Reasoning Engine. See [[Networking/Operations/Cisco Catalyst Center|Cisco Catalyst Center]].
-
-

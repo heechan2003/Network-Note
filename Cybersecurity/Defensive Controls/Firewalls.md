@@ -4,6 +4,8 @@ domain: cybersecurity
 status: reviewed
 aliases:
   - Firewall
+commands:
+  - "[[Networking/Cisco IOS/Commands/Zone-Based Policy Firewall (Cisco IOS)|Zone-Based Policy Firewall (Cisco IOS)]]"
 ---
 
 # Firewalls

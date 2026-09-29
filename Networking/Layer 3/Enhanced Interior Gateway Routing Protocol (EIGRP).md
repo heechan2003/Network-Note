@@ -5,13 +5,13 @@ status: reviewed
 aliases:
   - EIGRP
   - Enhanced Interior Gateway Routing Protocol
+commands:
+  - "[[Networking/Cisco IOS/Commands/EIGRP (Cisco IOS)|EIGRP (Cisco IOS)]]"
 ---
 
 # Enhanced Interior Gateway Routing Protocol (EIGRP)
 An advanced distance-vector interior gateway protocol
 ![[Enhanced Interior Gateway Routing Protocol (EIGRP)-img-20260825-152558.png]]
-
-Cisco IOS commands: [[Networking/Cisco IOS/Commands/EIGRP (Cisco IOS)|EIGRP (Cisco IOS)]]
 
 ## Packets
 EIGRP uses Reliable Transport Protocol (RTP) to deliver packets between neighbors

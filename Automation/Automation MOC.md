@@ -10,4 +10,6 @@ status: reviewed
 
 ## Infrastructure Automation
 - [[Automation/Infrastructure Automation/Infrastructure Automation MOC|Infrastructure Automation]]
-- [[Automation/Ansible/Ansible MOC|Ansible]]
+
+## Network Programmability
+- [[Automation/Network Programmability/Network Programmability MOC|Network Programmability]]

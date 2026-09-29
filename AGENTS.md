@@ -68,6 +68,8 @@ Optional properties:
 - `aliases`: YAML list of useful alternative names
 - `sources`: YAML list of primary source URLs
 - `last_verified: YYYY-MM-DD`: required when `status` is `verified`
+- `commands`: YAML list of quoted wikilinks from a concept note to its Cisco IOS command note or command headings
+- `concepts`: YAML list of quoted wikilinks from a Cisco IOS command note to the concepts it configures
 
 Status meanings:
 
@@ -135,11 +137,14 @@ Rules:
 
 ### Concept and Command Pairs
 
-A concept note and its command note must link to each other:
+A concept note and its command note must link to each other through properties, not body lines:
 
-- The concept note ends its introduction, before the first H2, with a line such as `Cisco IOS commands: [[Networking/Cisco IOS/Commands/OSPF (Cisco IOS)|OSPF (Cisco IOS)]]`.
-- The command note begins directly under its H1 with a line such as `Cisco IOS commands for [[Networking/Layer 3/Open Shortest Path First (OSPF)|OSPF]].`
-- When one command note covers several concepts, link each concept from the command note, and link each concept to the matching command heading.
+- The concept note lists its command note in `commands`, for example `commands:` followed by `  - "[[Networking/Cisco IOS/Commands/OSPF (Cisco IOS)|OSPF (Cisco IOS)]]"`.
+- The command note lists its concept in `concepts`, for example `concepts:` followed by `  - "[[Networking/Layer 3/Open Shortest Path First (OSPF)|OSPF]]"`.
+- Quote each wikilink so YAML parses it as a string.
+- When one command note covers several concepts, list each concept in the command note's `concepts`, and point each concept's `commands` entry at the matching command heading.
+- A command note may keep a plain-text scope sentence under its H1 when it adds information, such as `Cisco IOS commands for DHCP servers, relays, and clients.`, without repeating the pair link.
+- Inline body links to specific command headings remain allowed where a section explains that relationship.
 
 Store note-owned assets under:
 

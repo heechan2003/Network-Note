@@ -2,10 +2,11 @@
 type: command
 domain: networking
 status: reviewed
+concepts:
+  - "[[Networking/Application/Clock Synchronization|clock synchronization]]"
 ---
 
 # Clock Synchronization (Cisco IOS)
-Cisco IOS commands for [[Networking/Application/Clock Synchronization|clock synchronization]].
 
 ## NTP
 ### Verification

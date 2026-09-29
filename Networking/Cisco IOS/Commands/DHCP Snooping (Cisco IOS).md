@@ -2,10 +2,11 @@
 type: command
 domain: networking
 status: reviewed
+concepts:
+  - "[[Cybersecurity/Defensive Controls/DHCP Snooping|DHCP snooping]]"
 ---
 
 # DHCP Snooping (Cisco IOS)
-Cisco IOS commands for [[Cybersecurity/Defensive Controls/DHCP Snooping|DHCP snooping]].
 
 ## Verification
 ```text

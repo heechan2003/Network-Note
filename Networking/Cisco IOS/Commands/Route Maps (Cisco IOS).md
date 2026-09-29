@@ -7,6 +7,8 @@ sources:
   - https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_iri-pbr.html
   - https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-s1.html
 last_verified: 2026-08-25
+concepts:
+  - "[[Networking/Layer 3/Policy Based Routing (PBR)|PBR]]"
 ---
 
 # Route Maps (Cisco IOS)

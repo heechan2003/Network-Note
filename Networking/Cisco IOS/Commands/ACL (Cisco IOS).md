@@ -2,10 +2,11 @@
 type: command
 domain: networking
 status: reviewed
+concepts:
+  - "[[Cybersecurity/Defensive Controls/Access Control Lists (ACLs)|access control lists]]"
 ---
 
 # ACL (Cisco IOS)
-Cisco IOS commands for [[Cybersecurity/Defensive Controls/Access Control Lists (ACLs)|access control lists]].
 
 ## Verification
 ```text

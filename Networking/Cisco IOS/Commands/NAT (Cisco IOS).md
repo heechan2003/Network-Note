@@ -2,10 +2,11 @@
 type: command
 domain: networking
 status: reviewed
+concepts:
+  - "[[Networking/Layer 3/Network Address Translation (NAT)|NAT]]"
 ---
 
 # NAT (Cisco IOS)
-Cisco IOS commands for [[Networking/Layer 3/Network Address Translation (NAT)|NAT]].
 
 ## Verification
 ```text

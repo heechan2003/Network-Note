@@ -16,4 +16,4 @@ status: reviewed
 - [[Networking/Transport/Transport Layer Security (TLS)|Transport Layer Security]]
 
 ## Related application protocols
-- [[Networking/Application/HTTP and REST APIs|HTTP and REST APIs]]
+- [[Networking/Application/Hypertext Transfer Protocol (HTTP)|Hypertext Transfer Protocol]]

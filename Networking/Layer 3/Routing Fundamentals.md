@@ -2,6 +2,8 @@
 type: concept
 domain: networking
 status: reviewed
+commands:
+  - "[[Networking/Cisco IOS/Commands/Routing (Cisco IOS)|Routing (Cisco IOS)]]"
 ---
 
 # Routing Fundamentals
@@ -9,8 +11,6 @@ Determines end-to-end path via routing algorithms and protocols, building the fo
 - **Forwarding**: Local action at the router, moves packets to output link using table
 - **Default Route**: Least specific route possible 0.0.0.0/0 / Often used to direct traffic to the internet
 - **Longest Prefix Matching**: Router receives IP packet, uses destination IP address to decide which interface or next-hop the packet should go to
-
-Cisco IOS commands: [[Networking/Cisco IOS/Commands/Routing (Cisco IOS)|Routing (Cisco IOS)]]
 
 ## Dynamic Routing
 ![[Attachments/Networking/Routing Fundamentals/Exported image 20260724103352-0.png|ADVERTISEMENT You can reach 192.168.4.024 via me. ...]]
@@ -35,8 +35,7 @@ Cisco IOS commands: [[Networking/Cisco IOS/Commands/Routing (Cisco IOS)|Routing 
 Value of the routes to determine which is best  
 Used to compare routes learned via the same routing protocol
  
-**ECMP (Equal-Cost Multipath):** Install and distribute traffic across multiple
-eligible paths with equal routing preference and metric
+**ECMP (Equal-Cost Multipath):** Install and distribute traffic across multiple eligible paths with equal routing preference and metric
 ![[Attachments/Networking/Routing Fundamentals/Exported image 20260724103354-1.png|IGP Metric Explanation Each router in the path cou...]] 
 ### AD (Administrative Distance)
 On Cisco IOS, administrative distance selects between otherwise competing

@@ -9,16 +9,17 @@ aliases:
   - Multipoint GRE
 sources:
   - https://www.rfc-editor.org/rfc/rfc2784
+commands:
+  - "[[Networking/Cisco IOS/Commands/GRE (Cisco IOS)|GRE (Cisco IOS)]]"
 ---
 
 # Generic Routing Encapsulation (GRE)
 Protocol that encapsulates packets in order to route other protocols over IP network
+- Builds an [[Networking/Virtualization/Overlay Networking|overlay]] tunnel across the underlying IP network between two tunnel endpoints
 - Stateless and connectionless: no flow control, error recovery, ordering guarantees
 - Keepalive is a separate liveness check layered on top, not a GRE property
 - IP Protocol 47 / RFC 2784
 - [[Cybersecurity/Privacy and Secure Access/IPsec#GRE over IPsec|GRE over IPsec]]: GRE handles the encapsulation of traffic a policy-based IPsec SA couldn't otherwise carry (multicast routing hellos, non-IP payloads)
-
-Cisco IOS commands: [[Networking/Cisco IOS/Commands/GRE (Cisco IOS)|GRE (Cisco IOS)]]
 
 ## GRE Encapsulation
 ### GRE Header

@@ -2,6 +2,8 @@
 type: concept
 domain: networking
 status: draft
+commands:
+  - "[[Networking/Cisco IOS/Commands/STP (Cisco IOS)#MST|MST (Cisco IOS)]]"
 ---
 
 # Multiple Spanning Tree (MST)
@@ -10,8 +12,6 @@ status: draft
 - Single common external tree (CIST) CST + IST
 
 ![[Multiple Spanning Tree (MST)-img-20260801-154040.png]]
-
-Cisco IOS commands: [[Networking/Cisco IOS/Commands/STP (Cisco IOS)#MST|MST (Cisco IOS)]]
 
 ## MST Regions
 Switches with same attributes configured

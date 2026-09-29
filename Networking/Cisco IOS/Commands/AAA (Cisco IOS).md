@@ -6,10 +6,12 @@ aliases:
   - AAA commands
   - TACACS+ (Cisco IOS)
   - RADIUS (Cisco IOS)
+concepts:
+  - "[[Cybersecurity/Identity and Access/Authentication Servers#AAA Server|AAA servers]]"
 ---
 
 # AAA (Cisco IOS)
-Cisco IOS commands for AAA with [[Cybersecurity/Identity and Access/Authentication Servers#AAA Server|AAA servers]] such as RADIUS and TACACS+.
+Cisco IOS commands for AAA with AAA servers such as RADIUS and TACACS+.
 
 ## Verification
 ```text

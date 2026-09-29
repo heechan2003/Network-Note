@@ -2,10 +2,12 @@
 type: command
 domain: networking
 status: reviewed
+concepts:
+  - "[[Networking/Layer 2/Network Switch (Bridge)|switch]]"
 ---
 
 # MAC Address Table (Cisco IOS)
-Cisco IOS commands for the MAC address table that a [[Networking/Layer 2/Network Switch (Bridge)|switch]] builds through self-learning.
+Cisco IOS commands for the MAC address table that a switch builds through self-learning.
 
 ## Verification
 ```text

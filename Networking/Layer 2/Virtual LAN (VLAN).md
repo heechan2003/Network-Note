@@ -5,6 +5,8 @@ status: reviewed
 aliases:
   - VLAN
   - VLAN (Virtual LAN)
+commands:
+  - "[[Networking/Cisco IOS/Commands/VLAN (Cisco IOS)|VLAN (Cisco IOS)]]"
 ---
 
 # Virtual LAN (VLAN)
@@ -13,8 +15,6 @@ Group of devices in the same broadcast domain, separated logically instead of ph
 ![[Attachments/Networking/Virtual LAN (VLAN)/Exported image 20260724103557-0.png|Local Area Networks A group of devices in the same...]]
 - A Layer 3 router or multilayer switch is required for communication between VLANs
 - Configured on switches on a per-interface basis
-
-Cisco IOS commands: [[Networking/Cisco IOS/Commands/VLAN (Cisco IOS)|VLAN (Cisco IOS)]]
 
 ## IEEE 802.1Q (dot1q)
 Industry Standard Trunking Protocol

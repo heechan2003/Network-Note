@@ -2,10 +2,11 @@
 type: command
 domain: networking
 status: draft
+concepts:
+  - "[[Cybersecurity/Defensive Controls/Firewalls#Zone-Based Policy Firewall (ZBFW)|Zone-Based Policy Firewall]]"
 ---
 
 # Zone-Based Policy Firewall (Cisco IOS)
-Cisco IOS commands for the [[Cybersecurity/Defensive Controls/Firewalls#Zone-Based Policy Firewall (ZBFW)|Zone-Based Policy Firewall]].
 
 ## Verification
 ```text

@@ -5,14 +5,14 @@ status: reviewed
 aliases:
   - CDP - LLDP
   - Layer 2 Discovery Protocol
+commands:
+  - "[[Networking/Cisco IOS/Commands/CDP and LLDP (Cisco IOS)|CDP and LLDP (Cisco IOS)]]"
 ---
 
 # Layer 2 Discovery Protocols
 Share information with and discover information about neighboring devices
 - host name, IP address, device type, VLAN etc
 - Often considered a security risk
-
-Cisco IOS commands: [[Networking/Cisco IOS/Commands/CDP and LLDP (Cisco IOS)|CDP and LLDP (Cisco IOS)]]
 
 ## CDP (Cisco Discovery Protocol)
 Cisco Proprietary Protocol

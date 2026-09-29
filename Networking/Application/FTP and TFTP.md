@@ -8,6 +8,8 @@ aliases:
   - TFTP
   - File Transfer Protocol
   - Trivial File Transfer Protocol
+commands:
+  - "[[Networking/Cisco IOS/Commands/FTP (Cisco IOS)|FTP (Cisco IOS)]]"
 ---
 
 # File Transfer Protocol (FTP) and Trivial File Transfer Protocol (TFTP)
@@ -16,8 +18,6 @@ FTP and TFTP are distinct protocols for transferring files over a network.
 - Username / password for authentication, no encryption
 
 ![[Attachments/Networking/FTP and TFTP/Exported image 20260724140552-0.png|1. Get the IOS image from Cisco. 2. Put the IOS im...]]  
-
-Cisco IOS commands: [[Networking/Cisco IOS/Commands/FTP (Cisco IOS)|FTP (Cisco IOS)]]
 
 ## Secure Alternatives
 - FTPS: FTP protected by TLS

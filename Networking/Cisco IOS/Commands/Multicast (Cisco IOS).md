@@ -6,10 +6,12 @@ sources:
   - https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-multicast/ip-multicast/m_imc_basic_cfg-0.html
   - https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/multicast/multicast-configuration-guide/igmp.html
   - https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-multicast/b-ip-multicast/m_ip6-mcast-pim-sm-0.html
+concepts:
+  - "[[Networking/Layer 3/Multicast|multicast]]"
 ---
 
 # Multicast (Cisco IOS)
-Cisco IOS commands for [[Networking/Layer 3/Multicast|multicast]] routing, PIM, and IGMP.
+Cisco IOS commands for multicast routing, PIM, and IGMP.
 
 ## Verification
 ```text

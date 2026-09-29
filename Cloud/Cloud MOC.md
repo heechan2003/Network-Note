@@ -10,3 +10,4 @@ status: reviewed
 
 ## Platforms
 - [[Cloud/AWS/AWS MOC|Amazon Web Services (AWS)]]
+- [[Cloud/Kubernetes|Kubernetes]]

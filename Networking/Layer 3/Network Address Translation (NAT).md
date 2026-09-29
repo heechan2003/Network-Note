@@ -5,13 +5,19 @@ status: reviewed
 aliases:
   - NAT
   - NAT (Network Address Translation)
+  - STUN
+  - Session Traversal Utilities for NAT
+  - Teredo
+sources:
+  - https://www.rfc-editor.org/rfc/rfc8489
+  - https://www.rfc-editor.org/rfc/rfc8656
+commands:
+  - "[[Networking/Cisco IOS/Commands/NAT (Cisco IOS)|NAT (Cisco IOS)]]"
 ---
 
 # Network Address Translation (NAT)
 ![[Attachments/Networking/Network Address Translation (NAT)/Exported image 20260724103510-0.png|Screenshot 20250805 at 7.27.12 PM.png]]
 NAT commonly translates [[Networking/Layer 3/Subnetting#Private and Loopback Prefixes|private IPv4 ranges]] to public addresses
-
-Cisco IOS commands: [[Networking/Cisco IOS/Commands/NAT (Cisco IOS)|NAT (Cisco IOS)]]
 
 ## Source NAT
 ![[Attachments/Networking/Network Address Translation (NAT)/Exported image 20260724103512-1.png|R1 translates 192.168.0.167 to 203.0.113.1 Src Dst...]]
@@ -71,3 +77,21 @@ NAT behaves symmetrically without difference between inside or outside interface
 1. Routing lookup when packet is received
 2. NAT translated if required
 3. Another routing lookup before packet is forwarded
+
+## NAT Traversal
+NAT blocks connections started from outside: an outside peer cannot reach an inside host until that host has created a mapping / Peer-to-peer applications such as VoIP and WebRTC work around this with helper protocols
+
+### STUN (Session Traversal Utilities for NAT)
+the host sends a Binding Request to a public STUN server, which replies with the source address and port it saw, which is the host's inside global address and PAT port (UDP/TCP 3478, TLS/DTLS 5349)
+- The learned address is only reusable when the NAT uses endpoint-independent mapping; with endpoint-dependent ("symmetric") mapping, each destination gets a new mapping, so other peers cannot use it
+- TURN relays traffic through a server when no direct path works, at the cost of bandwidth and latency
+- STUN is a building block for ICE, not a complete traversal solution
+
+### Teredo
+Legacy transition technology that tunnels IPv6 over UDP/IPv4 for a host behind some kinds of NAT (UDP 3544)
+- Native IPv6 or an operator-managed transition mechanism is preferable when available
+![[Attachments/Networking/Network Address Translation (NAT)/Exported image 20260724140541-0.jpeg|chalk_0902img3.jpg]]
+
+**Teredo client:** End host
+**Teredo server:** Assists a client with address configuration and NAT discovery
+**Teredo relay:** Forwards traffic between Teredo clients and native IPv6 networks
