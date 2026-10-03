@@ -104,17 +104,16 @@ Status meanings:
 - Never nest a fenced code block directly under a list marker. Use inline code for short keywords in a list, or place a multi-line command block at the top level.
 - Keep explanatory prose outside command fences. Retain `!` only when it is part of literal IOS configuration or captured output.
 
-## Links and Attachments
+## Links
 
-Use path-qualified Obsidian wikilinks for internal notes and embeds:
+Use path-qualified Obsidian wikilinks for internal notes:
 
 ```markdown
 [[Networking/Layer 3/Open Shortest Path First (OSPF)|OSPF]]
-![[Attachments/Networking/Open Shortest Path First (OSPF)/packet-format.png]]
 ```
 
 Use normal Markdown links for external sources. Do not introduce basename-only
-internal links.
+links to notes.
 
 ### Link Relationships
 
@@ -145,16 +144,6 @@ A concept note and its command note must link to each other through properties, 
 - When one command note covers several concepts, list each concept in the command note's `concepts`, and point each concept's `commands` entry at the matching command heading.
 - A command note may keep a plain-text scope sentence under its H1 when it adds information, such as `Cisco IOS commands for DHCP servers, relays, and clients.`, without repeating the pair link.
 - Inline body links to specific command headings remain allowed where a section explains that relationship.
-
-Store note-owned assets under:
-
-```text
-Attachments/<Domain>/<Owning Note>/
-```
-
-Move or rename an attachment only while updating every embed that references
-it. Use `Attachments/Shared/` only when an asset is genuinely referenced by
-multiple notes.
 
 ## Maps of Content
 

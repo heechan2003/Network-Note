@@ -7,12 +7,8 @@ aliases:
   - Cisco DNA Center
   - DNA Center
 sources:
-  - https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-2-x/user-guide/cisco-catalyst-center-user-guide-3-2-x/b_cisco_catalyst_center_ug_3_1_x_chapter_01110.html
-  - https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center-assurance/3-1-x/b_cisco_catalyst_assurance_3_1_x_ug/b_cisco_catalyst_assurance_3_1_x_ug_chapter_010.html
-  - https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-1-x/user_guide/b_cisco_catalyst_center_user_guide_3_1_x/m_design-the-network-hierarchy.html
-  - https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/2-3-7/user_guide/b_cisco_catalyst_center_user_guide_237/m_configure-network-settings.html
-  - https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/2-3-7/user_guide/b_cisco_catalyst_center_user_guide_237/b_cisco_dna_center_ug_2_3_7_chapter_0100.html
-  - https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/2-3-7/user_guide/b_cisco_catalyst_center_user_guide_237/m_configure-network-profiles.html
+  - https://www.cisco.com/c/en/us/support/cloud-systems-management/dna-center/products-user-guide-list.html
+  - https://developer.cisco.com/docs/catalyst-center/
 ---
 
 # Cisco Catalyst Center
@@ -23,9 +19,64 @@ SDN controller / Management Plane for SD-Access
 ![[Cisco Catalyst Center-img-20260922-172330.png]]
 
 ## Northbound API
-API exposes same functions as GUI over [[Automation/Network Programmability/REST API|REST]] with JSON payloads
-- Authentication returns a token for subsequent requests
+API exposes same functions as GUI over [[Automation/Network Programmability/REST API|REST]] with JSON payloads / Paths below are from Catalyst Center API 3.1.6
 - Integrate with ITSM and Monitoring systems, and script provisioning or inventory tasks
+- System APIs `/dna/system/api/v1/...`: platform functions such as authentication
+- Intent APIs `/dna/intent/api/v1/...`: network functions such as inventory, sites, and provisioning
+
+### Authentication
+Token-based: log in once then send the token with every call
+1. POST to `/dna/system/api/v1/auth/token` with Basic authentication: Base64 `username:password` in the `Authorization` header
+2. 200 OK returns the token in the `"Token"` key of the JSON body
+3. Every later request carries the token in the `X-Auth-Token` header
+- Token lifetime is 60 minutes / an expired token returns 401 Unauthorized and the client must request a new one
+
+```http
+POST https://<catalyst-center>/dna/system/api/v1/auth/token
+Authorization: Basic <base64-credentials>
+Content-Type: application/json
+```
+
+```json
+{
+  "Token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9..."
+}
+```
+
+### Device Inventory
+GET `/dna/intent/api/v1/network-device` returns the devices in Inventory
+- 200 OK with the device list as the array under `"response"`, next to `"version"`
+- Each entry is one device: hostname, management IP, platform, software version, reachability, role
+- `limit`: records per page, 1 to 500
+- `offset`: first record to return, numbered from 1 / `?limit=1&offset=2` returns only the second device
+
+```http
+GET https://<catalyst-center>/dna/intent/api/v1/network-device?limit=1&offset=2
+X-Auth-Token: <token>
+```
+
+```json
+{
+  "response": [
+    {
+      "hostname": "c9300-1.example.com",
+      "managementIpAddress": "192.0.2.21",
+      "platformId": "C9300-48U",
+      "softwareType": "IOS-XE",
+      "softwareVersion": "17.15.1",
+      "reachabilityStatus": "Reachable",
+      "role": "ACCESS"
+    }
+  ],
+  "version": "1.0"
+}
+```
+
+### Asynchronous Requests
+Many intent API calls that change state run as background tasks
+- 202 Accepted: request accepted but not finished / not a success result yet
+- Body under `"response"` carries a `taskId` and a task-status `url`
+- Client polls that task URL to learn whether the task succeeded or failed
 
 ## Onboarding
 **Discovery**

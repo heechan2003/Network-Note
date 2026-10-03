@@ -68,18 +68,29 @@ Combining multiple physical switches to operate as one logical device with a sin
 Access-layer switches (Catalyst 9300) joined by dedicated stack cables (StackWise cable) in a ring
 - One control plane, configuration, management IP for whole stack
 - One member is active (stack master), another is standby
-- backplane ring carries inter-member traffic / EtherChannels span members
+- backplane ring carries inter-member traffic
+- Cross-stack EtherChannel: One EtherChannel with member links on different stack members
 ![[Network Switch (Bridge)-img-20260909-160536.png]]
 
 **Cisco StackWise Virtual**
 Two chassis switches (Catalyst 9500/9600) bonded into one logical switch over StackWise Virtual Link (SVL): built from standard high-speed ports
+![[Network Switch (Bridge)-img-20261002-232819.png]]
 - Successor of legacy Catalyst 6500 Virtual Switching System (VSS): uses Virtual Switch Link (VSL)
 - Dual-active detection (DAD) link detects SVL failure, both peer assumes active role
+- Multichassis EtherChannel (MEC): One EtherChannel with member links on both chassis / the connected device sees a single switch
 
 ### Stateful Switchover (SSO) / Non-Stop-Forwarding (NSF)
 SSO/NSF is a layer that sits underneath stacking and chassis virtualization
 - SSO: Control-plane Redundancy Mode
 	- Two control plane instances: One active, One Hot standby
 - NSF: Keeps data plane forwarding from existing FIB while control plane re-converges after an SSO switchover
+- Gap: Routing protocol sessions die with the old active control plane
+	- neighbors declare adjacency down and remove routes through the device, traffic stops arriving even though NSF keeps device forwarding
 
+**Graceful Restart (GR)**
+Neighbors keep using the restarting router's routes until it recovers
+- Routing protocol extension requiring GR-aware neighbors
 
+**Nonstop Routing (NSR)**
+Standby already holds the routing protocol sessions and neighbors never notice the switchover
+- No neighbor support needed / costs CPU and memory for constant state syncing

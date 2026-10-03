@@ -42,5 +42,40 @@ necessarily mean traffic traverses the public Internet.
 |Reliability|Providers offer building blocks for backup and multi-site designs, but durability, availability, recovery, and testing remain architecture-dependent customer responsibilities|
 |Testing|Testing and Development of applications that are primarily serviced on-premises|
 |Isolation scenarios|Network segmentation and workload controls can separate public services from sensitive systems; they do not automatically prevent attacks or replace secure design|
-## Connection to Cloud Resources
-![[Attachments/Cloud/Cloud Computing/Exported image 20260724103117-2.png|Private WAN Service Provider Enterprise Network Cl...]]
+## Cloud WAN Traffic
+### Internet
+![[Cloud Computing-img-20261002-230335.png]]
+Enterprise reaches the cloud provider over its regular Internet connection
+- Cheaper compared to private WAN options
+- Available almost everywhere and quick to provision
+- Public network: traffic between users and cloud is exposed
+- Bandwidth not guaranteed
+- No QoS: Internet is best-effort only / delay and loss sensitive applications suffer
+- No SLA: Little guarantee of bandwidth or availability
+
+**Site-to-Site VPN**
+[[Cybersecurity/Privacy and Secure Access/IPsec|IPsec]] tunnel between the enterprise edge and the cloud provider
+- supported by most cloud providers
+- Does not solve bandwidth, QoS, or SLA / traffic still crosses the Internet
+- Example: [[Cloud/AWS/Networking and Content Delivery/AWS Hybrid Networking#Site-to-Site VPN|AWS Site-to-Site VPN]]
+
+### Private WAN
+![[Cloud Computing-img-20261002-230351.png]]
+Dedicated connection from the enterprise site to the cloud provider
+- Higher and consistent bandwidth
+- SLA: Guaranteed bandwidth and availability
+- Traffic stays off public internet
+- Higher cost, longer provisioning time and tied to one provider
+- Example: [[Cloud/AWS/Networking and Content Delivery/AWS Hybrid Networking#Direct Connect (DX)|AWS Direct Connect]], Microsoft Azure ExpressRoute
+
+### Intercloud Exchange
+![[Cloud Computing-img-20261002-230359.png]]
+Provider connected to multiple cloud providers that offers one private WAN connection to reach them
+- Keeps private WAN benefits without being tied to one cloud provider
+- Adding or switching cloud providers does not require replacing the private WAN connection
+
+### Virtual Network Functions![[Cloud Computing-img-20261002-230439.png]]
+Cloud VMs use public IP addresses reachable from the Internet or private IP addresses behind the provider's router and load balancer
+- Provider's built-in router and load balancer offer limited features
+- Deploying a [[Networking/Virtualization/Network Functions Virtualization (NFV)|VNF]] in the cloud network gives the same features as on-premises devices
+- Example: Catalyst 8000V router to extend DMVPN into the cloud, ASAv firewall to apply the same firewall policy as on-premises

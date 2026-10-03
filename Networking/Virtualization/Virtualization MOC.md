@@ -9,8 +9,9 @@ status: draft
 - [[Networking/Virtualization/Overlay Networking|Overlay Networking]]
 
 ## Device Virtualization
-- [[Networking/Virtualization/Hypervisors and Virtual Machines|Hypervisors and Virtual Machines]]
+- [[Foundations/Virtualization/Virtual Machine|Virtual Machine]]
 - [[Networking/Virtualization/Virtual Switching|Virtual Switching]]
+- [[Networking/Virtualization/Network Functions Virtualization (NFV)|Network Functions Virtualization (NFV)]]
 
 ## Network Virtualization
 - [[Networking/Virtualization/Locator ID Separation Protocol (LISP)|Locator ID Separation Protocol (LISP)]]

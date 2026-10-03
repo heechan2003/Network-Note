@@ -22,8 +22,10 @@ Syslog is a family of standards and implementations for event-message logging
 |severity|severity of the logged event|
 |MNEMONIC|short code for the message, indicates what happened|
 |description|Detailed information about the event being reported|
-### Security Levels
-![[Attachments/Networking/Syslog/Exported image 20260724140618-2.png|Level Keyword Description 0 Emergency System is un...]] 
+### Severity Levels
+Configuring a level logs that level and every more severe level
+![[Attachments/Networking/Syslog/Exported image 20260724140618-2.png|Level Keyword Description 0 Emergency System is un...]]
+
 ### Line
 | Logging Destination | Behavior                                                                                                                     |
 | ------------------- | ---------------------------------------------------------------------------------------------------------------------------- |

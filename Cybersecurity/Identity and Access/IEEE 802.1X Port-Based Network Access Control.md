@@ -57,7 +57,7 @@ EAP is a framework that carries authentication methods
 	- RADIUS can transport derived keying material to the authenticator in protected attributes
 2. The authenticator forwards EAP-Success and applies authorization policy
 3. Wi-Fi then uses the 802.11 four-way handshake to confirm and install link-encryption keys
-	- Ordinary wired 802.1X has no Wi-Fi four-way handshake / MACsec deployments use MKA instead
+	- Ordinary wired 802.1X has no Wi-Fi four-way handshake / [[Cybersecurity/Privacy and Secure Access/MACsec#Keying|MACsec]] deployments use MKA instead
 4. The controlled port is authorized according to policy, after which the endpoint can use services such as DHCP
  
 **EAP pass-through:** The authenticator relays EAP between the supplicant and

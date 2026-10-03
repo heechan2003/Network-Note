@@ -13,6 +13,7 @@ General pattern behind tunneling and network virtualization technologies
 - Overlay networking addresses
 	- forwarding limitations: data forwarding tied to physical paths
 	- slow deployments: new tenant, isolated segment need VLAN, ACL, routing policy configuration on multiple devices
+- QoS to prioritize traffic based on outer (underlay) or inner (overlay) packet headers
 ![[Overlay Networking-img-20260928-001539.png]]
 
 **Independence**
@@ -21,11 +22,15 @@ Overlay and underlay change without affecting each other as long as underlay rea
 ## Underlay
 Physical (or physically-routed) network / Transport network
 - only job is transportation / delivering packets from A to B
-- Layer 3 routed only (OSPF / IS-IS / BGP)
+- Carries encapsulated overlay traffic as ordinary IP packets / unaware of overlay endpoints, segments, or policy
+- Requires increased MTU due to encapsulation overhead
+
+**Routing**
+Typically Layer 3 routed (OSPF / IS-IS / BGP) / Layer 2 underlay is possible but STP blocks redundant links
+- Only needs routes to tunnel endpoint addresses (usually loopbacks) / endpoint routes stay in the overlay, keeping the underlay routing table small and stable
+- Point-to-point routed links
 - Redundant links can be used with ECMP instead of being blocked
 - Fast convergence: BFD for rapid failure detection, Fast Reroute (e.g. LFA) for pre-computed backup paths
-- Requires increased MTU due to encapsulation overhead
-- QoS to prioritize traffic based on outer (underlay) or inner (overlay) packet headers
 
 ## Overlay
 Virtual network built on top of an underlay by encapsulating traffic between endpoints

@@ -8,6 +8,14 @@ concepts:
 
 # SNMP (Cisco IOS)
 
+## Verification
+```text
+# show snmp
+# show snmp group
+# show snmp user
+# show snmp host
+```
+
 ## Community Access
 ```text
 (config)# snmp-server community <community-string> {ro | rw} [<access-list>]

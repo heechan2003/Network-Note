@@ -73,6 +73,31 @@ allowing protocol-aware policy and content inspection
 2. For an authorized user, the gateway opens a separate Telnet connection to the destination and relays application data
 3. Router filter blocks all telnet connections not originating from gateway
 
+## Next-Generation Firewall (NGFW)
+Stateful firewall that also inspects applications and threats
+- policy decides on application, user, and content, not only addresses and ports
+
+### Required Capabilities
+
+| Capability                   | What It Adds                                                                         |
+| ---------------------------- | ------------------------------------------------------------------------------------ |
+| Stateful inspection          | Standard firewall base: tracks connections and filters by address and port           |
+| Integrated IPS               | Inspects permitted traffic for known attacks and blocks them inline                  |
+| Application awareness        | Identifies applications regardless of port (Application Visibility and Control, AVC) |
+| External threat intelligence | Updates IPS signatures and reputation data from feed such as Cisco Talos             |
+
+### Additions
+- URL filtering: Blocks websites by category or reputation
+- Malware protection: Checks files crossing the firewall against reputation and sandbox results
+- Identity-based policy: Rules written per user or group
+	- learned from ISE or a directory
+- TLS decryption: Decrypts and inspects encrypted traffic
+
+### Cisco Secure Firewall
+Cisco's NGFW (formerly Firepower)
+- Firepower Threat Defense (FTD): Software image combining ASA firewall functions and Snort-based IPS
+- Managed centrally by Secure Firewall Management Center (FMC) or locally by Secure Firewall Device Manager (FDM) on small appliances
+
 ## Host Based
 Software or operating-system control that filters traffic at an individual server or endpoint
 - Tailor filtering rules to the host environment

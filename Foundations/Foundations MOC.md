@@ -33,3 +33,7 @@ status: reviewed
 - [[Foundations/Operating Systems/Linux|Linux]]
 - [[Foundations/Operating Systems/Linux Filesystem Hierarchy|Linux Filesystem Hierarchy]]
 - [[Foundations/Linux Commands/Linux Commands MOC|Linux Commands]]
+
+## Virtualization
+- [[Foundations/Virtualization/Virtual Machine|Virtual Machine]]
+- [[Foundations/Virtualization/Container|Container]]

@@ -22,11 +22,15 @@ control from packet forwarding
  
 ## Southbound Interface (SBI)
 Used for communication between the controller and the network devices it controls 
-
-### Gathered Information
-- Devices in the network, topology, available interfaces in each devices, configurations
-- Consists of communication protocol and API (facilitate data exchanges between programs)
+- Consists of communication protocol and API: facilitate data exchanges between programs
+- Gathered Information: Devices in the network, topology, available interfaces in each devices, configurations
 - Examples include OpenFlow, NETCONF/YANG, RESTCONF, gNMI, P4Runtime, and vendor-specific APIs
- 
+
 ## Northbound Interface (NBI)
-Allows users to interact with the controller, access the data it gathers
+Used to access the SDN controller itself
+- Connected through GUI or API
+- Used to automate network administration such as
+	- List information from all network devices
+	- Show status of all physical interfaces in the network
+	- Add new VLAN on all switches
+	- Show topology of entire network

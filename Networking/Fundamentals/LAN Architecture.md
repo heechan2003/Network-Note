@@ -12,21 +12,36 @@ aliases:
 A local area network connects devices within a limited site or campus
 VLANs can divide one physical LAN into multiple Layer 2 broadcast domains
 
-## Campus LAN Architecture
-Hierarchical, Scalable Approach
-- North-South Traffic
-
-### 2 - Tier / Collapsed Layer
+## 2 - Tier Campus LAN
+Collapsed Layer
 ![[Attachments/Networking/Local Area Network (LAN)/Exported image 20260724103543-0.png|In a collapsed core design, the Distribution Layer...]]
 
-**Access Layer**
+### Access Layer
 Layer that end hosts connect to (PCs, printers, cameras, etc)
 - Lots of switchports for end hosts to connect to
 - QoS classification and marking are often applied at this network edge
 - Access-layer security can include port security, DHCP snooping, and Dynamic ARP Inspection (DAI)
-- Not ideal to span VLANs over multiple Access switches
 
-**Distribution Layer** 
+**Layer 2 Access**
+Access switches only switch frames
+- Uplinks to distribution are 802.1Q trunks
+- Default gateway is SVI on distribution switches redundant with an FHRP
+- STP runs between access and distribution and blocks redundant uplinks
+- Looped design: VLANs span multiple access switches
+	- STP must block links to break the loop
+- Loop-free design: Each VLAN stays on one access switch
+	- no blocked links but VLANs cannot span access switches
+
+**Layer 3 Access (Routed Access)**
+Access switches route
+- Default gateway is SVI on the access switch itself
+- Uplinks to distribution are routed point-to-point links running IGP
+- No STP on uplinks and no FHRP needed
+- All uplinks forward at once with ECMP
+	- failover is routing convergence, faster than STP
+- Each VLAN is confined to one access switch
+
+### Distribution Layer 
 Aggregate connections from the Access Layer Switches
 - Also called the aggregation layer
 - Often provides the Layer 2 / Layer 3 boundary
@@ -34,12 +49,12 @@ Aggregate connections from the Access Layer Switches
 - Access-lists, filter inter-VLAN traffic
 - In a collapsed-core design, also connects to services such as WAN and Internet edges
  
-### 3 - Tier
+## 3 - Tier Campus LAN
 Large campus networks can add a distinct core layer so that distribution blocks do not require a growing full mesh of direct interconnections
 - Access Layer, Distribution Layer, Core Layer
 ![[Attachments/Networking/Local Area Network (LAN)/Exported image 20260724103550-2.png|C1 C2 Access Layer Distribution Layer D1 D2 A1 A2 ...]]
 
-**Core Layer**
+### Core Layer
 Connects Distribution Layers together in large LAN networks / Backbone of network
 - High bandwidth/throughput, Focused on speed (fast transport)
 - High availability/redundancy
@@ -50,7 +65,7 @@ Connects Distribution Layers together in large LAN networks / Backbone of networ
 ![[LAN Architecture-img-20260909-145417.png]]
 Switch Blocks: Two distribution layer switches with access switch layer beneath them
 
-**Virtual Port Channels (vPC)**
+### Virtual Port Channels (vPC)
 Offers active-active uplinks from access layers to distribution layer switches
 - Overcome limitation of STP / Uses all available bandwidth
 - Single Pod through (Access-Distribution-Core) East-West traffic still goes through all three layers
@@ -75,6 +90,21 @@ Backbone of the network
 ### Leaf Switch
 - End hosts only connect to leaf switch
 - Every Leaf switch is connected to every spine switch
+
+### TOR (Top of Rack)
+![[LAN Architecture-img-20261002-223121.png]]
+Switches mounted at the top of each server rack
+- Each servers are located below and connects to both ToR switches
+- In spine-leaf ToR switches are the leaf switches and uplink to the spines
+- Cabling stays inside the rack: only the ToR uplinks leave the rack
+- Many switches to buy and manage: ports go unused when a rack holds few servers
+
+### EOR (End of Row)
+![[LAN Architecture-img-20261002-223135.png]]
+Switches placed in a separate rack at the end of a row
+- Every server cables directly to the EoR switches
+- Fewer switches: better port utilization
+- Long cable runs from every server rack to the EoR rack
 
 ## SOHO (Small Office Home Office)
 Office of a small company, small home office with few devices

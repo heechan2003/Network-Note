@@ -14,3 +14,6 @@ status: reviewed
 - [[Cybersecurity/Privacy and Secure Access/Remote Access VPNs|Remote Access VPNs]]
 - [[Cybersecurity/Privacy and Secure Access/IPsec|IPsec]]
 - [[Cybersecurity/Privacy and Secure Access/WireGuard|WireGuard]]
+
+## Link Encryption
+- [[Cybersecurity/Privacy and Secure Access/MACsec|MACsec]]

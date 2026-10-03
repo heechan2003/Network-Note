@@ -12,6 +12,7 @@ concepts:
 ```text
 # show ip sla configuration [<operation-number>]
 # show ip sla statistics [<operation-number>]
+# show track [<track-number>]
 ```
 
 ## Operation
@@ -56,3 +57,11 @@ Configured on the target device
 ```
 Operation must be scheduled to run
 
+## Tracking
+```text
+(config)# track <track-number> ip sla <operation-number> {reachability | state}
+(config)# ip route <destination-prefix> <mask> <next-hop-address> track <track-number>
+```
+- `reachability`: Up while the operation succeeds even when it exceeds the threshold
+- `state`: Up only while the operation succeeds within the threshold
+- Tracked static route is removed from the routing table while the track object is down / floating static route with a higher administrative distance takes over

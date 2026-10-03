@@ -5,7 +5,7 @@ status: draft
 ---
 
 # Kubernetes
-Open-source orchestration platform for containers
+Open-source orchestration platform for [[Foundations/Virtualization/Container|containers]]
 - Built from ground up with ideas from Borg
 - Usable in both cloud or bare metal environments
 

@@ -16,14 +16,14 @@ An open text-based data-interchange format
 ### Primitive data types
 - String: Surrounded by double quotes
 - Number: Numeric value
-- Boolean: True or False
+- Boolean: true or false
 - Null: null / intentional absence of any object value
 
 ### Structured data types
 **Object**
 Unordered list of key-value pairs
 - Surrounded by curly brackets {}
-- key: string, value: any valid JSON data type
+- key: string (double quoted), value: any valid JSON data type
 - Each member is separated by a comma / standard JSON does not allow a trailing comma
 - Nested Object
 ![[Attachments/Foundations/Data Serialization/Exported image 20260724140709-1.png|key value object device name R1, vendor Cisco, Obj...]]
