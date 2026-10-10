@@ -38,7 +38,6 @@ Basic third-party authentication scheme
 ![[Attachments/Cybersecurity/Authentication Servers/Exported image 20260724141242-1.png|Client C Authentication Server AS TGS Server B Cli...]]
 
 ## AAA Server
-Configuration commands are collected in [[Networking/Cisco IOS/Commands/AAA (Cisco IOS)|AAA (Cisco IOS)]].
 Enterprises use AAA servers to centralize authentication, authorization, and
 accounting
  

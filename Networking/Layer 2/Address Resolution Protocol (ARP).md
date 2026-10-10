@@ -31,10 +31,8 @@ address, on the local link.
 ![[Attachments/Networking/Address Resolution Protocol (ARP)/Exported image 20260724140626-1.png|ally it is a two message exchange request and repl...]]  
 
 ## Gratuitous ARP
-A gratuitous ARP is an unsolicited ARP request or reply that announces the
-sender's own IPv4-to-MAC mapping. RFC 5227 specifies ARP Announcements as
-broadcast ARP requests with the sender and target IP fields set to the address
-being announced.
+A gratuitous ARP is an unsolicited ARP request or reply that announces the sender's own IPv4-to-MAC mapping
+- RFC 5227 specifies ARP Announcements as broadcast ARP requests with the sender and target IP fields set to the address being announced
 - Commonly sent to the broadcast MAC address
 - Can update neighboring ARP caches and switch MAC-address tables after a failover or address move
 - Can also assist with IPv4 address-conflict detection; acceptance and cache update behavior vary by implementation and security policy

@@ -26,4 +26,5 @@ Cisco Proprietary Protocol
 Industry-standard protocol (IEEE 802.1AB)
 - LLDP messages are periodically sent to multicast MAC address 0180.C200.000E
 - Common defaults are a 30-second advertisement interval and a 120-second hold time; verify the platform configuration
-- The reinitialization delay prevents immediate LLDP restart after disablement; a common Cisco default is 2 seconds
+- The reinitialization delay prevents immediate LLDP restart after disablement
+	- common Cisco default is 2 seconds
