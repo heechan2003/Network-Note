@@ -11,6 +11,7 @@ concepts:
 ## Verification
 ```text
 # sh access-lists
+# sh ipv6 access-list
 # sh vlan access-map
 # sh vlan filter
 ```
@@ -50,7 +51,7 @@ Available single-port operators are `eq`, `gt`, `lt`, and `neq`
 ## Resequencing
 - `(config)# ip access-list resequence <acl-name-or-number> <starting-sequence-number> <increment>`
 
-## VLAN ACLs
+## VACLs
 ```text
 (config)# vlan access-map [<map-name>] [<sequence-number>]
 (config-access-map)# match ip address <acl-name-or-number>
@@ -58,6 +59,8 @@ Available single-port operators are `eq`, `gt`, `lt`, and `neq`
 (config-access-map)# action {forward | drop}
 (config)# vlan filter <map-name> vlan-list <vlan-list>
 ```
+- `permit` in the matched ACL: packet matched and `action` is applied
+- `deny`: no match, next sequence is checked
 
 ### MAC ACLs
 ```text
@@ -68,6 +71,20 @@ Available single-port operators are `eq`, `gt`, `lt`, and `neq`
 ## Interface ACLs
 `(config-if)# ip access-group <acl-name-or-number> {out | in}`
 apply an ACL to an interface
+
+## IPv6 ACLs
+```text
+(config)# ipv6 access-list <acl-name>
+(config-ipv6-acl)# [sequence <sequence-number>] {permit | deny} <protocol> {<source-prefix> | host <source-ip> | any} [<source-port>] {<destination-prefix> | host <destination-ip> | any} [<destination-port>]
+(config-if)# ipv6 traffic-filter <acl-name> {in | out}
+```
+IPv6 ACLs are named only: addresses use prefix length instead of a wildcard mask
+
+Implicit entries at the end
+- `permit icmp any any nd-na`
+- `permit icmp any any nd-ns`
+- `deny ipv6 any any`
+Explicit `deny ipv6 any any` matches before the implicit Neighbor Discovery permits so permit NS/NA explicitly above it
 
 ## Time-based ACLs
 ```text

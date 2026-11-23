@@ -4,6 +4,10 @@ domain: networking
 status: reviewed
 aliases:
   - Internet
+sources:
+  - https://www.iana.org/assignments/as-numbers/as-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc6996
+  - https://www.rfc-editor.org/rfc/rfc6793
 ---
 
 # Internet Architecture
@@ -29,9 +33,17 @@ content providers, and CDNs exchange traffic.
 An autonomous system is a group of IP networks operated by one or more entities
 under a common administration and routing policy
 - fundamental building blocks of the Internet
-- AS Number: 16-bit
-	- 1 - 64511: Unique AS Numbers
-	- 64512 - 65535: Private AS number
+- AS Number: 16-bit (2-byte) or 32-bit (4-byte)
+
+**Public AS numbers**
+assigned by RIRs and globally unique, required to advertise prefixes to the internet
+
+**Private AS numbers**
+64512 - 65534 (16-bit) and 4200000000 - 4294967294 (32-bit)
+free to use internally but must not appear in Internet routes
+
+**Reserved**
+0, 23456 (AS_TRANS for 4-byte AS compatibility), 64496 - 64511 (documentation), 65535, 4294967295
  
 ### Edge
 Includes access networks (home, mobile phone, enterprises)

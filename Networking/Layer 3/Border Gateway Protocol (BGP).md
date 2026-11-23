@@ -5,11 +5,14 @@ status: draft
 sources:
   - https://www.rfc-editor.org/rfc/rfc4271
   - https://www.rfc-editor.org/rfc/rfc4760
+  - https://www.rfc-editor.org/rfc/rfc7311
   - https://www.rfc-editor.org/rfc/rfc7454
+  - https://www.rfc-editor.org/rfc/rfc6996
   - https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html
   - https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-external-sp-0.html
   - https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-soft-config.html
   - https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_irg-overview-0.html
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
 commands:
   - "[[Networking/Cisco IOS/Commands/BGP (Cisco IOS)|BGP (Cisco IOS)]]"
 ---
@@ -24,6 +27,12 @@ BGP neighbor is a logical TCP peer, not necessarily a directly connected router
 - iBGP can operate across intermediate routers when IP reachability exists
 - eBGP expects directly connected peers by default and requires eBGP multihop for a non-direct peer
 
+### BGP Session
+Each peer both listens on port 179 and opens TCP connection to the other
+- Active side: initiates TCP from random source port to the peer's port 179
+- Passive side: accepts the connection on port 179
+- Collision detection: when both connections form at once BGP keeps the one initiated by the peer with the higher router ID and closes the other
+
 ### BGP States
 Normal progression `Idle` → `Connect` → `OpenSent` → `OpenConfirm` → `Established` / `Active` is the TCP retry branch, not a successful state
 ![[Attachments/Networking/Border Gateway Protocol (BGP)/Border Gateway Protocol (BGP)-img-20260831-224002.png]]
@@ -35,8 +44,17 @@ Normal progression `Idle` → `Connect` → `OpenSent` → `OpenConfirm` → `Es
 | Active      | Retries the TCP connection after an unsuccessful attempt                                                                       |
 | OpenSent    | TCP is established; sends an OPEN and waits for the peer's OPEN                                                                |
 | OpenConfirm | A valid OPEN was received; waits for a KEEPALIVE                                                                               |
-| Established | Neighbor adjacency is complete; exchanges UPDATE, KEEPALIVE, and NOTIFICATION messages                                         |
+| Established | Neighbor adjacency is complete; exchanges UPDATE and KEEPALIVE messages                                                        |
 ### BGP Messages
+**Message Header**
+Fixed 19-byte header / whole message: 19–4096 bytes
+
+| Field  | Size     | Purpose                                                                 |
+| ------ | -------- | ----------------------------------------------------------------------- |
+| Marker | 16 bytes | All ones; retained for compatibility                                    |
+| Length | 2 bytes  | Total message length including the header                               |
+| Type   | 1 byte   | Message type: 1 = OPEN, 2 = UPDATE, 3 = NOTIFICATION, 4 = KEEPALIVE     |
+
 **OPEN Message**
 Used to establish BGP session after TCP handshake, Negotiates and Accepts
 - Version: BGP version routers are using (Version 4)
@@ -60,33 +78,53 @@ Used to exchange routing information
 
 **KEEPALIVE Message**
 Periodic keepalive messages (default 60 seconds)
+- Header only (19 bytes, no body)
+- Interval is one-third of the negotiated hold time / Cisco IOS defaults: 60s
+- Hold time 0 disables keepalives and the hold timer
 
 **NOTIFICATION Message**
 Used when error occurs which will result in termination of BGP neighbor adjacency
+- Sent in OpenSent, OpenConfirm, or Established, once TCP is up
+- TCP failure closes the session without a NOTIFICATION
 - TCP session cleared, all entries from BGP neighbor removed from table, update messages with route withdrawal sent to BGP neighbors
 
 ## iBGP
 BGP between routers within the same Autonomous System (AS)
 - Carries locally originated and externally learned BGP routes across an AS
 - Requires underlying IP reachability (IGP, connected, static routes)
+- iBGP carries external routes while the IGP carries only internal reachability such as BGP next hops
 
 ### iBGP Split Horizon
 iBGP speaker advertises locally originated and eBGP-learned routes directly to all its iBGP peers, but does not relay a route received from another iBGP peer (Full Mesh)
 - `x*(x-1)/2` required adjacencies for `x` routers
 ![[Border Gateway Protocol (BGP)-img-20260831-221448.png]]
 
+**Route reflector**
+iBGP router allowed to relay iBGP-learned routes to its clients replacing the full mesh with hub-and-spoke peering
+- ORIGINATOR_ID and CLUSTER_LIST prevent reflection loops
+![[Border Gateway Protocol (BGP)-img-20261027-181831.png]]
+
+**Confederation**
+Alternative to route reflectors: splits one AS into member sub-ASes that peer with eBGP-like sessions, so the full mesh is needed only inside each member AS
+- Outside peers still see a single AS
+
 ### iBGP Advertisement
 ![[Attachments/Networking/Border Gateway Protocol (BGP)/Border Gateway Protocol (BGP)-img-20260831-165617.png]]
 AS3 wants to reach a prefix in AS1:
 1. R1 advertises the AS1 prefix to R2 through eBGP
-2. R2 advertises the prefix to R4 through iBGP. By iBGP default, R2 preserves R1 as
-   the next hop, so R4 must have a route to R1
+2. R2 advertises the prefix to R4 through iBGP. By iBGP default, R2 preserves R1 as the next hop, so R4 must have a route to R1
 3. If R4 cannot reach R1, `next-hop-self` makes R2 the next hop in the advertisement to R4. R4 then sends traffic to R2, which forwards it to R1
 	- R4 uses [[Networking/Layer 3/Routing Fundamentals#Recursive Resolution|Recursive Resolution]] to reach the advertised next hop through R3
-4. R4 advertises the prefix to R5 through eBGP and normally changes the next
-   hop to R4. R5 therefore sends traffic to R4
+	- Alternatives: any route to the original next hop works (e.g. advertising R1–R2 link subnet in BGP or an IGP or a static route on R4)
+	- Route reflectors do not fix: reflected routes keep their original next hop
+4. R4 advertises the prefix to R5 through eBGP and normally changes the next hop to R4. R5 therefore sends traffic to R4
 
 ## eBGP
+BGP between routers in different autonomous systems
+- AS that advertises its own prefixes to the Internet needs a public AS number
+	- private AS (64512 - 65534 or 4200000000 - 4294967294) must not appear in internet routes
+- Provider can peer with a customer using a private AS and strip that AS from the AS_PATH before advertising the customer's routes upstream
+
 ### eBGP Advertisements
 **Default Route**
 ![[Attachments/Networking/Border Gateway Protocol (BGP)/Border Gateway Protocol (BGP)-img-20260831-151954.png]]
@@ -113,8 +151,8 @@ Multihop permits peering through non-directly-connected addresses
 BGP policy controls which routes a router accepts, advertises, or prefers
 - acts on routing information in BGP UPDATE messages / not filtering user packets
 - Policy is applied per neighbor and address family
-- **Filtering**: Permits or denies the entire route
-- **Path manipulation**: Retains the route but changes an attribute
+- Filtering: Permits or denies the entire route
+- Path manipulation: Retains the route but changes an attribute
 - A route map can combine a match condition with either a filtering decision or an attribute change (Path manipulation)
 
 **Policy Direction**: Route denied by policy is unavailable in that direction
@@ -125,32 +163,38 @@ BGP policy controls which routes a router accepts, advertises, or prefers
 | Outbound  | Routes that are advertised to a neighbor and which attributes are sent                                    | how another AS sends traffic inward    |
 
 ### Communities
-Tags that can be added to one or more prefixes, advertised to BGP neighbors
-- Communities do not change best-path selection by themselves; route policy matches a tag and then filters the route or changes an attribute
+Tags that can be added to one or more prefixes advertised to BGP neighbors
+- Communities do not change best-path selection by themselves / route policy matches a tag and then filters the route or changes an attribute
 - Route can carry multiple communities
 - 32 bit values, Format: (`AS:value`)
-- Cisco IOS does not send communities to a neighbor by default; must be explicitly enabled `neighbor send-community`
+- Cisco IOS does not send communities to a neighbor by default / must be explicitly enabled `neighbor send-community`
+
+Well-known communities from most to least restrictive:
 
 | Community      | Advertisement scope                                       |
 | -------------- | --------------------------------------------------------- |
-| `INTERNET`     | Advertise normally, subject to other policy               |
-| `NO_EXPORT`    | Do not advertise beyond the AS or confederation boundary  |
 | `NO_ADVERTISE` | Do not advertise to any BGP peer                          |
 | `LOCAL_AS`     | Do not advertise beyond the local confederation member AS |
+| `NO_EXPORT`    | Do not advertise beyond the AS or confederation boundary  |
+| `INTERNET`     | Advertise normally, subject to other policy               |
+- Without a confederation, `LOCAL_AS` and `NO_EXPORT` behave the same
+- Sender attaches the community any router holding the route obeys it
 
 ### Prefix Filtering
 Permits or denies routes according to their NLRI destination prefix and prefix length
 - [[Networking/Cisco IOS/Commands/IP Prefix Lists (Cisco IOS)|IP prefix lists]] are the clearest modern tool for directly expressing a prefix and optional length range
 - BGP distribute-list can use a standard or extended IP ACL as a route filter
 
-**BGP distribute-list extended ACL**
-Legacy syntax, address fields represent the route prefix and subnet mask rather than packet source and destination addresses
-![[Attachments/Networking/Border Gateway Protocol (BGP)/Border Gateway Protocol (BGP)-img-20260901-182936.png]]
-
-### AS_PATH Filtering
+### AS_PATH Policy
+**Filtering**
 Permits or denies a route according to the ASes listed in its AS_PATH attribute
 - regex can match an AS that originated the route, appears anywhere in the path, or is the directly connected neighboring AS
-- Filtering by AS_PATH removes the entire matching route; AS-path prepending instead keeps the route and makes it less preferred
+- Filtering by AS_PATH removes the entire matching route
+
+**Prepending**
+Path manipulation: adds the local AS number multiple times to make the path appear longer and less preferred
+- Keeps the route unlike filtering
+- Applied outbound to influence inbound traffic
 
 ### Prevent Transit AS
 Transit AS advertises routes learned from one eBGP neighbor to another and can carry traffic between them
@@ -202,28 +246,29 @@ BGP compares candidate paths for the same prefix in order
 | 1        | Weight                              | Highest                 |
 | 2        | Local Preference                    | Highest                 |
 | 3        | Locally originated                  | Local path              |
-| 4        | AS_PATH length                      | Shortest                |
-| 5        | Origin code                         | `i`, then `e`, then `?` |
-| 6        | Multi-Exit Discriminator (MED)      | Lowest                  |
-| 7        | eBGP path over iBGP path            | eBGP                    |
-| 8        | IGP metric to the BGP next hop      | Lowest                  |
-| 9        | Age when both paths are eBGP        | Oldest                  |
-| 10       | Originator ID or neighbor router ID | Lowest                  |
-| 11       | Route-reflector cluster-list length | Shortest                |
-| 12       | Neighbor address                    | Lowest                  |
+| 4        | AIGP metric                         | Lowest                  |
+| 5        | AS_PATH length                      | Shortest                |
+| 6        | Origin code                         | `i`, then `e`, then `?` |
+| 7        | Multi-Exit Discriminator (MED)      | Lowest                  |
+| 8        | eBGP path over iBGP path            | eBGP                    |
+| 9        | IGP metric to the BGP next hop      | Lowest                  |
+| 10       | Age when both paths are eBGP        | Oldest                  |
+| 11       | Originator ID or neighbor router ID | Lowest                  |
+| 12       | Route-reflector cluster-list length | Shortest                |
+| 13       | Neighbor address                    | Lowest                  |
 
 ### Weight
 ![[Border Gateway Protocol (BGP)-img-20260901-145315.png]]
 Cisco proprietary first BGP attribute
-- Not exchanged between BGP routers
-- Per-router attribute
+- Not exchanged between BGP routers: significant only on the router where it is set
+- Assigned per path: per neighbor, or per prefix with a route map
 - Higher weight preferred
-- Local on the router
+- Default 32768 for locally originated paths / 0 for learned paths
 
 ### Local Preference
 ![[Border Gateway Protocol (BGP)-img-20260901-150400.png]]
 Discretionary per-route attribute used to choose the outbound exit for an AS
-- Not per-router like Weight: each BGP path carries a Local Preference value
+- value travels with the path inside the AS unlike weight
 - Router-wide default assigns the value broadly; Route map assigns it only to matched routes
 - Once assigned, it is exchanged with the route across iBGP but never sent to eBGP peers
 - Default 100, higher preferred
@@ -231,7 +276,15 @@ Discretionary per-route attribute used to choose the outbound exit for an AS
 ### Locally Originated
 A path originated by the local BGP process is preferred over a learned path
 - Path originated by local router through Network Command, Aggregation, Redistribution
-- Selection condition rather than a path attribute.
+- Typically shown with next hop `0.0.0.0` in `show ip bgp`
+- Selection condition rather than a path attribute
+
+### AIGP
+Accumulated IGP Metric: optional non-transitive attribute carrying an end-to-end IGP path cost across multiple ASes
+- Normal BGP compares AS hops only since each AS's IGP metrics are meaningless to other ASes
+- AIGP restores a path metric where all ASes share consistent policy
+- Enabled per BGP session only between ASes inside the trusted AIGP domain
+- Accumulates hop by hop: a router that changes the next hop adds its IGP cost to the previous next hop
 
 ### AS_PATH
 ![[Border Gateway Protocol (BGP)-img-20260901-153453.png]]
@@ -253,6 +306,8 @@ advertising AS
 - By default, MED is normally compared only between paths received from the same neighboring AS
 - Exchanged between ASes / Propagated to all routers within the neighbor AS but not passed beyond the receiving AS
 - Lower is preferred
+- Missing MED: Cisco IOS treats a path received without a MED as MED 0 making it the most preferred
+	- MED is still compared when only one path carries it
 
 ## Multiprotocol BGP (MP-BGP)
 MP-BGP extends BGP, exchange routes for multiple address families

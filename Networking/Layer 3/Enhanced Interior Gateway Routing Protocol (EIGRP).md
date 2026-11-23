@@ -16,13 +16,15 @@ An advanced distance-vector interior gateway protocol
 ## Packets
 EIGRP uses Reliable Transport Protocol (RTP) to deliver packets between neighbors
 - Reliable (packets are acknowledged) and ordered
+- Update, Query, and Reply (including SIA Query/Reply variants) are sent reliably; Hello, ACK, and Request are not
 - IP Protocol 88 / Multicast address 224.0.0.10
 
 | Packets | Function                                                                                                        |
 | ------- | --------------------------------------------------------------------------------------------------------------- |
 | Hello   | Used for Neighbor Discovery, Recovery / Includes K-Values (Must match between neighbors) / Multicast or Unicast |
 | Update  | Exchange routing information / Full = Unicast / Partial = Multicast                                             |
-| Request | Used when EIGRP router lost information and doesn't have backup path                                            |
+| Query   | Asks neighbors for a route when the successor is lost and no feasible successor exists / Multicast              |
+| Request | Obsolete / Used when EIGRP router lost information and doesn't have backup path                                 |
 | Reply   | Response to query                                                                                               |
 | ACK     | Acknowledge the receipt of update, query and reply / Unicast                                                    |
 ### Adjacency
@@ -30,23 +32,31 @@ Hello Packets exchanged both ways before adjacency is established
 Initial Updates exchanged as part of adjacency initialization
 - AS number / K values / primary address in subnet must match between routers
 - Hello and Hold intervals does not have to match / Each router advertises its hold time in Hello packets, neighbor determine how long sender remains valid
+- Changing the hello interval does not adjust the hold time automatically / set both
 - Split horizon: Router does not advertise a route back out the same interface which it learned it
+
+**Default Timers**
+
+| Link type                                         | Hello | Hold  |
+| ------------------------------------------------- | ----- | ----- |
+| Broadcast, point-to-point, NBMA faster than T1    | 5 s   | 15 s  |
+| NBMA at T1 (1.544 Mbps) or slower                 | 60 s  | 180 s |
 
 ## Topology Table
 Per-destination topology information
 ![[Enhanced Interior Gateway Routing Protocol (EIGRP)-img-20260825-154942.png]]
 
-| Term                                    | Definition                                                                                       |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Feasible Distance                       | The router's metric value to the router's destination                                            |
-| Reported Distance (Advertised Distance) | Neighbor's metric value to the route's destination                                               |
-| Successor                               | Route with the lowest metric to the destination (the best route)                                 |
-| Feasible Successor                      | Alternate routes whose reported distance is lower than the current successor's feasible distance |
+| Term                                    | Definition                                                                                                  |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Feasible Distance                       | Lowest known total distance to the destination (since route last went from Active to Passive)               |
+| Reported Distance (Advertised Distance) | Neighbor's metric value to the route's destination                                                          |
+| Successor                               | Route with the lowest metric to the destination (the best route)                                            |
+| Feasible Successor                      | Alternate route whose reported distance is lower than the route's feasible distance (feasibility condition) |
 
 ### Diffusing Update Algorithm (DUAL)
 EIGRP's loop-free path-selection and convergence algorithm
 - Selects the successor and feasible successors using the feasibility condition
-- If the successor fails and a feasible successor exists, DUAL installs it immediately without querying neighbors
+- If the successor fails and a feasible successor exists: DUAL installs it immediately without querying neighbors
 - If none exists, coordinates queries and replies through affected part of the network
 
 | State                 | Meaning                                                                                                |
@@ -54,6 +64,10 @@ EIGRP's loop-free path-selection and convergence algorithm
 | Passive               | Stable route with a usable successor                                                                   |
 | Active                | No feasible successor exists, so DUAL sends Queries and waits for Replies before selecting a new route |
 | Stuck In Active (SIA) | A route remains Active because a required Reply was not received in time                               |
+
+SIA-Query and SIA-Reply: keep a slow neighbor from being reset
+- With no Reply after half the active timer (about 90 seconds of the default 3 minutes) the router sends an SIA-Query
+- neighbor still waiting on its own downstream queries answers with an SIA-Reply and the adjacency is kept (no answer means the neighbor is reset)
 
 ## Metric
 Default Static Values:
@@ -78,7 +92,7 @@ Values to scale numbers in metric calculation
 ### Calculation
 ![[Enhanced Interior Gateway Routing Protocol (EIGRP)-img-20260825-213452.png]]
 `Metric = [K1*bandwidth(slowest link on path) + ((K2*bandwidth)/(256-load))+K3*delay (sum of delays on path)]`
-- If K is not equal to 0: `Metric = Metric*[K5/(reliability+K4)]`
+- If K5 is not equal to 0: `Metric = Metric*[K5/(reliability+K4)]`
 
 **Classic Metric**: 32-bit
 `Classic Metric = 256 * (scaled bandwidth + scaled delay)`
@@ -87,7 +101,7 @@ Values to scale numbers in metric calculation
 
 **Wide Metric**: 64-bit / better precision and scaling / K6: jitter, energy..
 `Wide Metric = Minimum Throughput + Total Latency`
-- `Minimum Throughput = (10^7 * 65535) / bandwidth`
+- `Minimum Throughput = (10^7 * 65536) / bandwidth`
 - `Total Latency = (delay * 65536) / 10`
 
 ### Load Balancing
@@ -99,6 +113,8 @@ Share traffic between successors and feasible successors in a proportional way
 - A route must first meet the feasibility condition
 - `Feasible Succesor FD ≤ Successor FD * variance`
 - `variance 1` retains equal-cost load balancing
+- `traffic-share balanced`: (default) traffic is distributed in inverse proportion to path metric
+	- lower-metric path carries a larger share than a higher-metric path
 - The number of installed paths is limited by `maximum-paths`
 
 ## Stub Routing
@@ -124,3 +140,14 @@ Limit what route is advertised by stub router
 | Static        | Redistributed static routes                         |
 | Redistributed | Redistributed routes                                |
 | Leak-map      | Selectively allows specific routes to be advertised |
+
+## Summarization
+Manual summary configured per outgoing interface
+- Advertises the aggregate and suppresses matching component routes on that interface (a leak map can let selected components through)
+- Advertised only while at least one component route exists
+- Summarizing router installs a discard route to Null0 (AD 5) for the summary to prevent routing loops
+
+**Query Boundary**
+Neighbors beyond the summary know only the aggregate
+- A query for a failed component reaches them, they have no entry for it, and they reply unreachable immediately instead of propagating it
+- Shrinks the query domain like stub routing / reduces SIA risk

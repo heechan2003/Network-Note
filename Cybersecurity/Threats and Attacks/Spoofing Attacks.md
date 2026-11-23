@@ -9,6 +9,11 @@ aliases:
 # Spoofing Attacks
 Spoofing falsifies an address, name, identifier, or other claimed origin.
 
+## IP Address Spoofing
+An attacker forges the source IP address of packets
+- hide its identity / impersonate a trusted host / direct replies at a victim.
+- [[Unicast Reverse Path Forwarding (uRPF)|uRPF]]: drops ingress packets that fail source address routing-table check
+
 ## DHCP Exhaustion
 An attacker sends many DHCP discovery/request flows, commonly with changing
 client identifiers or MAC addresses.

@@ -27,6 +27,7 @@ Fully specified static route: Both exit interface and next hop specified
 
 ## Verification
 - `# show ipv6 interface brief`: summarize IPv6 interface status and addresses
+- `# show ipv6 interface <interface-name>`: show interface IPv6 detail, including how Router Advertisements tell hosts to obtain addresses and other configuration
 - `# show ipv6 neighbors`: show the IPv6 neighbor cache
 
 ## Interface Addressing
@@ -35,3 +36,10 @@ Fully specified static route: Both exit interface and next hop specified
 Use the `eui-64` option to configure an EUI-64 interface identifier.
 - `(config-if)# ipv6 enable`: enable IPv6 processing and generate a link-local address
 - `(config-if)# ipv6 address autoconfig`: configure an address from prefixes advertised in Router Advertisements
+
+## Router Advertisement Flags
+```
+(config-if)# ipv6 nd managed-config-flag
+(config-if)# ipv6 nd other-config-flag
+```
+Router Advertisement M and O flags

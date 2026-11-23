@@ -9,14 +9,23 @@ status: reviewed
 - `> enable`: enter privileged EXEC mode from user EXEC mode
 
 ## Password Protection
-- `(config)# service password-encryption`: apply reversible Type 7 obfuscation to supported plaintext passwords
-- `(config)# enable password <password>`: legacy fallback; avoid for new configurations
-- `(config)# enable secret <secret>`: configure a hashed privileged-EXEC secret
+```text
+(config)# service password-encryption
+(config)# enable password <password>
+(config)# enable [algorithm-type {md5 | sha256 | scrypt}] secret <secret>
+(config)# username <username> [algorithm-type {md5 | sha256 | scrypt}] secret <secret>
+```
+- `service password-encryption`: apply reversible Type 7 obfuscation to supported plaintext passwords
+- `enable password`: legacy fallback / avoid for new configurations
+- `enable secret`: hashed privileged EXEC secret / takes precedence when both exist
+- `algorithm-type`: choose the hash, stored as Type 5, 8, or 9
 
-Type 7 is not secure encryption and does not protect a configuration from
-someone who can read it.
-
-The stored hash type depends on the command form, IOS/IOS XE release, and
-platform. Older releases used weak Type 5 MD5 hashes; supported modern releases
-offer stronger Type 8/9 forms. If both commands exist, `enable secret` takes
-precedence.
+### Password Types
+| Type | Storage                          | Strength                          |
+| ---- | -------------------------------- | --------------------------------- |
+| 0    | Plaintext                        | None                              |
+| 7    | Reversible Cisco Vigenère cipher | Weak / decodable from the config  |
+| 5    | Salted MD5 hash                  | Weak                              |
+| 8    | PBKDF2 with SHA-256 hash         | Strong                            |
+| 9    | scrypt hash                      | Strong / Cisco recommended        |
+Use Type 8 or 9 for new configurations

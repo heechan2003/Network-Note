@@ -10,8 +10,7 @@ commands:
 Optional features that protect or speed up [[Networking/Layer 2/Spanning Tree Protocol (STP)|STP]] at the edge and on uplinks
 
 ## PortFast
-Allows an edge-facing port to move immediately to forwarding, skipping the
-classic listening and learning delay
+Allows an edge-facing port to move immediately to forwarding, skipping the classic listening and learning delay
 * Switch never generate a topology change notification
 - It is not enabled on every access port by default unless a global default is  configured
 - Configure it only on ports known to face end stations; trunk PortFast is  appropriate only for host-facing trunks such as some hypervisor links
@@ -67,6 +66,11 @@ Customer's LAN connected to Service Provider's LAN (SW6 as the Root Bridge)
 - Root Guard blocks data for the affected VLAN or instance while superior BPDUs continue
 - Recovery is automatic after superior BPDUs stop; the downstream bridge's numeric priority can be raised if it must remain less preferred
 
+## EtherChannel Misconfiguration Guard
+member ports are err-disabled with `channel-misconfig` to prevent a loop if BPDUs arrive on a channel from multiple source MACs
+- neighbor has not bundled the links
+- Enabled by default on Catalyst configured globally / not on the port-channel or member interfaces
+
 ## Unidirectional Link
 Link where data transmission only occurs in one direction
 
@@ -79,8 +83,7 @@ Link where data transmission only occurs in one direction
     - A transmitter, receiver, or fiber failure can create a unidirectional condition
 
  ![[Attachments/Networking/STP Toolkit/Exported image 20260724103733-6.png|SW1 SW2 D R 1 G01 D D D Unidirectional link! R GO1...]]
-In classic STP, designated bridges transmit configuration BPDUs derived from
-the root information they receive.
+In classic STP, designated bridges transmit configuration BPDUs derived from the root information they receive.
 1. SW3 G0/1 is a non-designated blocking port because it receives superior BPDUs from SW2
     1. SW2 has a superior bridge ID
 2. SW2-SW3 link becomes unidirectional
@@ -88,13 +91,14 @@ the root information they receive.
 3. SW2 ignores SW3's inferior BPDU, loop is created
 
 ### Loop Guard
-Prevents a root or alternate port from becoming designated solely because BPDUs
-stopped arriving. The affected STP instance enters loop-inconsistent state; the
-physical interface is not necessarily administratively disabled.
+Prevents a root or alternate port from becoming designated solely because BPDUs stopped arriving. Affected STP instance enters loop-inconsistent state the physical interface is not necessarily administratively disabled.
  
-1. If expected BPDUs stop, a loop-guard-enabled root or alternate port enters
-   loop-inconsistent state instead of becoming designated
+1. If expected BPDUs stop, a loop-guard-enabled root or alternate port enters loop-inconsistent state instead of becoming designated
 2. The STP instance automatically recovers when valid BPDUs resume
+
+Enable globally on all switches including the root bridge
+- Loop Guard acts only on root and alternate ports, so it has no effect on designated ports
+- Port roles change after a topology change, so a switch without protected ports today may have them later
 
 ### Unidirectional Link Detection (UDLD)
 Verifies bidirectional neighbor communication
@@ -131,8 +135,7 @@ Helps STP recover faster when link fails somewhere else in the network
 5. STP can recalculate topology sooner
 
 ## RSTP Toolkit
-UplinkFast and BackboneFast are legacy Cisco 802.1D convergence enhancements
-whose functions are incorporated into RSTP (Not separate toolkits)
+UplinkFast and BackboneFast are legacy Cisco 802.1D convergence enhancements whose functions are incorporated into RSTP (Not separate toolkits)
 PortFast remains the Cisco term for an edge-port behavior and is used with both classic and rapid spanning tree
 
 

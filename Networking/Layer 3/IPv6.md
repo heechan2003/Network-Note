@@ -7,6 +7,9 @@ sources:
   - https://www.rfc-editor.org/rfc/rfc4291
   - https://www.rfc-editor.org/rfc/rfc4861
   - https://www.rfc-editor.org/rfc/rfc6177
+  - https://www.rfc-editor.org/rfc/rfc4862
+  - https://www.rfc-editor.org/rfc/rfc8415
+  - https://www.rfc-editor.org/rfc/rfc8106
 commands:
   - "[[Networking/Cisco IOS/Commands/IPv6 (Cisco IOS)|IPv6 (Cisco IOS)]]"
 ---
@@ -123,9 +126,23 @@ Routers announce their presence and link parameters using RAs
 - Sent periodically as unsolicited multicast advertisements and in response to  RS; a solicited response may be multicast or unicast
 ![[Attachments/Networking/IPv6/Exported image 20260724103457-13.png|RS Any routers here? R1 2001db8 164 2001db8 264 R2...]] 
 ### SLAAC (Stateless Address Auto-configuration)
-RS/RA messages to learn IPv6 prefix of the local link, automatically generates an IPv6 address
-- Interface ID generated with EUI-64 or randomly generated
- 
+Hosts build their own global unicast address from the prefix in RA / no DHCPv6
+- Requires a /64
+- Default gateway is the RA's source address (the router's link-local)
+- DNS servers can arrive in the RA itself (RDNSS option) when the host supports it
+
+**Sequence**
+1. RS → RA carrying the prefix
+2. host appends an interface ID (EUI-64 or random)
+3. DAD with NS/NA before the address is used
+
+RA flags tell hosts whether to also use DHCPv6:
+
+| M Flag | O Flag | Host Behavior                                             |
+| ------ | ------ | --------------------------------------------------------- |
+| 0      | 0      | SLAAC only                                                |
+| 0      | 1      | SLAAC address, stateless DHCPv6 for DNS and other options |
+| 1      | Any    | Addresses available from a stateful DHCPv6 server         |
 ### DAD (Duplicate Address Detection)
 Allows hosts to check if other devices on the local link are using the same ipv6 address
 - DAD is performed for tentative unicast addresses before they are assigned, unless specifically disabled or an applicable mechanism defines otherwise

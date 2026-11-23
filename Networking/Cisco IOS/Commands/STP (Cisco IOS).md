@@ -145,7 +145,8 @@ Enables PortFast by default on nontrunking ports
 ```
 
 Root Guard and Loop Guard are mutually exclusive on the same port
-Root Guard prevents a port from becoming a root port after superior BPDUs arrive Loop Guard protects non-designated ports when expected BPDUs stop arriving
+Root Guard prevents a port from becoming a root port after superior BPDUs arrive
+Loop Guard protects non-designated ports when expected BPDUs stop arriving
 
 ## UDLD
 ```text

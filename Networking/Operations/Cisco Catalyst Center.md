@@ -75,6 +75,7 @@ X-Auth-Token: <token>
 ### Asynchronous Requests
 Many intent API calls that change state run as background tasks
 - 202 Accepted: request accepted but not finished / not a success result yet
+	- Poll GET /dna/intent/api/v1/task/_taskId_ until task reports completion or failure
 - Body under `"response"` carries a `taskId` and a task-status `url`
 - Client polls that task URL to learn whether the task succeeded or failed
 
@@ -84,6 +85,11 @@ Scans the network (CDP or LLDP neighbor discovery) to find devices, a CIDR prefi
 - Iterates through the configured credential sets on each discovered address until one works
 - CLI / SNMP credentials are required
 - NETCONF / HTTP(S) credentials are optional
+
+**Plug and Play (PnP)**
+Zero-touch day-0 onboarding for new, unconfigured devices
+- Device boots with no config, finds Catalyst Center (DHCP option 43 or DNS), and is claimed to a site
+- Catalyst Center pushes image and day-0 configuration then adds it to Inventory
 
 **Inventory**
 Centralized repository of devices under management
@@ -102,7 +108,7 @@ Work is organized as intent expressed in four stages each feeding the next
 ### Policy
 Virtual networks and group-based access policy, expressed as groups of users and devices rather than addresses
 - Catalyst center translates policies into configurations for hardware devices
-- Identity Service Engine (ISE): Cisco's AAA product to apply policies create through DNA center
+- Group-based policy created here is pushed to [[Cybersecurity/Identity and Access/Authentication Servers#Cisco Identity Services Engine (ISE)|ISE]], which distributes it to network devices
 
 ### Provision
 Provision devices to network and policies applied to devices

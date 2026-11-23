@@ -12,6 +12,21 @@ aliases:
 A local area network connects devices within a limited site or campus
 VLANs can divide one physical LAN into multiple Layer 2 broadcast domains
 
+## High Availability
+Resilient network that keeps operating without interruption
+
+### Network-Level Redundancy
+Redundant devices and links at each layer
+- Gateway redundancy with [[Networking/Layer 3/First Hop Redundancy Protocols|FHRPs]]
+- Fast link-failure detection with BFD or UDLD
+- Monitoring to catch capacity problems and faulty hardware before they cause outages
+
+### System-Level Redundancy
+Redundant components inside one device
+- Dual route processors or supervisors, redundant power supplies and fans
+- Hot-swappable (OIR) components replaced without reloading the device
+- Route processor switchover handled by [[Networking/Fundamentals/Stateful Switchover (SSO)|SSO/NSF with GR or NSR]]
+
 ## 2 - Tier Campus LAN
 Collapsed Layer
 ![[Attachments/Networking/Local Area Network (LAN)/Exported image 20260724103543-0.png|In a collapsed core design, the Distribution Layer...]]
@@ -41,6 +56,12 @@ Access switches route
 	- failover is routing convergence, faster than STP
 - Each VLAN is confined to one access switch
 
+**Simplified Campus Design**
+Distribution (or any block) switches run as one logical switch with [[Networking/Layer 2/Network Switch (Bridge)#Switch Stacking|StackWise Virtual or a stack]] (VSS on older platforms)
+- Each access switch uplinks with one MEC / cross-stack EtherChannel to all physical members
+- Loop-free logical topology: STP blocks nothing, all uplinks forward
+- One logical gateway: no FHRP needed
+
 ### Distribution Layer 
 Aggregate connections from the Access Layer Switches
 - Also called the aggregation layer
@@ -48,7 +69,7 @@ Aggregate connections from the Access Layer Switches
 - High throughput, Multiple redundant uplinks to access and core layer
 - Access-lists, filter inter-VLAN traffic
 - In a collapsed-core design, also connects to services such as WAN and Internet edges
- 
+
 ## 3 - Tier Campus LAN
 Large campus networks can add a distinct core layer so that distribution blocks do not require a growing full mesh of direct interconnections
 - Access Layer, Distribution Layer, Core Layer
@@ -68,6 +89,7 @@ Switch Blocks: Two distribution layer switches with access switch layer beneath 
 ### Virtual Port Channels (vPC)
 Offers active-active uplinks from access layers to distribution layer switches
 - Overcome limitation of STP / Uses all available bandwidth
+- A vPC domain is exactly two peer switches: an access switch has at most two active uplinks
 - Single Pod through (Access-Distribution-Core) East-West traffic still goes through all three layers
 ![[LAN Architecture-img-20260909-154312.png]]
 

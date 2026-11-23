@@ -42,28 +42,41 @@ Each endpoint stores active SA state in its SAD
 
 ## Internet Key Exchange (IKE)
 Protocol that negotiates SAs between peers
-### IKE Phase 1
+### IKEv1
+**IKE SA (Phase 1)**
 Internet Security Association and Key Management Protocol (ISAKMP) SA
+authenticate the peers once and build a protected control channel for negotiating, rekeying, and deleting IPsec SAs / carries no user data
 ![[IPsec-img-20260925-211333.png]]
-Secure, authenticated channel between two peers, used to protect further negotiation / Management traffic
-- IKEv1 uses Main Mode (6 messages, 3 round trips) / Aggressive Mode (3 messages, 1 round trip)
-- IKEv2 collapsed into single fixed 4-message exchange
+- Main Mode: 6 messages, 3 round trips
+- Aggressive Mode: 3 messages, 1 round trip
 
-**Steps**
+Steps
 1. Negotiation: negotiates encryption, authentication, hashing, protocol, DH group, lifetime
 2. DH Key Exchange
 3. Authentication
 
-### IKE Phase 2
-IPSec SA
+**IPsec SA (Phase 2)**
+encrypt user traffic with short-lived keys that are rekeyed cheaply over the IKE SA
+- one SA per direction per protected flow
 ![[IPsec-img-20260925-211413.png]]
-Protects user data, Peers negotiate
+Peers negotiate
 - IPSec protocol (AH / ESP)
 - Encapsulation Mode (Transport / Tunnel)
 - Encryption (DES / 3DES / AES)
-- Authentication (MD5 / SHA)
+- Integrity (HMAC-MD5 / HMAC-SHA): per-packet tamper check
 - Lifetime: expiration
 - Optional parameter
+
+Cisco IOS XE 17.11.1a and later: rejects DES, 3DES, MD5, DH groups 1, 2, and 5, esp-gmac transforms by default / use AES, SHA-2, and DH group 14 or higher
+
+Quick Mode: 3 messages, protected by the IKE SA
+- IKEv2 calls these Child SAs
+
+### IKEv2
+Replaces IKEv1's modes with fixed 4-message initial exchange that builds the IKE SA and first Child SA (IPsec SA) together
+- IKE_SA_INIT (2 messages): negotiates algorithms and performs DH exchange
+- IKE_AUTH (2 messages): authenticates peers and creates the first Child SA
+- CREATE_CHILD_SA (2 messages): separate optional exchange that adds further Child SAs or rekeys
 
 ## Encapsulating Security Payload (ESP)
 Provide confidentiality plus integrity/data-origin authentication and anti-replay
@@ -119,20 +132,29 @@ New IP header added on top of original IP packet
 - Useful with private IP addresses
 ![[IPsec-img-20260925-215602.png]]
 
-## GRE over IPsec
+## Policy-Based IPsec (Crypto Map)
+Crypto ACL decides what is protected / crypto map applied to the outbound physical interface
+- Only protects unicast traffic its ACL matches: can't carry a routing protocol's multicast hellos or non-IP payloads
+- SA is built on demand when matching traffic appears
+- Not recommended for tunnel protection
+	- Crypto maps can't natively support MPLS
+	- Crypto map configs grow complex (often misconfigured)
+	- Crypto ACL entries can consume excessive TCAM
+
+## Route-Based IPsec (IPsec Profile)
+Routing decides what is protected: whatever the routing table sends into the tunnel interface is protected
+- IPsec profile applied to the tunnel interface
+- Tunnel interface is a routable logical link: dynamic routing protocols and multicast run over it and can form and hold adjacencies, independent of user traffic
+
+### GRE over IPsec
 ![[IPsec-img-20260927-180040.png]]
 Original packet encapsulated by [[Networking/Virtualization/Generic Routing Encapsulation (GRE)|GRE]], then resulting GRE packet protected by IPsec
-- Policy-based IPsec SA (crypto map + ACL) only protects unicast traffic its ACL matches
-	- IPSec can't carry a routing protocol's multicast hellos or non-IP payloads
-	- Traffic is routed to GRE tunnel interface and encapsulated for IPSec
 - Config is layered, not merged: GRE tunnel handles encapsulation, and an IPsec profile handles protection
+- GRE packets can also be protected by a crypto map whose ACL matches GRE between the tunnel endpoints (legacy)
 
-## Virtual Tunnel Interface (VTI)
-Route-based IPsec design where tunnel interface's own encapsulation is IPsec itself
-- Traffic is decided by routing not by a crypto ACL
-	- Whatever the routing table sends into the VTI is automatically protected
-	- Always-up logical interface: VTI stays up independent of traffic unlike a crypto map's SA / Routing protocol can form and hold an adjacency over it
-- Supports dynamic routing protocols and multicast over the tunnel, the same benefit GRE over IPsec provides, without GRE's extra header
+### Virtual Tunnel Interface (VTI)
+Tunnel interface's own encapsulation is IPsec itself
+- Same routing and multicast support as GRE over IPsec, without GRE's extra header
 
 **Static VTI (SVTI)**
 Point-to-point / One fixed known peer per tunnel interface

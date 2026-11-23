@@ -51,11 +51,13 @@ concepts:
 
 ### Object Tracking
 ```text
-(config)# track <track-number> interface <interface-name> line-protocol
+(config)# track <track-number> interface <interface-name> {line-protocol | ip routing}
 (config-if)# standby [<group-number>] track <track-number> [decrement <priority-value> | shutdown]
 ```
-`decrement`: lower the group's priority by the given value when the tracked object goes down; defaults to 10 if the keyword is omitted
-`shutdown`: take the group out of the election entirely (rather than just lowering priority) when the tracked object goes down
+- `line-protocol`: tracked object is up when the interface's line protocol is up
+- `ip routing`: tracked object is up only when the line protocol is up, IP routing is enabled on the interface, and the interface has a known IP address
+- `decrement`: lower the group's priority by the given value when the tracked object goes down; defaults to 10 if the keyword is omitted
+- `shutdown`: take the group out of the election entirely (rather than just lowering priority) when the tracked object goes down
 
 ## VRRP
 ### Verification
@@ -76,7 +78,7 @@ concepts:
 
 ### Object Tracking
 ```text
-(config)# track <track-number> interface <interface-name> line-protocol
+(config)# track <track-number> interface <interface-name> {line-protocol | ip routing}
 (config-if)# vrrp <group-number> track <track-number> [decrement <priority-value>]
 ```
 No `shutdown` option; VRRP tracking only decrements priority

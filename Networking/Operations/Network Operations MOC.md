@@ -16,6 +16,6 @@ status: reviewed
 ## Traffic Engineering
 - [[Networking/Operations/Quality of Service (QoS)|Quality of Service]]
 
-## Related Management Protocols
-- [[Networking/Application/Simple Network Management Protocol (SNMP)|Simple Network Management Protocol]]
-- [[Networking/Application/Syslog|Syslog]]
+## Management Protocols
+- [[Networking/Operations/Simple Network Management Protocol (SNMP)|Simple Network Management Protocol]]
+- [[Networking/Operations/Syslog|Syslog]]

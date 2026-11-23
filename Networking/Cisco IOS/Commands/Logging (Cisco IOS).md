@@ -3,7 +3,7 @@ type: command
 domain: networking
 status: reviewed
 concepts:
-  - "[[Networking/Application/Syslog|syslog]]"
+  - "[[Networking/Operations/Syslog|syslog]]"
 ---
 
 # Logging (Cisco IOS)
@@ -27,7 +27,7 @@ Set the maximum severity sent to the console, terminal monitor, or in-memory buf
 (config)# logging trap <severity-level>
 ```
 `logging host` configures a remote syslog destination
-`logging trap` sets the maximum severity sent to configured remote servers.
+`logging trap` sets the least severe level (highest number) sent to remote servers; default informational (6), so everything except debugging
 
 ## Timestamps and Sequencing
 ```text

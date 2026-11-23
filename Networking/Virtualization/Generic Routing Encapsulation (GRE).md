@@ -9,6 +9,7 @@ aliases:
   - Multipoint GRE
 sources:
   - https://www.rfc-editor.org/rfc/rfc2784
+  - https://www.cisco.com/c/en/us/support/docs/ip/generic-routing-encapsulation-gre/25885-pmtud-ipfrag.html
 commands:
   - "[[Networking/Cisco IOS/Commands/GRE (Cisco IOS)|GRE (Cisco IOS)]]"
 ---
@@ -17,7 +18,7 @@ commands:
 Protocol that encapsulates packets in order to route other protocols over IP network
 - Builds an [[Networking/Virtualization/Overlay Networking|overlay]] tunnel across the underlying IP network between two tunnel endpoints
 - Stateless and connectionless: no flow control, error recovery, ordering guarantees
-- Keepalive is a separate liveness check layered on top, not a GRE property
+- Keepalive is a separate liveness check layered on top not a GRE property
 - IP Protocol 47 / RFC 2784
 - [[Cybersecurity/Privacy and Secure Access/IPsec#GRE over IPsec|GRE over IPsec]]: GRE handles the encapsulation of traffic a policy-based IPsec SA couldn't otherwise carry (multicast routing hellos, non-IP payloads)
 
@@ -50,6 +51,20 @@ Protocol that encapsulates packets in order to route other protocols over IP net
 1. Receiving router sees IP protocol 47 addressed to itself and passes the packet to GRE process
 2. Outer IP header and GRE header are stripped off
 3. Original packet is handed to the payload's protocol (per Protocol Type) for normal processing or further routing
+
+## Tunnel MTU
+Encapsulation adds overhead: payload sized for physical MTU no longer fits
+- 20-byte outer IP header + 4-byte GRE header
+- IPsec protection adds further overhead
+- 1400 bytes: common conservative tunnel IP MTU
+
+### IP MTU
+Sets the largest inner IP packet the tunnel accepts: [[Networking/Layer 3/IPv4#Fragmentation Process|IPv4 fragmentation and path MTU discovery]]
+
+### TCP MSS clamping
+Router rewrites the MSS option in TCP SYN packets crossing the tunnel interface both hosts send segments that fit without fragmentation
+- MSS = tunnel IP MTU − 40 (20-byte IPv4 header + 20-byte TCP header) / e.g. 1360 for an IP MTU of 1400
+- Applies only to TCP
 
 ## GRE Interface Types
 ### Point-to-Point GRE

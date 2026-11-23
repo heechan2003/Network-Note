@@ -42,14 +42,14 @@ Combination of the [[Networking/Virtualization/Overlay Networking|overlay and th
 
 ### Nodes
 
-| Node Type          | Role                                                                                                                                              |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Edge node          | Access switch for endpoints / LISP xTR / anycast gateway Authenticates endpoints, assigns VN and SGT, registers them with the control plane node  |
-| Control plane node | LISP Map Server/Map Resolver (MS/MR) / host tracking database mapping each endpoint to the node it sits behind                                    |
-| Border node        | LISP proxy xTR connecting the fabric to outside networks / translates VN and SGT at the handoff                                                   |
-| Intermediate node  | no fabric role Underlay-only router or switch between fabric nodes / forwards VXLAN as plain IP                                                   |
-| Extended node      | Layer 2 switch below an edge node that extends fabric VLANs into non-carpeted areas such as factories / policy extended nodes add SGT enforcement |
-| Fabric WLC         | Registers wireless clients with the control plane node / client data travels in VXLAN from fabric APs to the edge node, not CAPWAP to the WLC     |
+| Node Type          | Role                                                                                                                                                 |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Edge node          | Access switch for endpoints / LISP xTR / anycast gateway Authenticates endpoints, assigns VN and SGT, registers them with the control plane node     |
+| Control plane node | LISP Map Server/Map Resolver (MS/MR) / host tracking database mapping each endpoint to the node it sits behind                                       |
+| Border node        | LISP proxy xTR connecting the fabric to outside networks / translates VN and SGT at the handoff                                                      |
+| Intermediate node  | no fabric role Underlay-only router or switch between fabric nodes / forwards VXLAN as plain IP                                                      |
+| Extended node      | Layer 2 switch below an edge node that extends fabric VLANs into non-carpeted areas such as factories / policy extended nodes add SGT enforcement    |
+| Fabric WLC         | Registers wireless clients with the control plane node (LISP) / client data travels in VXLAN from fabric APs to the edge node, not CAPWAP to the WLC |
 - Fabric in a Box: border, control plane, and edge roles on one device for small sites
 - Catalyst Center (automation, assurance) and ISE (identity, SGT policy) sit outside the fabric as the management layer
  
@@ -92,18 +92,19 @@ The control node returns the endpoint-to-edge mapping to SW1 / it does not commu
 VXLAN tunnel built between SW1 and SW2
 
 ## Traditional Network Interoperability
-Fabric reaches any non-fabric network, including the traditional campus, only through border nodes
+Fabric reaches any non-fabric network (including the traditional campus) only through border nodes
 ![[Software-Defined Access (SD-Access)-img-20261001-225815.png]]
 
 ### Border Node Types
 
-| Type                | Connects to                                  | Routing logic                                                                      |
-| ------------------- | -------------------------------------------- | ---------------------------------------------------------------------------------- |
-| Internal            | Known networks: data center, shared services | Registers the external prefixes with the control plane node                        |
-| External            | Unknown networks: internet, WAN              | Gateway of last resort / prefixes not registered, edges use it as the default exit |
-| Internal + external | Both                                         | Registers known prefixes and acts as the default exit                              |
+| Type                           | Connects to                                  | Routing logic                                                                      |
+| ------------------------------ | -------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Internal (rest of company)     | Known networks: data center, shared services | Registers the external prefixes with the control plane node                        |
+| External / Default (outside)   | Unknown networks: internet, WAN              | Gateway of last resort / prefixes not registered, edges use it as the default exit |
+| Internal + external / Anywhere | Both                                         | Registers known prefixes and acts as the default exit                              |
 
 ### Layer 3 Handoff
+IP-based transit: border hands each VN to the upstream or fusion device with VRF-lite and BGP
 1. Border removes the VXLAN encapsulation / traffic continues as native IP
 2. Each VN leaves the border as a separate VRF
 3. SGTs are lost in the IP handoff
@@ -116,7 +117,20 @@ Router, Layer 3 switch, or firewall outside the border that leaks routes between
 ### Layer 2 Handoff
 Layer 2 border bridges a fabric segment to a traditional VLAN in the same subnet
 - Endpoints keep their IP addresses while they migrate into the fabric
+- Layer 2 border becomes the default gateway for the traditional VLAN / any traditional SVI with the same IP address must be disabled
+- Layer 2 border inherits the traditional network's STP, loop, and broadcast-storm problems / Cisco recommends dedicating a device to this role
 
 ### Migration
-- Parallel: build the fabric next to the existing network, then re-patch switches over
-- Incremental: convert existing switches to edge nodes in place / Layer 2 handoff bridges the rest
+Migrate traditional campus to SD-Access
+
+**Parallel**
+- build the fabric next to the existing network then re-patch switches over
+
+**Incremental**
+- Pick existing switches (often core or distribution layer) and convert them to border/control plane nodes
+- convert existing switches to edge nodes in place
+- Layer 2 handoff bridges the rest
+
+**Hybrid**
+- New core switches as border and control nodes
+- access switches converted incrementally

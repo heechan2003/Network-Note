@@ -30,11 +30,13 @@ concepts:
 ```
 
 ### show bgp (BGP Table)
+`BGP table version`: counter in the header that increments whenever a best path changes
 `*`: Valid BGP path
 `>`: Selected Best Path
 `i` beside status: Learned through iBGP
 `r`: RIB failure; best in BGP but not in routing table
 `m`: eligible multi-path
+`s`: Suppressed; component route hidden
 `next hop` is `0.0.0.0`, `AS_PATH Local`: Network originated on this router
 
 **`Path` Origin Codes**
@@ -56,6 +58,7 @@ concepts:
 (config-router)# neighbor <neighbor-address> description <description>
 (config-router)# neighbor <neighbor-address> update-source <interface-name>
 (config-router)# neighbor <neighbor-address> shutdown
+(config-router)# neighbor <neighbor-address> transport connection-mode {active | passive}
 ```
 
 - `neighbor-address`
@@ -65,9 +68,13 @@ concepts:
 	- Different remote AS makes it eBGP
 	- Matching remote AS makes the session iBGP
 - `update-source` must agree with the address the remote neighbor is configured
+- `transport connection-mode`: default does both
+	- `active` only initiates the TCP session
+	- `passive` only listens on port 179
 
 ## Route Origination
-`network` statement requires an exact matching route in the local routing table / it does not enable BGP on an interface
+`network` statement requires an exact matching route in the local routing table
+- No exact route (for example only the /24s of an intended /16): create one with `(config)# ip route <ipv4-prefix> <subnet-mask> Null0` / Null0 drops traffic for unused parts and never goes down
 - address-family activation makes the intended address-family membership clear
 - session configuration is shared, activation and routing policy are applied within each address family
 
@@ -111,7 +118,9 @@ eBGP peers are directly connected by default
 (config-router)# neighbor <neighbor-address> disable-connected-check
 ```
 
-- `disable-connected-check`: permits a single-hop eBGP peer whose neighbor address, commonly a loopback, is not on a directly connected subnet
+- `ebgp-multihop`: raises the TTL from 1 (255 when the hop count is omitted)
+	- skips the connected check: `disable-connected-check` is not needed
+- `disable-connected-check`: permits a single-hop eBGP peer whose neighbor address (e.g. loopback) is not on directly connected subnet
 - `update-source`: tells routers to use IP address on their interface as source IP address for eBGP neighbor adjacency
 
 ## iBGP
@@ -166,6 +175,17 @@ eBGP peers are directly connected by default
 
 - Without `warning-only`, exceeding the maximum-prefix limit can terminate the session; exact behavior is platform and release dependent
 
+### Distribute-List Extended ACL
+```text
+(config)# access-list <acl-number> permit ip <network> <network-wildcard> <subnet-mask> <mask-wildcard>
+(config-router-af)# neighbor <neighbor-address> distribute-list <acl-number> in
+```
+
+Legacy syntax: extended ACL fields match the route rather than packet addresses
+- Source field matches the route's network address
+- Destination field matches subnet mask
+- Wildcard `0.0.0.0` (or `host`) on both fields matches one exact prefix and length / non-zero wildcards match ranges of networks and prefix lengths
+
 ### AS_PATH Filtering
 
 ```text
@@ -211,6 +231,14 @@ Entries are processed in order and end with an implicit deny
 (config-router-af)# maximum-paths ibgp <path-count>
 ```
 - `maximum-paths` does not replace best-path selection; it permits eligible equal paths to be installed for multipath forwarding. Supported path counts are platform and software dependent
+
+### MED Comparison
+```text
+(config-router)# bgp always-compare-med
+(config-router)# bgp bestpath med missing-as-worst
+```
+- `always-compare-med`: compares MED between paths from different neighboring ASes
+- `missing-as-worst`: treats a path without a MED as infinity (4,294,967,295) instead of the default 0
 
 ### Route-Map Attribute Changes
 Route maps can set weight, local preference, MED, AS-path prepending, and communities for more selective policy

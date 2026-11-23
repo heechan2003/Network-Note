@@ -66,6 +66,7 @@ intended adjacency
 ### Broadcast
 Ethernet, FDDI interfaces  
 Routers dynamically discover neighbors by sending/listening for OSPF hello messages using multicast
+- Hello/Dead intervals: 10/40 seconds
 ![[Attachments/Networking/Open Shortest Path First (OSPF)/Exported image 20260724103415-7.png|DR 192.168.1.030 BDR DR DROther BDR DR 10.0.1.024 ...]]
 
 ### Point-to-Point
@@ -73,6 +74,7 @@ Used on links with exactly two OSPF routers. It can be configured on Ethernet
 as well as used on legacy serial links (PPP, HDLC)
 - Automatic Neighbor discovery (multicast hello packets)
 - No DR/BDR election
+- Hello/Dead intervals: 10/40 seconds
 
 ### Non-Broadcast Multi-Access (NBMA)
 Used with technologies (Frame Relay and X.25) that doesn't support multicast
@@ -233,7 +235,10 @@ SPF using OSPF cost on LSDB / Used in order to determine the best path
 ### Hello Packet
 Exchange hello packets to form OSPF neighbor adjacency
 - Router ID: unique ID of the router
-	- highest IP address on any active interface / loopback address
+	- Selection Order (OSPF inclusion doesn't matter):
+		- manual `router-id`
+		- highest up loopback IP
+		- highest up non-loopback IP
 - Hello/Dead Interval: Must match
 - Area ID: Must match
 - Router Priority: Used to determine who become DR/BDR

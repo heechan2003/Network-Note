@@ -11,7 +11,8 @@ commands:
 
 # VLAN Trunking Protocol (VTP)
 VTP is a Cisco-proprietary protocol that distributes supported VLAN or MST
-database changes within a configured VTP domain. Because an unexpected database update can have broad impact, many networks use VTP transparent/off mode or VTP version 3 with an explicitly selected primary server.
+database changes within a configured VTP domain
+- many networks use VTP transparent/off mode or VTP version 3 with explicitly selected primary server
 - All Switches must be configured with same VTP domain name, VTP version
 - Clients accept newer valid advertisements for the configured domain and database; revision behavior differs by VTP version
 

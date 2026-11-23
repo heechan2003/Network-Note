@@ -25,8 +25,13 @@ Cisco IOS commands for multicast routing, PIM, and IGMP.
 ```
 
 `show ip mroute` displays multicast forwarding state
+- `D` Dense: Entry operates in dense mode
+- `S` Sparse: Entry operates in sparse mode
+- `C` Connected: member of the group is directly connected to the router
 - `J` Join SPT: Router that will switch from shared tree to SPT once source traffic shows up
 - `T` SPT-bit set: Router that received multicast traffic for source on the incoming interface of (S, G) entry
+- `P` Pruned: Entry has no forwarding outgoing interfaces
+- `A` on an outgoing interface: Assert winner for that segment (different from entry flag `A`, MSDP advertisement candidate)
 Verify the RPF interface and next hop against the unicast route towards the multicast source
 
 ## IPv4 Multicast Routing
@@ -45,6 +50,22 @@ Enable the selected PIM mode on every multicast-facing routed interface
 
 Configure the same reachable RP address on participating PIM-SM routers
 - optional ACL limits the groups served by that RP
+
+### Auto-RP
+```text
+(config)# ip pim send-rp-announce <interface-name> scope <ttl> [group-list <access-list>]
+(config)# ip pim send-rp-discovery [<interface-name>] scope <ttl>
+```
+`send-rp-announce`: candidate RP announces itself on 224.0.1.39
+`send-rp-discovery`: mapping agent advertises RP-to-group mappings on 224.0.1.40
+
+```text
+(config-if)# ip pim sparse-dense-mode
+(config)# ip pim autorp listener
+```
+Options to flood Auto-RP groups before the RP is known
+- `sparse-dense-mode`: groups without a known RP fall back to dense mode
+- `autorp listener`: keeps interfaces in sparse mode and floods only the two Auto-RP groups in dense mode
 
 ### Source-Specific Multicast
 ```text

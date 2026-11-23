@@ -10,6 +10,8 @@ sources:
   - https://developer.cisco.com/docs/sdwan/authentication/
   - https://developer.cisco.com/docs/sdwan/basic-management-examples/
   - https://developer.cisco.com/docs/sdwan/device-inventory/
+  - https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html
+  - https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/cisco-sd-wan-overlay-network-bringup.html
 ---
 
 # Software-Defined WAN (SD-WAN)
@@ -31,6 +33,15 @@ WAN architecture / centrally defined policy builds and controls encrypted overla
 | Management   | Policy is built once in SD-WAN Manager and pushed to every site                                 | Tunnels keep forwarding without the controllers, but policy and new reachability stop   |
 | Security     | Segmentation and encryption by default, without building IPsec or VPNs by hand                  | Encapsulation hides the underlay path, making troubleshooting harder                    |
 | Deployment   | Zero-touch provisioning brings new sites online                                                 | Subscription licensing and controller infrastructure offset part of the circuit savings |
+
+### Device Identity
+| Identifier        | Role                                                                                                                     |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| System IP         | Unique per-device ID in IPv4 / identifies the device in OMP and TLOCs                                                    |
+| Site ID           | Number for a physical location shared by every device there / edges with the same site ID build no tunnels to each other |
+| Organization name | Fabric-wide name that must match on every device and in its certificate                                                  |
+- Configured under `system` on every device, controllers included
+- Centralized policy targets sites by site ID through site lists
 
 ### SD-WAN Manager
 ![[Software-Defined WAN (SD-WAN)-img-20260922-173134.png]]
@@ -75,28 +86,40 @@ GET `/dataservice/device` lists the fabric devices / the device list is the arra
 ### SD-WAN Controller
 Control plane of the architecture
 - formerly vSmart
-- Advertise routes, security and policy information
-- Implements policies configured through SD-WAN Manager
 - Only available as VMs
 
 **Overlay Management Protocol (OMP)**
 Proprietary routing protocol that distributes overlay reachability
 - Runs inside the DTLS/TLS control connection between each edge device and SD-WAN Controller
-- Edge devices peer only with SD-WAN Controllers / Hub and Spoke Topology
+- Hub and Spoke Topology: Edge devices peer only with SD-WAN Controllers
 - Advertises prefixes, next hops, encryption keys, and the policy needed to build and maintain the fabric
 - Centralized policy is applied to OMP advertisements before they reach the edge devices, so filtering or modifying them changes the fabric topology itself
-- Edge devices then build IPsec tunnels directly to each other
+- Transport Locator (TLOC): identifies a WAN attachment point on an edge device by System IP, color, and encapsulation
+	- OMP advertises TLOC routes as the next hops for prefixes
+	- Color marks the transport as private (private addresses) or public (public addresses)
+- Edge devices then build IPsec tunnels directly to each other, between TLOCs
+	- Full-Mesh topology
 
 ### SD-WAN Validator
 Orchestration plane of the architecture / authenticates SD-WAN Controllers and vEdge routers and coordinates connectivity
 - formerly vBond
-- Tells vEdge routers how to connect to SD-WAN Manager and SD-WAN Controllers
+- SD-WAN Manager and SD-WAN Controllers are configured with the Validator's address and keep a permanent connection to it
 - Requires public IP address that all devices can connect to
+- Detects edge devices behind NAT using STUN and tells peers their public address and port
+	- direct tunnel fails when both sites sit behind symmetric NAT
 - Available as hardware or VMs
+
+**Allow list**
+edge serial numbers registered in Cisco PnP Connect synced to SD-WAN Manager pushed to the Validator
+
+**Edge onboarding**
+1. learns the Validator's address from bootstrap config or PnP (zero-touch)
+2. transient DTLS connection admitted only if its certificate serial is on the allow list and its organization name matches
+3. receives SD-WAN Manager and SD-WAN Controller addresses
+4. drops the Validator connection
 
 ### vEdge
 Data plane of the architecture / Software or hardware routers
-- Connected to SD-WAN Controller through DTLS connection
 - Available as hardware or VMs
 
 **Hardware Options**

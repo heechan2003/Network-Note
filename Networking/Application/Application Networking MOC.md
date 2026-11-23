@@ -16,10 +16,8 @@ status: reviewed
 - [[Networking/Application/FTP and TFTP|FTP and TFTP]]
 - [[Networking/Application/SMTP and PGP|SMTP and PGP]]
 
-## Network operations
+## Time synchronization
 - [[Networking/Application/Clock Synchronization|Clock Synchronization]]
-- [[Networking/Application/Simple Network Management Protocol (SNMP)|Simple Network Management Protocol]]
-- [[Networking/Application/Syslog|Syslog]]
 
 ## Related transport and security protocols
 - [[Networking/Transport/QUIC|QUIC]]

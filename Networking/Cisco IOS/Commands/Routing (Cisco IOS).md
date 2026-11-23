@@ -64,8 +64,14 @@ reinstall learned routes; behavior varies by route source and platform.
 
 ## Protocol Settings
 ### Automatic Summarization
-`auto-summary`: legacy RIP/EIGRP behavior that summarizes at classful
-boundaries
+```text
+(config-router)# [no] auto-summary
+```
+legacy behavior that summarizes at classful boundaries
+- RIPv2/EIGRP: subnets advertised out an interface in a different classful network are automatically replaced by the classful summary
+	- `no auto-summary` needed for discontiguous networks
+- BGP: `network` command without `mask` advertises the classful network if any subnet of it is in the routing table
+	- redistributed routes are also summarized to classful
 
 ### Multipath
 ```text

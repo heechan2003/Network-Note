@@ -38,7 +38,7 @@ The header carries addressing, hop-limit, protocol, fragmentation, and other con
  
 ## Historical IPv4 Classes
 Classful addressing is obsolete for modern routing
-- CIDR(Classful) prefixes express network size (network/host boundary)
+- CIDR (Classless Inter-Domain Routing) prefixes express network size (network/host boundary)
 
 | Class                  | First-Octet Range | Leading Bits | Address Range               | Classful Prefix |
 | ---------------------- | ----------------- | ------------ | --------------------------- | --------------- |

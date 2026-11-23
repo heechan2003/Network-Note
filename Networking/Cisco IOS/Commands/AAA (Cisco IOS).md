@@ -52,27 +52,39 @@ Cisco IOS commands for AAA with AAA servers such as RADIUS and TACACS+.
 ```
 group lets a method list reference a specific set of servers instead of every server of that type
 
+## Method Lists
+Ordered set of sources IOS asks for authentication, authorization, accounting decision
+- Methods are tried in the order listed, and the next method is used only when the current one fails to respond
+- Explicit reject from reachable server ends the attempt rather than falling through
+- `default` list applies to every line that has no named list applied
+
+| Method               | Checks                                               | Used By                       |
+| -------------------- | ---------------------------------------------------- | ----------------------------- |
+| `group <group-name>` | Only the servers in that AAA server group            | All                           |
+| `group radius`       | Every defined RADIUS server                          | All                           |
+| `group tacacs+`      | Every defined TACACS+ server                         | All                           |
+| `local`              | Local username database, username not case sensitive | Authentication, authorization |
+| `local-case`         | Local username database, username case sensitive     | Authentication                |
+| `enable`             | The enable password                                  | Authentication                |
+| `line`               | The password configured on the line itself           | Authentication                |
+| `if-authenticated`   | Any user who has already authenticated               | Authorization                 |
+| `none`               | Nothing, the request is granted                      | Authentication, authorization |
+
+Accounting takes `none` as a record type (`start-stop`, `stop-only`, `none`), not as a fallback method
+
+### Line Application
+```text
+(config)# line vty 0 15
+(config-line)# login authentication {default | <list-name>}
+(config-line)# authorization exec {default | <list-name>}
+```
+Named list takes effect only on the lines where it is applied
+
 ## Authentication
 ```text
 (config)# aaa authentication login {default | <list-name>} <method> [<method>]...
 (config)# aaa authentication enable default <method> [<method>]...
 ```
-Methods are tried in the order listed, and the next method is used only when the current one fails to respond
-- Explicit reject from a reachable server ends the attempt rather than falling through
-- `default` list applies to every line that has no named list applied
-
-**Methods**
-
-| Method               | Authenticates Against                                |
-| -------------------- | ---------------------------------------------------- |
-| `group <group-name>` | Only the servers in that AAA server group            |
-| `group radius`       | Every defined RADIUS server                          |
-| `group tacacs+`      | Every defined TACACS+ server                         |
-| `local`              | Local username database, username not case sensitive |
-| `local-case`         | Local username database, username case sensitive     |
-| `enable`             | The enable password                                  |
-| `line`               | The password configured on the line itself           |
-| `none`               | Nothing, access is granted                           |
 
 ## Authorization
 ```text
@@ -80,9 +92,8 @@ Methods are tried in the order listed, and the next method is used only when the
 (config)# aaa authorization commands <privilege-level> {default | <list-name>} <method> [<method>]...
 ```
 - `exec`: whether a user may open EXEC session and at what privilege level
-- TACACS+: Per-command authorization / separates authentication from authorization
 - RADIUS: combines them and cannot authorize individual commands
-- `if-authenticated` grants the request to any user who has already authenticated
+- TACACS+: Per-command authorization / separates authentication from authorization
 
 ### Local Privilege Levels
 Privilege levels authorize commands without a TACACS+ server
@@ -100,14 +111,6 @@ Privilege levels authorize commands without a TACACS+ server
 (config)# aaa accounting exec {default | <list-name>} {start-stop | stop-only | none} <method>
 (config)# aaa accounting commands <privilege-level> {default | <list-name>} {start-stop | stop-only | none} <method>
 ```
-
-## Line Application
-```text
-(config)# line vty 0 15
-(config-line)# login authentication {default | <list-name>}
-(config-line)# authorization exec {default | <list-name>}
-```
-Named list takes effect only on the lines where it is applied
 
 ## Local Fallback
 ```text

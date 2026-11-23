@@ -47,12 +47,12 @@ Hierarchical tree of nodes
 
 **Node**
 
-|Node Type|Holds|
-|---|---|
-|container|Group of related nodes|
-|list|Multiple entries, each identified by a key|
-|leaf|Single value|
-|leaf-list|Multiple values of the same type|
+| Node Type | Holds                                      | XML Encoding                      | JSON Encoding         |
+| --------- | ------------------------------------------ | --------------------------------- | --------------------- |
+| container | Group of related nodes                     | Element containing child elements | Object                |
+| list      | Multiple entries, each identified by a key | Element repeated once per entry   | Array of objects      |
+| leaf      | Single value                               | Element containing a text value   | `"name": value` pair  |
+| leaf-list | Multiple values of the same type           | Element repeated once per value   | Array of plain values |
 
 **Tree Format**
 pyang renders a module as a readable tree

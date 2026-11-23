@@ -47,12 +47,12 @@ Location: Assigned to routers
 ## LISP Environment
 ![[Attachments/Networking/Locator ID Separation Protocol (LISP)/Locator ID Separation Protocol (LISP)-img-20260927-212813.png]]
 
-| Environment          | Function                                                                         |
-| -------------------- | -------------------------------------------------------------------------------- |
-| LISP Site            | EID namespace / site where LISP routers and EIDs reside                          |
-| non-LISP Site        | Site that doesn't use LISP reached through proxy routers / Internet, data center |
+| Environment          | Function                                                                                                               |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| LISP Site            | EID namespace / site where LISP routers and EIDs reside                                                                |
+| non-LISP Site        | Site that doesn't use LISP reached through proxy routers / Internet, data center                                       |
 | RLOC Space           | [[Networking/Virtualization/Overlay Networking\|Underlay]]: Internet or core network between sites / routes only RLOCs |
-| LISP Mapping Service | Infrastructure that handles EID-to-RLOC mappings                                 |
+| LISP Mapping Service | Infrastructure that handles EID-to-RLOC mappings                                                                       |
 
 ### LISP Routers
 | Role                        | Function                                                                           |

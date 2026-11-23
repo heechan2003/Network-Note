@@ -17,6 +17,12 @@ sources:
 ## TCP Connection Management
 ### TCP Connection Establish (Three-way)
 ![[Attachments/Networking/Transmission Control Protocol (TCP)/Exported image 20260724103753-1.png|Screenshot 20250804 at 6.39.19 PM.png]] 
+**MSS (Maximum Segment Size)**
+largest TCP payload a host accepts in one segment
+- advertised as an option in its SYN
+- typically MTU − 40 (20-byte IPv4 header + 20-byte TCP header)
+	- e.g. 1460 on a 1500-byte link
+
 ### TCP Connection Termination (Four-way)
 ![[Attachments/Networking/Transmission Control Protocol (TCP)/Exported image 20260724103754-2.png|FIN flag ACK flag FIN flag ACK flag PC1 SRV1]] 
 ### TCP Sequencing / Acknowledgement

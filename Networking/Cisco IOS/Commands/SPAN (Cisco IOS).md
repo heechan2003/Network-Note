@@ -16,12 +16,14 @@ concepts:
 ## Local SPAN
 ```text
 (config)# monitor session <session-number> source {interface <interface-id> | vlan <vlan-id>} [rx | tx | both]
-(config)# monitor session <session-number> destination interface <interface-id> [encapsulation replicate]
+(config)# monitor session <session-number> filter vlan <vlan-list>
+(config)# monitor session <session-number> destination interface <interface-id> [encapsulation replicate] [ingress {dot1q vlan <vlan-id> | untagged vlan <vlan-id> | vlan <vlan-id>}]
 ```
-`source` selects the interface or VLAN to copy traffic
-- optional direction limits it to rx (ingress), tx (egress), or both
-`destination` selects the local port that receives the copied traffic
-`encapsulation replicate` preserves the original trunk encapsulation on the destination port instead of stripping it
+`filter vlan`: limits a trunk source to the listed VLANs instead of all VLANs
+- port-based sessions only
+`encapsulation replicate`: preserves original encapsulation (802.1Q tags)
+- Includes Layer 2 frames (BPDUs, CDP, VTP, DTP, PAgP, LACP)
+`ingress`: lets the destination port accept incoming traffic (disabled by default) and sets the VLAN it is forwarded in
 
 ## RSPAN
 ```text

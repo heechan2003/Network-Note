@@ -20,7 +20,7 @@ Segmentation by group tags instead of VLANs, subnets, and IP-based ACLs
 
 ## Ingress Classification
 Assigns an SGT when traffic enters the TrustSec network
-- Dynamic: ISE returns the SGT as an authorization result after 802.1X or MAB authentication
+- Dynamic: [[Cybersecurity/Identity and Access/Authentication Servers#Cisco Identity Services Engine (ISE)|ISE]] returns the SGT as an authorization result after 802.1X or MAB authentication
 - Static: Mapped on the network device by IP address, subnet, VLAN, or port
 	- used where endpoints do not authenticate
 
@@ -33,5 +33,6 @@ Carries the SGT from the classification point to the enforcement point
 
 ## Egress Enforcement
 Applies policy where traffic leaves the TrustSec network based on source and destination SGTs
-- Security Group ACL (SGACL): Enforced on switches and routers / defined in ISE as a matrix of source SGT by destination SGT
+- Security Group ACL (SGACL): Enforced on switches and routers
+	- Defined in ISE as a matrix of source SGT by destination SGT
 - Security Group Firewall (SGFW): Tag-based rules enforced on a firewall

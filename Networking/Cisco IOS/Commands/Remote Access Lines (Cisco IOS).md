@@ -7,6 +7,14 @@ aliases:
 ---
 
 # Remote Access Lines (Cisco IOS)
+## Verification
+```text
+# show ip ssh
+# show ssh
+```
+`show ip ssh`: SSH server state, version, authentication timeout, and retries
+`show ssh`: active SSH sessions with version, encryption, state, and username
+
 ## Session Logging
 ```text
 # terminal monitor
@@ -35,15 +43,16 @@ Traditional IOS RSA key generation requires a hostname and domain name
 (config-line)# login
 (config-line)# login local
 ```
-`login` uses the configured line password
+`login` uses the configured line password (VTY lines enabled default)
+- setting only `password`: prompts password without username / session refused without password
 `login local` authenticates against the local username database
-- Prefer individual accounts and protected secrets.
 
 ```text
 (config-line)# exec-timeout <minutes> <seconds>
 (config-line)# transport input {ssh | telnet | all | none}
 (config-line)# access-class <acl-name-or-number> in
 ```
-`exec-timeout` logs out an idle session on that line
+`exec-timeout` logs out an idle session on that line (default 10 min)
+`transport input` permits only the listed protocols / session using any other protocol is refused
 inbound `access-class` restricts source addresses that may open a session.
  ![[Attachments/Networking/Remote Access Lines (Cisco IOS)/Exported image 20260724103207-0.png|SW1 configenable secret ccna SW1 configusername je...]]

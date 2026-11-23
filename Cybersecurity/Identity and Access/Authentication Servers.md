@@ -62,3 +62,10 @@ TACACS+ originated at Cisco and is documented in RFC 8907
 - normally uses TCP port 49
 - It supports separate authentication, authorization, and accounting exchanges
 - The packet body is obfuscated/encrypted while the header remains visible, but RFC 8907's legacy construction does not provide modern authenticated encryption
+
+### Cisco Identity Services Engine (ISE)
+Cisco's AAA and network access control (NAC) server
+- Runs as a separate appliance or VM
+- Acts as the RADIUS server for network access (802.1X, MAB) and the TACACS+ server for device administration
+- Authorization results can assign VLAN, downloadable ACL, or TrustSec SGT
+- Posture: restricts network access until the endpoint meets compliance policy

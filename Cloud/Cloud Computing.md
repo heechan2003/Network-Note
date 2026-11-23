@@ -26,12 +26,12 @@ necessarily mean traffic traverses the public Internet.
 | PaaS (Platform as a Service)       | Provider manages the OS and underlying infrastructure | Application Code, Data                                                         | Frameworks, databases |
 | SaaS (Software as a Service)       | Fully functional software delivered on the internet   | User accounts, end-user access                                                 | Gmail, M365           |
 ## Deployment Models
-| Deployment Model | Description                                                                                                                                       |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Public Cloud    | Cloud infrastructure provisioned for open use and operated by a provider, such as AWS, Azure, or Google Cloud                                     |
-| Private Cloud   | Cloud infrastructure provisioned for exclusive use by one organization; it can be on- or off-premises                                             |
-| Hybrid Cloud    | Distinct cloud infrastructures connected to support data and application portability; it is not defined by placing all sensitive data in one side |
-| Community cloud | Shared cloud infrastructure for organizations with similar goals                                                                                  |
+| Deployment Model | Description                                                                                                           |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Public Cloud     | Cloud infrastructure provisioned for open use and operated by a provider, such as AWS, Azure, or Google Cloud         |
+| Private Cloud    | Cloud infrastructure provisioned for exclusive use by one organization; it can be on- or off-premises                 |
+| Hybrid Cloud     | Distinct cloud infrastructures that stay separate but bound by technology to support data and application portability |
+| Community cloud  | Shared cloud infrastructure for organizations with similar goals                                                      |
 ## Benefits
 |Benefit|Description|
 |---|---|

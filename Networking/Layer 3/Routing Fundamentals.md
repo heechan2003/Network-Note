@@ -4,6 +4,7 @@ domain: networking
 status: reviewed
 commands:
   - "[[Networking/Cisco IOS/Commands/Routing (Cisco IOS)|Routing (Cisco IOS)]]"
+  - "[[Networking/Cisco IOS/Commands/Route Maps (Cisco IOS)#Redistribution|Route Maps (Cisco IOS)]]"
 ---
 
 # Routing Fundamentals
@@ -22,15 +23,22 @@ Determines end-to-end path via routing algorithms and protocols, building the fo
 - Route to network/netmask: network route
  
 ### Routing Protocol Types
-| Protocol or Category                                 | Scope or Type                                                                                 |
-| ---------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| **IGP (Interior Gateway)**                           | Used to share routes within a single AS                                                       |
-| - RIP (Routing Information)                          | Distance Vector                                                                               |
-| - EIGRP (Enhanced Interior Gateway Routing)          | Advanced distance vector                                                                      |
-| - OSPF (Open Shortest Path First)                    | Link State                                                                                    |
-| - IS-IS (Intermediate System to Intermediate System) | Link State                                                                                    |
-| **EGP (Exterior Gateway)**                           | Share routes between different AS                                                             |
-| - BGP (Border Gateway)                               | Path-vector protocol whose route selection is driven by configured policy and path attributes |
+| Type                     | Definition                                                                                                                 |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| Distance vector          | no view of topology beyond / Knows only a metric and next hop per destination as advertised by neighbors                   |
+| Advanced distance vector | no view of topology beyond / adds neighbor adjacencies, partial triggered updates, loop-free backup path computation       |
+| Link state               | Every router floods its own link information, builds an identical topology database, and runs SPF to compute its own paths |
+| Path vector              | Learns routes from neighbors with the full AS path attached / used for loop prevention and policy-based selection          |
+
+**IGP (Interior Gateway Protocol):** shares routes within a single AS
+  - RIP (Routing Information Protocol): distance vector
+  - EIGRP (Enhanced Interior Gateway Routing Protocol): advanced distance vector
+  - OSPF (Open Shortest Path First): link state
+  - IS-IS (Intermediate System to Intermediate System): link state
+
+**EGP (Exterior Gateway Protocol):** shares routes between different AS
+  - BGP (Border Gateway Protocol): path-vector protocol whose route selection is driven by configured policy and path attributes
+
 ### Metric
 Value of the routes to determine which is best  
 Used to compare routes learned via the same routing protocol
@@ -62,7 +70,39 @@ Resolving route:   2.2.2.2/32 via R3
 ```
 
 ## Route Redistribution
-Imports eligible routes from one routing source into another routing protocol
+Imports routes from one routing source into another routing protocol on a border router that runs both
+- Only routes the source protocol installed in the routing table are redistributed plus connected networks that the source protocol covers
+- Not transitive: routes redistributed from A into B are not passed on into a third protocol C on the same router
+- The destination protocol needs a seed metric, since source metrics are not comparable
+	- OSPF assigns metric 20 as type E2 by default
+	- EIGRP and RIP need an explicit seed metric for routes from other protocols
+- Redistributed routes become external routes and take the destination protocol's external AD
+
+### Redistribution Loops
+Two-way (mutual) redistribution at two or more border routers lets a route re-enter the protocol it came from
+- suboptimal routing or loop that keeps re-advertising the route after the original network fails
+
+![[Routing Fundamentals-img-20261024-153702.png]]
+1. R1 redistributes 1.1.1.0/24 from A into B
+2. R2 learns it through B and can redistribute it back into A
+	- The re-imported copy carries a new seed metric and possibly a better AD
+		- R2 or routers in A may prefer it over the original path
+
+### Loop Prevention
+Applied only on border routers
+
+**Route tagging**
+set a tag identifying the source protocol as a route is redistributed
+- deny routes carrying that tag when redistributing in the other direction
+- Internal routers (R3, R4) only carry the tag; they neither set nor check it
+
+**Prefix filtering**
+permit only the intended prefixes in each direction with prefix lists or distribute lists
+
+**AD tuning**
+raise the AD of external routes so the native path wins over a re-imported copy
+- EIGRP already separates internal (90) and external (170) AD
+- OSPF uses 110 for both by default
 
 ## Routing Summarization
 Method creating one summary route that represents multiple network/subsets

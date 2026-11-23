@@ -35,17 +35,24 @@ Industry Standard Trunking Protocol
 | DEI (Drop Eligible Indicator)      | Marks traffic as eligible for preferential dropping during congestion                                     |
 | VID (VLAN Id)                      | VLAN ID. Identifies the VLAN the frame belongs to                                                         |
  
-**native VLAN**
-- Different from the default access VLAN. VLAN 1 is the Cisco default VLAN; VLANs 1002–1005, 4095 are legacy default/reserved VLANs on many Catalyst platforms.
+### Default VLAN
+VLAN 1 on Cisco switches
+- All ports belong to VLAN 1 in the default configuration
+- Cannot be deleted or renamed
+- keep user data out of VLAN 1, since every unconfigured port lands there
+- Cannot be avoided entirely: CDP, VTP, PAgP, and DTP still use VLAN 1 on trunks even after the native VLAN is changed
+- VLANs 1002–1005, 4095 are legacy default/reserved VLANs on many Catalyst platforms
+
+### Native VLAN
 - VLAN 1 by default as native VLAN on all trunk ports
 - VLAN 0 priority tagged-traffic with no VLAN membership
 - Switch doesn't add 802.1Q tag to frames in native VLAN
 - Native VLAN match on each port is important
     - A native VLAN mismatch can misclassify untagged traffic, leak traffic between VLANs, or create spanning-tree inconsistency; CDP may report it
- 
+
+### Other VLANs
 **Extended VLAN**
 VLAN 1006 - 4094
-
 **Private VLAN**
 **Remote-Span VLAN**
  

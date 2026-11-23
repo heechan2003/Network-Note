@@ -27,6 +27,7 @@ Configuration drift is the divergence of a deployed system's actual configuratio
 Configuration provisioning is the process used to apply configuration changes to systems or devices
 - Manual changes may be applied one system at a time
 - Automation tools can apply consistent changes across many systems
+- Orchestration coordinates these tasks into one workflow
 ![[Attachments/Automation/Infrastructure as Code (IaC)/Exported image 20260724140838-0.png|hostname hostname interface GigabitEthernet00 Temp...]]
 
 ## Mutable and Immutable Infrastructure
@@ -95,15 +96,15 @@ Agentless options of agent-based tools: Puppet Bolt and Salt SSH
 - Event-driven: reacts when a node drifts from its desired state
 
 
-| File or concept | Purpose |
-|---|---|
-|Master|Server functions / sends commands to minions and stores pillar data|
-|Minion|Client functions / the salt-minion daemon runs on each managed node|
-|Salt formula|States written in YAML or Salt's DSL / designed to work out of the box|
-|Reactor|Runs on the master / acts on changes reported by beacons|
-|Beacon|Runs on a minion / reports configuration and resource changes to the reactor|
-|Grains|System information gathered on minions and reported to the master|
-|Pillars|Data stored on the master that only assigned minions can retrieve / used for sensitive data|
+| File or concept | Purpose                                                                                     |
+| --------------- | ------------------------------------------------------------------------------------------- |
+| Master          | Server functions / sends commands to minions and stores pillar data                         |
+| Minion          | Client functions / the salt-minion daemon runs on each managed node                         |
+| Salt formula    | States written in YAML or Salt's DSL / designed to work out of the box                      |
+| Reactor         | Runs on the master / acts on changes reported by beacons                                    |
+| Beacon          | Runs on a minion / reports configuration and resource changes to the reactor                |
+| Grains          | System information gathered on minions and reported to the master                           |
+| Pillars         | Data stored on the master that only assigned minions can retrieve / used for sensitive data |
 
 **Command Structure**
 Target, `module.function`, and arguments / targets are a minion ID, `*` for all minions, or a glob such as `Minion*`

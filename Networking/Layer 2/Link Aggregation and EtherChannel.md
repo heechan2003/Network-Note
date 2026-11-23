@@ -15,8 +15,9 @@ Groups multiple interfaces together to act as a single interface
 
 ## Load-Balancing
 Load Balances based on Flows
-- Packets belonging to the same member normally uses same Flow preserving packet order
-- Per-packet round robin without per-flow forwarding
+- Packets belonging to the same flow use the same member link, preserving packet order
+- Not per-packet round robin: a hash pins each flow to one link
+- Hash on whichever field changes the most in the traffic this switch sends
 
 ### Flow
 Communication between two nodes in the network
@@ -47,6 +48,7 @@ can be suspended or excluded from the channel group.
 ### PAgP (Port Aggregation Protocol)
 Dynamically negotiates the creation/maintenance of the EtherChannel
 - Cisco Proprietary Protocol
+- Does not interoperate with LACP: both ends must run the same protocol, so a bundle negotiated with PAgP means the neighbor also runs PAgP
 - Up to 8 compatible ports
 
 **Setting**
@@ -57,7 +59,7 @@ Dynamically negotiates the creation/maintenance of the EtherChannel
 ### LACP (Link Aggregation Control Protocol)
 Dynamically negotiates creation and maintenance of the link aggregation.
 - Industry-standard protocol specified by IEEE 802.1AX (formerly IEEE 802.3ad)
-- Cisco platforms commonly support up to eight selected member links in one  EtherChannel and may keep additional LACP links in standby; exact limits vary by platform (16 compatible ports)
+- Cisco platforms commonly support up to 8 selected member links in one  EtherChannel and may keep additional LACP links in standby; exact limits vary by platform (16 compatible ports)
 
 **LACPDU**
 LACP expects every link on one EtherChannel to connect to same logical remote device identified by partner system ID (system priority + MAC address)
@@ -70,9 +72,9 @@ LACP expects every link on one EtherChannel to connect to same logical remote de
 - Fast: one LACPDU every 1 second, timeout after 3 seconds
 
 ### Static EtherChannel
-Uses no negotiation protocol. Both ends must be configured consistently, so a
-miswiring or configuration mismatch can create forwarding problems that LACP
-would otherwise detect.
- ![[Attachments/Networking/Link Aggregation and EtherChannel/Exported image 20260724103736-0.png|ASW1 Po1 DSW1 GO0 GOO GO1 GO1 GO2 GO2 G03 GO3 .1 ....]]
+Uses no negotiation protocol and both ends must be configured consistently
+- miswiring or configuration mismatch can create forwarding problems that LACP would otherwise detect
+
+![[Attachments/Networking/Link Aggregation and EtherChannel/Exported image 20260724103736-0.png|ASW1 Po1 DSW1 GO0 GOO GO1 GO1 GO2 GO2 G03 GO3 .1 ....]]
 - For a routed EtherChannel, configure the IP address on the port-channel interface. A Layer 2 EtherChannel instead carries access or trunk VLANs.
 - up to 8 compatible ports

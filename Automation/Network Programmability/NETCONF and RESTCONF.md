@@ -21,19 +21,19 @@ Model-driven management protocols that read and change device data structured by
 ## NETCONF
 Protocol developed by IETF to install, manipulate and delete the configuration of network devices
 - Session-based: one session carries the `<hello>` exchange and multiple RPCs
-- Runs over SSH
+- Runs over SSH/TCP
 - XML for data encoding / Remote Procedure Call (RPC) for messages
 - RFC 6241
 
 ### Protocol Layers
 ![[NETCONF and RESTCONF-img-20260929-172840.png]]
 
-|Layer|Role|Elements|
-|---|---|---|
-|Content|Configuration and operational data defined by YANG models|`<data>`|
-|Operations|Actions on the data|`<get>`, `<get-config>`, `<edit-config>`|
-|Messages|Remote procedure call framing|`<rpc>`, `<rpc-reply>`|
-|Transport|Secure session between client and server|SSH, TCP port 830 by default|
+| Layer      | Role                                                      | Elements                                 |
+| ---------- | --------------------------------------------------------- | ---------------------------------------- |
+| Content    | Configuration and operational data defined by YANG models | `<data>`                                 |
+| Operations | Actions on the data                                       | `<get>`, `<get-config>`, `<edit-config>` |
+| Messages   | Remote procedure call framing                             | `<rpc>`, `<rpc-reply>`                   |
+| Transport  | Secure session between client and server                  | SSH, TCP port 830 by default             |
 
 **Session Establishment**
 Client and server each send `<hello>` listing their capabilities, such as supported YANG models and optional datastores
@@ -46,6 +46,8 @@ Each `<rpc>` carries a `message-id` / the matching `<rpc-reply>` returns the sam
 - `<rpc-error>`: operation failed
 
 ### Datastores
+Complete copy of device's configurations
+
 | Datastore   | Role                                                                                         |
 | ----------- | -------------------------------------------------------------------------------------------- |
 | `running`   | Active configuration / always present                                                        |
@@ -264,6 +266,16 @@ Code meanings: [[Networking/Application/Hypertext Transfer Protocol (HTTP)#HTTP 
 |PATCH|204 No Content or 200 OK|404 resource does not exist / 400 invalid payload|
 |DELETE|204 No Content|404 resource does not exist|
 - 401 Unauthorized or 403 Forbidden can follow any method / servers may return 404 instead to avoid revealing that a resource exists
+
+**Error Payload**
+4xx and 5xx responses carry `ietf-restconf:errors` body with one or more `error` entries
+
+| Field           | Meaning                                                                                                                |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `error-type`    | Layer where the error occurred: `transport`, `rpc`, `protocol`, or `application`                                       |
+| `error-tag`     | Fixed error identifier that maps to the HTTP status / e.g. `invalid-value` 400, `access-denied` 403, `data-exists` 409 |
+| `error-path`    | Node in the request that caused the error / optional                                                                   |
+| `error-message` | Human-readable description / optional                                                                                  |
 
 **JSON Payload**
 Top-level member names are qualified by YANG module

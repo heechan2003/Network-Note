@@ -13,7 +13,7 @@ IEEE 802.1AE Layer 2 encryption applied hop by hop on each link
 - Encryption runs in switch ASICs at line rate
 - Every device on the link must support MACsec
 
-## MACSec Frame
+## MACsec Frame
 Overhead up to 32 bytes per frame (SecTAG plus ICV) / link MTU must allow for it
 ![[MACsec-img-20261003-233735.png]]
 

@@ -7,30 +7,67 @@ concepts:
 ---
 
 # DHCP (Cisco IOS)
-Cisco IOS commands for DHCP servers, relays, and clients.
+Cisco IOS commands for DHCP and DHCPv6 servers, relays, and clients.
 
-## Bindings
-- `# show ip dhcp binding`: show leases allocated by the local IOS DHCP server
-
-## Excluded Addresses
-- `(config)# ip dhcp excluded-address <start-address> [<end-address>]`: exclude an address range from allocation
+## Verification
+```text
+# show ip dhcp binding
+# show ipv6 dhcp pool
+# show ipv6 dhcp binding
+```
 
 ## Address Pools
-- `(config)# ip dhcp pool <pool-name>`: create a DHCP pool and enter DHCP pool configuration mode
-- `(dhcp-config)# network <network-address> <subnet-mask>`: specify the subnet assigned to clients
-- `(dhcp-config)# dns-server <server-address>`: specify a DNS server for clients
-- `(dhcp-config)# domain-name <domain-name>`: specify the network domain name
-- `(dhcp-config)# default-router <router-address>`: specify the default gateway
-- `(dhcp-config)# lease {<days> [<hours> [<minutes>]] | infinite}`: specify the lease time
+```text
+(config)# ip dhcp excluded-address <start-address> [<end-address>]
+(config)# ip dhcp pool <pool-name>
+(dhcp-config)# network <network-address> <subnet-mask>
+(dhcp-config)# default-router <router-address>
+(dhcp-config)# dns-server <server-address>
+(dhcp-config)# domain-name <domain-name>
+(dhcp-config)# lease {<days> [<hours> [<minutes>]] | infinite}
+```
+- `excluded-address`: keeps the range out of allocation, such as router and server addresses
+- `network`: subnet assigned to clients
+- `default-router`: default gateway handed to clients
+- `lease`: lease time
 
 ![[Attachments/Networking/DHCP (Cisco IOS)/Exported image 20260724103202-0.png|R1configip dhcp excludedaddress 192.168.1.1 192.16...]]
 
 ## Relay
-- `(config-if)# ip helper-address <server-address>`: relay selected UDP broadcasts, including DHCP/BOOTP, to the configured destination
-
-`ip helper-address` does not by itself mean "DHCP option 82." IOS helper
-forwarding includes several UDP services by default unless the forwarded
-protocol list is changed.
+```text
+(config-if)# ip helper-address <server-address>
+```
+relays selected UDP broadcasts, including DHCP/BOOTP, to the configured destination
+- Does not by itself mean DHCP option 82
+- IOS helper forwarding includes several UDP services by default unless the forwarded protocol list is changed
 
 ## Client Addressing
-- `(config-if)# ip address dhcp`: configure the interface address using DHCP
+```text
+(config-if)# ip address dhcp
+```
+configures the interface address using DHCP
+
+## DHCPv6
+### Server
+```text
+(config)# ipv6 dhcp pool <pool-name>
+(config-dhcpv6)# address prefix <prefix>/<prefix-length>
+(config-dhcpv6)# dns-server <server-address>
+(config-dhcpv6)# domain-name <domain-name>
+(config-if)# ipv6 dhcp server <pool-name>
+```
+- `address prefix`: prefix for stateful address assignment / pool without it acts as a stateless server, paired with the O flag from [[Networking/Cisco IOS/Commands/IPv6 (Cisco IOS)#Router Advertisement Flags|Router Advertisement Flags]]
+- `ipv6 dhcp server`: serves the pool on the interface
+
+### Relay
+```text
+(config-if)# ipv6 dhcp relay destination <server-address> [<interface-name>]
+```
+relays client DHCPv6 messages received on the interface to the server
+- `<interface-name>`: required when the destination is a link-local or multicast address
+
+### Client Addressing
+```text
+(config-if)# ipv6 address dhcp
+```
+configures the interface address using stateful DHCPv6

@@ -103,3 +103,10 @@ Default behavior when no control plane advertises MAC-to-VTEP mappings
 	- Each VNI maps to a multicast group / VTEP devices join the multicast group
 3. Each receiving VTEP inspects the inner source MAC and the outer source VTEP IP then learns that mapping
 4. Return traffic to that MAC can now be sent as VXLAN unicast directly to the learned VTEP instead of being flooded
+
+**Underlay Multicast Requirements (Cisco IOS XE)**
+Every VTEP is both a source and a receiver for its VNI's multicast group
+- Bidirectional PIM: fits many-to-many pattern with only (\*, G) state
+- PIM sparse mode: builds (S, G) state per sending VTEP
+	- Every Layer 3 underlay interface including the loopback used as the NVE source interface (VTEP traffic is sourced from it)
+- LAN-facing interfaces stay out of the multicast configuration

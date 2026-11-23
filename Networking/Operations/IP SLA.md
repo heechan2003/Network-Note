@@ -8,6 +8,7 @@ commands:
 
 # IP SLA
 IP Service Level Agreement: source device generates synthetic probe traffic to a target and measures reachability, latency, jitter, and packet loss
+- Active Monitoring
 ![[IP SLA-img-20260922-010521.png]]
 
 ## Source and Responder

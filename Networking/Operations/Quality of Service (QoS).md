@@ -4,6 +4,8 @@ domain: networking
 status: reviewed
 aliases:
   - QoS
+sources:
+  - https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/qos/b_1712_qos_9300_cg/configuring_qos.html
 commands:
   - "[[Networking/Cisco IOS/Commands/QoS (Cisco IOS)|QoS (Cisco IOS)]]"
 ---
@@ -21,8 +23,9 @@ Overall capacity of the link, measured in bits per second / capacity of the wire
 - QoS reserve certain amount of link's bandwidth for specific kind of traffic
  
 ### Latency / Delay
-![[Attachments/Networking/Quality of Service (QoS)/Exported image 20260724140731-0.png|oneway delay PH1 PH2 twoway delay]]
 End-to-end delay
+
+![[Attachments/Networking/Quality of Service (QoS)/Exported image 20260724140731-0.png|oneway delay PH1 PH2 twoway delay]]
 One-way Delay: Amount of time it takes for traffic to go from src to dest  
 Two-way / Round-Trip Delay: Amount of time it takes for traffic to go from src to dest and return
 - Propagation delay: Time for a signal to traverse the medium, at a fraction of the speed of light determined by that medium
@@ -76,11 +79,14 @@ Per-flow signaling that reserves guaranteed bandwidth/delay before sending
 ### DiffServ (Differentiated Services)
 Hop-by-hop classification using IP ToS Byte, no signaling per-flow state treating packet by class
 - Configured end-to-end on each hop
-- Modern QoS Deployment
+- Modern QoS Deployment (e.g. MQC configurations)
 
 ## Queuing / Congestion Management
 When an output cannot transmit immediately packets wait in one or more queues
 - FIFO (First In First Out): One queue, everyone wait in line
+- Transmit ring (Tx-ring): hardware queue on the physical interface, always FIFO
+	- Configured queuing (CBWFQ, LLQ) activates only when the Tx-ring is full (congestion) and deactivates when it drains
+	- Without congestion, packets go straight to the Tx-ring and configured queues are unused
 
 ### Round Robin
 Packets are taken from each queue in order cyclically  
@@ -128,6 +134,7 @@ The three-bit PCP field in an 802.1Q tag carries a Layer 2 traffic-class marking
 ![[Attachments/Networking/Quality of Service (QoS)/Exported image 20260724140744-6.png|PCP value Traffic types 0 Best effort default 1 Ba...]]
 
 ### IP Type of Service (ToS) Byte
+Layer 3 marking byte in the IPv4 header (Traffic Class in IPv6) / stays with the packet across routed hops unlike CoS
 ![[Attachments/Networking/Quality of Service (QoS)/Exported image 20260724140745-7.png|ToS byte old IPP IP Precedence Defined for various...]]
 
 **IP Precedence / 3 bits**
@@ -157,6 +164,12 @@ marking or reclassify/remark the traffic
 - Not trusted: The policy derives or rewrites the marking from trusted attributes
 - Done via configuration on the switch port connected to the phone
 
+**Port Trust State**
+Which incoming marking field an ingress port accepts as the packet's QoS value
+- untrusted fields are ignored or rewritten
+- Catalyst 9000 (IOS XE): ports trust DSCP by default / fall back to CoS for pure Layer 2 frames
+- Markings are kept unless an ingress policy changes them
+
 ![[Attachments/Networking/Quality of Service (QoS)/Exported image 20260724140753-12.png|Trust Boundary EF EF CoS5 CoS5 PC1 PH1 SW1 R1 R2 P...]]
 IP Phone marking (Trusted) not changed, PC marking (Not Trusted) changed
 
@@ -164,6 +177,8 @@ IP Phone marking (Trusted) not changed, PC marking (Not Trusted) changed
 Converts one marking field into another value by value (e.g. CoS value into a DSCP value)
 - Translates markings across a domain boundary (e.g. L2 CoS domain to L3 DSCP domain) at a trust boundary
 - Devices already have a default mapping between fields / table-map overrides this default
+- Catalyst 9000: table map in an ingress policy changes the port's trust to the map's from-field
+	- CoS-to-DSCP map: DSCP is rebuilt from CoS (host's own DSCP marking is no longer honored)
 
 ### QoS Group
 Internal-only marking carried in the device's packet structure
@@ -182,6 +197,8 @@ Long-term average bitrate a shaper / policer enforces
 		- 1000ms = 1s
 		- Be (Excess Burst Size): Extra Burst allowance in bits / Built from unused capacity that accumulated while traffic was running below CIR
 - `PIR (128000bps) = (Bc (8000b) + Be (8000b)) / Tc (0.125s)`
+	- Single-rate view: Be comes from unused Bc tokens
+	- Two-rate policer (trTCM): Configures PIR directly and fills its own bucket
 - Token bucket: tokens accumulate at the CIR rate up to Bc per Tc / a packet can be sent only while tokens are available
 
 ### Policing
@@ -194,6 +211,13 @@ Exceed/violate actions are default to drop (often reconfigured to remark)
 - Conforming (Green): Packet falls within traffic contract
 - Exceeding (Yellow): Packet is using excess burst capability
 - Violating (Red): Packet is out of traffic contract rate
+
+**Markdown**
+Remark AF traffic to a higher drop precedence instead of dropping it
+- Conform keeps AFx1 / exceed -> AFx2 / violate -> AFx3 (class `x` unchanged)
+- Only effective if downstream queues run DSCP-based WRED
+	- dropping AFx3 before AFx2 before AFx1
+	- tail drop or precedence-based WRED: AFx1–x3 look identical (same IPP)
 
 **Single-Rate, Two-Color**
 One bucket filled at CIR, up to Bc
@@ -208,6 +232,7 @@ Two buckets, both filled from CIR
 Two independent buckets at two rates
 - Be fills at PIR (Peak Information Rate), Bc fills at CIR
 - No tokens in Be = violate, else check Bc for conform/exceed
+- Conform takes tokens from both buckets, exceed only from Be: PIR caps conform + exceed traffic, CIR caps conform only
 
 ### Shaping
 Buffer traffic to certain bitrate

@@ -44,6 +44,10 @@ Flow Monitor must not be in use to apply Flow Records
 (config-flow-exporter)# transport udp <port-number>
 (config-flow-exporter)# export-protocol netflow-v9
 ```
+- `destination`: the only mandatory exporter setting
+- `source`: optional / defaults to the address of the outgoing interface toward the collector
+- `transport udp`: optional / defaults to UDP 9995
+- `export-protocol`: optional / defaults to `netflow-v9`
 
 ## Flow Monitor
 ```text
@@ -59,5 +63,7 @@ Flow Monitor must not be in use to apply Flow Records
 ## Interface Assignment
 ```text
 (config-if)# ip flow monitor <monitor-name> {input | output}
+(config-if)# ipv6 flow monitor <monitor-name> {input | output}
 ```
 Applies the flow monitor to the interface and direction where flows should be measured
+- To track a single subinterface apply the monitor under that subinterface `(config-subif)#` rather than the physical interface

@@ -27,7 +27,7 @@ U: in use
 M: logical Port-Channel not in use because minimum-links requirement not met
 D: down
 s: suspended
-l: stand-alone/not-bundled
+I: stand-alone/not-bundled
 u: unsuitable for bundling
 H: LACP hot standby: ready to replace active member but not forwarding in the bundle
 ```

@@ -22,6 +22,11 @@ Syslog is a family of standards and implementations for event-message logging
 |severity|severity of the logged event|
 |MNEMONIC|short code for the message, indicates what happened|
 |description|Detailed information about the event being reported|
+### Timestamps
+Timestamps are how one event is correlated across several devices' logs
+- Only works when device clocks are synchronized (e.g. NTP)
+- Timestamps must use the system clock (`datetime`)
+
 ### Severity Levels
 Configuring a level logs that level and every more severe level
 ![[Attachments/Networking/Syslog/Exported image 20260724140618-2.png|Level Keyword Description 0 Emergency System is un...]]

@@ -113,6 +113,7 @@ The request cannot be fulfilled as sent
 - 406 Not Acceptable: the server cannot produce a response in any format listed in the Accept header
 - 409 Conflict: the request conflicts with the current state of the target resource
 - 415 Unsupported Media Type: the server does not support the media type of the request body
+- 429 Too Many Requests: the client sent too many requests in a given period (rate limiting) / the response may include a `Retry-After` header telling the client how long to wait
 
 **5xx Server Error**
 The server failed to fulfill an apparently valid request

@@ -62,11 +62,13 @@ Passive Profiles all traffic on interface: provides visibility into what applica
 `class-default`: system default class matching of unclassified packets
 
 ### Table Maps
+Table map holds values only
+`set` names the from-field to match against and the to-field to write
 ```text
 (config)# table-map <table-map-name>
 (config-tablemap)# map from <from-value> to <to-value>
 (config-tablemap)# default {<default-value> | copy}
-(config-pmap-c)# set <to-field> {<mark-value> | table <table-map-name>}
+(config-pmap-c)# set <to-field> <from-field> table <table-map-name>
 ```
 - `default <default-value>`: every from-value with no entry -> given one default value
 - `default copy`: passes values with no entry through unchanged
@@ -97,12 +99,13 @@ Catalyst 9000: Queueing/Scheduling only applied in egress direction
 (config-pmap-c)# queue-limit <number-of-packets>
 ```
 CBWFQ: guarantees the class a minimum share of interface bandwidth during congestion
+- `remaining percent`: share of bandwidth left after priority queues and minimum guarantees / sets the excess weight
 - `queue-limit` sets how much the class may buffer before the queue is considered full and tail drop applies
 - `pak_priority` packets are enqueued even when the queue is full, so the limit is not absolute
 
 ### LLQ (Priority Queuing)
 ```text
-(config-pmap-c)# priority level {1 | 2} {<kbps> | percent <percent>} [<burst-bytes>]
+(config-pmap-c)# priority level {1 | 2} [{<kbps> | percent <percent>} [<burst-bytes>]]
 ```
 Adds strict-priority scheduling to a class within the same `policy-map`
 - Traffic in priority class is serviced first ahead of `bandwidth`-based classes
@@ -110,6 +113,7 @@ Adds strict-priority scheduling to a class within the same `policy-map`
 - `level 1` serviced before `level 2`
 - `<kbps>` | `percent <percent>`: conditional policer, not a guarantee
 	- A priority class may send above its configured rate whenever interface bandwidth is not congested
+	- Rate omitted: unpoliced priority class / other classes must use `bandwidth remaining`
 
 ## Congestion Avoidance
 ```text
@@ -124,7 +128,7 @@ Adds strict-priority scheduling to a class within the same `policy-map`
 ## Policing
 ```text
 (config-pmap-c)# police <cir> [<bc> [<be>]]
-(config-pmac-c-police) {conform-action | exceed-action | violate-action} <action>
+(config-pmap-c-police)# {conform-action | exceed-action | violate-action} <action>
 ```
 Default actions: `conform-action transmit`, `exceed-action drop`
 

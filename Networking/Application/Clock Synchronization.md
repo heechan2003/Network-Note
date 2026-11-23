@@ -16,6 +16,7 @@ commands:
 
 # Clock Synchronization
 Keeping device clocks aligned to a common time reference across a network
+- Makes timestamps from different devices comparable
 
 ## Clocks
 **Software Clock (System Clock)**
@@ -54,6 +55,7 @@ Extension that supports IPv4 and IPv6
 - NPTv3 Backward compatible, new features
 - Time synchronization is more precise and faster
 - Stronger Security: Public key cryptography, x509 certificates
+- Sends unicast, multicast or IPv4 broadcast
 
 ### Access Control
 Restricts which sources can query, be queried by, or synchronize with the device
@@ -98,13 +100,13 @@ Synchronizes by exchanging timestamped messages and storing time message is sent
 ### PTP Clock Types
 ![[Clock Synchronization-img-20260909-200625.png]]
 
-| Types                                   | Function                                                                                                                                                                                                                         |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Grandmaster Clock (GMC)                 | Primary source of time connected to reliable time source (GPS, atomic clock)                                                                                                                                                     |
-| Ordinary Clock (OC)                     | Runs PTP on only one of its interfaces<br>Can be slave or master                                                                                                                                                                 |
-| Boundary Clock (BC)                     | Runs PTP on two or more interfaces<br>Can synchronize one network segment with another<br>Upstream interface connected to GMC as slave Downstream interface connects to other clock as master                                    |
-| End-to-End Transparent Clock (E2E TC)   | Only tracks how long it held the message (residence time), not how long the cable took Master and slave still ping each other directly (Delay_Req/Delay_Resp) straight through every switch to measure the wire delay themselves |
-| Peer-to-Peer Transparent Clock (P2P TC) | Tracks how long it held the message, and pings its own immediate neighbor to measure that one cable's delay (Pdelay_Req/Pdelay_Resp)<br>Master and slave never ping each other directly                                          |
+| Types                                   | Function                                                                                                                                                                                                                     |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Grandmaster Clock (GMC)                 | Primary source of time connected to reliable time source (GPS, atomic clock)                                                                                                                                                 |
+| Ordinary Clock (OC)                     | Runs PTP on only one of its interfaces<br>Can be slave or master                                                                                                                                                             |
+| Boundary Clock (BC)                     | Runs PTP on two or more interfaces<br>Can synchronize one network segment with another<br>Upstream interface connected to GMC as slave Downstream interface connects to other clock as master                                |
+| End-to-End Transparent Clock (E2E TC)   | Adds only its residence time (time the message spent inside the switch) to the correction field<br>Link delay is not measured: master and slave measure the whole path with `Delay_Req`/`Delay_Resp`                         |
+| Peer-to-Peer Transparent Clock (P2P TC) | Adds its residence time plus the delay of the incoming link to the correction field<br>Measures each link's delay with its neighbor using `Pdelay_Req`/`Pdelay_Resp`/`Pdelay_Resp_Follow_Up`, with no end-to-end `Delay_Req` |
 ### Best Master Clock Algorithm (BMCA)
 Compares announce messages to decide master clock
 - Priority1: value from 0 - 255

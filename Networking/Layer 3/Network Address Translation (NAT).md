@@ -79,13 +79,25 @@ NAT behaves symmetrically without difference between inside or outside interface
 3. Another routing lookup before packet is forwarded
 
 ## NAT Traversal
-NAT blocks connections started from outside: an outside peer cannot reach an inside host until that host has created a mapping / Peer-to-peer applications such as VoIP and WebRTC work around this with helper protocols
+NAT blocks connections started from outside: an outside peer cannot reach an inside host until that host has created a mapping
+- Peer-to-peer applications (e.g. VoIP, WebRTC) work around this with helper protocols
+
+**NAT Mapping Behavior**
+Endpoint: remote destination
+- Endpoint-independent mapping: the host keeps one inside global address and port for every destination, so any peer can reach it at that address
+- Endpoint-dependent ("symmetric") mapping: NAT creates a new mapping per destination / mapping is valid only toward the destination that created it and packets from other peers are dropped
 
 ### STUN (Session Traversal Utilities for NAT)
-the host sends a Binding Request to a public STUN server, which replies with the source address and port it saw, which is the host's inside global address and PAT port (UDP/TCP 3478, TLS/DTLS 5349)
-- The learned address is only reusable when the NAT uses endpoint-independent mapping; with endpoint-dependent ("symmetric") mapping, each destination gets a new mapping, so other peers cannot use it
+Lightweight network protocol that helps devices behind a router/firewall discover their public IP address and port number
 - TURN relays traffic through a server when no direct path works, at the cost of bandwidth and latency
 - STUN is a building block for ICE, not a complete traversal solution
+- The learned address is reusable by other peers only with endpoint-independent mapping / with symmetric mapping it is valid only toward the STUN server
+
+**Operation**
+1. The host behind NAT sends a Binding Request from its inside local address to a public STUN server (UDP/TCP 3478, TLS/DTLS 5349)
+2. The NAT device translates the source to its inside global address and PAT port
+3. The STUN server copies the source address and port it saw into the Binding Response
+4. The host learns its own inside global address and PAT port which it cannot see locally
 
 ### Teredo
 Legacy transition technology that tunnels IPv6 over UDP/IPv4 for a host behind some kinds of NAT (UDP 3544)

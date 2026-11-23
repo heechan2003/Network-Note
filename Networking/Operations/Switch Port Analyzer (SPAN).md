@@ -6,6 +6,8 @@ aliases:
   - SPAN
   - RSPAN
   - ERSPAN
+sources:
+  - https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/nmgmt/b_1712_nmgmt_9300_cg/configuring_span_and_rspan.html
 commands:
   - "[[Networking/Cisco IOS/Commands/SPAN (Cisco IOS)|SPAN (Cisco IOS)]]"
 ---
@@ -19,9 +21,11 @@ Copies traffic from one or more source ports, VLANs, or an EtherChannel to a des
 - Source: traffic is copied
 	- ports, VLANs, EtherChannel
 	- Single session's sources must be all ports or all VLANs
-	- Layer 2 frames (CDP, VTP, DTP, BDPUs) are not copied by default 
+	- Layer 2 frames (CDP, VTP, DTP, BPDUs) are not copied by default
+	- Trunk source port copies all VLANs by default / VLAN filtering optionally limits it to selected VLANs (port-based sessions only)
 - Destination: port that receives the copied traffic
 	- stops participating in normal switching and STP while acting as a SPAN destination
+	- incoming traffic is dropped by default unless ingress forwarding is enabled on the destination port
 	- can only serve one session, can't also be a source port in another session
 - Direction: Rx (ingress), Tx (egress), or both
 
@@ -42,15 +46,15 @@ Encapsulates copied traffic using GRE over IP
 
 ### Session Components
 **Source**
-- Unique Session ID
+- Session number: local to each device
 - List of source interfaces/VLANs to be monitored
 - Traffic directions (rx/tx/both)
 - Destination IP address of GRE Tunnel
 - Origin IP address used as source of GRE Tunnel
-- Unique ERSPAN Flow ID
+- ERSPAN ID (`erspan-id`): must match the destination session
 
 **Destination**
-- Unique Session ID: doesn't have to match with source session
+- Session number: local to each device
 - Destination Interfaces to forward traffic
 - Source IP address: match with source session destination IP address
-- Unique ERSPAN Flow ID: match with source session
+- ERSPAN ID (`erspan-id`): must match the source session

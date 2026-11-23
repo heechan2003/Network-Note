@@ -7,6 +7,8 @@ sources:
   - https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ire-eigrp-stub-rtg.html
   - https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_ire-rte-auth.html
   - https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_eigrp-route-map.html
+  - https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_ip6-route-eigrp-xe.html
+  - https://www.cisco.com/c/en/us/support/docs/ip/enhanced-interior-gateway-routing-protocol-eigrp/200156-Configure-EIGRP-Named-Mode.html
 last_verified: 2026-08-25
 concepts:
   - "[[Networking/Layer 3/Enhanced Interior Gateway Routing Protocol (EIGRP)|EIGRP]]"
@@ -65,6 +67,23 @@ concepts:
 neighboring routers must use a compatible autonomous-system number and address family
 - `instance name`: locally significant, uses Wide metric (64-bit calculation)
 
+## IPv6
+```text
+(config)# ipv6 router eigrp <autonomous-system>
+(config-rtr)# eigrp router-id <router-id>
+(config-rtr)# no shutdown
+(config-if)# ipv6 eigrp <autonomous-system>
+(config)# router eigrp <instance-name>
+(config-router)# address-family ipv6 unicast autonomous-system <autonomous-system>
+(config-router-af)# eigrp router-id <router-id>
+(config-router-af)# af-interface <interface-name>
+(config-router-af-interface)# shutdown
+```
+- classic mode has no `network` command: each interface joins with `ipv6 eigrp`
+- classic process has a shutdown feature and runs only after `no shutdown`
+- router ID is still a 32-bit dotted-decimal value / set it manually when the router has no IPv4 address
+- Named mode enables EIGRP on every IPv6 interface automatically
+
 ## Metric Inputs
 ```text
 (config-router)# metric weights 0 <k1> <k2> <k3> <k4> <k5>
@@ -113,8 +132,8 @@ With no options, an EIGRP stub advertises connected and summary routes
 (config-router-af-interface)# summary-address <summary-address> <subnet-mask> [<administrative-distance>] [leak-map <route-map-name>]
 ```
 
-The summary is advertised out of the configured interface. A leak map permits
-selected component routes to be advertised with the summary
+Summary is advertised out of the configured interface
+- Leak map permits selected component routes to be advertised with the summary
 
 ## Route Filtering
 ```text

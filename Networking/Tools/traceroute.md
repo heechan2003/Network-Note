@@ -5,6 +5,8 @@ status: reviewed
 aliases:
   - traceroute - tracert
   - tracert
+sources:
+  - https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13730-ext-ping-trace.html
 ---
 
 # traceroute
@@ -47,6 +49,20 @@ Unix options vary by implementation
 # traceroute <destination> [source <source-address-or-interface>] [probe <count>] [timeout <seconds>] [ttl <minimum> <maximum>]
 ```
 IOS `traceroute` sends UDP probes with increasing TTL by default, similar to Unix-like `traceroute`
+
+### Extended Traceroute
+Typing `# traceroute` with no destination starts an interactive dialog
+- Only available in privileged EXEC mode
+
+Prompts for:
+- Protocol
+- Target address
+- Source address
+- Timeout
+- Probe count
+- Minimum/maximum TTL
+- Destination port (default 33434)
+- IP options such as loose/strict source route
 
 ### Response Codes
 IOS prints the ICMP Destination Unreachable code it received

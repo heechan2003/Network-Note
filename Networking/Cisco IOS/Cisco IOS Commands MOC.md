@@ -86,6 +86,7 @@ Syntax symbols describe what can be entered and are not typed literally:
 - [[Networking/Cisco IOS/Commands/OSPF (Cisco IOS)|OSPF]]
 - [[Networking/Cisco IOS/Commands/Route Maps (Cisco IOS)|Route Maps]]
 - [[Networking/Cisco IOS/Commands/Routing (Cisco IOS)|Routing]]
+- [[Networking/Cisco IOS/Commands/uRPF (Cisco IOS)|uRPF]]
 - [[Networking/Cisco IOS/Commands/VRF (Cisco IOS)|VRF]]
 - [[Networking/Cisco IOS/Commands/Zone-Based Policy Firewall (Cisco IOS)|Zone-Based Policy Firewall]]
 

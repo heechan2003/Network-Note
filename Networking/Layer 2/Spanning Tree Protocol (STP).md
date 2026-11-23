@@ -18,11 +18,11 @@ Spanning Tree Protocol prevents Layer 2 forwarding loops by creating a loop-free
 ## Versions
 **IEEE**
 
-| IEEE Protocol                 | Description                                                                                                               |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| STP (originally IEEE 802.1D)  | Original spanning-tree operation, generally one common instance                                                           |
+| IEEE Protocol                                                                             | Description                                                                                                               |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| STP (originally IEEE 802.1D)                                                              | Original spanning-tree operation, generally one common instance                                                           |
 | [[Networking/Layer 2/Rapid Spanning Tree Protocol (RSTP)\|RSTP]] (originally IEEE 802.1w) | Rapid convergence while retaining a single common instance                                                                |
-| [[Networking/Layer 2/Multiple Spanning Tree (MST)\|MSTP]] (originally IEEE 802.1s) | Maps multiple VLANs to independently calculated RSTP instances, allowing topology engineering and reducing instance count |
+| [[Networking/Layer 2/Multiple Spanning Tree (MST)\|MSTP]] (originally IEEE 802.1s)        | Maps multiple VLANs to independently calculated RSTP instances, allowing topology engineering and reducing instance count |
  
 **Cisco**
 
@@ -78,6 +78,9 @@ Switch assumes it is the root bridge / only gives up position when it receives s
 Root advertises cost of 0
 Path cost through port: receiving port's STP cost + root path cost carried in BPDU
 ![[Attachments/Networking/Spanning Tree Protocol (STP)/Exported image 20260724103711-5.png|SW1 Cost 0 SW2 PC1 Cost 0 Cost 4 PC2 GO2 G00 G01 D...]]
+Each switch compares the root cost it advertises excluding the shared segment's own cost
+- SW2 and SW3 both advertise 4 on their shared link (not 4 + 4)
+- tie: lower bridge ID, so SW2 G0/0 is designated and SW3 G0/1 is blocked
 
 ### Short Path
 |Speed|Short cost|

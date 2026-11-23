@@ -9,6 +9,7 @@ sources:
 last_verified: 2026-08-25
 concepts:
   - "[[Networking/Layer 3/Policy Based Routing (PBR)|PBR]]"
+  - "[[Networking/Layer 3/Routing Fundamentals#Route Redistribution|Route Redistribution]]"
 ---
 
 # Route Maps (Cisco IOS)
@@ -49,8 +50,28 @@ on the feature that applies the route map.
 (config-route-map)# set metric <metric>
 ```
 
-- Route tags mark routes for later filtering and loop prevention during redistribution a tag does not change path selection by itself
-- `set metric`assigns the metric used by the destination protocol, meaning and exact syntax depend on that protocol
+- Route tags mark routes for later filtering and loop prevention during redistribution; a tag does not change path selection by itself
+- `set metric` assigns the metric used by the destination protocol; meaning and exact syntax depend on that protocol
+
+### Tag-Based Loop Prevention
+Each direction first denies routes tagged by the opposite direction, then permits and tags everything else. Apply the same configuration on every border router. Here tag 90 marks routes from EIGRP and tag 110 marks routes from OSPF.
+```text
+(config)# route-map EIGRP-TO-OSPF deny 10
+(config-route-map)# match tag 110
+(config)# route-map EIGRP-TO-OSPF permit 20
+(config-route-map)# set tag 90
+(config)# route-map OSPF-TO-EIGRP deny 10
+(config-route-map)# match tag 90
+(config)# route-map OSPF-TO-EIGRP permit 20
+(config-route-map)# set tag 110
+(config)# router ospf 1
+(config-router)# redistribute eigrp 100 subnets route-map EIGRP-TO-OSPF
+(config)# router eigrp 100
+(config-router)# redistribute ospf 1 metric 10000 100 255 1 1500 route-map OSPF-TO-EIGRP
+```
+
+- A route that originated in OSPF enters EIGRP with tag 110; when the other border router sees it through EIGRP, `EIGRP-TO-OSPF` sequence 10 denies it
+- The final `permit` sequence matters: without it, the implicit deny at the end of the route map blocks every untagged route
 
 ## Policy-Based Routing
 Route maps implement [[Networking/Layer 3/Policy Based Routing (PBR)|Policy-Based Routing]] when applied to transit or locally generated traffic

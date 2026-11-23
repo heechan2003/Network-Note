@@ -20,11 +20,14 @@ concepts:
 `clock`: software clock
 `calendar`: hardware clock
 `show ntp associations`
-- \* primary(synced): synchronized sys.peer NTP server
-- \# primary(unsynced): backup server that passed the selection algorithm
-- + selected: still in pool, contributing to combining calculation but not primary
-- `-`candidate: considered / passed over by selection process
-- ~ configured: not a ranking at all, flag meaning association was manually configured (peer/server)
+- `*` sys.peer: the server the clock is synchronized to
+- `#` selected: passed the selection algorithm but not the sys.peer
+- `+` candidate: still in the pool, contributing to the combining calculation
+- `-` outlyer: discarded by the clustering algorithm
+- `x` falseticker: time disagrees with the majority of sources, rejected
+- `~` configured: not a ranking at all, flag meaning association was manually configured (peer/server)
+- `ref clock`: the peer's own reference source / `.INIT.`: no valid reply received from the peer yet
+- `st`: the peer's stratum / 16: unsynchronized
 - `when`: seconds since the last response from that peer
 - `offset`: time difference between local clock and that peer / milliseconds
 - `delay`: round-trip network delay to that peer / milliseconds
