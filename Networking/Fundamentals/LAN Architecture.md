@@ -57,6 +57,7 @@ Access switches route
 - Each VLAN is confined to one access switch
 
 **Simplified Campus Design**
+![[LAN Architecture-img-20261123-180646.png]]
 Distribution (or any block) switches run as one logical switch with [[Networking/Layer 2/Network Switch (Bridge)#Switch Stacking|StackWise Virtual or a stack]] (VSS on older platforms)
 - Each access switch uplinks with one MEC / cross-stack EtherChannel to all physical members
 - Loop-free logical topology: STP blocks nothing, all uplinks forward
@@ -84,7 +85,7 @@ Connects Distribution Layers together in large LAN networks / Backbone of networ
 - Designed to maintain continuous connectivity
 
 ![[LAN Architecture-img-20260909-145417.png]]
-Switch Blocks: Two distribution layer switches with access switch layer beneath them
+Switch Block (Building block): Two distribution layer switches with access switch layer beneath them
 
 ### Virtual Port Channels (vPC)
 Offers active-active uplinks from access layers to distribution layer switches

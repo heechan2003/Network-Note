@@ -2,6 +2,8 @@
 type: command
 domain: networking
 status: draft
+aliases:
+  - CoPP (Cisco IOS)
 sources:
   - https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-apply.html
   - https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/qos/b_1718_qos_9300_cg/configuring_qos.html
@@ -9,6 +11,7 @@ sources:
   - https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-scheduling.html
 concepts:
   - "[[Networking/Operations/Quality of Service (QoS)|QoS]]"
+  - "[[Cybersecurity/Defensive Controls/Control Plane Policing (CoPP)|Control Plane Policing]]"
 ---
 
 # QoS (Cisco IOS)
@@ -89,7 +92,7 @@ Set on ingress, matched by `match qos-group` on egress (same device)
 ```
 `mls qos` enables QoS globally on the switch
 `mls qos trust` is configured on the interface facing the trusted endpoint
-`mls qos trust device cisco-phone` conditionally trusts a Cisco IP phone detected via CDP while leaving a PC connected through the phone untrusted
+`mls qos trust device cisco-phone` conditionally trusts a Cisco IP phone detected via CDP while leaving a PC connected through the phone port untrusted
 `mls qos cos override` ignores any incoming CoS and always applies the interface's default CoS
 
 ## Queuing
@@ -105,12 +108,12 @@ CBWFQ: guarantees the class a minimum share of interface bandwidth during conges
 
 ### LLQ (Priority Queuing)
 ```text
-(config-pmap-c)# priority level {1 | 2} [{<kbps> | percent <percent>} [<burst-bytes>]]
+(config-pmap-c)# priority [level {1 | 2}] [{<kbps> | percent <percent>} [<burst-bytes>]]
 ```
 Adds strict-priority scheduling to a class within the same `policy-map`
 - Traffic in priority class is serviced first ahead of `bandwidth`-based classes
 - single `policy-map` can mix one or more `priority` classes with multiple `bandwidth` (CBWFQ) classes
-- `level 1` serviced before `level 2`
+- `level` omitted: single-level priority queue / `level 1` serviced before `level 2`
 - `<kbps>` | `percent <percent>`: conditional policer, not a guarantee
 	- A priority class may send above its configured rate whenever interface bandwidth is not congested
 	- Rate omitted: unpoliced priority class / other classes must use `bandwidth remaining`
@@ -160,3 +163,13 @@ Nests a child policy-map (queuing/LLQ) inside a parent class (usually a `shape` 
 ```text
 (config-if)# service-policy {input | output} <policy-map-name>
 ```
+
+## Control Plane Policing
+Policy applies to traffic destined to the device's own CPU
+```text
+# show policy-map control-plane [input class <class-map-name>]
+(config)# control-plane
+(config-cp)# service-policy input <policy-map-name>
+```
+- `police` conform/exceed/violate actions are typically `transmit` or `drop`
+- `class-default` catches unmatched traffic including Layer 2 protocols (CDP, STP) that IP ACLs cannot classify

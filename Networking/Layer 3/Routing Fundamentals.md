@@ -2,6 +2,9 @@
 type: concept
 domain: networking
 status: reviewed
+sources:
+  - https://www.rfc-editor.org/rfc/rfc5880.html
+  - https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irb-bi-fwd-det-0.html
 commands:
   - "[[Networking/Cisco IOS/Commands/Routing (Cisco IOS)|Routing (Cisco IOS)]]"
   - "[[Networking/Cisco IOS/Commands/Route Maps (Cisco IOS)#Redistribution|Route Maps (Cisco IOS)]]"
@@ -119,15 +122,17 @@ Aggregates common leading bits shared by all component networks
 ## Bidirectional Forwarding Detection (BFD)
 Network protocol that detects link failures within milliseconds
 - Less overhead: BFD packets are processed by interface modules or line cards
-- BFD informs protocol when failure, protocol removes neighbor adjacency 
-  (OSPF, BGP, EIGRP, HSRP, MPLS LDP)
-- Typical Configuration: 50ms intervals with multiplier of 3 = 150ms failure detection
+- BFD informs protocol when failure, protocol removes neighbor adjacency (OSPF, BGP, EIGRP, HSRP, MPLS LDP)
+- Detection time = negotiated transmit interval × multiplier / typical 50 ms × 3 = 150 ms
 
-![[Routing Fundamentals-img-20260825-022250.png]]
+![[Attachments/Networking/Routing Fundamentals/Routing Fundamentals-img-20260825-022250.png]]
 
-### Mode
-**Asynchronous Mode (Cisco supported)**
+### Modes
+**Asynchronous Mode**
 Similar to Hello packets / Continuously sends BFD control packets, failure when some are not received
 
 **Echo Mode**
-Sends packets that neighbors return without processing for faster detection
+Adjunct to asynchronous mode, not a replacement / requires an asynchronous session to be up first
+- Sends packets that neighbors loop back through their forwarding path without processing for faster detection
+- Enabled by default on Cisco IOS XE / control packets drop to a slow rate while echo handles detection
+- Does not work with uRPF on the same interface

@@ -1,31 +1,44 @@
 ---
 type: command
 domain: networking
-status: reviewed
+status: draft
+aliases:
+  - Enable (Cisco IOS)
 ---
 
-# Enable (Cisco IOS)
-## Privileged Access
-- `> enable`: enter privileged EXEC mode from user EXEC mode
-
-## Password Protection
+# Passwords (Cisco IOS)
+## Privileged EXEC
 ```text
-(config)# service password-encryption
+> enable
 (config)# enable password <password>
 (config)# enable [algorithm-type {md5 | sha256 | scrypt}] secret <secret>
+```
+- `enable password`: legacy plaintext form / avoid for new configurations
+- `enable secret`: hashed form / takes precedence when both exist
+
+## Local Accounts
+Console and VTY lines
+```text
+(config)# username <username> password <password>
 (config)# username <username> [algorithm-type {md5 | sha256 | scrypt}] secret <secret>
 ```
-- `service password-encryption`: apply reversible Type 7 obfuscation to supported plaintext passwords
-- `enable password`: legacy fallback / avoid for new configurations
-- `enable secret`: hashed privileged EXEC secret / takes precedence when both exist
-- `algorithm-type`: choose the hash, stored as Type 5, 8, or 9
+- `password`: plaintext form / avoid for new configurations
+- `secret`: hashed form
 
-### Password Types
-| Type | Storage                          | Strength                          |
-| ---- | -------------------------------- | --------------------------------- |
-| 0    | Plaintext                        | None                              |
-| 7    | Reversible Cisco Vigenère cipher | Weak / decodable from the config  |
-| 5    | Salted MD5 hash                  | Weak                              |
-| 8    | PBKDF2 with SHA-256 hash         | Strong                            |
-| 9    | scrypt hash                      | Strong / Cisco recommended        |
+## Password Encryption
+```text
+(config)# service password-encryption
+```
+Global command that converts every plaintext (Type 0) password in the configuration to Type 7
+- Leaves `secret` values unchanged because they are already hashed
+- Type 7 is reversible obfuscation
+
+## Password Types
+| Type | Produced By                   | Storage                          | Strength                         |
+| ---- | ----------------------------- | -------------------------------- | -------------------------------- |
+| 0    | `password` forms              | Plaintext                        | None                             |
+| 7    | `service password-encryption` | Reversible Cisco Vigenère cipher | Weak / decodable from the config |
+| 5    | `algorithm-type md5`          | Salted MD5 hash                  | Weak                             |
+| 8    | `algorithm-type sha256`       | PBKDF2 with SHA-256 hash         | Strong                           |
+| 9    | `algorithm-type scrypt`       | scrypt hash                      | Strong / Cisco recommended       |
 Use Type 8 or 9 for new configurations

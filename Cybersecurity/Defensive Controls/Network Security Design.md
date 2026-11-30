@@ -20,13 +20,14 @@ Components chosen to cover all three phases of attack
 
 ### Components
 
-| Function                  | Cisco Component                                | Role                                                                                                       |
-| ------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| DNS-layer security        | Cisco Umbrella                                 | Cloud DNS service that blocks requests to malicious domains before any connection is made                  |
-| Content security          | Secure Web Appliance (WSA), Secure Email (ESA) | Web and email gateways that filter URLs, spam, and phishing and scan downloads and attachments for malware |
-| Firewall and IPS          | Secure Firewall                                | NGFW combining stateful filtering, application awareness and inline IPS (Secure IPS) / IDS only alerts     |
-| Network behavior analysis | Secure Network Analytics (Stealthwatch)        | Analyzes NetFlow telemetry to detect threats already inside the network                                    |
-| Identity and policy       | Identity Services Engine (ISE)                 | Identifies who and what is connected (device posture, assigns access policy, security groups)              |
+| Function                  | Cisco Component                                    | Role                                                                                                       |
+| ------------------------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| DNS-layer security        | Cisco Umbrella                                     | Cloud DNS service that blocks requests to malicious domains before any connection is made                  |
+| Content security          | Secure Web Appliance (WSA), Secure Email (ESA)     | Web and email gateways that filter URLs, spam, and phishing and scan downloads and attachments for malware |
+| Firewall and IPS          | Secure Firewall                                    | NGFW combining stateful filtering, application awareness and inline IPS (Secure IPS) / IDS only alerts     |
+| Network behavior analysis | Secure Network Analytics (Stealthwatch Enterprise) | On-premises appliances that analyze flow telemetry to detect threats already inside the network            |
+|                           | Secure Cloud Analytics (Stealthwatch Cloud)        | SaaS flow analysis covering public cloud and on-premises networks                                          |
+| Identity and policy       | Identity Services Engine (ISE)                     | Identifies who and what is connected (device posture, assigns access policy, security groups)              |
 
 ## Endpoint Security
 Endpoints (laptops, phones, IoT, personal devices)

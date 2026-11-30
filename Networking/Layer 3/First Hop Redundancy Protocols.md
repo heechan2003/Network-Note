@@ -64,6 +64,7 @@ HSRP uses two timers controlling how quickly standby router takes over
 | State   | Explanation                                                                                                                 |
 | ------- | --------------------------------------------------------------------------------------------------------------------------- |
 | Initial | First state, configured HSRP and interface was enabled                                                                      |
+| Learn   | Virtual IP not configured locally and not yet learned / waits for a hello from the active router                            |
 | Listen  | Router knows virtual IP address, listens hello from other HSRP routers                                                      |
 | Speak   | Router sends hello, joins the election (active / standby)                                                                   |
 | Standby | Router didn't become active, still sends hello / Moves to Active when hold time expires without receiving hello from Active |

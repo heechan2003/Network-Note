@@ -20,6 +20,7 @@ aliases:
 # terminal monitor
 ```
 Displays monitor-level logging messages on the current VTY session
+- log/debug messages go to console by default
 
 ## Server Setup
 ```text
@@ -29,13 +30,17 @@ Displays monitor-level logging messages on the current VTY session
 (config)# ip ssh version 2
 ```
 Traditional IOS RSA key generation requires a hostname and domain name
+`ip ssh version 2`: accepts only SSHv2
+- without it the server accepts both SSHv1 and SSHv2 (compatibility mode, `show ip ssh` reports 1.99) / SSHv1 is weaker and was never standardized
 
 ## Line Access
 ```text
 (config)# line console 0
+(config)# line aux 0
 (config)# line vty <first-line> <last-line>
 ```
 `console 0`: console-line configuration mode
+`aux 0`: auxiliary line for dial-up modem access
 `vty`: virtual-terminal-line configuration mode
 
 ```text

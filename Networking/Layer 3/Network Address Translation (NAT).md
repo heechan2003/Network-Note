@@ -25,7 +25,7 @@ Changes the source address of selected traffic
 Source NAT can map one address to another address or a pool
 - Basic source NAT replaces the source IP; PAT can also replace the source port
 - Inside Source: inside local IP address to inside global IP address
-- Outside Source: outside local IP address to outside global IP address
+- Outside Source: outside global IP address to outside local IP address
 - Incoming packets (destination IP address) are mapped back (outside and inside)
 - Maintains NAT translation table
 

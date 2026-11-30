@@ -71,6 +71,7 @@ Available single-port operators are `eq`, `gt`, `lt`, and `neq`
 ## Interface ACLs
 `(config-if)# ip access-group <acl-name-or-number> {out | in}`
 apply an ACL to an interface
+- On a Layer 2 switch port: PACL / `in` only
 
 ## IPv6 ACLs
 ```text

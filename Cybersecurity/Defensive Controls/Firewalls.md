@@ -94,9 +94,13 @@ Stateful firewall that also inspects applications and threats
 - TLS decryption: Decrypts and inspects encrypted traffic
 
 ### Cisco Secure Firewall
-Cisco's NGFW (formerly Firepower)
-- Firepower Threat Defense (FTD): Software image combining ASA firewall functions and Snort-based IPS
-- Managed centrally by Secure Firewall Management Center (FMC) or locally by Secure Firewall Device Manager (FDM) on small appliances
+
+| Image                          | Function                                                                | Management                                                                                                     |
+| ------------------------------ | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| ASA                            | Legacy stateful firewall without IPS                                    | CLI, Adaptive Security Device Manager (ASDM), Cisco Security Manager (CSM), Cisco Defense Orchestrator (CDO)   |
+| ASA with FirePOWER services    | ASA plus a separate Snort-based IPS image                               | Separate management application per image                                                                      |
+| Firepower Threat Defense (FTD) | Single unified image merging ASA firewall functions and Snort-based IPS | Secure Firewall Management Center (FMC) centrally, or Secure Firewall Device Manager (FDM) on small appliances |
+- FMC aggregates, correlates threat events and context from managed devices (single view of network security activity)
 
 ## Host Based
 Software or operating-system control that filters traffic at an individual server or endpoint

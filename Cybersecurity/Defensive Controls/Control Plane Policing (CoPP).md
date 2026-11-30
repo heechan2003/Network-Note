@@ -5,7 +5,7 @@ status: draft
 aliases:
   - CoPP
 commands:
-  - "[[Networking/Cisco IOS/Commands/CoPP (Cisco IOS)|CoPP (Cisco IOS)]]"
+  - "[[Networking/Cisco IOS/Commands/QoS (Cisco IOS)#Control Plane Policing|QoS (Cisco IOS) - Control Plane Policing]]"
 ---
 
 # Control Plane Policing (CoPP)

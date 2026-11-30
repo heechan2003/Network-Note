@@ -9,6 +9,9 @@ aliases:
 sources:
   - https://www.cisco.com/c/en/us/support/cloud-systems-management/dna-center/products-user-guide-list.html
   - https://developer.cisco.com/docs/catalyst-center/
+  - https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/Catalyst-Center-Platform-Documentation/3-3-x/user-guide/cisco-catalyst-center-platform-ug-3-3-x/b-dnac-platform-ug-3-3-x-chapter-01.html
+  - https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/dna-center-platform/2-2-1-0/user_guide/b_dnac_platform_ug_2_2_1/b_dnac_platform_ug_2_2_1_chapter_01.html
+  - https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/2-3-7/release_notes/b_cisco_catalyst_center_237_release_notes.html
 ---
 
 # Cisco Catalyst Center
@@ -18,11 +21,19 @@ SDN controller / Management Plane for SD-Access
 - Previously Cisco DNA Center
 ![[Cisco Catalyst Center-img-20260922-172330.png]]
 
-## Northbound API
-API exposes same functions as GUI over [[Automation/Network Programmability/REST API|REST]] with JSON payloads / Paths below are from Catalyst Center API 3.1.6
-- Integrate with ITSM and Monitoring systems, and script provisioning or inventory tasks
-- System APIs `/dna/system/api/v1/...`: platform functions such as authentication
-- Intent APIs `/dna/intent/api/v1/...`: network functions such as inventory, sites, and provisioning
+## Platform APIs
+
+| Direction  | API                      | Purpose                                                                     |
+| ---------- | ------------------------ | --------------------------------------------------------------------------- |
+| Northbound | Intent API               | Same functions as the GUI for external apps and scripts                     |
+| Westbound  | Integration API          | Integrates Assurance workflows and data with third-party ITSM systems       |
+| Southbound | Multivendor SDK          | Device packages that let Catalyst Center manage non-Cisco devices           |
+| Eastbound  | Events and Notifications | Pushes events such as Assurance issues to external systems through webhooks |
+
+**Northbound API**
+Northbound calls use [[Automation/Network Programmability/REST API|REST]] over HTTPS with JSON payloads, in two path families
+- System `/dna/system/api/v1/...`: platform functions such as authentication
+- Intent `/dna/intent/api/v1/...`: network functions such as inventory, sites, and provisioning
 
 ### Authentication
 Token-based: log in once then send the token with every call

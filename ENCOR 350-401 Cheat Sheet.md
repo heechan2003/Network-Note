@@ -269,3 +269,57 @@ Values to memorize for ENCOR v1.2 (live from 2026-03-19), using Cisco IOS defaul
 | 89     | OSPF                      |
 | 103    | PIM                       |
 | 112    | VRRP                      |
+
+## Exam Topic Notes
+Notes covering each ENCOR v1.2 exam topic, listed once under the topic they mainly serve. Cisco IOS command notes are reached through each concept note's `commands` property; a command note is listed here only when it is the sole coverage of a topic.
+
+### 1.0 Architecture
+- 1.1.a Enterprise design: [[Networking/Fundamentals/LAN Architecture|LAN Architecture]], [[Cloud/Cloud Computing|Cloud Computing]]
+- 1.1.b High availability: [[Networking/Layer 3/First Hop Redundancy Protocols|First Hop Redundancy Protocols]] (also 3.3.c), [[Networking/Fundamentals/Stateful Switchover (SSO)|Stateful Switchover (SSO)]]
+- 1.2 Catalyst SD-WAN: [[Networking/Layer 3/Software-Defined WAN (SD-WAN)|SD-WAN]] (also 6.4)
+- 1.3 SD-Access: [[Networking/Layer 3/Software-Defined Access (SD-Access)|SD-Access]]
+- 1.4 QoS: [[Networking/Operations/Quality of Service (QoS)|Quality of Service (QoS)]]
+
+### 2.0 Virtualization
+- 2.1 Device virtualization: [[Foundations/Virtualization/Virtual Machine|Virtual Machine]] (hypervisor types), [[Networking/Virtualization/Virtual Switching|Virtual Switching]]
+- 2.2 Data path virtualization: [[Networking/Layer 3/Virtual Routing and Forwarding (VRF)|VRF]], [[Networking/Virtualization/Generic Routing Encapsulation (GRE)|GRE]], [[Cybersecurity/Privacy and Secure Access/IPsec|IPsec]]
+- 2.3 Network virtualization: [[Networking/Virtualization/Overlay Networking|Overlay Networking]], [[Networking/Virtualization/Locator ID Separation Protocol (LISP)|LISP]], [[Networking/Virtualization/Virtual Extensible LAN (VXLAN)|VXLAN]]
+
+### 3.0 Infrastructure
+- 3.1.a Trunking: [[Networking/Layer 2/Virtual LAN (VLAN)|VLAN]], [[Networking/Layer 2/Dynamic Trunking Protocol (DTP)|DTP]]
+- 3.1.b EtherChannel: [[Networking/Layer 2/Link Aggregation and EtherChannel|Link Aggregation and EtherChannel]]
+- 3.1.c Spanning tree: [[Networking/Layer 2/Spanning Tree Protocol (STP)|STP]], [[Networking/Layer 2/Rapid Spanning Tree Protocol (RSTP)|RSTP]], [[Networking/Layer 2/Multiple Spanning Tree (MST)|MST]], [[Networking/Layer 2/STP Toolkit|STP Toolkit]]
+- 3.2.a Routing concepts: [[Networking/Layer 3/Routing Fundamentals|Routing Fundamentals]], [[Networking/Layer 3/Enhanced Interior Gateway Routing Protocol (EIGRP)|EIGRP]]
+- 3.2.b OSPF: [[Networking/Layer 3/Open Shortest Path First (OSPF)|OSPF]]
+- 3.2.c eBGP: [[Networking/Layer 3/Border Gateway Protocol (BGP)|BGP]]
+- 3.2.d PBR: [[Networking/Layer 3/Policy Based Routing (PBR)|Policy Based Routing (PBR)]]
+- 3.3.a NTP and PTP: [[Networking/Application/Clock Synchronization|Clock Synchronization]]
+- 3.3.b NAT/PAT: [[Networking/Layer 3/Network Address Translation (NAT)|NAT]]
+- 3.3.d Multicast: [[Networking/Layer 3/Multicast|Multicast]]
+
+### 4.0 Network Assurance
+- 4.1 Diagnostics: [[Networking/Tools/ping|ping]], [[Networking/Tools/traceroute|traceroute]], [[Networking/Cisco IOS/Commands/Debugging (Cisco IOS)|Debugging (Cisco IOS)]], [[Networking/Operations/Simple Network Management Protocol (SNMP)|SNMP]], [[Networking/Operations/Syslog|Syslog]]
+- 4.2 Flexible NetFlow: [[Networking/Operations/NetFlow|NetFlow]]
+- 4.3 SPAN/RSPAN/ERSPAN: [[Networking/Operations/Switch Port Analyzer (SPAN)|SPAN]]
+- 4.4 IP SLA: [[Networking/Operations/IP SLA|IP SLA]]
+- 4.5 Catalyst Center: [[Networking/Operations/Cisco Catalyst Center|Cisco Catalyst Center]] (also 6.4–6.5)
+- 4.6 NETCONF and RESTCONF: [[Automation/Network Programmability/NETCONF and RESTCONF|NETCONF and RESTCONF]]
+
+### 5.0 Security
+- 5.1.a Lines and local users: [[Networking/Cisco IOS/Commands/Remote Access Lines (Cisco IOS)|Remote Access Lines (Cisco IOS)]], [[Networking/Cisco IOS/Commands/Passwords (Cisco IOS)|Passwords (Cisco IOS)]]
+- 5.1.b AAA: [[Cybersecurity/Identity and Access/Authentication Servers|Authentication Servers]]
+- 5.2.a ACLs: [[Cybersecurity/Defensive Controls/Access Control Lists (ACLs)|Access Control Lists (ACLs)]]
+- 5.2.b CoPP: [[Cybersecurity/Defensive Controls/Control Plane Policing (CoPP)|Control Plane Policing (CoPP)]]
+- 5.3 REST API security: [[Automation/Network Programmability/REST API|REST API]] (also 6.5)
+- 5.4.a–b Threat defense and endpoint security: [[Cybersecurity/Defensive Controls/Network Security Design|Network Security Design]]
+- 5.4.c Next-generation firewall: [[Cybersecurity/Defensive Controls/Firewalls|Firewalls]]
+- 5.4.d TrustSec and MACsec: [[Cybersecurity/Identity and Access/Cisco TrustSec|Cisco TrustSec]], [[Cybersecurity/Privacy and Secure Access/MACsec|MACsec]]
+
+### 6.0 Automation and Artificial Intelligence
+- 6.0 AI: [[Automation/Artificial Intelligence/Artificial Intelligence and Machine Learning|Artificial Intelligence and Machine Learning]]
+- 6.1 Python: [[Automation/Network Programmability/Python|Python]]
+- 6.2 JSON: [[Foundations/Computing Concepts/Data Serialization|Data Serialization]]
+- 6.3 YANG: [[Automation/Network Programmability/YANG|YANG]]
+- 6.4 Controller APIs: [[Networking/Fundamentals/Software-Defined Networking (SDN)|Software-Defined Networking (SDN)]] (northbound and southbound interfaces)
+- 6.6 EEM: [[Automation/Network Programmability/Embedded Event Manager (EEM)|Embedded Event Manager (EEM)]]
+- 6.7 Agent vs. agentless: [[Automation/Infrastructure Automation/Infrastructure as Code (IaC)|Infrastructure as Code (IaC)]], [[Automation/Infrastructure Automation/Ansible|Ansible]]

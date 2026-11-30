@@ -18,7 +18,10 @@ LAN Architecture / Cisco defined solution for automating campus LANs
 ![[Software-Defined Access (SD-Access)-img-20261001-225436.png]]
 
 ## Segmentation
-### Virtual Network
+Controls which endpoints may communicate across the fabric
+- Policy is tied to endpoint identity (VN and SGT carried in VXLAN)
+
+### Virtual Network (VN)
 Macro Segmentation [[Networking/Layer 3/Virtual Routing and Forwarding (VRF)|VRF]] on every fabric node allowing complete Layer 3 isolation 
 - Separate routing table per VN / No traffic between VNs inside the fabric
 - Control plane keeps VNs separated with the LISP Instance ID

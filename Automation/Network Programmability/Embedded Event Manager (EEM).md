@@ -8,6 +8,7 @@ aliases:
 sources:
   - https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/eem/configuration/xe-16/eem-xe-16-book/eem-policy-cli.html
   - https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_eem-policy-cli.html
+  - https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/eem/command/eem-cr-book.pdf
 commands:
   - "[[Networking/Cisco IOS/Commands/EEM (Cisco IOS)|EEM (Cisco IOS)]]"
 ---

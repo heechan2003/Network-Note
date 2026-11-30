@@ -41,6 +41,12 @@ interface tunnel defaults to GRE over IPv4 (`tunnel mode gre ip`)
 - `tunnel key`: identifies traffic belonging to this tunnel when a router terminates multiple GRE tunnels / both ends must match
 - `tunnel checksum`: adds a checksum to the outer GRE header; both ends must match
 
+## Tunnel Bandwidth
+```text
+(config-if)# bandwidth <kbps>
+```
+- Set to underlay's usable rate: affects metrics and QoS only, not actual throughput
+
 ## Tunnel MTU
 IP MTU or TCP MSS Clamping
 ```text

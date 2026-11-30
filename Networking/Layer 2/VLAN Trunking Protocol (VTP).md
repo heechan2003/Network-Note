@@ -17,6 +17,7 @@ database changes within a configured VTP domain
 - Clients accept newer valid advertisements for the configured domain and database; revision behavior differs by VTP version
 
 **VTP Pruning**
+![[VLAN Trunking Protocol (VTP)-img-20261129-144624.png]]
 Enabled for VTP domain, dynamically suppresses flooded, multicast, unknown unicast traffic for VLANs that have no downstream need
 - Downstream switch sends VTP Join message upstream indicating which VLANs it needs / If no answer, the upstream switch prunes the VLANs
 

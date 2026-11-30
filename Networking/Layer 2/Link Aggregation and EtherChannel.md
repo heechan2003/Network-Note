@@ -59,7 +59,7 @@ Dynamically negotiates the creation/maintenance of the EtherChannel
 ### LACP (Link Aggregation Control Protocol)
 Dynamically negotiates creation and maintenance of the link aggregation.
 - Industry-standard protocol specified by IEEE 802.1AX (formerly IEEE 802.3ad)
-- Cisco platforms commonly support up to 8 selected member links in one  EtherChannel and may keep additional LACP links in standby; exact limits vary by platform (16 compatible ports)
+- Bundle up to 16 ports / Support up to 8 selected member links in one  EtherChannel and may keep additional LACP links in standby
 
 **LACPDU**
 LACP expects every link on one EtherChannel to connect to same logical remote device identified by partner system ID (system priority + MAC address)

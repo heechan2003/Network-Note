@@ -53,8 +53,8 @@ Syntax symbols describe what can be entered and are not typed literally:
 ### Device and Interface Fundamentals
 - [[Networking/Cisco IOS/Commands/AAA (Cisco IOS)|AAA]]
 - [[Networking/Cisco IOS/Commands/Configuration (Cisco IOS)|Configuration]]
-- [[Networking/Cisco IOS/Commands/Enable (Cisco IOS)|Enable]]
 - [[Networking/Cisco IOS/Commands/Interfaces (Cisco IOS)|Interfaces]]
+- [[Networking/Cisco IOS/Commands/Passwords (Cisco IOS)|Passwords]]
 
 ### Layer 1
 - [[Networking/Cisco IOS/Commands/Inline Power (Cisco IOS)|Inline Power]]
@@ -73,7 +73,6 @@ Syntax symbols describe what can be entered and are not typed literally:
 ### Layer 3
 - [[Networking/Cisco IOS/Commands/ACL (Cisco IOS)|ACL]]
 - [[Networking/Cisco IOS/Commands/BGP (Cisco IOS)|BGP]]
-- [[Networking/Cisco IOS/Commands/CoPP (Cisco IOS)|CoPP]]
 - [[Networking/Cisco IOS/Commands/DHCP (Cisco IOS)|DHCP]]
 - [[Networking/Cisco IOS/Commands/EIGRP (Cisco IOS)|EIGRP]]
 - [[Networking/Cisco IOS/Commands/First Hop Redundancy Protocols (Cisco IOS)|First Hop Redundancy Protocols]]

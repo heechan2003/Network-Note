@@ -76,9 +76,12 @@ Protocol that helps router to figure out interfaces to forward multicast traffic
 | MRT (Maximum Response Time) Field | Field in query message / Specifies how much time hosts have to respond to the query                                                         |
 | Querier Election Process          | Routers in same subnet, one of them sends query, Election ensures one active querier / Router with lowest IP address becomes active querier |
 ### IGMP Version 3
-**Source Filtering**
-Join multicast groups only from specified source addresses
 ![[Multicast-img-20260908-163121.png]]
+
+**Source Filtering**
+Report carries the group plus a source list in one of two modes
+- INCLUDE: accept only the listed sources / SSM joins use this mode
+- EXCLUDE: accept every source except the listed ones / Empty EXCLUDE list accepts any source same as an IGMPv2 join
 
 **No Report Suppression**
 Drops the Report Suppression feature from IGMPv1, IGMPv2 / every host always sends its own report instead of suppressing it when hearing another host's report for the same group
@@ -149,7 +152,7 @@ Central router that acts as a meeting point for sources and receivers
 **Auto-RP (Cisco Proprietary)**
 - Candidate RP: Router that announces itself as RP / Sends RP Announcement on 224.0.1.39
 - Mapping Agent: Listens RP Announcement from RP Candidates and makes lists of possible RPs, elects RPs and informs the network with RP Mapping on 224.0.1.40
-- 224.0.1.39/40 are multicast groups but sparse mode can't forward a group before routers know its RP / the Auto-RP groups are flooded in dense mode (sparse-dense mode)
+- 224.0.1.39, 40 are multicast groups but sparse mode can't forward a group before routers know its RP / the Auto-RP groups are flooded in dense mode (sparse-dense mode)
 ![[Multicast-img-20260911-220156.png]]
 
 **Bootstrap (BSR) (PIMv2 Standard)**
@@ -238,8 +241,10 @@ Only router on segment allowed to send multicast traffic towards RP
 ![[Multicast-img-20261015-160306.png]]
 
 ### PIM Assert
+![[Multicast-img-20261123-170541.png]]
 Two routers upstream of the same multi-access segment forward the same (S, G)
 - Duplicate traffic to receivers
+- Rare in sparse mode because only the Designated Router joins for receivers
 - One forwarder per (S, G) per segment
 - Winner keeps forwarding / losers prune their outgoing interface on that segment
 

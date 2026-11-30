@@ -78,6 +78,8 @@ Measures and compensates for delays / Accurate up to less than a microsecond, me
 - Useful in scenarios where very accurate timing is required
 - Best works with hardware support (NIC with PTP)
 - IEEE 1588 / IEEE 1588g-2022 has new terminologies instead of master/slave
+- Profile: preset of PTP options (transport, delay mechanism, BMCA rules)
+	- device runs one profile at a time
 
 ### PTP Synchronization
 Synchronizes by exchanging timestamped messages and storing time message is sent and received / Slave calculates delay and offset, updates clock accordingly

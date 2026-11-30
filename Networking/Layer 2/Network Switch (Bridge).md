@@ -43,10 +43,10 @@ Defined boundary, a doorway between a device's internal OS and the external worl
 | Frame Switching | Standard, Switch finds dest MAC address and forwards                                                                                                   |
 
 ## Switch Form Factors
-| Form factor         | Description                                                                                                 | Control-plane redundancy                       |
-| ------------------- | ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| Fixed-configuration | Set port count in one non-expandable unit; typical access layer (Catalyst 9200, 9300)                       | Only by adding a second unit and stacking      |
-| Stackable           | Fixed switch with dedicated stack ports joining several units into one logical switch (StackWise)           | Stack elects an active and a standby member    |
+| Form factor         | Description                                                                                                 | Control-plane redundancy                                                                              |
+| ------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Fixed-configuration | Set port count in one non-expandable unit; typical access layer (Catalyst 9200, 9300)                       | Only by adding a second unit and stacking                                                             |
+| Stackable           | Fixed switch with dedicated stack ports joining several units into one logical switch (StackWise)           | Stack elects an active and a standby member                                                           |
 | Modular / chassis   | Chassis populated with line cards, one or two supervisor modules, and redundant power (Catalyst 9400, 9600) | Two supervisors run [[Networking/Fundamentals/Stateful Switchover (SSO)\|SSO]] within the one chassis |
 Modular chassis can hold two supervisors directly
 - StackWise Virtual and VSS extend the same active/standby model across two separate chassis

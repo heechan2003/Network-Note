@@ -28,11 +28,11 @@ Non-designated port role divided into two
  
 ## RSTP BPDU
 ![[Rapid Spanning Tree Protocol (RSTP)-img-20260801-102209.png]]
-- Classic 802.1D STP: The root originates configuration information; downstream designated bridges generate updated configuration BPDUs based on the superior information they received
-- BPDU Protocol version identifier: STP = 0 / RSTP = 2
+- Classic 802.1D STP: The root originates configuration information / downstream designated bridges generate updated configuration BPDUs based on the superior information they received
 - Rapid STP: ALL switches originate and send their own BPDUs from their designated port every 2 seconds
 	- BPDU works as keep-alives, if switch misses 3 BPDUs assumes neighbor has failed
- 
+- BPDU Protocol version identifier: STP = 0 / RSTP = 2
+
 ## Link Types
 |Link Type|Description|
 |---|---|

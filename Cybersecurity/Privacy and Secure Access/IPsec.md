@@ -10,6 +10,7 @@ sources:
   - https://www.rfc-editor.org/rfc/rfc4301
   - https://www.rfc-editor.org/rfc/rfc4303
   - https://www.rfc-editor.org/rfc/rfc7296
+  - https://www.rfc-editor.org/rfc/rfc3948
 commands:
   - "[[Networking/Cisco IOS/Commands/IPsec (Cisco IOS)|IPsec (Cisco IOS)]]"
 ---
@@ -42,6 +43,8 @@ Each endpoint stores active SA state in its SAD
 
 ## Internet Key Exchange (IKE)
 Protocol that negotiates SAs between peers
+- UDP 500
+
 ### IKEv1
 **IKE SA (Phase 1)**
 Internet Security Association and Key Management Protocol (ISAKMP) SA
@@ -51,9 +54,12 @@ authenticate the peers once and build a protected control channel for negotiatin
 - Aggressive Mode: 3 messages, 1 round trip
 
 Steps
-1. Negotiation: negotiates encryption, authentication, hashing, protocol, DH group, lifetime
+1. Negotiation
+	1. initiator sends all its ISAKMP policies
+	2. responder accepts first matching policy in priority order (lowest number first / encryption, hash, authentication, DH group (key size) must match exactly
+	3. no match: Phase 1 fails
 2. DH Key Exchange
-3. Authentication
+3. Authentication (Pre-shared Key or Certificate)
 
 **IPsec SA (Phase 2)**
 encrypt user traffic with short-lived keys that are rekeyed cheaply over the IKE SA
@@ -65,7 +71,8 @@ Peers negotiate
 - Encryption (DES / 3DES / AES)
 - Integrity (HMAC-MD5 / HMAC-SHA): per-packet tamper check
 - Lifetime: expiration
-- Optional parameter
+- Perfect Forward Secrecy (PFS): optional extra Diffie-Hellman exchange
+	- Each session key is derived independently and a compromised key does not expose later keys / recommended but costs extra CPU
 
 Cisco IOS XE 17.11.1a and later: rejects DES, 3DES, MD5, DH groups 1, 2, and 5, esp-gmac transforms by default / use AES, SHA-2, and DH group 14 or higher
 
@@ -83,6 +90,7 @@ Provide confidentiality plus integrity/data-origin authentication and anti-repla
 - RFC4303
 - Common choice for IPSec Protocol
 - Modern suites commonly use AEAD / Exact services depend on the SA
+- IP protocol 50
 
 **ESP Encapsulation**
 - ESP Trailer
@@ -115,6 +123,7 @@ Complete original IP packet is encapsulated as the protected inner packet
 Provides integrity, data-origin authentication, and anti-replay without confidentiality
 - RFC4302
 - Doesn't offer encryption / AH also authenticates immutable IP-header fields and is incompatible with ordinary NAT changes
+- IP protocol 51
 
 **AH Header**
 - Next Header: Identifies next protocol

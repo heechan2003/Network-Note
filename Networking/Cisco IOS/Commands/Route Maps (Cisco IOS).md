@@ -83,7 +83,7 @@ Route maps implement [[Networking/Layer 3/Policy Based Routing (PBR)|Policy-Base
 ```
 
 ### Next-Hop Selection
-If all listed next hops are down, PBR falls through to normal destination-based routing
+If all listed next hops are down PBR falls through to normal destination-based routing
 ```text
 (config-route-map)# set ip next-hop <next-hop-address> [<next-hop-address>] ...
 (config-route-map)# set ip default next-hop <next-hop-address> [<next-hop-address>] ...

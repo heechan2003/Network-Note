@@ -65,7 +65,9 @@ calendar commands apply only to devices with a hardware calendar
 `ntp master` makes the device serve its local clock as a reference
 - use it only when an intentionally isolated network has no better time source
 - Default configured stratum is 8
-`multicast/broadcast`: associate multiple devices
+`multicast/broadcast`: server sends time to many devices on a segment
+- `client` listens passively instead of polling
+- One-way: no round-trip delay measurement (less accurate than `ntp server` or `ntp peer`)
 
 ### Authentication
 ```text

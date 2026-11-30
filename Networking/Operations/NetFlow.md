@@ -11,7 +11,7 @@ Cisco-developed flow-telemetry technology that exports metadata about traffic
 observed by network devices
  
 **Classic NetFlow**
-Fixed unidirectional flow seven-field key:
+Original/Traditional Netflow: Fixed unidirectional flow seven-field key:
 - Source IP addr
 - Dest IP addr
 - Source Port
@@ -25,12 +25,20 @@ replaces this fixed key with user-defined records:
 - any combination of match (key) and collect (non-key) fields, chosen per record rather than fixed by the protocol
 - Jitter / Packet Loss / Transport Event Packet Loss / Round Trip Time
 
+| Component     | Role                                                                              |
+| ------------- | --------------------------------------------------------------------------------- |
+| Flow Record   | Defines the flow: match (key) fields and collect (non-key) fields                 |
+| Flow Exporter | Sends cached flow data to a collector (destination, transport, export protocol)   |
+| Flow Monitor  | Binds a record and exporters, owns the flow cache, and is applied to an interface |
+| Flow Sampler  | Monitors only a subset of packets / less CPU and memory but lower accuracy        |
+- Record, exporter, and monitor are required / sampler is optional
+
 ## Variants
-|Variant|Origin|Characteristics|
-|---|---|---|
-|NetFlow v5|Cisco|Fixed format, widely deployed, common|
-|NetFlow v9|Cisco|Template-based, flexible/extensible records|
-|IPFIX|IETF Standard|Evolved from NetFlow v9; open standard|
+| Variant    | Origin        | Characteristics                             |
+| ---------- | ------------- | ------------------------------------------- |
+| NetFlow v5 | Cisco         | Fixed format, widely deployed, common       |
+| NetFlow v9 | Cisco         | Template-based, flexible/extensible records |
+| IPFIX      | IETF Standard | Evolved from NetFlow v9; open standard      |
 xFlow: Informal umbrella term for all flow variants
  
 ## Architecture

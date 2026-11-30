@@ -26,13 +26,13 @@ WAN architecture / centrally defined policy builds and controls encrypted overla
 ## Cisco Catalyst SD-WAN (Viptela)
 ![[Software-Defined WAN (SD-WAN)-img-20260922-173110.png]]
 
-| Aspect       | Benefit                                                                                         | Limitation                                                                              |
-| ------------ | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| Transport    | MPLS, broadband, and LTE or 5G all carry the same overlay                                       | No end-to-end QoS or SLA over circuits the enterprise does not own                      |
-| Reliability  | BFD measures loss, latency, and jitter per tunnel and steers traffic before a link fails        | Internet circuits still carry higher and more variable packet loss than private WAN     |
-| Management   | Policy is built once in SD-WAN Manager and pushed to every site                                 | Tunnels keep forwarding without the controllers, but policy and new reachability stop   |
-| Security     | Segmentation and encryption by default, without building IPsec or VPNs by hand                  | Encapsulation hides the underlay path, making troubleshooting harder                    |
-| Deployment   | Zero-touch provisioning brings new sites online                                                 | Subscription licensing and controller infrastructure offset part of the circuit savings |
+| Aspect      | Benefit                                                                                  | Limitation                                                                              |
+| ----------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Transport   | MPLS, broadband, and LTE or 5G all carry the same overlay                                | No end-to-end QoS or SLA over circuits the enterprise does not own                      |
+| Reliability | BFD measures loss, latency, and jitter per tunnel and steers traffic before a link fails | Internet circuits still carry higher and more variable packet loss than private WAN     |
+| Management  | Policy is built once in SD-WAN Manager and pushed to every site                          | Tunnels keep forwarding without the controllers, but policy and new reachability stop   |
+| Security    | Segmentation and encryption by default, without building IPsec or VPNs by hand           | Encapsulation hides the underlay path, making troubleshooting harder                    |
+| Deployment  | Zero-touch provisioning brings new sites online                                          | Subscription licensing and controller infrastructure offset part of the circuit savings |
 
 ### Device Identity
 | Identifier        | Role                                                                                                                     |
@@ -45,18 +45,19 @@ WAN architecture / centrally defined policy builds and controls encrypted overla
 
 ### SD-WAN Manager
 ![[Software-Defined WAN (SD-WAN)-img-20260922-173134.png]]
-Management Plane of the architecture / Network Mangement System (NMS) to configure and manage entire SD-WAN solution
+Management Plane of the architecture / Network Management System (NMS) to configure and manage entire SD-WAN solution
 - formerly vManage
 - GUI or [[Automation/Network Programmability/REST API|REST API]] to access
 - Create device configuration and network policies
 - Alerts events or outages
+- Upgrades device software centrally
 - Only available as VMs
 
 **REST API Session Login**
 Every call goes to `https://<sd-wan-manager>/dataservice/<resource>`
 1. POST to `/j_security_check` with Content-Type `application/x-www-form-urlencoded` and `j_username` / `j_password` in the body
 2. Successful login returns the session in the `JSESSIONID` cookie
-3. GET `/dataservice/client/token` returns an XSRF token
+3. GET `/dataservice/client/token` returns an X-XSRF token
 4. Later requests carry the `JSESSIONID` cookie / requests that change data, such as POST, also need the `X-XSRF-TOKEN` header
 - Session expires after 30 minutes idle or 24 hours total
 - Release 20.18.1 and later also support JWT login at `/jwt/login`: one response carries both the access token and the XSRF token
@@ -83,6 +84,15 @@ GET `/dataservice/device` lists the fabric devices / the device list is the arra
 }
 ```
 
+**Policy**
+Configured on SD-WAN Manager
+
+| Policy                     | Enforced on                                | Examples                                                              |
+| -------------------------- | ------------------------------------------ | --------------------------------------------------------------------- |
+| Centralized control policy | SD-WAN Controllers, on OMP routes          | Topology (hub-and-spoke, regional mesh), VPN membership               |
+| Centralized data policy    | Edge devices, held in memory not in config | AAR, traffic data (filtering, next-hop change, service chaining, NAT) |
+| Localized policy           | Edge devices                               | ACLs, QoS, local routing policy (OSPF/BGP route policy)               |
+
 ### SD-WAN Controller
 Control plane of the architecture
 - formerly vSmart
@@ -99,6 +109,7 @@ Proprietary routing protocol that distributes overlay reachability
 	- Color marks the transport as private (private addresses) or public (public addresses)
 - Edge devices then build IPsec tunnels directly to each other, between TLOCs
 	- Full-Mesh topology
+	- Hub-and-spoke / partial mesh: Full-Mesh sessions can overload small branch routers 
 
 ### SD-WAN Validator
 Orchestration plane of the architecture / authenticates SD-WAN Controllers and vEdge routers and coordinates connectivity
@@ -110,13 +121,14 @@ Orchestration plane of the architecture / authenticates SD-WAN Controllers and v
 - Available as hardware or VMs
 
 **Allow list**
-edge serial numbers registered in Cisco PnP Connect synced to SD-WAN Manager pushed to the Validator
+edge serial numbers registered in Cisco PnP Connect synced to SD-WAN Manager pushed to the Validator and SD-WAN Controllers
 
 **Edge onboarding**
 1. learns the Validator's address from bootstrap config or PnP (zero-touch)
 2. transient DTLS connection admitted only if its certificate serial is on the allow list and its organization name matches
 3. receives SD-WAN Manager and SD-WAN Controller addresses
-4. drops the Validator connection
+4. builds control connections to SD-WAN Manager and SD-WAN Controllers / each mutually authenticates and repeats the checks
+5. drops the Validator connection
 
 ### vEdge
 Data plane of the architecture / Software or hardware routers
@@ -135,6 +147,11 @@ Data plane of the architecture / Software or hardware routers
 Optical analytics service for applications and infrastructure of SD-WAN
 - forecasting, recommendation about traffic and SD-WAN connections
 - Information used for upgrade or downgrade of WAN connections
+
+### Application-Aware Routing (AAR)
+Centralized data plane policy that steers each application onto a tunnel meeting its SLA
+- BFD probes inside every tunnel measure liveness plus loss, latency, and jitter
+- Protects applications during brownouts and soft failures that routing protocols cannot see
 
 ### Cloud OnRamp
 Extends SD-WAN path selection and the overlay to cloud services

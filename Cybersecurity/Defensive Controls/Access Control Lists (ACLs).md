@@ -21,6 +21,13 @@ An access control list (ACL) is an ordered policy used to permit, deny, or class
 Packet doesn't match any ACE
 - Implicit Deny at the end of all ACLs
 
+**Processing Order**
+1. Inbound PACL
+2. Inbound VACL
+3. Inbound ACL
+4. Outbound ACL
+5. Outbound VACL
+
 ## Standard ACLs
 Match traffic based only on the source IP address of the packet
 - Placing a standard ACL near the destination is a rule of thumb because it cannot distinguish destinations, not a protocol requirement
@@ -32,10 +39,17 @@ Match traffics based on multiple precise parameters, Layer 4 protocol / port, So
 - Placing an extended ACL near the source can discard unwanted traffic early, but topology, asymmetric routing, operations, and policy can justify another placement
 - Extended Numbered ACLs: Identified with Numbers (ie ACL 100, 101 etc / 100 - 199, 2000 - 2699)
 
+## PACL (Port ACL)
+ACL applied to a Layer 2 switch port
+- Inbound only / no outbound filtering
+- Doesn't filter Layer 2 control traffic such as CDP, VTP, DTP, PAgP, UDLD, and STP
+- Hardware only / no IPv6, ARP, or MPLS filtering
+
 ## VACL (VLAN Access List)
 Cisco VLAN access map (VACL) filters traffic traversing a VLAN, including
 bridged traffic that a routed ACL would not see
-- Exact interaction with routed traffic and supported match/action clauses varies by platform
+- No direction: checks traffic entering and leaving the VLAN
+- Supported match/action clauses vary by platform
 
 ## Infrastructure ACL (iACL)
 ![[Access Control Lists (ACLs)-img-20260924-190037.png]]

@@ -38,6 +38,10 @@ Protocol developed by IETF to install, manipulate and delete the configuration o
 **Session Establishment**
 Client and server each send `<hello>` listing their capabilities, such as supported YANG models and optional datastores
 - No operation can run until the capability exchange completes
+- Manual session: `-s` requests the `netconf` SSH subsystem / device answers with its `<hello>`
+```console
+user@client$ ssh -s admin@192.0.2.10 -p 830 netconf
+```
 
 **RPC Replies**
 Each `<rpc>` carries a `message-id` / the matching `<rpc-reply>` returns the same ID
@@ -56,6 +60,14 @@ Complete copy of device's configurations
 - `<lock>` and `<unlock>` prevent other clients from changing a datastore during an edit
 - `<commit>` copies `candidate` into `running`
 - On IOS XE, the candidate datastore is disabled by default and must be enabled explicitly
+- IOS XE: save with the `<cisco-ia:save-config/>` RPC from the `cisco-ia` YANG module
+	- `<edit-config>` to `running` is not saved to startup automatically
+
+```xml
+<rpc xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="101">
+  <cisco-ia:save-config xmlns:cisco-ia="http://cisco.com/yang/cisco-ia"/>
+</rpc>
+```
 
 ### Operations
 | Operation         | Description                                                                                                       |
@@ -66,7 +78,7 @@ Complete copy of device's configurations
 | `<copy-config>`   | Create or replace an entire configuration datastore with the contents of another complete configuration datastore |
 | `<delete-config>` | Delete a configuration datastore / the `<running>` datastore cannot be deleted                                    |
 | `<commit>`        | Implement the configuration data contained in the candidate configuration                                         |
-| `<lock>`          | Lock the entire configuration datastore system of a device                                                        |
+| `<lock>`          | Lock one specified configuration datastore against changes by other sessions                                      |
 | `<unlock>`        | Release a configuration lock previously obtained with `<lock>`                                                    |
 | `<close-session>` | Request graceful termination of a NETCONF session                                                                 |
 | `<kill-session>`  | Force the termination of a NETCONF session                                                                        |

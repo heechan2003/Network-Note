@@ -47,8 +47,9 @@ SNMP objects organized in a hierarchical structure for identification
 ## SNMP Messages
 Agents commonly listen for requests on UDP 161
 Managers commonly listen for Trap and Inform notifications on UDP 162
-
 ![[Attachments/Networking/Simple Network Management Protocol (SNMP)/Exported image 20260724140612-3.png|Message Class Description Messages Messages sent b...]]
+- Inform: acknowledged by manager with response PDU
+- Trap: Set once never acknowledged
 
 ## SNMP Versions
 SNMPv1 and SNMPv2c are similar / SNMPv3 keeps the same components and messages but replaces the security model

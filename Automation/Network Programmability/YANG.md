@@ -20,11 +20,13 @@ Yet Another Next Generation: Data modeling language that defines the structure, 
 	- gRPC-based tools also use YANG models
 
 **Data Model Scope**
-YANG model describes
-- Configuration data: what can be configured on a device
-- Operational state data: what can be monitored on a device
-- Operations: administrative actions such as clearing interface counters or resetting the OSPF process
-- Configuration data and state data are clearly separated
+
+| Scope                  | Role                               | YANG Statement          |
+| ---------------------- | ---------------------------------- | ----------------------- |
+| Configuration data     | Writable settings                  | `config true` (default) |
+| Operational state data | Read-only current condition        | `config false`          |
+| Operations             | Invoked actions (input and output) | `rpc`, `action`         |
+| Notifications          | Events the device pushes           | `notification`          |
 
 **Model Types**
 
@@ -34,11 +36,10 @@ YANG model describes
 | OpenConfig    | Network operators                  | Vendor-neutral, operator-driven       |
 | Vendor native | Vendor, e.g. `Cisco-IOS-XE-native` | Vendor-specific products and features |
 ## Benefits
-- Consistent data structure across vendors and platforms when standard models are used
+- Consistent data structure across vendors and platforms when standard models are used (reused across NETCONF, RESTCONF, and gRPC-based interfaces)
 - Data is validated against the model's types and constraints before it is applied
 - Structured data replaces screen-scraping CLI output
 - Tools and code can be generated from models
-- One model is reused across NETCONF, RESTCONF, and gRPC-based interfaces
 
 ## Model Structure
 Hierarchical tree of nodes

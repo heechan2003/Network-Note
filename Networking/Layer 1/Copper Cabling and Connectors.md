@@ -7,7 +7,7 @@ aliases:
 ---
 
 # Copper Cabling and Connectors
-## 8P8C Modular Connector ("RJ-45")
+## 8P8C Modular Connector (RJ-45)
 The modular connector commonly called RJ-45 in Ethernet cabling is an 8-position,
 8-contact (8P8C) connector. T568A and T568B are the two pinout schemes defined
 by the ANSI/TIA-568 structured-cabling standard; ISO/IEC 11801 is the

@@ -14,7 +14,7 @@ Cisco-proprietary protocol used on supported switch platforms to negotiate wheth
 - Access Port or Trunk Port
 - Statically configure access and trunk links when dynamic negotiation is not required
 - Disable DTP with `switchport nonegotiate` where supported, especially toward non-Cisco devices and untrusted endpoints
-- ISL is a legacy Cisco encapsulation and is not supported on many modern platforms; current trunks normally use IEEE 802.1Q
+- ISL is a legacy Cisco encapsulation and is not supported on many modern platforms: current trunks normally use IEEE 802.1Q
 
 ## Dynamic Desirable
 Actively attempts to form a trunk and typically succeeds with a peer in trunk,

@@ -24,8 +24,8 @@ Industry Standard Trunking Protocol
 |---|---|
 |Access ports|Normally carry untagged traffic for one data VLAN|
 |Trunk ports|Carry multiple VLANs. Frames are normally tagged, except that a native VLAN is untagged by default on many Cisco platforms.|
-**802.1Q tag is inserted between Source and Type/Length fields of the Ethernet Frame**
-![[Attachments/Networking/Virtual LAN (VLAN)/Exported image 20260724103559-1.png|802.1Q FRAME Preamble Dest Mac Source Mac Tag Type...]] ![[Attachments/Networking/Virtual LAN (VLAN)/Exported image 20260724103602-2.png|16 bits 3 1 bits bit 12 bits TCI TPID PCP DEI VID]]
+
+![[Attachments/Networking/Virtual LAN (VLAN)/Exported image 20260724103559-1.png|802.1Q FRAME Preamble Dest Mac Source Mac Tag Type...]]![[Attachments/Networking/Virtual LAN (VLAN)/Exported image 20260724103602-2.png|16 bits 3 1 bits bit 12 bits TCI TPID PCP DEI VID]]
 
 | Tag Field                          | Purpose or Value                                                                                          |
 | ---------------------------------- | --------------------------------------------------------------------------------------------------------- |

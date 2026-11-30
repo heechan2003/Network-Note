@@ -52,7 +52,7 @@ concepts:
 
 ## Actions
 ```text
-(config-applet)# action <label> cli command "<command>"
+(config-applet)# action <label> cli command "<command>" [pattern "<regex>"]
 (config-applet)# action <label> syslog [priority <level>] msg "<message>"
 (config-applet)# action <label> mail server <server> to <recipient> from <sender> subject "<subject>" body "<body>"
 (config-applet)# action <label> puts "<text>"
@@ -62,6 +62,10 @@ concepts:
 - `<server>`: IP address or hostname of SMTP server the router can reach
 - `<recipient>`: To address
 - `<sender>` : From address
+
+`pattern`: ends the action when the output matches `<regex>`, not the router prompt / the next `cli command` sends the reply
+- Needed only for commands that ask a question, such as `[confirm]`
+- A pattern that never matches leaves the action waiting until the applet's maxrun timer ends it
 
 ## Logic
 ```text
