@@ -1,8 +1,6 @@
 # Network-Note
 
-A technical knowledge base for networking, cloud, cybersecurity, automation, and computing foundations, maintained in Obsidian and studied toward the Cisco CCNP certification.
-
-**Read it as a website: [heechan2003.github.io/Network-Note](https://heechan2003.github.io/Network-Note/)**
+[heechan2003.github.io/Network-Note](https://heechan2003.github.io/Network-Note/)
 
 ## Domains
 - [Networking](https://heechan2003.github.io/Network-Note/networking/networking-moc): layers 1 to 7, Cisco IOS commands, wireless, virtualization, and operations
