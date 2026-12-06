@@ -12,11 +12,11 @@ status: draft
 Components chosen to cover all three phases of attack
 - Talos threat intelligence: Cisco's threat research team that supplies reputation and signature data
 
-| Phase  | Goal                                              | Example Components                                    |
-| ------ | ------------------------------------------------- | ----------------------------------------------------- |
-| Before | Know assets and enforce policy to prevent attacks | Secure Firewall policy, ISE, Umbrella                 |
-| During | Detect and block attacks in progress              | Secure IPS, malware protection in the gateways        |
-| After  | Scope, contain, and remediate breaches            | Secure Network Analytics, retrospective file analysis |
+| Phase  | Goal                                              | Example Components                                       |
+| ------ | ------------------------------------------------- | -------------------------------------------------------- |
+| Before | Know assets and enforce policy to prevent attacks | Secure Firewall policy, ISE, Umbrella                    |
+| During | Detect and block attacks in progress              | Secure IPS, malware protection in the gateways           |
+| After  | Scope, contain, and remediate breaches            | Secure Network Analytics, retrospective malware analysis |
 
 ### Components
 

@@ -30,6 +30,9 @@ SDN controller / Management Plane for SD-Access
 | Southbound | Multivendor SDK          | Device packages that let Catalyst Center manage non-Cisco devices           |
 | Eastbound  | Events and Notifications | Pushes events such as Assurance issues to external systems through webhooks |
 
+**Westbound API**
+ITSM (IT Service Management) platform: tracks incidents and approves changes across IT teams / Assurance issues open pre-filled incidents automatically
+
 **Northbound API**
 Northbound calls use [[Automation/Network Programmability/REST API|REST]] over HTTPS with JSON payloads, in two path families
 - System `/dna/system/api/v1/...`: platform functions such as authentication
@@ -126,7 +129,7 @@ Provision devices to network and policies applied to devices
 - Pushes design, policy, including fabric roles in SD-Access
 
 ### Assurance
-Monitor entire network: Overview of devices, clients, applications
+Monitor entire network: dashboard shows health scores for the network, devices, and wired/wireless clients, plus top issues
 - Devices feed streaming telemetry, syslog, SNMP, and NetFlow into the Network Data Platform (NDP): Analytics engine that analyzes logging information
 - Detected issue raised with probable cause and suggested remediation
 - Application Experience Reporting shows application performance per site and per client

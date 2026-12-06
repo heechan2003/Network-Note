@@ -15,6 +15,9 @@ aliases:
 ```
 - `enable password`: legacy plaintext form / avoid for new configurations
 - `enable secret`: hashed form / takes precedence when both exist
+- No `algorithm-type`:
+	- IOS XE 16.10.1+ stores type 9 (scrypt)
+	- older releases: type 5 (MD5)
 
 ## Local Accounts
 Console and VTY lines

@@ -70,6 +70,8 @@ Aggregate connections from the Access Layer Switches
 - High throughput, Multiple redundant uplinks to access and core layer
 - Access-lists, filter inter-VLAN traffic
 - In a collapsed-core design, also connects to services such as WAN and Internet edges
+	- WAN edge: remote sites and data centers (cloud providers over dedicated interconnections)
+	- Internet edge: Internet access, remote VPN, cloud connectivity without dedicated interconnection
 
 ## 3 - Tier Campus LAN
 Large campus networks can add a distinct core layer so that distribution blocks do not require a growing full mesh of direct interconnections

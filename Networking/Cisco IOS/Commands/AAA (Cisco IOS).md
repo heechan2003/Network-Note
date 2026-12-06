@@ -118,3 +118,4 @@ Privilege levels authorize commands without a TACACS+ server
 (config)# enable secret <password>
 ```
 Local credentials back up server-based methods when the AAA servers are unreachable
+

@@ -40,10 +40,10 @@ Match traffics based on multiple precise parameters, Layer 4 protocol / port, So
 - Extended Numbered ACLs: Identified with Numbers (ie ACL 100, 101 etc / 100 - 199, 2000 - 2699)
 
 ## PACL (Port ACL)
-ACL applied to a Layer 2 switch port
-- Inbound only / no outbound filtering
+ACL applied to a Layer 2 switch port; filters all traffic entering the port, whether bridged within the VLAN or later routed by an SVI
+- IP ACL matches IP packets by Layer 3/4 fields; MAC ACL matches only non-IP packets
+- Direction: older platforms inbound only; Catalyst 9000 supports inbound and outbound
 - Doesn't filter Layer 2 control traffic such as CDP, VTP, DTP, PAgP, UDLD, and STP
-- Hardware only / no IPv6, ARP, or MPLS filtering
 
 ## VACL (VLAN Access List)
 Cisco VLAN access map (VACL) filters traffic traversing a VLAN, including

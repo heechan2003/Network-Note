@@ -55,6 +55,7 @@ Dynamically negotiates the creation/maintenance of the EtherChannel
 - Silent: Default, Allows PAgP formation without receiving PAgP packets
 - Non-Silent: Require incoming PAgP packets before formation
 	- Neighbor device is expected to support PAgP
+	- Error checking
 
 ### LACP (Link Aggregation Control Protocol)
 Dynamically negotiates creation and maintenance of the link aggregation.

@@ -10,6 +10,7 @@ aliases:
 sources:
   - https://www.rfc-editor.org/rfc/rfc2784
   - https://www.cisco.com/c/en/us/support/docs/ip/generic-routing-encapsulation-gre/25885-pmtud-ipfrag.html
+  - https://www.cisco.com/c/en/us/support/docs/ip/generic-routing-encapsulation-gre/63760-gre-keepalives-63760.html
 commands:
   - "[[Networking/Cisco IOS/Commands/GRE (Cisco IOS)|GRE (Cisco IOS)]]"
 ---
@@ -18,7 +19,7 @@ commands:
 Protocol that encapsulates packets in order to route other protocols over IP network
 - Builds an [[Networking/Virtualization/Overlay Networking|overlay]] tunnel across the underlying IP network between two tunnel endpoints
 - Stateless and connectionless: no flow control, error recovery, ordering guarantees
-- Keepalive is a separate liveness check layered on top not a GRE property
+- [[#Keepalives|Keepalive]] is a separate liveness check layered on top not a GRE property
 - IP Protocol 47 / RFC 2784
 - [[Cybersecurity/Privacy and Secure Access/IPsec#GRE over IPsec|GRE over IPsec]]: GRE handles the encapsulation of traffic a policy-based IPsec SA couldn't otherwise carry (multicast routing hellos, non-IP payloads)
 
@@ -51,6 +52,11 @@ Protocol that encapsulates packets in order to route other protocols over IP net
 1. Receiving router sees IP protocol 47 addressed to itself and passes the packet to GRE process
 2. Outer IP header and GRE header are stripped off
 3. Original packet is handed to the payload's protocol (per Protocol Type) for normal processing or further routing
+
+## Keepalives
+Without keepalives, the tunnel stays up while a route to the destination exists, even if the far end is dead
+- Sender encapsulates a reply addressed back to itself: the far end decapsulates and routes it back so only one end needs configuration
+- Missing replies beyond the retry count take the sender's tunnel line protocol down
 
 ## Tunnel MTU
 Encapsulation adds overhead: payload sized for physical MTU no longer fits

@@ -26,13 +26,13 @@ WAN architecture / centrally defined policy builds and controls encrypted overla
 ## Cisco Catalyst SD-WAN (Viptela)
 ![[Software-Defined WAN (SD-WAN)-img-20260922-173110.png]]
 
-| Aspect      | Benefit                                                                                  | Limitation                                                                              |
-| ----------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| Transport   | MPLS, broadband, and LTE or 5G all carry the same overlay                                | No end-to-end QoS or SLA over circuits the enterprise does not own                      |
-| Reliability | BFD measures loss, latency, and jitter per tunnel and steers traffic before a link fails | Internet circuits still carry higher and more variable packet loss than private WAN     |
-| Management  | Policy is built once in SD-WAN Manager and pushed to every site                          | Tunnels keep forwarding without the controllers, but policy and new reachability stop   |
-| Security    | Segmentation and encryption by default, without building IPsec or VPNs by hand           | Encapsulation hides the underlay path, making troubleshooting harder                    |
-| Deployment  | Zero-touch provisioning brings new sites online                                          | Subscription licensing and controller infrastructure offset part of the circuit savings |
+| Aspect      | Benefit                                                                                  | Limitation                                                                                                  |
+| ----------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Transport   | MPLS, broadband, and LTE or 5G all carry the same overlay                                | No end-to-end QoS or SLA over circuits the enterprise does not own                                          |
+| Reliability | BFD measures loss, latency, and jitter per tunnel and steers traffic before a link fails | Internet circuits still carry higher and more variable packet loss than private WAN                         |
+| Management  | Policy is built once in SD-WAN Manager and pushed to every site                          | OMP graceful restart keeps tunnels forwarding without the controllers, but policy and new reachability stop |
+| Security    | Segmentation and encryption by default, without building IPsec or VPNs by hand           | Encapsulation hides the underlay path, making troubleshooting harder                                        |
+| Deployment  | Zero-touch provisioning brings new sites online                                          | Subscription licensing and controller infrastructure offset part of the circuit savings                     |
 
 ### Device Identity
 | Identifier        | Role                                                                                                                     |
@@ -54,13 +54,14 @@ Management Plane of the architecture / Network Management System (NMS) to config
 - Only available as VMs
 
 **REST API Session Login**
+- Session expires after 30 minutes idle or 24 hours total
+- Release 20.18.1 and later also support JWT login at `/jwt/login`: one response carries both the access token and the XSRF token
+
 Every call goes to `https://<sd-wan-manager>/dataservice/<resource>`
 1. POST to `/j_security_check` with Content-Type `application/x-www-form-urlencoded` and `j_username` / `j_password` in the body
 2. Successful login returns the session in the `JSESSIONID` cookie
 3. GET `/dataservice/client/token` returns an X-XSRF token
 4. Later requests carry the `JSESSIONID` cookie / requests that change data, such as POST, also need the `X-XSRF-TOKEN` header
-- Session expires after 30 minutes idle or 24 hours total
-- Release 20.18.1 and later also support JWT login at `/jwt/login`: one response carries both the access token and the XSRF token
 ```http
 POST https://<sd-wan-manager>/j_security_check
 Content-Type: application/x-www-form-urlencoded
@@ -103,6 +104,7 @@ Proprietary routing protocol that distributes overlay reachability
 - Runs inside the DTLS/TLS control connection between each edge device and SD-WAN Controller
 - Hub and Spoke Topology: Edge devices peer only with SD-WAN Controllers
 - Advertises prefixes, next hops, encryption keys, and the policy needed to build and maintain the fabric
+- Segmentation: each service VPN is a separate routing table on the edge / OMP carries each route's VPN so remote edges forward traffic into the same VPN
 - Centralized policy is applied to OMP advertisements before they reach the edge devices, so filtering or modifying them changes the fabric topology itself
 - Transport Locator (TLOC): identifies a WAN attachment point on an edge device by System IP, color, and encapsulation
 	- OMP advertises TLOC routes as the next hops for prefixes

@@ -79,7 +79,9 @@ Fully automated by Catalyst Center in either underlay model
 
 **VXLAN-GPO (Group Policy Option)**
 Cisco extension of the VXLAN header for SD-Access
-- VNI: identifies the VN
+- VNI: 
+	- Layer 2 VNI identifies the host pool's VLAN (broadcast domain)
+	- Layer 3 VNI identifies the VN (VRF, = LISP Instance ID)
 - Group Policy ID: 16-bit field carrying the source SGT
 - G bit: set when an SGT is present
 - A bit: set once policy has been applied so later devices skip it

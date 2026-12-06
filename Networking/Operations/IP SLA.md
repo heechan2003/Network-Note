@@ -18,6 +18,7 @@ IP Service Level Agreement: source device generates synthetic probe traffic to a
 | Source    | sends probes and records results                                                               |
 | Responder | Cisco device at the target that timestamps probe packets on arrival and departure for accuracy |
 jitter-sensitive operations need a Cisco responder for accurate one-way and round-trip timing
+- One-way delay also needs source and responder clocks synchronized (e.g. NTP) / one-way values read 0 without it
 
 ## Operation
 IP SLA Measurement

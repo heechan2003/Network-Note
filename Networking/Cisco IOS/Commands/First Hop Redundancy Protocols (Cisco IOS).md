@@ -92,3 +92,23 @@ No `shutdown` option; VRRP tracking only decrements priority
 (config-if-vrrp)# preempt [delay minimum <seconds>]
 ```
 IPv6 support via a per-address-family submode
+
+## GLBP
+### Verification
+```text
+# show glbp [brief]
+```
+
+### Group Settings
+```text
+(config-if)# glbp <group-number> ip [<virtual-ip-address>]
+(config-if)# glbp <group-number> priority <priority>
+(config-if)# glbp <group-number> preempt
+(config-if)# glbp <group-number> timers [msec] <hello-interval> [msec] <hold-interval>
+```
+
+### Load Balancing
+```text
+(config-if)# glbp <group-number> load-balancing {round-robin | weighted | host-dependent}
+(config-if)# glbp <group-number> weighting <weight>
+```

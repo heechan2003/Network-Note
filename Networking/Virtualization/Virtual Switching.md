@@ -27,7 +27,9 @@ Host can run several vSwitches
 
 ## Distributed Virtual Switching
 Combines the vSwitches of all hosts in a cluster into one logical switch
-- Central configuration for all hosts, consistent across the cluster
+- Management plane centralized (e.g. vCenter for vSphere Distributed Switch)
+	- each host keeps a data-plane switch
+	- consistent across the cluster
 - VM's network policy and statistics follow it during live migration to another host
 ![[Virtual Switching-img-20261002-234834.png]]
 

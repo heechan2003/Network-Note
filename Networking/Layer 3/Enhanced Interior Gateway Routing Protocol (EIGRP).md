@@ -35,6 +35,9 @@ Initial Updates exchanged as part of adjacency initialization
 - Changing the hello interval does not adjust the hold time automatically / set both
 - Split horizon: Router does not advertise a route back out the same interface which it learned it
 
+**Neighbor table**
+each adjacent peer with its interface, hold time, and RTP state for reliable delivery (SRTT, RTO, sequence numbers)
+
 **Default Timers**
 
 | Link type                                         | Hello | Hold  |
@@ -43,7 +46,7 @@ Initial Updates exchanged as part of adjacency initialization
 | NBMA at T1 (1.544 Mbps) or slower                 | 60 s  | 180 s |
 
 ## Topology Table
-Per-destination topology information
+Every destination advertised by every neighbor (each path's metrics and DUAL state)
 ![[Enhanced Interior Gateway Routing Protocol (EIGRP)-img-20260825-154942.png]]
 
 | Term                                    | Definition                                                                                                  |
