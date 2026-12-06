@@ -1,0 +1,31 @@
+# Quartz site configuration for Network-Note.
+# Built by .github/workflows/deploy.yml with quartz-community/action.
+# The homepage is .github/site/index.md, copied to the vault root at build time.
+# Only the differences from Quartz's defaults are listed here.
+extends: default
+configuration:
+  pageTitle: Network-Note
+  baseUrl: heechan2003.github.io/Network-Note
+  analytics: null
+  ignorePatterns:
+    - .obsidian
+    - .github
+    - .trash
+    - .claude
+    - Templates
+    - AGENTS.md
+layout:
+  byPageType:
+    # Every note starts with its own H1, so the generated title would repeat it.
+    # Folder and tag pages keep the generated title.
+    content:
+      exclude:
+        - article-title
+plugins:
+  - source: "@quartz-community/note-properties"
+    options:
+      includedProperties:
+        - aliases
+        - commands
+        - concepts
+        - sources
