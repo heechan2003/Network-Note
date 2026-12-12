@@ -4,6 +4,9 @@ domain: networking
 status: reviewed
 aliases:
   - SSH (Cisco IOS)
+sources:
+  - https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-xe-17/221107-filter-traffic-destined-to-cisco-ios-xe.html
+  - https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/https/command/nm-https-cr-book.pdf
 ---
 
 # Remote Access Lines (Cisco IOS)
@@ -61,3 +64,10 @@ Traditional IOS RSA key generation requires a hostname and domain name
 `transport input` permits only the listed protocols / session using any other protocol is refused
 inbound `access-class` restricts source addresses that may open a session.
  ![[Attachments/Networking/Remote Access Lines (Cisco IOS)/Exported image 20260724103207-0.png|SW1 configenable secret ccna SW1 configusername je...]]
+
+## HTTP Server Access
+```text
+(config)# ip http access-class ipv4 {<acl-number> | <acl-name>}
+```
+Same idea as VTY `access-class` for the HTTP/HTTPS server
+- Standard ACL only / covers `ip http secure-server` too

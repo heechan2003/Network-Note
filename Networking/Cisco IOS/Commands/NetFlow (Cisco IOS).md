@@ -47,6 +47,7 @@ Flow Monitor must not be in use to apply Flow Records
 (config-flow-exporter)# export-protocol netflow-v9
 ```
 - `destination`: the only mandatory exporter setting
+	- create one exporter each for one recorder and reference all of them in the monitor
 - `source`: optional / defaults to the address of the outgoing interface toward the collector
 - `transport udp`: optional / defaults to UDP 9995
 - `export-protocol`: optional / defaults to `netflow-v9`

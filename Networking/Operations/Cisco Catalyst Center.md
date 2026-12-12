@@ -9,6 +9,9 @@ aliases:
 sources:
   - https://www.cisco.com/c/en/us/support/cloud-systems-management/dna-center/products-user-guide-list.html
   - https://developer.cisco.com/docs/catalyst-center/
+  - https://developer.cisco.com/docs/dna-center/swim/
+  - https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/2-3-7/admin_guide/b_cisco_catalyst_center_admin_guide_237/b_cisco_dna_center_admin_guide_2_3_7_chapter_010.html
+  - https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/2-3-7/user_guide/b_cisco_catalyst_center_user_guide_237/b_cisco_dna_center_ug_2_3_7_chapter_01000.html
   - https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/Catalyst-Center-Platform-Documentation/3-3-x/user-guide/cisco-catalyst-center-platform-ug-3-3-x/b-dnac-platform-ug-3-3-x-chapter-01.html
   - https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/dna-center-platform/2-2-1-0/user_guide/b_dnac_platform_ug_2_2_1/b_dnac_platform_ug_2_2_1_chapter_01.html
   - https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/2-3-7/release_notes/b_cisco_catalyst_center_237_release_notes.html
@@ -26,7 +29,7 @@ SDN controller / Management Plane for SD-Access
 | Direction  | API                      | Purpose                                                                     |
 | ---------- | ------------------------ | --------------------------------------------------------------------------- |
 | Northbound | Intent API               | Same functions as the GUI for external apps and scripts                     |
-| Westbound  | Integration API          | Integrates Assurance workflows and data with third-party ITSM systems       |
+| Westbound  | Integration API          | Integrates third-party IT systems such as ITSM and IPAM                     |
 | Southbound | Multivendor SDK          | Device packages that let Catalyst Center manage non-Cisco devices           |
 | Eastbound  | Events and Notifications | Pushes events such as Assurance issues to external systems through webhooks |
 
@@ -99,6 +102,9 @@ Scans the network (CDP or LLDP neighbor discovery) to find devices, a CIDR prefi
 - Iterates through the configured credential sets on each discovered address until one works
 - CLI / SNMP credentials are required
 - NETCONF / HTTP(S) credentials are optional
+- Device Controllability (on by default): lets Catalyst Center configure devices itself
+	- Discovery: pushes missing SNMP and NETCONF credentials
+	- Site assignment: pushes syslog, SNMP trap, NetFlow, IPDT, and telemetry settings
 
 **Plug and Play (PnP)**
 Zero-touch day-0 onboarding for new, unconfigured devices
@@ -117,7 +123,10 @@ Work is organized as intent expressed in four stages each feeding the next
 - Network Hierarchy: sites as areas, buildings, and floors
 - Network Settings: DHCP, DNS, AAA, and NTP servers, device credentials, IP address pools, and wireless settings
 - Image Repository: software images and version per device family
+	- Golden image: the version the organization marks as its standard
+	- SWIM (Software Image Management): Intent API that lists, imports, distributes, and activates images
 - Network Profiles: LAN, WAN, and wireless settings applied to sites
+- CLI Templates (formerly Template Editor / Template Hub): Velocity or Jinja configuration with variables for per-device values / committed templates attach to network profiles and are pushed during provisioning
 
 ### Policy
 Virtual networks and group-based access policy, expressed as groups of users and devices rather than addresses

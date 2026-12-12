@@ -55,11 +55,13 @@ Combination of the [[Networking/Virtualization/Overlay Networking|overlay and th
 | Fabric WLC         | Registers wireless clients with the control plane node (LISP) / client data travels in VXLAN from fabric APs to the edge node, not CAPWAP to the WLC |
 - Fabric in a Box: border, control plane, and edge roles on one device for small sites
 - Catalyst Center (automation, assurance) and ISE (identity, SGT policy) sit outside the fabric as the management layer
+- Catalyst Center outage: user traffic is unaffected, but Assurance stops collecting data and no changes can be provisioned
  
 ### SD-Access Underlay
 Provides IP connectivity between fabric nodes
 - Underlay routes are fabric node loopbacks, which serve as RLOCs
 - Recommended design is Layer 3 routed access with IS-IS / Layer 2 underlay with STP is possible but not recommended
+- MTU: VXLAN adds 50 bytes of overhead and sets the DF bit so the underlay must carry frames larger than 1500 bytes / Cisco recommends 9100-byte MTU
 
 **Underlay Models**
 - Manual underlay: configured by CLI or API / allows custom designs such as OSPF and running the fabric over an existing network
@@ -114,6 +116,10 @@ IP-based transit: border hands each VN to the upstream or fusion device with VRF
 2. Each VN leaves the border as a separate VRF
 3. SGTs are lost in the IP handoff
 	- SXP or inline-tagging carries them to TrustSec-aware devices
+
+SD-Access transit: connects fabric sites while keeping VXLAN encapsulation
+- VN and SGT stay in the VXLAN header: segmentation is preserved across sites
+- Requires transit control plane node and MTU-capable IP network between sites
 
 **Fusion Device**
 Router, Layer 3 switch, or firewall outside the border that leaks routes between VNs

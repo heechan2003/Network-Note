@@ -10,6 +10,7 @@ sources:
   - https://www.rfc-editor.org/rfc/rfc6241
   - https://ncclient.readthedocs.io/en/latest/manager.html
   - https://www.rfc-editor.org/rfc/rfc8040
+  - https://www.cisco.com/c/en/us/support/docs/storage-networking/management/200933-YANG-NETCONF-Configuration-Validation.html
   - https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1612/b_1612_programmability_cg/restconf_programmable_interface.html
 commands:
   - "[[Networking/Cisco IOS/Commands/NETCONF and RESTCONF (Cisco IOS)|NETCONF and RESTCONF (Cisco IOS)]]"
@@ -47,6 +48,7 @@ user@client$ ssh -s admin@192.0.2.10 -p 830 netconf
 Each `<rpc>` carries a `message-id` / the matching `<rpc-reply>` returns the same ID
 - `<ok/>`: operation succeeded
 - `<data>`: retrieved data
+- Empty `<data/>`: request accepted but nothing matched
 - `<rpc-error>`: operation failed
 
 ### Datastores
@@ -242,15 +244,15 @@ https://<address>/<root>/data/<yang-module>:<container>/<leaf>[?<options>]
 Example: `https://192.0.2.10/restconf/data/ietf-interfaces:interfaces/interface=Loopback100`
 
 ### Operations
-|HTTP Method|Operation|NETCONF Equivalent|
-|---|---|---|
-|GET|Read data|`<get-config>`, `<get>`|
-|HEAD|Read headers only|`<get-config>`, `<get>`|
-|POST|Create a resource or invoke an RPC|`<edit-config>` create|
-|PUT|Create or replace a resource|`<copy-config>` or `<edit-config>` create/replace|
-|PATCH|Merge into an existing resource|`<edit-config>` merge|
-|DELETE|Delete a resource|`<edit-config>` delete|
-|OPTIONS|List the methods a resource supports|None|
+| HTTP Method | Operation                            | NETCONF Equivalent                                |
+| ----------- | ------------------------------------ | ------------------------------------------------- |
+| GET         | Read data                            | `<get-config>`, `<get>`                           |
+| HEAD        | Read headers only                    | `<get-config>`, `<get>`                           |
+| POST        | Create a resource or invoke an RPC   | `<edit-config>` create                            |
+| PUT         | Create or replace a resource         | `<copy-config>` or `<edit-config>` create/replace |
+| PATCH       | Merge into an existing resource      | `<edit-config>` merge                             |
+| DELETE      | Delete a resource                    | `<edit-config>` delete                            |
+| OPTIONS     | List the methods a resource supports | None                                              |
 
 ### RESTCONF HTTP Messages
 Header and media type definitions: [[Networking/Application/Hypertext Transfer Protocol (HTTP)#Headers|HTTP headers]]

@@ -20,7 +20,7 @@ Segmentation by group tags instead of VLANs, subnets, and IP-based ACLs
 
 ## Ingress Classification
 Assigns an SGT when traffic enters the TrustSec network
-- Dynamic: [[Cybersecurity/Identity and Access/Authentication Servers#Cisco Identity Services Engine (ISE)|ISE]] returns the SGT as an authorization result after 802.1X or MAB authentication
+- Dynamic: [[Cybersecurity/Identity and Access/Authentication Servers#Cisco Identity Services Engine (ISE)|ISE]] returns the SGT as an authorization result after 802.1X, MAB, or web authentication
 - Static: Mapped on the network device by IP address, subnet, VLAN, or port
 	- used where endpoints do not authenticate
 

@@ -48,6 +48,7 @@ WAN architecture / centrally defined policy builds and controls encrypted overla
 Management Plane of the architecture / Network Management System (NMS) to configure and manage entire SD-WAN solution
 - formerly vManage
 - GUI or [[Automation/Network Programmability/REST API|REST API]] to access
+- Southbound: [[Automation/Network Programmability/NETCONF and RESTCONF|NETCONF]] (XML) provisions WAN Edge devices inside DTLS/TLS control connections
 - Create device configuration and network policies
 - Alerts events or outages
 - Upgrades device software centrally
@@ -103,12 +104,13 @@ Control plane of the architecture
 Proprietary routing protocol that distributes overlay reachability
 - Runs inside the DTLS/TLS control connection between each edge device and SD-WAN Controller
 - Hub and Spoke Topology: Edge devices peer only with SD-WAN Controllers
-- Advertises prefixes, next hops, encryption keys, and the policy needed to build and maintain the fabric
+- Advertises three route types along with encryption keys and policy:
+	- OMP routes (vRoutes): service-side prefixes an edge learns locally (connected, static, OSPF, BGP) and redistributes into OMP
+	- TLOC routes: identify a WAN attachment point on an edge device by System IP, color, and encapsulation / serve as next hops for OMP routes
+		- Color marks the transport as private (private addresses) or public (public addresses)
+	- Service routes: network services (firewall, IPS, load balancer) attached at a site advertised per VPN
 - Segmentation: each service VPN is a separate routing table on the edge / OMP carries each route's VPN so remote edges forward traffic into the same VPN
 - Centralized policy is applied to OMP advertisements before they reach the edge devices, so filtering or modifying them changes the fabric topology itself
-- Transport Locator (TLOC): identifies a WAN attachment point on an edge device by System IP, color, and encapsulation
-	- OMP advertises TLOC routes as the next hops for prefixes
-	- Color marks the transport as private (private addresses) or public (public addresses)
 - Edge devices then build IPsec tunnels directly to each other, between TLOCs
 	- Full-Mesh topology
 	- Hub-and-spoke / partial mesh: Full-Mesh sessions can overload small branch routers 

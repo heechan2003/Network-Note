@@ -253,8 +253,13 @@ Routers send periodic Hello packets to discover and maintain neighbors.
 - Defaults are 10 seconds on broadcast and point-to-point networks and 30 seconds on NBMA
 - Network masks must match on broadcast and NBMA links, differs for point-to-point and virtual links
 - Area capability flags and authentication must be compatible
-- An IP MTU mismatch commonly prevents database exchange from reaching Full
-- Network-type and timer combinations must be compatible; an apparent neighbor can still fail to form the intended adjacency when types differ
+- IP MTU mismatch leaves neighbors stuck in ExStart/Exchange
+	- Router rejects DBDs (carries IP MTU) advertising larger MTU
+- Network types:
+	- broadcast pairs with NBMA
+	- point-to-point with point-to-multipoint
+	- Hello/Dead timers must match
+	- mixed DR and non-DR types may form an adjacency but describe the link inconsistently
 
 ![[Attachments/Networking/Open Shortest Path First (OSPF)/Exported image 20260724103406-1.png|Connection between R1,R2 comes up or OSPF is activ...]]
 ### Down State

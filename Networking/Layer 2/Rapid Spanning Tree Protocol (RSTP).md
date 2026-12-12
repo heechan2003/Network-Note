@@ -11,7 +11,7 @@ commands:
 
 # Rapid Spanning Tree Protocol (RSTP)
 Same purpose as [[Networking/Layer 2/Spanning Tree Protocol (STP)|STP]], elects root bridge, root ports, blocks specific ports with same rules as STP
-- Compatible with STP / RSTP behavior is lost on legacy segment
+- Compatible with STP / a Rapid PVST+ switch keeps its mode and falls back to legacy BPDUs only on the port facing a PVST+ switch / that link loses rapid convergence
 
 ## RSTP Port State
 ![[Attachments/Networking/Rapid Spanning Tree Protocol (RSTP)/Exported image 20260724103715-1.png|Frame STP Port State SendReceive forwarding MAC ad...]]

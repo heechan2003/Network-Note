@@ -29,7 +29,7 @@ Computer networking protocol designed to protect the default gateway used on a s
 ![[Attachments/Networking/First Hop Redundancy Protocols/Exported image 20260724103423-1.png|FHRP Terminology Multicast IP Virtual MAC Cisco pr...]]
 - Election based on higher priority (default 100) > highest IP address
 - Preemption: allows a router with higher priority to take back the active/master role once it returns
-- Load balancing (HSRP/VRRP): only by running several independent groups and splitting hosts across their virtual IPs / routers must have different priority for each group — unlike GLBP, which balances automatically within one group
+- Load balancing (HSRP/VRRP): run several groups on the same interface (multiple HSRP / MHSRP), give each router the highest priority in a different group, and split hosts' default gateways across the virtual IPs; preemption lets each router reclaim its group after recovery / unlike GLBP which balances automatically within one group
 
 **Object (Interface) Tracking**
 Group can watch a tracked object (Interface) and react if it goes down

@@ -11,19 +11,19 @@ Values to memorize for ENCOR v1.2 (live from 2026-03-19), using Cisco IOS defaul
 
 ## Addresses
 ### IPv4 Multicast
-| Address     | Used by                                                  |
-| ----------- | -------------------------------------------------------- |
-| 224.0.0.1   | All hosts / IGMP general query                           |
-| 224.0.0.2   | All routers / HSRPv1                                     |
-| 224.0.0.5   | OSPF all routers                                         |
-| 224.0.0.6   | OSPF DR/BDR                                              |
-| 224.0.0.10  | EIGRP                                                    |
-| 224.0.0.13  | PIM                                                      |
-| 224.0.0.18  | VRRP                                                     |
-| 224.0.0.22  | IGMPv3 membership reports                                |
-| 224.0.0.102 | HSRPv2                                                   |
-| 224.0.1.39  | Auto-RP announce (candidate RP → mapping agent)          |
-| 224.0.1.40  | Auto-RP discovery (mapping agent → all PIM routers)      |
+| Address     | Used by                                             |
+| ----------- | --------------------------------------------------- |
+| 224.0.0.1   | All hosts / IGMP general query                      |
+| 224.0.0.2   | All routers / HSRPv1                                |
+| 224.0.0.5   | OSPF all routers                                    |
+| 224.0.0.6   | OSPF DR/BDR                                         |
+| 224.0.0.10  | EIGRP                                               |
+| 224.0.0.13  | PIM                                                 |
+| 224.0.0.18  | VRRP                                                |
+| 224.0.0.22  | IGMPv3 membership reports                           |
+| 224.0.0.102 | HSRPv2                                              |
+| 224.0.1.39  | Auto-RP announce (candidate RP → mapping agent)     |
+| 224.0.1.40  | Auto-RP discovery (mapping agent → all PIM routers) |
 
 | Range        | Purpose                                                         |
 | ------------ | --------------------------------------------------------------- |
@@ -182,6 +182,15 @@ Values to memorize for ENCOR v1.2 (live from 2026-03-19), using Cisco IOS defaul
 | VRRP     | Default 100 / 1–254 / 255 = address owner | 1–255                  | On         |
 | GLBP     | Default 100 / highest is AVG              | Up to 4 AVFs per group | Off        |
 
+### Elections
+| Election                 | Winner                                                              |
+| ------------------------ | ------------------------------------------------------------------- |
+| IGMPv2/v3 querier        | **Lowest** interface IP / IGMPv1 has no election (PIM DR queries)   |
+| PIM DR                   | Highest DR priority (default 1), then highest IP                    |
+| PIM assert               | Lowest AD to source, then lowest metric, then highest IP            |
+| Bidir PIM DF             | Lowest metric to RP, then highest IP                                |
+| HSRP / VRRP / GLBP AVG   | Highest priority, then highest IP                                   |
+
 ### Other
 | Item         | Value                                                                   |
 | ------------ | ----------------------------------------------------------------------- |
@@ -189,6 +198,7 @@ Values to memorize for ENCOR v1.2 (live from 2026-03-19), using Cisco IOS defaul
 | VXLAN VNI    | 24 bits (~16 million segments) / 50 bytes of encapsulation overhead     |
 | TrustSec SGT | 16 bits                                                                 |
 | GRE overhead | 24 bytes minimum / tunnel IP MTU 1476 on a 1500-byte link               |
+| SD-WAN VPN   | 0 = transport (WAN/underlay) / 512 = out-of-band management             |
 
 ## QoS Markings
 | Field         | Size   | Values                                                         |
@@ -269,6 +279,17 @@ Values to memorize for ENCOR v1.2 (live from 2026-03-19), using Cisco IOS defaul
 | 89     | OSPF                      |
 | 103    | PIM                       |
 | 112    | VRRP                      |
+
+## Configuration Management Tools
+| Tool      | Agent             | Model                           | Architecture                             | Approach        | Language / unit of code        | Transport                       |
+| --------- | ----------------- | ------------------------------- | ---------------------------------------- | --------------- | ------------------------------ | ------------------------------- |
+| Ansible   | **Agentless**     | Push from control node          | **Primary/secondary** (control node)     | **Procedural**  | YAML playbooks                 | SSH (TCP 22), NETCONF, HTTP API |
+| Puppet    | Puppet agent      | Pull catalog from server        | **Multimaster** (Puppet master)          | **Declarative** | Puppet DSL manifests           | HTTPS TCP 8140                  |
+| Chef      | Chef Infra Client | Pull cookbooks from server      | Workstation → Chef server → nodes        | Procedural      | Ruby DSL recipes and cookbooks | HTTPS TCP 443                   |
+| SaltStack | Salt minion       | Push from master (event-driven) | Master/minion                            | Declarative     | YAML/Python states (formulas)  | ZeroMQ                          |
+- Procedural = ordered steps to reach the state (how) / declarative = describe the end state, the tool works out the steps (what)
+- Agentless modes of agent-based tools: Puppet Bolt, Salt SSH
+- Configuration management (Ansible, Puppet, Chef) = mutable (changes in place) / orchestration (Terraform) = immutable (replaces)
 
 ## Exam Topic Notes
 Notes covering each ENCOR v1.2 exam topic, listed once under the topic they mainly serve. Cisco IOS command notes are reached through each concept note's `commands` property; a command note is listed here only when it is the sole coverage of a topic.

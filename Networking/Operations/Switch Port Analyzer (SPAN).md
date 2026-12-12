@@ -34,6 +34,7 @@ Copies traffic from one or more source ports, VLANs, or an EtherChannel to a des
 Extends SPAN across multiple switches using a dedicated RSPAN VLAN carried over trunk links
 - Source switch copy matched traffic into the RSPAN VLAN instead of a local destination port
 - The RSPAN VLAN is reserved for mirrored traffic and floods to all trunk ports carrying it
+	- Access ports assigned to the RSPAN VLAN become inactive
 - Destination switch runs a monitor session that copies traffic from the RSPAN VLAN to a local destination port
 - Layer 2 only: RSPAN cannot cross a Layer 3 boundary
 

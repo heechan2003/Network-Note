@@ -5,6 +5,7 @@ status: draft
 sources:
   - https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1612/b_1612_programmability_cg/configuring_yang_datamodel.html
   - https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1612/b_1612_programmability_cg/restconf_programmable_interface.html
+  - https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1612/b_1612_programmability_cg/netconf_and_restconf_service_level_acls.html
 concepts:
   - "[[Automation/Network Programmability/NETCONF and RESTCONF|NETCONF and RESTCONF]]"
 ---
@@ -45,4 +46,12 @@ Candidate datastore is shared by all NETCONF sessions
 (config)# ip http secure-server
 ```
 Enables RESTCONF over HTTPS / uses the same privilege 15 user as NETCONF
+
+## Service-Level ACLs
+```text
+(config)# netconf-yang ssh {ipv4 | ipv6} access-list name <acl-name>
+(config)# restconf {ipv4 | ipv6} access-list name <acl-name>
+```
+Limits which hosts can open NETCONF or RESTCONF sessions on any interface
+- Named standard or extended ACL only
 

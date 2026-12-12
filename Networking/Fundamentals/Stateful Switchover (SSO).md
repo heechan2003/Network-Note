@@ -22,6 +22,7 @@ One active, one hot standby that takes over when the active fails without reload
 - The active RP synchronizes the startup and running configuration and the state of SSO-aware features to the standby
 - On switchover line cards do not reset and interfaces stay up
 - Routing protocol state is not synchronized: new active RP must rebuild its adjacencies and routes
+	- SSO without NSF: Layer 3 forwarding stops until routing protocols reconverge
 ![[Stateful Switchover (SSO)-img-20261122-223053.png]]
 
 ## Nonstop Forwarding (NSF)

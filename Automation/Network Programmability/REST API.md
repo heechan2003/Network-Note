@@ -58,7 +58,9 @@ Server can optionally send executable code to a client (e.g. JavaScript) to exte
 ![[Attachments/Automation/REST API/Exported image 20260724103854-2.png|Purpose CRUD Operation HTTP Verb Create new variab...]]
 Status codes: [[Networking/Application/Hypertext Transfer Protocol (HTTP)#HTTP Response|HTTP status codes]]
 
-## REST API Authentication
+## REST API Security
+Web application firewall (WAF) protects API platforms by inspecting HTTP requests at Layer 7 (injection, malformed input, abusive request rates)
+
 ### Basic Authentication
 Sends username/password in every request encoded in Base64
 - Authorization field in HTTP Headers
@@ -68,6 +70,7 @@ Sends username/password in every request encoded in Base64
 ### API Key Authentication
 ![[REST API-img-20261117-151215.png]]
 Uses a key issued by the API provider / API key often identifies a calling project or application and may not authenticate an end user
+- A predetermined string passed from client to server, not a one-time token
 - Client uses this key in each API call for authentication
 - Lifetime and rotation behavior are provider defined
 - Sent in
@@ -84,6 +87,11 @@ Uses a bearer token in an HTTP authorization field / Possession authorizes the r
 - The client obtains a token through an authorization flow, most commonly OAuth 2.0; the exact flow may authenticate a user, a client, both, or neither
 - Client includes the token in the HTTP authorization header
 - Attacker can steal token to gain access / token expires to mitigate this
+- JSON Web Token (JWT): common bearer token format
+	- `header.payload.signature`: three Base64url parts separated by dots
+		- Header: token type and signing algorithm (e.g. `HS256`, `RS256`)
+		- Payload: claims such as subject, issuer, expiry, roles
+		- Signature: signed header and payload (integrity and authentication not confidentiality)
 
 ### OAuth 2.0
 ![[REST API-img-20261117-151241.png]]

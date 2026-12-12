@@ -44,6 +44,8 @@ can be suspended or excluded from the channel group.
 - compatible interface types
 - consistent MTU
 - same allowed VLAN
+
+Server NIC team on switch ports that are not bundled: the same MAC is learned on both ports and flaps between them (`%SW_MATM-4-MACFLAP_NOTIF`)
  
 ### PAgP (Port Aggregation Protocol)
 Dynamically negotiates the creation/maintenance of the EtherChannel

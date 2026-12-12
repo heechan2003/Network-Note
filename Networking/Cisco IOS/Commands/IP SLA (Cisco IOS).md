@@ -46,10 +46,12 @@ Entered in the operation type's own submode
 ## Responder
 ```text
 (config)# ip sla responder
+(config)# ip sla responder {udp-echo | tcp-connect} ipaddress <ip-address> port <port-number>
 ```
 Configured on the target device
 - Required for udp-jitter to get precise one-way and round-trip timing
 - Target must be a Cisco device
+- Second form opens a permanent responder on a fixed IP and port
 
 ## Scheduling
 ```text

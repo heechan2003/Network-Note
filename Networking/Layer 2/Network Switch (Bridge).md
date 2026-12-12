@@ -5,6 +5,8 @@ status: reviewed
 aliases:
   - Switch
   - Bridge
+sources:
+  - https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9000/nb-06-cat-9k-stack-wp-cte-en.html
 commands:
   - "[[Networking/Cisco IOS/Commands/MAC Address Table (Cisco IOS)|MAC Address Table (Cisco IOS)]]"
 ---
@@ -79,4 +81,8 @@ Two chassis switches (Catalyst 9500/9600) bonded into one logical switch over St
 ![[Network Switch (Bridge)-img-20261002-232819.png]]
 - Successor of legacy Catalyst 6500 Virtual Switching System (VSS): uses Virtual Switch Link (VSL)
 - Dual-active detection (DAD) link detects SVL failure, both peer assumes active role
+- Link Management Protocol (LMP): runs on each SVL link as it comes up
+	- verifies bidirectional forwarding
+	- rejects unidirectional links
+	- monitors link health with periodic hellos
 - Multichassis EtherChannel (MEC): One EtherChannel with member links on both chassis / the connected device sees a single switch

@@ -14,7 +14,6 @@ Firewalls enforce traffic policy at network, host, workload, or application boun
 - Interconnect networks with different trust
 - Can reduce exposed services, limit paths, log decisions, and mitigate some denial-of-service traffic
 - Cannot by itself prevent every DoS attack, endpoint compromise, authorized misuse, application flaw, or traffic hidden inside allowed encrypted flows
-- Able to do deep packet inspection (Up to layer 7 and payload)
 ![[Attachments/Cybersecurity/Firewalls/Exported image 20260724141330-0.png|firewall isolates organizations internal net from ...]]
 
 ## Stateless Packet Filter
@@ -75,6 +74,7 @@ allowing protocol-aware policy and content inspection
 
 ## Next-Generation Firewall (NGFW)
 Stateful firewall that also inspects applications and threats
+- Deep packet inspection: examines payload up to Layer 7 not only headers
 - policy decides on application, user, and content, not only addresses and ports
 
 ### Required Capabilities
@@ -101,6 +101,17 @@ Stateful firewall that also inspects applications and threats
 | ASA with FirePOWER services    | ASA plus a separate Snort-based IPS image                               | Separate management application per image                                                                      |
 | Firepower Threat Defense (FTD) | Single unified image merging ASA firewall functions and Snort-based IPS | Secure Firewall Management Center (FMC) centrally, or Secure Firewall Device Manager (FDM) on small appliances |
 - FMC aggregates, correlates threat events and context from managed devices (single view of network security activity)
+
+### Deployment Modes
+| Mode       | Traffic Path                                                                                      | Blocks Traffic  |
+| ---------- | ------------------------------------------------------------------------------------------------- | --------------- |
+| Inline     | Through the firewall / forwarded after inspection                                                 | Yes             |
+| Inline tap | Through the firewall / a copy is inspected                                                        | No, alerts only |
+| Passive    | Copy only, from a [[Networking/Operations/Switch Port Analyzer (SPAN)\|SPAN]] port or network tap | No, alerts only |
+- Inline tap tests policy on live traffic before switching to inline
+- High availability: active/standby pair (standby takes over on failure)
+- Clustering: all active multiple units act as one logical firewall
+	- capacity grows with each added unit (scalability) and survives a unit failure
 
 ## Host Based
 Software or operating-system control that filters traffic at an individual server or endpoint

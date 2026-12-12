@@ -49,6 +49,9 @@ concepts:
 (config-applet)# event none
 ```
 `<cron-entry>` uses the format minute, hour, day of month, month, day of week
+`event cli`:
+- `sync no`: `skip` required
+- `sync yes`: no `skip` / `_exit_status` decides
 
 ## Actions
 ```text

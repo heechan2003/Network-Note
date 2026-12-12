@@ -34,7 +34,8 @@ Endpoints (laptops, phones, IoT, personal devices)
 - Point-in-time antivirus cannot keep up with constantly changing malware variants
 
 ### Secure Endpoint
-Malware protection that applies the Before/During/After phases on the endpoint
+Cisco's EDR (endpoint detection and response) / malware protection that applies the Before/During/After phases on the endpoint
+- Detection combines Talos threat intelligence with machine-learning behavior analysis / response contains threats by quarantining files and isolating the infected endpoint from the network
 - Before: Talos intelligence blocks known threats
 - During: File reputation lookups and sandboxing (Secure Malware Analytics) judge files as they arrive
 - After: Retrospection keeps tracking files that were allowed (file later found malicious is flagged and removed wherever it spread)
