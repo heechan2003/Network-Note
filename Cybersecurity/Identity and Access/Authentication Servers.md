@@ -43,9 +43,9 @@ accounting
  
 ### AAA Service
 Framework for controlling and monitoring access to systems and networks
-- **Authentication:** Process of verifying a user's identity
-- **Authorization:** Process of granting appropriate access and permissions
-- **Accounting:** Process of recording the user's activities on the system
+- Authentication: Process of verifying a user's identity
+- Authorization: Process of granting appropriate access and permissions
+- Accounting: Process of recording the user's activities on the system
  
 ### RADIUS
 RADIUS is an IETF protocol commonly used for network-access AAA RADIUS/UDP
@@ -69,3 +69,4 @@ Cisco's AAA and network access control (NAC) server
 - Acts as the RADIUS server for network access (802.1X, MAB) and the TACACS+ server for device administration
 - Authorization results can assign VLAN, downloadable ACL, or TrustSec SGT
 - Posture: restricts network access until the endpoint meets compliance policy
+- Profiling: identifies the endpoint's device type from network data (DHCP, CDP/LLDP, RADIUS) / profile selects the authorization policy

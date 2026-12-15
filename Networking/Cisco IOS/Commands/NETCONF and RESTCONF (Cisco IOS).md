@@ -17,6 +17,7 @@ concepts:
 `# show netconf-yang sessions [detail]`: active NETCONF sessions
 `# show netconf-yang statistics`
 `# show platform software yang-management process`: health of the model-driven programmability processes
+- `confd` for both / `ncsshd` for NETCONF / `nginx` for RESTCONF
 
 ## Prerequisites
 ```text

@@ -38,7 +38,7 @@ Entered in the operation type's own submode
 (config-ip-sla-echo)# threshold <milliseconds>
 (config-ip-sla-echo)# tag <text>
 ```
- `frequency`: how often the operation repeats
+ `frequency`: how often the operation repeats / default 60s
  `timeout`: how long to wait for a response before declaring the probe failed
  `threshold`: elevated response time shown in `show ip sla statistics` / usable to trigger reaction events
  `tag`: label identifying the operation in output / useful for several operations

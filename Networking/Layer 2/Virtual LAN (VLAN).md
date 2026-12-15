@@ -46,6 +46,8 @@ VLAN 1 on Cisco switches
 ### Native VLAN
 - VLAN 1 by default as native VLAN on all trunk ports
 - VLAN 0 priority tagged-traffic with no VLAN membership
+    - 802.1Q tag carries only CoS / switch places the frame in the port's access or native VLAN and keeps the CoS
+    - e.g. IP phone with `switchport voice vlan dot1p` sends voice as VLAN 0, CoS 5
 - Switch doesn't add 802.1Q tag to frames in native VLAN
 - Native VLAN match on each port is important
     - A native VLAN mismatch can misclassify untagged traffic, leak traffic between VLANs, or create spanning-tree inconsistency; CDP may report it

@@ -137,6 +137,13 @@ Virtual networks and group-based access policy, expressed as groups of users and
 Provision devices to network and policies applied to devices
 - Pushes design, policy, including fabric roles in SD-Access
 
+### Compliance
+Audits devices against intent and flags deviations
+- Configuration: deviations from intent
+- Hardware / Software: nonstandard images, end-of-life hardware
+- Vulnerability: devices affected by high-priority Cisco security advisories
+- Runs automatically, on demand, or on a daily schedule
+
 ### Assurance
 Monitor entire network: dashboard shows health scores for the network, devices, and wired/wireless clients, plus top issues
 - Devices feed streaming telemetry, syslog, SNMP, and NetFlow into the Network Data Platform (NDP): Analytics engine that analyzes logging information
@@ -164,7 +171,8 @@ Visual traceroute and diagnostic tool run from the Client 360 view
 
 ## AI-Powered Workflow
 Machine learning features layered on top of Assurance / Availability and licensing vary by Catalyst Center and device release
-- AI assistant answers questions, builds queries in natural language
+- AI Assistant: natural-language questions
+	- requires registering Catalyst Center with Cisco Catalyst Cloud
 - Predictive insight highlights trends likely to become problems
 
 ### AI Network Analytics
@@ -178,5 +186,5 @@ Cloud-based machine learning builds a baseline for the specific network and each
 4. Raises anomalies against that baseline rather than against static thresholds
 
 ### Machine Reasoning Engine
-Runs knowledge-base workflows that support root-cause analysis and guided troubleshooting when network issues arise
+Automates root-cause analysis by running knowledge packs: workflows that encode expert troubleshooting steps
 - Can recommend corrective actions or guide an operator through supported workflows

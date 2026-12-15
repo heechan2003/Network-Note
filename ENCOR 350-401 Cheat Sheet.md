@@ -7,289 +7,146 @@ aliases:
 ---
 
 # ENCOR 350-401 Cheat Sheet
-Values to memorize for ENCOR v1.2 (live from 2026-03-19), using Cisco IOS defaults. Wireless, hardware/software switching mechanisms, and 802.1X/MAB/WebAuth were removed in v1.2 and are not included.
+Facts to memorize for ENCOR v1.2 multiple-choice questions, using Cisco IOS defaults. Controller and automation topics come first. Wireless, hardware/software switching mechanisms, and 802.1X/MAB/WebAuth were removed in v1.2.
 
-## Addresses
-### IPv4 Multicast
-| Address     | Used by                                             |
-| ----------- | --------------------------------------------------- |
-| 224.0.0.1   | All hosts / IGMP general query                      |
-| 224.0.0.2   | All routers / HSRPv1                                |
-| 224.0.0.5   | OSPF all routers                                    |
-| 224.0.0.6   | OSPF DR/BDR                                         |
-| 224.0.0.10  | EIGRP                                               |
-| 224.0.0.13  | PIM                                                 |
-| 224.0.0.18  | VRRP                                                |
-| 224.0.0.22  | IGMPv3 membership reports                           |
-| 224.0.0.102 | HSRPv2                                              |
-| 224.0.1.39  | Auto-RP announce (candidate RP → mapping agent)     |
-| 224.0.1.40  | Auto-RP discovery (mapping agent → all PIM routers) |
+## SD-WAN
+| Component (old name) | Plane         | Job                                               |
+| -------------------- | ------------- | ------------------------------------------------- |
+| Validator (vBond)    | Orchestration | Authenticates new devices, NAT traversal          |
+| Controller (vSmart)  | Control       | OMP to every edge, policy, IPsec key distribution |
+| Manager (vManage)    | Management    | GUI, templates, REST API / NETCONF to devices     |
+| WAN Edge             | Data          | IPsec tunnels, BFD, user traffic                  |
+- OMP: edge ↔ Controller only, inside DTLS or TLS / carries prefixes, TLOCs, service routes, keys
+- TLOC = system IP + color + encapsulation / next hop of OMP routes
+- BFD on every tunnel: liveness, loss, latency, jitter / feeds application-aware routing
+- Policy: control = routes and topology / data = packets / localized = QoS and ACLs on the device
+- VPN 0 = transport / VPN 512 = out-of-band management
 
-| Range        | Purpose                                                         |
-| ------------ | --------------------------------------------------------------- |
-| 224.0.0.0/4  | All IPv4 multicast (former Class D)                             |
-| 224.0.0.0/24 | Local network control / TTL 1, never forwarded by routers       |
-| 224.0.1.0/24 | Internetwork control / routable control traffic such as Auto-RP |
-| 232.0.0.0/8  | Source-Specific Multicast (SSM)                                 |
-| 239.0.0.0/8  | Administratively scoped (private, organization-internal)        |
+## SD-Access, LISP, and VXLAN
+| Role                       | Job                                                                   |
+| -------------------------- | --------------------------------------------------------------------- |
+| Control plane node         | LISP map server and resolver / maps endpoint (EID) to location (RLOC) |
+| Edge node                  | Registers endpoints, VXLAN encapsulation, anycast gateway             |
+| Border node                | Connects the fabric to outside networks                               |
+| Intermediate node          | Underlay IP routing only                                              |
+| LISP ITR / ETR             | Resolves and encapsulates / decapsulates and registers its EIDs       |
+| LISP map server / resolver | Learns mappings from ETRs / takes requests from ITRs                  |
+| LISP PITR / PETR           | Non-LISP traffic into LISP / LISP traffic out to non-LISP             |
+- Planes: control = LISP / data = VXLAN / policy = TrustSec / management = Catalyst Center
+- Macro-segmentation = virtual network (VRF) / micro-segmentation = SGT (16 bits)
+- VXLAN: MAC-in-UDP, 24-bit VNI (~16 million), 50 bytes overhead, endpoints are VTEPs
 
-### IPv6
-| Address           | Used by                                               |
-| ----------------- | ----------------------------------------------------- |
-| 2000::/3          | Global unicast                                        |
-| FC00::/7          | Unique local                                          |
-| FE80::/10         | Link-local / routing protocol next hops and neighbors |
-| FF00::/8          | Multicast                                             |
-| FF02::1           | All nodes                                             |
-| FF02::2           | All routers                                           |
-| FF02::5           | OSPFv3 all routers                                    |
-| FF02::6           | OSPFv3 DR/BDR                                         |
-| FF02::A           | EIGRP                                                 |
-| FF02::D           | PIM                                                   |
-| FF02::12          | VRRPv3                                                |
-| FF02::66          | HSRPv2 (IPv6)                                         |
-| FF02::1:FFxx:xxxx | Solicited-node / low 24 bits of the unicast address   |
+## Catalyst Center
+| Area      | Contains                                                       |
+| --------- | -------------------------------------------------------------- |
+| Design    | Site hierarchy, network settings, IP pools, software images    |
+| Policy    | Group-based and IP-based access control, application QoS       |
+| Provision | Assign devices to sites, push configuration, PnP, build fabric |
+| Assurance | Health scores (1–10), issues, Path Trace, AI analytics         |
+- APIs: northbound = Intent (REST) / southbound = devices (CLI, SNMP, NETCONF) / eastbound = events / westbound = ITSM, IPAM
+- Token: POST with Basic auth, then `X-Auth-Token` / async calls return 202 + task ID
+- SD-WAN Manager API: `j_security_check` on port 8443, then `JSESSIONID` cookie + `X-XSRF-TOKEN`
 
-### MAC
-| MAC address    | Meaning                                                                       |
-| -------------- | ----------------------------------------------------------------------------- |
-| FFFF.FFFF.FFFF | Broadcast                                                                     |
-| 0100.5Exx.xxxx | IPv4 multicast / low 23 bits of the group address, so 32 groups share one MAC |
-| 3333.xxxx.xxxx | IPv6 multicast / low 32 bits of the group address                             |
-| 0000.0C07.ACxx | HSRPv1 virtual MAC / `xx` = group number in hex                               |
-| 0000.0C9F.Fxxx | HSRPv2 virtual MAC / `xxx` = group number in hex                              |
-| 0000.5E00.01xx | VRRP virtual MAC / `xx` = group number in hex                                 |
-| 0007.B400.xxyy | GLBP virtual MAC / `xx` = group, `yy` = AVF number                            |
-| 0180.C200.0000 | IEEE STP/RSTP/MST BPDUs                                                       |
-| 0100.0CCC.CCCD | Cisco PVST+/Rapid PVST+ BPDUs                                                 |
-| 0100.0CCC.CCCC | Cisco CDP, VTP, DTP, PAgP                                                     |
+## NETCONF, RESTCONF, and YANG
+| Feature          | NETCONF                  | RESTCONF                                                |
+| ---------------- | ------------------------ | ------------------------------------------------------- |
+| Transport        | SSH, TCP 830             | HTTPS, TCP 443                                          |
+| Encoding         | XML                      | JSON or XML                                             |
+| Enable           | `(config)# netconf-yang` | `(config)# restconf`, `(config)# ip http secure-server` |
+| Read             | `get`, `get-config`      | GET                                                     |
+| Create / replace | `edit-config`            | POST / PUT                                              |
+| Merge / delete   | `edit-config`            | PATCH / DELETE                                          |
+- `get-config` = configuration only / `get` = configuration + state
+- URI: `/restconf/data/<module>:<container>/<list>=<key>` / media type `application/yang-data+json`
+- YANG models the data: container (group), list (keyed entries), leaf (one value), leaf-list (many values)
 
-## Timers
-### Layer 2
-| Protocol           | Timer           | Default                                                                  |
-| ------------------ | --------------- | ------------------------------------------------------------------------ |
-| STP (802.1D/PVST+) | Hello           | 2 s                                                                      |
-| STP (802.1D/PVST+) | Max age         | 20 s                                                                     |
-| STP (802.1D/PVST+) | Forward delay   | 15 s (listening and learning each)                                       |
-| STP (802.1D/PVST+) | Convergence     | 30 s direct failure (2 × forward delay) / 50 s indirect (max age + 30 s) |
-| RSTP / MST         | Neighbor loss   | 3 missed hellos = 6 s                                                    |
-| LACP               | LACPDU interval | Slow 30 s (default) / fast 1 s; link removed after 3 missed              |
+## REST APIs
+| Code | Meaning                   | Code | Error                      |
+| ---- | ------------------------- | ---- | -------------------------- |
+| 200  | OK                        | 400  | Bad Request (syntax)       |
+| 201  | Created                   | 401  | Unauthorized (credentials) |
+| 202  | Accepted (async)          | 403  | Forbidden (not permitted)  |
+| 204  | No Content (success)      | 404  | Not Found                  |
+| 409  | Conflict (already exists) | 500  | Internal Server Error      |
+- `Content-Type` = format sent / `Accept` = format wanted
+- Basic = Base64, not encrypted / token = expires / OAuth 2.0 = delegated access / JWT = signed, not encrypted
 
-### Layer 3
-| Protocol                       | Hello / keepalive | Dead / hold              | Notes                                                           |
-| ------------------------------ | ----------------- | ------------------------ | --------------------------------------------------------------- |
-| OSPF broadcast, point-to-point | 10 s              | 40 s                     | Must match neighbors / changing hello also changes dead         |
-| EIGRP (most links)             | 5 s               | 15 s                     | Need not match / changing hello does not change hold            |
-| EIGRP NBMA ≤ T1 (1.544 Mbps)   | 60 s              | 180 s                    |                                                                 |
-| BGP                            | 60 s              | 180 s                    | Lower hold time of the two peers is used / keepalive = hold ÷ 3 |
-| HSRP                           | 3 s               | 10 s                     | Millisecond timers only in HSRPv2                               |
-| VRRP                           | 1 s               | 3 × advertisement + skew | Master down interval                                            |
-| GLBP                           | 3 s               | 10 s                     |                                                                 |
+## JSON and Python
+- Valid JSON: double quotes, no trailing comma, no comments, lowercase `true`, `false`, `null`
+- `{}` = object = `dict` / `[]` = array = `list` / `null` = `None`
+- `json.loads` = string → Python / `json.dumps` = Python → string / without `s` = file
+- `range(1, 5)` = 1–4 / first index 0, last `-1` / `input()` returns a string
 
-| Protocol | Timer             | Default                      |
-| -------- | ----------------- | ---------------------------- |
-| OSPF     | LSA refresh       | 1800 s (30 min)              |
-| OSPF     | LSA MaxAge        | 3600 s (60 min) / LSA purged |
-| IGMP     | Query interval    | 60 s (Cisco IOS)             |
-| IGMP     | Max response time | 10 s                         |
-| IGMP     | Querier timeout   | 2 × query interval           |
-| PIM      | Hello             | 30 s                         |
-| PIM      | DR hold time      | 3.5 × hello = 105 s          |
-
-## IDs, Priorities, and Ranges
-### Layer 2
-| Item                 | Value                                                                                        |
-| -------------------- | -------------------------------------------------------------------------------------------- |
-| VLAN ID              | 12 bits / 1–1005 normal (1002–1005 reserved), 1006–4094 extended / VLAN 1 default and native |
-| 802.1Q tag           | 4 bytes: TPID 0x8100 (16 bits) + PCP/CoS (3) + DEI (1) + VLAN ID (12)                        |
-| STP bridge ID        | Priority (4 bits) + extended system ID = VLAN (12 bits) + MAC (48 bits) / lowest wins        |
-| STP bridge priority  | Default 32768 / multiples of 4096 / range 0–61440                                            |
-| STP port ID          | Port priority (default 128, multiples of 16) + port number / lowest wins                     |
-| MST                  | Instance 0 = IST                                                                             |
-| LACP priorities      | System priority 32768, port priority 32768 / lower is preferred                              |
-| EtherChannel members | LACP 16 (8 active + 8 standby) / PAgP 8                                                      |
-
-| Link speed | STP short cost | STP long cost |
-| ---------- | -------------- | ------------- |
-| 10 Mbps    | 100            | 2,000,000     |
-| 100 Mbps   | 19             | 200,000       |
-| 1 Gbps     | 4              | 20,000        |
-| 10 Gbps    | 2              | 2,000         |
-
-### Administrative Distance
-| Route source    | AD  |
-| --------------- | --- |
-| Connected       | 0   |
-| Static          | 1   |
-| eBGP            | 20  |
-| EIGRP internal  | 90  |
-| OSPF            | 110 |
-| RIP             | 120 |
-| EIGRP external  | 170 |
-| iBGP            | 200 |
-| Unreachable     | 255 |
-
-### OSPF
-- Priority: default 1, range 0–255, 0 = never DR/BDR / highest wins, then highest RID / no preemption
-- Router ID: manual > highest loopback IP > highest active interface IP
-- Cost: reference bandwidth 100 Mbps ÷ interface bandwidth / every link 100 Mbps or faster is cost 1 by default
-- Area 0 is the backbone / every other area attaches to it
-
-| LSA type | Name          | Originated by | Scope                                    |
-| -------- | ------------- | ------------- | ---------------------------------------- |
-| 1        | Router        | Every router  | Within the area                          |
-| 2        | Network       | DR            | Within the area                          |
-| 3        | Summary       | ABR           | Inter-area prefixes                      |
-| 4        | ASBR summary  | ABR           | Location of an ASBR in another area      |
-| 5        | External      | ASBR          | Whole OSPF domain except stub/NSSA areas |
-| 7        | NSSA external | ASBR in NSSA  | NSSA only / ABR translates to type 5     |
-
-| Area type      | Blocks        | Allows                 |
-| -------------- | ------------- | ---------------------- |
-| Stub           | Type 5        | Default route from ABR |
-| Totally stubby | Types 3, 4, 5 | Default route from ABR |
-| NSSA           | Type 5        | Type 7                 |
-| Totally NSSA   | Types 3, 4, 5 | Type 7 + default route |
-
-### EIGRP
-- K values: K1 = K3 = 1, others 0 / bandwidth and delay only / must match neighbors
-- Classic metric = 256 × (10^7 ÷ slowest bandwidth in kbps + total delay in tens of µs)
-- Variance default 1 (equal-cost only) / `maximum-paths` default 4
-
-### BGP
-- ASN: 2-byte 1–65535, private 64512–65534 / 4-byte private 4200000000–4294967294
-- Weight: default 0, 32768 for locally originated routes / Cisco-only, not advertised
-- Local preference: default 100 / shared within the AS
-
-| Order | Best path rule                          | Preferred              |
-| ----- | --------------------------------------- | ---------------------- |
-| 1     | Weight                                  | Highest                |
-| 2     | Local preference                        | Highest                |
-| 3     | Locally originated (network, aggregate) | Local over learned     |
-| 4     | AS_PATH length                          | Shortest               |
-| 5     | Origin                                  | IGP < EGP < incomplete |
-| 6     | MED                                     | Lowest                 |
-| 7     | eBGP over iBGP                          | eBGP                   |
-| 8     | IGP metric to next hop                  | Lowest                 |
-| 9     | Oldest eBGP path                        | Oldest                 |
-| 10    | Router ID                               | Lowest                 |
-
-### First Hop Redundancy
-| Protocol | Priority                                  | Groups                 | Preemption |
-| -------- | ----------------------------------------- | ---------------------- | ---------- |
-| HSRPv1   | Default 100 / 0–255 / highest is active   | 0–255                  | Off        |
-| HSRPv2   | Default 100 / 0–255 / highest is active   | 0–4095                 | Off        |
-| VRRP     | Default 100 / 1–254 / 255 = address owner | 1–255                  | On         |
-| GLBP     | Default 100 / highest is AVG              | Up to 4 AVFs per group | Off        |
-
-### Elections
-| Election                 | Winner                                                              |
-| ------------------------ | ------------------------------------------------------------------- |
-| IGMPv2/v3 querier        | **Lowest** interface IP / IGMPv1 has no election (PIM DR queries)   |
-| PIM DR                   | Highest DR priority (default 1), then highest IP                    |
-| PIM assert               | Lowest AD to source, then lowest metric, then highest IP            |
-| Bidir PIM DF             | Lowest metric to RP, then highest IP                                |
-| HSRP / VRRP / GLBP AVG   | Highest priority, then highest IP                                   |
-
-### Other
-| Item         | Value                                                                   |
-| ------------ | ----------------------------------------------------------------------- |
-| NTP stratum  | 1 = attached to reference clock / up to 15 usable / 16 = unsynchronized |
-| VXLAN VNI    | 24 bits (~16 million segments) / 50 bytes of encapsulation overhead     |
-| TrustSec SGT | 16 bits                                                                 |
-| GRE overhead | 24 bytes minimum / tunnel IP MTU 1476 on a 1500-byte link               |
-| SD-WAN VPN   | 0 = transport (WAN/underlay) / 512 = out-of-band management             |
-
-## QoS Markings
-| Field         | Size   | Values                                                         |
-| ------------- | ------ | -------------------------------------------------------------- |
-| CoS (802.1p)  | 3 bits | 0–7 / voice = 5                                                |
-| IP Precedence | 3 bits | 0–7 / upper 3 bits of the ToS byte                             |
-| DSCP          | 6 bits | 0–63 / default (best effort) = 0                               |
-| EF            | DSCP   | 46 / voice                                                     |
-| AFxy          | DSCP   | 8x + 2y / class x = 1–4, drop y = 1–3 (higher y dropped first) |
-| CSx           | DSCP   | 8x / backward compatible with IP Precedence x                  |
-
-## Syslog Severity
-| Level | Keyword       |
-| ----- | ------------- |
-| 0     | Emergencies   |
-| 1     | Alerts        |
-| 2     | Critical      |
-| 3     | Errors        |
-| 4     | Warnings      |
-| 5     | Notifications |
-| 6     | Informational |
-| 7     | Debugging     |
-
-- A configured level logs that level and every lower number
-- Mnemonic: Every Awesome Cisco Engineer Will Need Ice cream Daily
-
-## HTTP Response Codes
-| Code | Meaning                                                         |
-| ---- | --------------------------------------------------------------- |
-| 200  | OK                                                              |
-| 201  | Created (POST/PUT created a resource)                           |
-| 202  | Accepted / Catalyst Center returns a task ID for async requests |
-| 204  | No Content (success, empty body)                                |
-| 400  | Bad Request (malformed syntax or payload)                       |
-| 401  | Unauthorized (missing or invalid authentication)                |
-| 403  | Forbidden (authenticated but not permitted)                     |
-| 404  | Not Found                                                       |
-| 500  | Internal Server Error                                           |
-
-## Ports and Protocol Numbers
-### TCP and UDP Ports
-| Port        | Transport | Protocol                                                  |
-| ----------- | --------- | --------------------------------------------------------- |
-| 20 / 21     | TCP       | FTP data / control                                        |
-| 22          | TCP       | SSH / Ansible (agentless)                                 |
-| 23          | TCP       | Telnet                                                    |
-| 49          | TCP       | TACACS+                                                   |
-| 53          | UDP/TCP   | DNS                                                       |
-| 67 / 68     | UDP       | DHCP server / client                                      |
-| 69          | UDP       | TFTP                                                      |
-| 80          | TCP       | HTTP                                                      |
-| 123         | UDP       | NTP                                                       |
-| 161 / 162   | UDP       | SNMP agent (get/set) / manager (traps, informs)           |
-| 179         | TCP       | BGP                                                       |
-| 443         | TCP       | HTTPS / RESTCONF, Catalyst Center and SD-WAN Manager APIs |
-| 500         | UDP       | IKE                                                       |
-| 514         | UDP       | Syslog                                                    |
-| 639         | TCP       | MSDP                                                      |
-| 830         | TCP       | NETCONF over SSH                                          |
-| 1812 / 1813 | UDP       | RADIUS authentication / accounting (legacy 1645 / 1646)   |
-| 1985        | UDP       | HSRP                                                      |
-| 3222        | UDP       | GLBP                                                      |
-| 4341 / 4342 | UDP       | LISP data / control                                       |
-| 4500        | UDP       | IPsec NAT-T                                               |
-| 4789        | UDP       | VXLAN                                                     |
-
-### IP Protocol Numbers
-| Number | Protocol                  |
-| ------ | ------------------------- |
-| 1      | ICMP                      |
-| 2      | IGMP                      |
-| 6      | TCP                       |
-| 17     | UDP                       |
-| 47     | GRE / also carries ERSPAN |
-| 50     | ESP                       |
-| 51     | AH                        |
-| 88     | EIGRP                     |
-| 89     | OSPF                      |
-| 103    | PIM                       |
-| 112    | VRRP                      |
+## EEM
+- `(config)# event manager applet <name>` → one `event` → `action` lines, sorted as text (`10.0` before `2.0`)
+- Events: `syslog`, `cli`, `timer` (watchdog repeats, countdown once, cron), `track`, `snmp`, `none` (manual)
+- First CLI action is `enable` / `sync no skip yes` blocks the typed command / `$_cli_result` = last output
 
 ## Configuration Management Tools
-| Tool      | Agent             | Model                           | Architecture                             | Approach        | Language / unit of code        | Transport                       |
-| --------- | ----------------- | ------------------------------- | ---------------------------------------- | --------------- | ------------------------------ | ------------------------------- |
-| Ansible   | **Agentless**     | Push from control node          | **Primary/secondary** (control node)     | **Procedural**  | YAML playbooks                 | SSH (TCP 22), NETCONF, HTTP API |
-| Puppet    | Puppet agent      | Pull catalog from server        | **Multimaster** (Puppet master)          | **Declarative** | Puppet DSL manifests           | HTTPS TCP 8140                  |
-| Chef      | Chef Infra Client | Pull cookbooks from server      | Workstation → Chef server → nodes        | Procedural      | Ruby DSL recipes and cookbooks | HTTPS TCP 443                   |
-| SaltStack | Salt minion       | Push from master (event-driven) | Master/minion                            | Declarative     | YAML/Python states (formulas)  | ZeroMQ                          |
-- Procedural = ordered steps to reach the state (how) / declarative = describe the end state, the tool works out the steps (what)
-- Agentless modes of agent-based tools: Puppet Bolt, Salt SSH
-- Configuration management (Ansible, Puppet, Chef) = mutable (changes in place) / orchestration (Terraform) = immutable (replaces)
+| Tool      | Agent                         | Model | Language and units           | Approach    | Transport    |
+| --------- | ----------------------------- | ----- | ---------------------------- | ----------- | ------------ |
+| Ansible   | **Agentless**                 | Push  | YAML playbooks               | Procedural  | SSH (TCP 22) |
+| Puppet    | Agent (Bolt = agentless)      | Pull  | Puppet DSL manifests         | Declarative | TCP 8140     |
+| Chef      | Agent                         | Pull  | Ruby recipes, cookbooks      | Procedural  | TCP 443      |
+| SaltStack | Minion (Salt SSH = agentless) | Push  | YAML states, grains, pillars | Declarative | ZeroMQ       |
+
+## QoS
+- DSCP (6 bits): EF = 46 (voice), AFxy = 8x + 2y (higher y dropped first), CSx = 8x / CoS = 3 bits in the 802.1Q tag
+- Policing = drops or re-marks, in or out / shaping = buffers, out only, adds delay
+- CBWFQ = `bandwidth`, minimum guarantee / LLQ = `priority`, strict priority / both act only during congestion
+- WRED = random early drops, avoids TCP global synchronization / class-map default = `match-all` / NBAR = classifies by application
+
+## Security
+| Feature   | RADIUS                                  | TACACS+                                 |
+| --------- | --------------------------------------- | --------------------------------------- |
+| Transport | UDP 1812 / 1813                         | TCP 49                                  |
+| Encrypts  | Password only                           | Whole payload                           |
+| Functions | Authentication + authorization combined | All separate, per-command authorization |
+- AAA tries the next method only if the server does not answer / `login` = line password, `login local` = local users
+- Passwords: type 5 = MD5, 7 = reversible, 8 = SHA-256, 9 = scrypt
+- Umbrella = DNS layer / Secure Network Analytics = NetFlow anomalies / Secure Endpoint = host malware / Talos = threat intelligence / ISE = identity policy
+- NGFW = stateful firewall + application control, IPS, URL filtering, malware protection
+- TrustSec: classify (SGT) → propagate (inline, SXP) → enforce (SGACL) / MACsec = 802.1AE, hop-by-hop Layer 2 encryption
+- ACL `deny` in a CoPP class = not matched by that class, not dropped
+
+## First Hop Redundancy
+| Feature      | HSRPv1         | HSRPv2         | VRRP           | GLBP           |
+| ------------ | -------------- | -------------- | -------------- | -------------- |
+| Multicast    | 224.0.0.2      | 224.0.0.102    | 224.0.0.18     | 224.0.0.102    |
+| Virtual MAC  | 0000.0C07.ACxx | 0000.0C9F.Fxxx | 0000.5E00.01xx | 0007.B400.xxyy |
+| Hello / hold | 3 s / 10 s     | 3 s / 10 s     | 1 s / ~3 s     | 3 s / 10 s     |
+| Preemption   | Off            | Off            | On             | Off            |
+- Default priority 100, highest wins, then highest IP / MAC group number is hex / GLBP: AVG assigns up to 4 AVFs
+
+## Routing and Switching
+- AD: connected 0, static 1, eBGP 20, EIGRP 90, OSPF 110, EIGRP external 170, iBGP 200
+- Hello / hold: OSPF 10 / 40 s (must match), EIGRP 5 / 15 s, BGP 60 / 180 s
+- LSA: 1 router, 2 DR, 3 ABR (other areas), 4 ABR (path to ASBR), 5 ASBR (external), 7 NSSA external
+- Stub blocks LSA 4, 5 / totally stubby also blocks 3 / NSSA = stub + type 7
+- OSPF DR: highest priority (0 = never), then RID, no preemption / stuck in EXSTART = MTU mismatch
+- EIGRP feasible successor: its reported distance < feasible distance / `variance` = unequal-cost
+- BGP: weight (high) → local preference (high) → local origin → AS_PATH (short) → origin → MED (low) → eBGP → IGP metric (low) → oldest → RID (low)
+- STP: lowest bridge ID wins, default priority 32768, steps of 4096 / hello 2 s, forward delay 15 s, max age 20 s / root guard blocks superior BPDUs / BPDU guard err-disables the port
+- No trunk: DTP auto + auto / no bundle: LACP passive + passive, PAgP auto + auto, `on` with anything but `on`
+
+## Multicast
+- IGMPv2 = leave, querier election (lowest IP) / IGMPv3 = source filtering, needed for SSM (232.0.0.0/8, no RP)
+- PIM dense = flood and prune / sparse = join toward the RP / bidir = shared tree only
+- RPF = accept only on the interface back to the source / RP discovery: static, Auto-RP, BSR / MSDP = shares sources between RPs
+
+## Services and Monitoring
+- Syslog 0–7: emergencies, alerts, critical, errors, warnings, notifications, informational, debugging
+- NTP stratum 1 = next to the reference clock, 16 = unsynchronized / PTP = IEEE 1588, sub-microsecond
+- NAT: inside local = private address, inside global = public address / `overload` = PAT
+- SSO = synchronized standby supervisor / NSF = keeps forwarding during switchover
+- Hypervisor: type 1 = bare metal / type 2 = on a host OS
+- NetFlow: record + exporter → monitor → interface / SPAN = local, RSPAN = VLAN, ERSPAN = GRE
+- `(config-if)# vrf forwarding <vrf-name>` removes the interface IP / GRE adds 24 bytes
+
+## Ports and Protocol Numbers
+- TCP: SSH 22, Telnet 23, BGP 179, MSDP 639
+- UDP: NTP 123, SNMP 161 / 162 (traps), IKE 500, syslog 514, HSRP 1985, LISP 4341 (data) / 4342 (control), NAT-T 4500, VXLAN 4789
+- IP: GRE 47, ESP 50, AH 51, EIGRP 88, OSPF 89, PIM 103, VRRP 112
 
 ## Exam Topic Notes
 Notes covering each ENCOR v1.2 exam topic, listed once under the topic they mainly serve. Cisco IOS command notes are reached through each concept note's `commands` property; a command note is listed here only when it is the sole coverage of a topic.

@@ -57,10 +57,14 @@ Traditional IOS RSA key generation requires a hostname and domain name
 
 ```text
 (config-line)# exec-timeout <minutes> <seconds>
+(config-line)# absolute-timeout <minutes>
+(config-line)# logout-warning <seconds>
 (config-line)# transport input {ssh | telnet | all | none}
 (config-line)# access-class <acl-name-or-number> in
 ```
 `exec-timeout` logs out an idle session on that line (default 10 min)
+`absolute-timeout` ends the session after the set time even if it is in use
+- `logout-warning` warns the user before forced logout
 `transport input` permits only the listed protocols / session using any other protocol is refused
 inbound `access-class` restricts source addresses that may open a session.
  ![[Attachments/Networking/Remote Access Lines (Cisco IOS)/Exported image 20260724103207-0.png|SW1 configenable secret ccna SW1 configusername je...]]

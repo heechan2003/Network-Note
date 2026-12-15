@@ -64,6 +64,10 @@ Spanning Tree Protocol prevents Layer 2 forwarding loops by creating a loop-free
 - STP-enabled switches process BPDUs on participating interfaces; the default hello time is 2 seconds
 - Switch receiving HelloBPDU on an interface knows that interface is connected to another switch
 
+**BPDU Destination MAC**
+- IEEE STP, RSTP, MST: 0180.C200.0000
+- Cisco PVST+, Rapid PVST+: 0100.0CCC.CCCD
+
 **Port ID**
 Port Priority + Port number (e.g. 128.3)
 - Port-priority value 0 - 240 / increments of 16 / Default: 128

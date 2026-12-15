@@ -66,3 +66,4 @@ Condition filters every debug currently running
 # debug ip packet [<access-list-number>] [detail]
 ```
 Access list limits output to the packets it permits
+- Shows only packets to or from the router itself / transit traffic forwarded by [[Networking/Fundamentals/Network Planes#Forwarding Tables|CEF]] or in hardware does not appear

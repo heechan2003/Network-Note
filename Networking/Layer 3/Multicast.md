@@ -26,6 +26,8 @@ Multicast IP address represent group of receives
 224.0.0.0 - 224.0.0.255: Reserved by IANA to use for network protocols
 - link-local multicast: Not forwarded by routers between subnets
 
+224.0.1.0/24: Internetwork control block, routable control traffic such as Auto-RP
+
 239.0.0.0/8: Administratively scoped (multicast scoping)
 - Kept inside an organization by boundary routers; TTL can also limit how far multicast travels
 
@@ -75,6 +77,11 @@ Protocol that helps router to figure out interfaces to forward multicast traffic
 | Group-Specific Membership Query   | Membership query to a specific group address                                                                                                |
 | MRT (Maximum Response Time) Field | Field in query message / Specifies how much time hosts have to respond to the query                                                         |
 | Querier Election Process          | Routers in same subnet, one of them sends query, Election ensures one active querier / Router with lowest IP address becomes active querier |
+
+**IGMP Timers (Cisco IOS defaults)**
+- Query interval: 60 sec / Maximum response time: 10 sec
+- Querier timeout: 2 × query interval
+
 ### IGMP Version 3
 ![[Multicast-img-20260908-163121.png]]
 
@@ -176,6 +183,7 @@ Each router selects the RP for a group locally from the RP-set (RFC 7761)
 Router that represents a segment's receivers and sources toward the RP: Joins for receivers, Registers for sources
 - Election: Higher DR priority (default 1) > Higher IP address
 - PIM Hello messages are used to elect one DR for each multi-access network
+- Hello sent every 30 sec / neighbor hold time is 3.5 × hello = 105 sec
 - Preemptive: re-elected as soon as a Hello carries a better priority / No backup DR unlike OSPF
 - Receiver: Converts IGMP reports into PIM (\*, G) Joins upstream
 - Source: DR encapsulates local source traffic to PIM Register message to RP

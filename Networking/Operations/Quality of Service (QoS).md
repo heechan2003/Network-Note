@@ -78,6 +78,7 @@ Per-flow signaling that reserves guaranteed bandwidth/delay before sending
 
 ### DiffServ (Differentiated Services)
 Hop-by-hop classification using IP ToS Byte, no signaling per-flow state treating packet by class
+- Per-hop behavior (PHB): queuing, scheduling, and dropping each hop picks it from the marking alone
 - Configured end-to-end on each hop
 - Modern QoS Deployment (e.g. MQC configurations)
 

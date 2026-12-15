@@ -102,7 +102,7 @@ Virtual MAC address: (X = VRID in hexadecimal 1 - 255 / 0 reserved by RFC)
 ## GLBP (Gateway Load Balancing Protocol)
 ![[First Hop Redundancy Protocols-img-20260911-164109.png]]
 Cisco proprietary
-- Multicast IPv4 address: 224.0.0.102
+- Multicast IPv4 address: 224.0.0.102 / UDP port 3222
 - Virtual MAC address: 0007.b400.XXYY (X = GLBP group number, Y = AVF number)
 
 ### GLBP Routers
