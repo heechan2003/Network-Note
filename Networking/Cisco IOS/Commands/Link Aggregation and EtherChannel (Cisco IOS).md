@@ -79,8 +79,8 @@ uses `active`/`passive`:
 ```text
 # show lacp sys-id
 (config-if)# lacp rate fast
-(config-if)# lacp max-bundle
-(config-if)# lacp system-priority <priority-number>
+(config-if)# lacp max-bundle <max-links>
+(config)# lacp system-priority <priority-number>
 (config-if)# lacp port-priority <priority-number>
 ```
 fast LACP interval timing on member interface

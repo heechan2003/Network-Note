@@ -7,7 +7,7 @@ aliases:
 ---
 
 # ENCOR 350-401 Cheat Sheet
-Facts to memorize for ENCOR v1.2 multiple-choice questions, using Cisco IOS defaults. Controller and automation topics come first. Wireless, hardware/software switching mechanisms, and 802.1X/MAB/WebAuth were removed in v1.2.
+Facts to memorize for ENCOR v1.2 multiple-choice questions, using Cisco IOS defaults, then the commands for the lab questions. Controller and automation topics come first. Wireless, hardware/software switching mechanisms, and 802.1X/MAB/WebAuth were removed in v1.2.
 
 ## SD-WAN
 | Component (old name) | Plane         | Job                                               |
@@ -147,6 +147,126 @@ Facts to memorize for ENCOR v1.2 multiple-choice questions, using Cisco IOS defa
 - TCP: SSH 22, Telnet 23, BGP 179, MSDP 639
 - UDP: NTP 123, SNMP 161 / 162 (traps), IKE 500, syslog 514, HSRP 1985, LISP 4341 (data) / 4342 (control), NAT-T 4500, VXLAN 4789
 - IP: GRE 47, ESP 50, AH 51, EIGRP 88, OSPF 89, PIM 103, VRRP 112
+
+## Lab Commands
+One row per task, commands in typing order. "or" marks an alternative. After a lab, run `# write memory` (`wr`) on every device you changed.
+
+### Trunks and EtherChannel
+| Task                     | Commands |
+| ------------------------ | -------- |
+| Static trunk, DTP off    | `(config-if)# switchport trunk encapsulation dot1q`<br>`(config-if)# switchport mode trunk`<br>`(config-if)# switchport nonegotiate` |
+| Negotiated trunk (DTP)   | `(config-if)# switchport mode dynamic desirable` |
+| Native and allowed VLANs | `(config-if)# switchport trunk native vlan <vlan-id>`<br>`(config-if)# switchport trunk allowed vlan [add] <vlan-list>` |
+| LACP or PAgP bundle      | `(config-if)# channel-group <group-number> mode active`<br>or `(config-if)# channel-group <group-number> mode desirable` |
+- `nonegotiate` is refused while the port is dynamic, and the far end must be `mode trunk` too / skip the `encapsulation` line if the switch rejects it
+- The far end can use the answering mode: `auto` (DTP, PAgP) or `passive` (LACP) / without `add`, the old VLAN list is replaced
+- Check: `# show interfaces trunk`, `# show etherchannel summary`
+
+### Spanning Tree
+| Task                      | Commands |
+| ------------------------- | -------- |
+| Rapid PVST+ and its root  | `(config)# spanning-tree mode rapid-pvst`<br>`(config)# spanning-tree vlan <vlan-list> root primary`<br>or `(config)# spanning-tree vlan <vlan-list> root secondary` |
+| MST region and its root   | `(config)# spanning-tree mst configuration`<br>`(config-mst)# name <mst-name>`<br>`(config-mst)# revision <revision-number>`<br>`(config-mst)# instance <instance-number> vlan <vlan-list>`<br>`(config)# spanning-tree mode mst`<br>`(config)# spanning-tree mst <instance-number> root primary` |
+| Choose a VLAN's uplink    | `(config-if)# spanning-tree vlan <vlan-list> cost <cost>`<br>or `(config-if)# spanning-tree vlan <vlan-list> port-priority <port-priority>` |
+| 32-bit port costs         | `(config)# spanning-tree pathcost method long` |
+| Block a rival root        | `(config-if)# spanning-tree guard root` |
+| One PC port               | `(config-if)# spanning-tree portfast`<br>`(config-if)# spanning-tree bpduguard enable` |
+| Every PC port             | `(config)# spanning-tree portfast default`<br>`(config)# spanning-tree portfast [edge] bpduguard default` |
+| Reopen err-disabled ports | `(config)# errdisable recovery cause bpduguard`<br>`(config)# errdisable recovery interval <seconds>` |
+- Uplink: `cost` on the switch with the blocked port, or `port-priority` (default 128) on the switch nearer the root / lower wins
+- Must match on every switch: cost method, and MST name, revision, and VLAN map
+- Check: `# show spanning-tree vlan <vlan-id>`, `# show spanning-tree mst configuration`, `# show errdisable recovery`
+
+### OSPF
+| Task                                   | Commands |
+| -------------------------------------- | -------- |
+| Interface in an area                   | `(config-router)# network <address> <wildcard-mask> area <area-id>`<br>or `(config-if)# ip ospf <process-id> area <area-id>` |
+| No DR election                         | `(config-if)# ip ospf network point-to-point` |
+| Always or never the DR                 | `(config-if)# ip ospf priority 255`<br>or `(config-if)# ip ospf priority 0` |
+| Summarize or hide an area (ABR)        | `(config-router)# area <area-id> range <network> <mask> [not-advertise]` |
+| Keep a route out of other areas (ABR)  | `(config-router)# area <area-id> filter-list prefix <prefix-list-name> out` |
+| Keep a route out of this routing table | `(config-router)# distribute-list prefix <prefix-list-name> in` |
+| Default route for every router         | `(config-router)# default-information originate [always]` |
+| MD5 on a link                          | `(config-if)# ip ospf authentication message-digest`<br>`(config-if)# ip ospf message-digest-key <key-id> md5 <key>` |
+| OSPFv3 for IPv6                        | `(config)# ipv6 unicast-routing`<br>`(config)# router ospfv3 <process-id>`<br>`(config-router)# address-family ipv6 unicast`<br>`(config-if)# ospfv3 <process-id> ipv6 area <area-id>` |
+- Both ends: network type, MD5 key and key ID / after a priority change, run `# clear ip ospf process` on the current DR
+- `network` takes a wildcard mask, `range` a subnet mask / `range` and `filter-list` name the area the routes come from / `always` = even without a default route of its own
+- Check: `# show ip ospf neighbor`, `# show ip route ospf`, `# show ospfv3 neighbor`
+
+### eBGP
+| Task                          | Commands |
+| ----------------------------- | -------- |
+| Neighbor and network          | `(config)# router bgp <local-as>`<br>`(config-router)# neighbor <neighbor-address> remote-as <remote-as>`<br>`(config-router)# network <network> mask <mask>` |
+| IPv6 neighbor                 | `(config-router)# neighbor <ipv6-address> remote-as <remote-as>`<br>`(config-router)# address-family ipv6`<br>`(config-router-af)# neighbor <ipv6-address> activate`<br>`(config-router-af)# network <ipv6-prefix>/<prefix-length>` |
+| Send one summary              | `(config-router)# aggregate-address <network> <mask> summary-only` |
+| Send only certain networks    | `(config)# ip prefix-list <prefix-list-name> permit <prefix>/<prefix-length>`<br>`(config-router)# neighbor <neighbor-address> prefix-list <prefix-list-name> out` |
+| Change attributes             | `(config)# route-map <route-map-name> permit 10`<br>`(config-route-map)# match ip address prefix-list <prefix-list-name>`<br>`(config-route-map)# set <attribute> <value>`<br>`(config)# route-map <route-map-name> permit 20`<br>`(config-router)# neighbor <neighbor-address> route-map <route-map-name> out` |
+| Steer traffic out (`in`)      | `(config-route-map)# set local-preference <value>`<br>or `(config-route-map)# set weight <value>` |
+| Steer traffic in (`out`)      | `(config-route-map)# set metric <med>`<br>or `(config-route-map)# set as-path prepend <local-as> <local-as>` |
+| Sites that share an AS number | `(config-router)# neighbor <neighbor-address> allowas-in`<br>or `(config-router-af)# neighbor <neighbor-address> as-override` |
+- Hidden deny at the end: the empty `permit 20` passes all other routes / same job in a prefix list: `permit 0.0.0.0/0 le 32`
+- MED: two links to the same AS, set on both / prepend: different ASes / `allowas-in` on each site, `as-override` on the provider under `address-family ipv4 vrf`
+- `network` must match the routing table exactly / apply a new policy with `# clear ip bgp * soft`
+- Check: `# show ip bgp summary`, `# show ip bgp neighbors <neighbor-address> advertised-routes`
+
+### VRF, GRE, and IPsec
+| Task                          | Commands |
+| ----------------------------- | -------- |
+| VRF                           | `(config)# vrf definition <vrf-name>`<br>`(config-vrf)# address-family ipv4`<br>`(config-if)# vrf forwarding <vrf-name>` |
+| GRE tunnel in the VRF         | `(config)# interface tunnel <tunnel-number>`<br>`(config-if)# vrf forwarding <vrf-name>`<br>`(config-if)# ip address <address> <mask>`<br>`(config-if)# tunnel source <interface-name>`<br>`(config-if)# tunnel destination <peer-address>` |
+| Route through the tunnel      | `(config)# ip route vrf <vrf-name> <network> <mask> tunnel <tunnel-number>` |
+| IKE policy and key (phase 1)  | `(config)# crypto isakmp policy <priority>`<br>`(config-isakmp)# encryption aes 256`<br>`(config-isakmp)# hash sha256`<br>`(config-isakmp)# authentication pre-share`<br>`(config-isakmp)# group 14`<br>`(config)# crypto isakmp key <key> address <peer-address>` |
+| Transform set (phase 2)       | `(config)# crypto ipsec transform-set <transform-set-name> esp-aes 256 esp-sha256-hmac`<br>`(cfg-crypto-trans)# mode transport` |
+| Protect the tunnel            | `(config)# crypto ipsec profile <profile-name>`<br>`(ipsec-profile)# set transform-set <transform-set-name>`<br>`(config-if)# tunnel protection ipsec profile <profile-name>` |
+- Mirror it on the other router / tunnel destination = the peer's physical address / a VRF made with `ip vrf` needs `ip vrf forwarding`
+- Without GRE (VTI): `mode tunnel` in the transform set, and `(config-if)# tunnel mode ipsec ipv4`
+- Check: `# show crypto isakmp sa` (`QM_IDLE` = up), `# show crypto ipsec sa`, `# ping vrf <vrf-name> <destination-address>`
+
+### NAT and First Hop Redundancy
+| Task                           | Commands |
+| ------------------------------ | -------- |
+| Share the router's address     | `(config-if)# ip nat inside`<br>`(config-if)# ip nat outside`<br>`(config)# access-list <acl-number> permit <network> <wildcard-mask>`<br>`(config)# ip nat inside source list <acl-number> interface <interface-name> overload` |
+| Share a pool                   | `(config)# ip nat pool <pool-name> <start-address> <end-address> netmask <mask>`<br>`(config)# ip nat inside source list <acl-number> pool <pool-name> overload` |
+| Port forwarding                | `(config)# ip nat inside source static tcp <inside-local-address> <local-port> <inside-global-address> <global-port>` |
+| HSRP                           | `(config-if)# standby <group-number> ip <virtual-ip-address>`<br>`(config-if)# standby <group-number> priority <priority>`<br>`(config-if)# standby <group-number> preempt [delay minimum <seconds>]` |
+| HSRP version, timers, password | `(config-if)# standby version 2`<br>`(config-if)# standby <group-number> timers <hello-interval> <hold-interval>`<br>`(config-if)# standby <group-number> authentication md5 key-string <key>` |
+| HSRP follows a link            | `(config)# track <track-number> interface <interface-name> line-protocol`<br>`(config-if)# standby <group-number> track <track-number> decrement <priority-value>` |
+- Every NAT row needs the inside and outside interfaces / pool without `overload` = one public address per host / one-to-one static NAT: leave out `tcp` and the ports
+- Group number on every `standby` line except `version` / VRRP: same lines with `vrrp`, but `timers advertise <seconds>`
+- Check: `# show ip nat translations`, `# show standby`, `# show vrrp`
+
+### Monitoring
+| Task                       | Commands |
+| -------------------------- | -------- |
+| Flow record                | `(config)# flow record <record-name>`<br>`(config-flow-record)# match ipv4 source address`<br>`(config-flow-record)# match ipv4 destination address`<br>`(config-flow-record)# collect counter packets` |
+| Flow exporter              | `(config)# flow exporter <exporter-name>`<br>`(config-flow-exporter)# destination <collector-address>`<br>`(config-flow-exporter)# source <interface-name>`<br>`(config-flow-exporter)# transport udp <port-number>` |
+| Flow monitor               | `(config)# flow monitor <monitor-name>`<br>`(config-flow-monitor)# record <record-name>`<br>`(config-flow-monitor)# exporter <exporter-name>`<br>`(config-if)# ip flow monitor <monitor-name> input` |
+| SPAN                       | `(config)# monitor session <session-number> source interface <interface-name> both`<br>`(config)# monitor session <session-number> destination interface <interface-name>` |
+| RSPAN, every switch        | `(config)# vlan <vlan-id>`<br>`(config-vlan)# remote-span` |
+| RSPAN, source switch       | `(config)# monitor session <session-number> source interface <interface-name>`<br>`(config)# monitor session <session-number> destination remote vlan <vlan-id>` |
+| RSPAN, analyzer switch     | `(config)# monitor session <session-number> source remote vlan <vlan-id>`<br>`(config)# monitor session <session-number> destination interface <interface-name>` |
+| IP SLA probe               | `(config)# ip sla <operation-number>`<br>`(config-ip-sla)# icmp-echo <destination-address>`<br>`(config-ip-sla-echo)# frequency <seconds>`<br>`(config)# ip sla schedule <operation-number> life forever start-time now` |
+| Route that needs the probe | `(config)# track <track-number> ip sla <operation-number> reachability`<br>`(config)# ip route <network> <mask> <next-hop-address> track <track-number>` |
+| Record who changed what    | `(config)# archive`<br>`(config-archive)# log config`<br>`(config-archive-log-cfg)# logging enable`<br>`(config-archive-log-cfg)# notify syslog` |
+| React to a log message     | `(config)# event manager applet <applet-name>`<br>`(config-applet)# event syslog pattern "<text>"`<br>`(config-applet)# action 1.0 cli command "enable"`<br>`(config-applet)# action 2.0 cli command "<command>"`<br>`(config-applet)# action 3.0 syslog msg "<message>"` |
+- NetFlow in both directions = one `input` line and one `output` line / SPAN direction: `rx`, `tx`, or `both` / the RSPAN VLAN must be allowed on every trunk
+- IP SLA: `frequency` in seconds, `timeout` and `threshold` in ms / remove the untracked copy of the route / the backup route has a higher distance and no `track`
+- Check: `# show flow monitor <monitor-name> cache`, `# show monitor session <session-number>`, `# show ip sla statistics`, `# show track`, `# show archive log config all`
+
+### ACLs, CoPP, and AAA
+| Task                         | Commands |
+| ---------------------------- | -------- |
+| Line above a deny            | `(config)# ip access-list extended <acl-name-or-number>`<br>`(config-ext-nacl)# <sequence-number> permit <protocol> <source> <destination>` |
+| CoPP class                   | `(config)# class-map <class-map-name>`<br>`(config-cmap)# match access-group name <acl-name>` |
+| CoPP policy                  | `(config)# policy-map <policy-map-name>`<br>`(config-pmap)# class <class-map-name>`<br>`(config-pmap-c)# police <cir> conform-action transmit exceed-action drop`<br>`(config)# control-plane`<br>`(config-cp)# service-policy input <policy-map-name>` |
+| Local login                  | `(config)# username <username> privilege 15 secret <password>`<br>`(config)# aaa new-model`<br>`(config)# aaa authentication login <list-name> local`<br>`(config-line)# login authentication <list-name>` |
+| Start at `#` after login     | `(config)# aaa authorization exec <list-name> local`<br>`(config-line)# authorization exec <list-name>` |
+| TACACS+ server and group     | `(config)# tacacs server <server-name>`<br>`(config-server-tacacs)# address ipv4 <ip-address>`<br>`(config-server-tacacs)# key <shared-secret>`<br>`(config)# aaa group server tacacs+ <group-name>`<br>`(config-sg-tacacs+)# server name <server-name>` |
+| Server approves each command | `(config)# aaa authorization commands 15 <list-name> group <group-name> if-authenticated`<br>`(config)# aaa authorization config-commands`<br>`(config-line)# authorization commands 15 <list-name>` |
+| Limit the VTY lines          | `(config-line)# transport input ssh`<br>`(config-line)# access-class <acl-name-or-number> in`<br>`(config-line)# exec-timeout <minutes> <seconds>` |
+- The control plane takes one input policy: if it has one, add your class to that policy
+- With a server, both lists end in `group <group-name> local` / RADIUS: same shape with `radius server`, and add `auth-port 1812 acct-port 1813` to the address (IOS default 1645 / 1646)
+- Check: `# show policy-map control-plane`, `# test aaa group <group-name> <username> <password> legacy`
 
 ## Exam Topic Notes
 Notes covering each ENCOR v1.2 exam topic, listed once under the topic they mainly serve. Cisco IOS command notes are reached through each concept note's `commands` property; a command note is listed here only when it is the sole coverage of a topic.

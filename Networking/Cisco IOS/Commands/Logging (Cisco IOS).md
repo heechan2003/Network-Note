@@ -47,7 +47,7 @@ Records who and what configuration they changed
 # show archive log config all
 (config)# archive
 (config-archive)# log config
-(config-archive-log-cfg)# logging-enable
+(config-archive-log-cfg)# logging enable
 (config-archive-log-cfg)# logging size <entries>
 (config-archive-log-cfg)# notify syslog
 (config-archive-log-cfg)# hidekeys
