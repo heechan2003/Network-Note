@@ -36,7 +36,7 @@ Combines the vSwitches of all hosts in a cluster into one logical switch
 ## Container Bridging
 Containers connect through a virtual bridge (vSwitch on the container host)
 - Docker creates the `docker0` bridge by default with subnet 172.17.0.0/16
-- Each container gets a virtual Ethernet (veth) pair: One end appears inside the container as `eth0`, the other end attaches to the bridge
+- Each container gets a [[Foundations/Operating Systems/Linux Networking#Virtual Ethernet (veth)|veth pair]]: `eth0` inside the container, other end on the bridge
 - Containers on the same host communicate through the bridge
 - Containers on other hosts are unreachable by default
 	- need routing or [[Networking/Virtualization/Overlay Networking|overlay network]]

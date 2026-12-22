@@ -24,7 +24,7 @@ Host kernel provides isolation, low-level container runtime only configures it
 
 **Namespaces**
 Kernel feature limiting what a process can see
-- Network namespace: Each container gets its own interfaces, IP addresses, routing table, and ports
+- Each container normally gets its own [[Foundations/Operating Systems/Linux Networking#Network Namespace|network namespace]]
 - Example: PID, network, mount, UTS(hostname), user namespaces
 
 **Control groups (cgroups)**

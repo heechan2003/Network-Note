@@ -8,6 +8,7 @@ status: reviewed
 ## Address and interface
 - [[Networking/Tools/arp Command Reference|arp command reference]]
 - [[Networking/Tools/arp Command Examples|arp command examples]]
+- [[Networking/Tools/ip (Linux)|ip (Linux)]]
 - [[Networking/Tools/ipconfig (Windows)|ipconfig (Windows)]]
 
 ## Connectivity and path
@@ -25,3 +26,6 @@ status: reviewed
 ## Discovery and TLS
 - [[Networking/Tools/Nmap|Nmap]]
 - [[Networking/Tools/OpenSSL|OpenSSL]]
+
+## Lab environments
+- [[Networking/Tools/Containerlab|Containerlab]]

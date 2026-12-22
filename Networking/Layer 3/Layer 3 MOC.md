@@ -25,6 +25,9 @@ status: reviewed
 - [[Networking/Layer 3/Open Shortest Path First (OSPF)|OSPF]]
 - [[Networking/Layer 3/Routing Information Protocol (RIP)|RIP]]
 
+## Routing software
+- [[Networking/Layer 3/FRRouting (FRR)|FRRouting (FRR)]]
+
 ## WAN connectivity
 - [[Networking/Layer 3/Wide Area Network (WAN)|Wide Area Network]]
 - [[Networking/Layer 3/Multiprotocol Label Switching (MPLS)|Multiprotocol Label Switching (MPLS)]]
